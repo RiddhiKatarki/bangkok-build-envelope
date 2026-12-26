@@ -348,7 +348,7 @@ export function MapCanvas(props: Props) {
     if (plot) {
       const xs = plot.ring.map((p) => p[0]);
       const ys = plot.ring.map((p) => p[1]);
-      const pad = 70;
+      const pad = 24;
       const [w, s] = llOf(plot.frame)([Math.min(...xs) - pad, Math.min(...ys) - pad]);
       const [e, n] = llOf(plot.frame)([Math.max(...xs) + pad, Math.max(...ys) + pad]);
       map.fitBounds(
@@ -356,7 +356,7 @@ export function MapCanvas(props: Props) {
           [w, s],
           [e, n],
         ],
-        { padding: 100, duration: 700, maxZoom: 19.5 },
+        { padding: 110, duration: 700, maxZoom: 20.4 },
       );
     } else {
       map.easeTo({ center: DEMO_CENTER, zoom: 16.6, duration: 600 });
