@@ -189,6 +189,23 @@ export default function App() {
     });
   };
 
+  const loadPreset = (kind: 'demo' | 'lshape' | 'narrow' | 'office') => {
+    const demo = demoPlot();
+    const shapes: Record<string, Ring> = {
+      demo: demo.ring,
+      lshape: [[0, 0], [34, 0], [34, 22], [14, 22], [14, 40], [0, 40]],
+      narrow: [[0, 0], [12, 0], [12, 50], [0, 50]],
+      office: demo.ring,
+    };
+    setPlot({ ring: shapes[kind] ?? demo.ring, frame: demo.frame, frontEdge: 0 });
+    setRoad(defaultRoad);
+    setPending(null);
+    setDrawing(false);
+    setNotice(null);
+    setOptions(kind === 'office' ? { ...defaultOptions, use: 'office', floorHeight: 3.6 } : defaultOptions);
+    setFitToken((t) => t + 1);
+  };
+
   const resetDemo = () => {
     setPlot(demoPlot());
     setRoad(defaultRoad);
@@ -227,6 +244,7 @@ export default function App() {
             onOptions={setOptions}
             onDraw={startDraw}
             onReset={resetDemo}
+            onPreset={loadPreset}
             drawing={drawing}
             onCancel={cancelDraw}
             onFinish={finishDraw}

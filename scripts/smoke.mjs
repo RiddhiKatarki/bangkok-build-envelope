@@ -2,6 +2,40 @@
 // fails on any page error. Run after `npm run build` with playwright installed.
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
+import { mkdirSync, readFileSync } from 'node:fs';
+
+mkdirSync('screenshots', { recursive: true });
+let PNG = null;
+try {
+  PNG = (await import('pngjs')).PNG;
+} catch {
+  console.log('WARN pngjs not installed, screenshot pixel checks skipped');
+}
+const shot = async (name) => {
+  await page.screenshot({ path: `screenshots/${name}.png` });
+  if (!PNG) return { orange: 0, teal: 0, gray: 0, skipped: true };
+  const png = PNG.sync.read(readFileSync(`screenshots/${name}.png`));
+  const box = await page.locator('.map-canvas').boundingBox();
+  let orange = 0;
+  let teal = 0;
+  let gray = 0;
+  let total = 0;
+  for (let y = Math.floor(box.y); y < box.y + box.height; y += 2) {
+    for (let x = Math.floor(box.x); x < box.x + box.width; x += 2) {
+      const i = (y * png.width + x) * 4;
+      const r = png.data[i];
+      const g = png.data[i + 1];
+      const b = png.data[i + 2];
+      total++;
+      if (r > 215 && g > 110 && g < 185 && b < 110) orange++;
+      else if (r < 80 && g > 105 && g < 175 && b > 80 && b < 150) teal++;
+      else if (Math.abs(r - g) < 10 && Math.abs(g - b) < 12 && r > 95 && r < 205) gray++;
+    }
+  }
+  const pct = (n) => +((100 * n) / total).toFixed(2);
+  console.log(`SHOT ${name}: envelope-orange ${pct(orange)}% scheme-teal ${pct(teal)}% building-gray ${pct(gray)}% of map`);
+  return { orange: pct(orange), teal: pct(teal), gray: pct(gray) };
+};
 
 const PORT = 4173;
 const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
@@ -52,6 +86,10 @@ try {
   check('map renders building data through the worker', mapState.buildings > 500, JSON.stringify(mapState));
   check('demo plot measures about 1,317 m²', /1,31[5-9]m²/.test(metrics), metrics.slice(0, 60));
   check('checklist lists rules', (await page.locator('.check-row').count()) >= 12, `${await page.locator('.check-row').count()} checks`);
+  const shot3d = await shot('3d');
+  check('3D scene shows the envelope and a scheme', !!shot3d.skipped || (shot3d.orange > 0.25 && shot3d.teal > 0.15 && shot3d.gray > 3), JSON.stringify(shot3d));
+  await page.locator('.check-row').nth(1).click();
+  await wait(300);
 
   await setRange(0, 12);
   await wait(900);
@@ -75,7 +113,8 @@ try {
   await wait(900);
 
   await page.getByRole('button', { name: 'Top', exact: true }).click();
-  await wait(700);
+  await wait(900);
+  await shot('top');
   await page.getByRole('button', { name: '3D', exact: true }).click();
   await wait(700);
   await page.getByRole('button', { name: 'Scheme B', exact: true }).count();
@@ -104,7 +143,14 @@ try {
   check('demo plot restores', /1,31[5-9]m²/.test(await text('.metric')));
 
   await page.getByRole('button', { name: 'Satellite', exact: true }).click();
-  await wait(2500);
+  await wait(3500);
+  await shot('satellite');
+  await page.getByRole('button', { name: 'Satellite', exact: true }).click();
+  await page.getByRole('button', { name: 'L-shaped plot', exact: true }).click();
+  await wait(1200);
+  console.log('LSHAPE:', (await text('.metric')).slice(0, 160), '::', (await text('.card')).slice(0, 160));
+  check('L-shaped plot evaluates', (await page.locator('.card').count()) >= 1 && /of land/.test(await text('.metric')));
+  await shot('lshape');
   check('satellite toggle causes no errors', errors.length === 0, errors.slice(0, 2).join(' ~ '));
 } catch (e) {
   console.log('FAIL smoke crashed:', e.message);

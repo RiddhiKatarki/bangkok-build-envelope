@@ -52,6 +52,7 @@ export function InputPanel(p: {
   onOptions: (o: Options) => void;
   onDraw: () => void;
   onReset: () => void;
+  onPreset: (kind: 'demo' | 'lshape' | 'narrow' | 'office') => void;
   drawing: boolean;
   onCancel: () => void;
   onFinish: () => void;
@@ -92,6 +93,14 @@ export function InputPanel(p: {
             <button className="btn" onClick={p.onReset}>
               Demo plot
             </button>
+          </div>
+        )}
+        {!p.drawing && (
+          <div className="presets">
+            <span>Try</span>
+            <button className="chip on" onClick={() => p.onPreset('lshape')}>L-shaped plot</button>
+            <button className="chip on" onClick={() => p.onPreset('narrow')}>Narrow plot</button>
+            <button className="chip on" onClick={() => p.onPreset('office')}>Office on demo plot</button>
           </div>
         )}
         <p className="help">The demo outline is a hypothetical plot over real land. {p.hiddenCount > 0 ? `${p.hiddenCount} existing building${p.hiddenCount === 1 ? '' : 's'} inside it are treated as cleared.` : ''}</p>
