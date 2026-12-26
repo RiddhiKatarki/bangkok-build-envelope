@@ -47,9 +47,9 @@ try {
   check('renders the map canvas', (await page.locator('.maplibregl-canvas').count()) === 1);
   check('renders neighbour buildings layer', (await page.locator('.metric').count()) === 6, `${await page.locator('.metric').count()} metrics`);
   check('shows two concept schemes', (await page.locator('.card').count()) === 2);
-  const mapState = await page.evaluate(() => { const m = window.__map; return { loaded: m?.loaded(), styleLoaded: m?.isStyleLoaded(), buildings: m?.querySourceFeatures('ctx-buildings').length, plot: m?.getSource('plot')?._data?.features?.length, worker: typeof Worker } });
+  const mapState = await page.evaluate(() => { const m = window.__map; return { loaded: m?.loaded(), styleLoaded: m?.isStyleLoaded(), buildings: m?.querySourceFeatures('ctx-buildings').length }; });
   console.log('MAP:', JSON.stringify(mapState));
-  check('map finished loading with the worker and building data', mapState.loaded === true && mapState.plot === 1, JSON.stringify(mapState));
+  check('map finished loading with the worker and building data', mapState.loaded === true && mapState.buildings > 500, JSON.stringify(mapState));
   check('demo plot measures about 1,317 m²', /1,31[5-9]m²/.test(metrics), metrics.slice(0, 60));
   check('checklist lists rules', (await page.locator('.check-row').count()) >= 12, `${await page.locator('.check-row').count()} checks`);
 
@@ -91,12 +91,14 @@ try {
   for (const [dx, dy] of [[-90, -120], [110, -110], [95, 130], [-70, 95]]) await page.mouse.click(cx + dx, cy + dy);
   await wait(300);
   console.log('DRAW HINT:', await text('.stage-hint'), 'PENDING:', await page.evaluate(() => JSON.stringify(window.__map?.getSource('pending')?._data?.features?.map((f) => f.geometry.type))));
-  await page.mouse.dblclick(cx + 140, cy + 140);
+  await page.mouse.dblclick(cx - 70, cy + 95);
   await wait(1200);
   const drawn = await text('.metric');
   console.log('DRAWN:', drawn.slice(0, 120), 'NOTICE:', await text('.message'));
   check('drawing a new plot recomputes everything', (await page.locator('.card').count()) >= 1 && !drawn.includes('1,317'), drawn.slice(0, 70));
 
+  if (await page.getByRole('button', { name: 'Cancel' }).count()) await page.getByRole('button', { name: 'Cancel' }).click();
+  await wait(600);
   await page.getByRole('button', { name: 'Demo plot' }).click();
   await wait(1200);
   check('demo plot restores', (await text('.metric')).includes('1,317'));

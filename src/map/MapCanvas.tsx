@@ -81,6 +81,7 @@ export function MapCanvas(props: Props) {
     map.on('click', (e) => {
       if (vertexDrag.current !== null) return;
       if (!propsRef.current.drawing) return;
+      if ((e.originalEvent as MouseEvent).detail > 1) return;
       propsRef.current.onAddPoint(e.lngLat.lng, e.lngLat.lat);
     });
     map.on('dblclick', (e) => {

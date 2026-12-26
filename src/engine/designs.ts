@@ -340,7 +340,8 @@ export function evaluateScenario(rawInput: ScenarioInput): ScenarioResult {
   if (feasible.length) {
     pickA = feasible[0];
     const half = feasible.filter((c) => c.design.gfa >= 0.5 * pickA!.design.gfa);
-    const lower = [...half].sort((a, b) => a.design.floors - b.design.floors || b.design.gfa - a.design.gfa);
+    const multiStorey = half.filter((c) => c.design.floors >= 2);
+    const lower = [...(multiStorey.length ? multiStorey : half)].sort((a, b) => a.design.floors - b.design.floors || b.design.gfa - a.design.gfa);
     pickB = lower.find((c) => distinct(c.design, pickA!.design)) ?? feasible.find((c) => c !== pickA);
     const maxFloors = Math.max(...feasible.map((c) => c.design.floors));
     if (maxFloors < envelope.regime.floors) {
