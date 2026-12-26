@@ -4,3 +4,5 @@ dist/
 .vercel
 *.log
 .DS_Store
+# local overrides
+.vercel.json

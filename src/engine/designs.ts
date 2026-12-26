@@ -211,6 +211,8 @@ function buildCandidate(input: ScenarioInput, env: Envelope, n: number, yard: nu
   const req = parkingRequirement(input, gfa, height);
   const f = roadFrame(ring, frontEdge);
   const { uMin, uMax } = extentAlong(f, base);
+  const driveU = (uMin + uMax) / 2;
+  const half = PARKING.driveTwoWay / 2;
 
   let parking: Design['parking'] = null;
   let planting: MultiPoly = [];
@@ -221,19 +223,17 @@ function buildCandidate(input: ScenarioInput, env: Envelope, n: number, yard: nu
     for (let r = 0; r < rows; r++) {
       const n0 = sBase - PARKING.bayLength - (PARKING.bayLength + PARKING.aisle) * r;
       for (let uu = uMin; uu + PARKING.bayWidth <= uMax + 1e-6; uu += PARKING.bayWidth) {
+        if (r > 0 && uu + PARKING.bayWidth > driveU - half && uu < driveU + half) continue;
         const bay = rectInFrame(f, uu + 0.05, uu + PARKING.bayWidth - 0.05, n0 + 0.05, n0 + PARKING.bayLength - 0.05);
         if (allPointsInside(bay, ring)) bays.push(bay);
       }
     }
-    const plotPoly: MultiPoly = [{ outer: ring, holes: [] }];
-    const paved = intersection(plotPoly, [{ outer: rectInFrame(f, uMin, uMax, 0, sBase), holes: [] }]);
-    const pavedArea = multiArea(paved);
-    planting = difference(difference(plotPoly, base), paved);
-    plantingArea = multiArea(planting);
-    parking = { required: req.required, provided: bays.length, rows, bays, paved, pavedArea };
+    let pavedArea = 0;
+    if (rows > 0) pavedArea = (uMax - uMin) * PARKING.aisle + PARKING.driveTwoWay * Math.max(0, sBase - PARKING.bayLength - PARKING.aisle) + bays.length * PARKING.bayWidth * PARKING.bayLength;
+    plantingArea = Math.max(0, open - pavedArea);
+    parking = { required: req.required, provided: bays.length, rows, bays, paved: [], pavedArea };
   }
 
-  const driveU = (uMin + uMax) / 2;
   let junctionDistance: number | null = null;
   for (const j of input.road.junctions) {
     const [uj, nj] = f.toUN(j);
@@ -281,6 +281,36 @@ function buildCandidate(input: ScenarioInput, env: Envelope, n: number, yard: nu
   return { n, yard, extra, design };
 }
 
+function finalizeLayout(input: ScenarioInput, d: Design, env: Envelope) {
+  if (!d.parking || d.parking.rows === 0) return;
+  const ring = input.plot.ring;
+  const f = roadFrame(ring, input.plot.frontEdge);
+  let uMin = Infinity;
+  let uMax = -Infinity;
+  for (const p of d.base) {
+    for (const v of p.outer) {
+      const [uu] = f.toUN(v);
+      if (uu < uMin) uMin = uu;
+      if (uu > uMax) uMax = uu;
+    }
+  }
+  const sBase = d.frontSetback;
+  const parts: MultiPoly = [
+    { outer: rectInFrame(f, uMin, uMax, sBase - PARKING.bayLength - PARKING.aisle, sBase - PARKING.bayLength), holes: [] },
+    { outer: rectInFrame(f, (uMin + uMax) / 2 - PARKING.driveTwoWay / 2, (uMin + uMax) / 2 + PARKING.driveTwoWay / 2, 0, sBase - PARKING.bayLength - PARKING.aisle), holes: [] },
+  ];
+  let paved: MultiPoly = [parts[0]];
+  for (let k = 1; k < parts.length; k++) paved = union(paved, [parts[k]]);
+  for (const bay of d.parking.bays) paved = union(paved, [{ outer: bay, holes: [] }]);
+  paved = intersection(paved, [{ outer: ring, holes: [] }]);
+  d.parking.paved = paved;
+  d.parking.pavedArea = multiArea(paved);
+  d.planting = difference(difference([{ outer: ring, holes: [] }], d.base), paved);
+  d.plantingArea = multiArea(d.planting);
+  d.checks = designChecks(input, d, env);
+  d.feasible = d.checks.every((ch) => ch.status !== 'fail');
+}
+
 const distinct = (a: Design, b: Design) => a.floors !== b.floors || Math.abs(a.footprint / b.footprint - 1) > 0.15;
 const fails = (d: Design) => d.checks.filter((c) => c.status === 'fail').length;
 
@@ -301,7 +331,7 @@ export function evaluateScenario(rawInput: ScenarioInput): ScenarioResult {
     return { input, envelope, designs: [], checks, messages };
   }
   const yards = input.parking === 'surface' ? [0, 11, 16, 21, 26, 31] : [0, 3];
-  const extras = [0, 1.5, 3, 4.5];
+  const extras = input.use === 'office' ? [0, 1.5, 3, 4.5, 7.5, 12, 18] : [0, 1.5, 3, 4.5];
   const regions = new Map<string, { region: MultiPoly; setbacks: ReturnType<typeof computeSetbacks> }>();
   const candidates: Candidate[] = [];
   for (let n = 1; n <= envelope.regime.floors; n++) {
@@ -364,6 +394,7 @@ export function evaluateScenario(rawInput: ScenarioInput): ScenarioResult {
     pickB.design.label = pickB.design.feasible ? (pickB.design.floors < (pickA?.design.floors ?? 0) ? 'Scheme B · lower, more open' : 'Scheme B · alternative massing') : 'Scheme B · closest fit';
     designs.push(pickB.design);
   }
+  for (const d of designs) finalizeLayout(input, d, envelope);
   for (const d of designs) {
     if (d.feasible) {
       const binding: string[] = [];

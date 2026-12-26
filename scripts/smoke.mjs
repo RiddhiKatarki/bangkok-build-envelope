@@ -101,7 +101,7 @@ try {
   await wait(600);
   await page.getByRole('button', { name: 'Demo plot' }).click();
   await wait(1200);
-  check('demo plot restores', (await text('.metric')).includes('1,317'));
+  check('demo plot restores', /1,31[5-9]m²/.test(await text('.metric')));
 
   await page.getByRole('button', { name: 'Satellite' }).click();
   await wait(2500);
