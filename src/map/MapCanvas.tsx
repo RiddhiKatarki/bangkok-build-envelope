@@ -135,6 +135,7 @@ export function MapCanvas(props: Props) {
       if (map.getCanvas().style.cursor !== 'move' && map.getCanvas().style.cursor !== 'pointer') map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';
     });
     mapRef.current = map;
+    (window as unknown as { __map?: MLMap }).__map = map;
     return () => {
       map.remove();
       mapRef.current = null;

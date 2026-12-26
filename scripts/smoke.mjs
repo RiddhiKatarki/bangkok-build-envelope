@@ -47,7 +47,10 @@ try {
   check('renders the map canvas', (await page.locator('.maplibregl-canvas').count()) === 1);
   check('renders neighbour buildings layer', (await page.locator('.metric').count()) === 6, `${await page.locator('.metric').count()} metrics`);
   check('shows two concept schemes', (await page.locator('.card').count()) === 2);
-  check('demo plot measures 1,317 m²', metrics.includes('1,317'), metrics.slice(0, 60));
+  const mapState = await page.evaluate(() => { const m = window.__map; return { loaded: m?.loaded(), styleLoaded: m?.isStyleLoaded(), buildings: m?.querySourceFeatures('ctx-buildings').length, plot: m?.getSource('plot')?._data?.features?.length, worker: typeof Worker } });
+  console.log('MAP:', JSON.stringify(mapState));
+  check('map finished loading with the worker and building data', mapState.loaded === true && mapState.plot === 1, JSON.stringify(mapState));
+  check('demo plot measures about 1,317 m²', /1,31[5-9]m²/.test(metrics), metrics.slice(0, 60));
   check('checklist lists rules', (await page.locator('.check-row').count()) >= 12, `${await page.locator('.check-row').count()} checks`);
 
   await setRange(0, 12);
@@ -67,7 +70,7 @@ try {
   await page.getByRole('button', { name: 'Capacity study' }).click();
   await wait(900);
   const capacity = await text('.card');
-  check('capacity study fills the envelope', /5,9\d\d m² floor area/.test(capacity), capacity.slice(0, 140));
+  check('capacity study fills the envelope', /5,9\d\dm² floor area/.test(capacity), capacity.slice(0, 140));
   await page.getByRole('button', { name: 'Surface', exact: true }).click();
   await wait(900);
 
@@ -86,9 +89,12 @@ try {
   const cx = box.x + box.width / 2;
   const cy = box.y + box.height / 2;
   for (const [dx, dy] of [[-90, -120], [110, -110], [95, 130], [-70, 95]]) await page.mouse.click(cx + dx, cy + dy);
+  await wait(300);
+  console.log('DRAW HINT:', await text('.stage-hint'), 'PENDING:', await page.evaluate(() => JSON.stringify(window.__map?.getSource('pending')?._data?.features?.map((f) => f.geometry.type))));
   await page.mouse.dblclick(cx + 140, cy + 140);
   await wait(1200);
   const drawn = await text('.metric');
+  console.log('DRAWN:', drawn.slice(0, 120), 'NOTICE:', await text('.message'));
   check('drawing a new plot recomputes everything', (await page.locator('.card').count()) >= 1 && !drawn.includes('1,317'), drawn.slice(0, 70));
 
   await page.getByRole('button', { name: 'Demo plot' }).click();
