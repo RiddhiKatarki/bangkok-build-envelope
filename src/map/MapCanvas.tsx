@@ -1,0 +1,307 @@
+import * as maplibregl from 'maplibre-gl';
+import type { GeoJSONSource, Map as MLMap } from 'maplibre-gl';
+import { useEffect, useRef, useState } from 'react';
+import { EnvelopeLayer } from './EnvelopeLayer';
+import { buildStyle, LAYER_GROUPS } from './style';
+import { DEMO_CENTER } from '../data/site';
+import { multiOutline, multiToFC, multiToFeature, platesToFC, ringToFeature, llOf } from './geojson';
+import { leftNormal, unit } from '../engine/geometry';
+import { difference } from '../engine/clipper';
+import { clipToFront, frontHalf } from '../engine/envelope';
+import type { Envelope, Frame, MultiPoly, Pt, Ring, ScenarioResult } from '../engine/types';
+
+export type LayerGroup = 'base' | 'context' | 'neighbors' | 'setbacks' | 'envelope' | 'designs' | 'works';
+export interface ViewState {
+  mode: '3d' | 'top';
+  satellite: boolean;
+  show: Record<LayerGroup, boolean>;
+  selected: 'A' | 'B' | 'none';
+  compare: boolean;
+}
+export interface PlotState {
+  ring: Ring;
+  frame: Frame;
+  frontEdge: number;
+}
+
+interface Props {
+  plot: PlotState | null;
+  pending: { ring: Ring; frame: Frame } | null;
+  drawing: boolean;
+  envelope: Envelope | null;
+  result: ScenarioResult | null;
+  dragging: boolean;
+  hiddenBuildings: number[];
+  view: ViewState;
+  fitToken: number;
+  onAddPoint: (lng: number, lat: number) => void;
+  onFinishDraw: () => void;
+  onCancelDraw: () => void;
+  onMoveVertex: (i: number, lng: number, lat: number) => void;
+  onEndDrag: () => void;
+  onDeleteVertex: (i: number) => void;
+  onSetFrontEdge: (i: number) => void;
+}
+
+const EMPTY = { type: 'FeatureCollection', features: [] };
+
+export function MapCanvas(props: Props) {
+  const container = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<MLMap | null>(null);
+  const envelopeLayer = useRef(new EnvelopeLayer());
+  const propsRef = useRef(props);
+  propsRef.current = props;
+  const vertexDrag = useRef<number | null>(null);
+  const [ready, setReady] = useState(false);
+  const { plot, pending, drawing, envelope, result, dragging, hiddenBuildings, view, fitToken } = props;
+
+  useEffect(() => {
+    const map = new maplibregl.Map({
+      container: container.current!,
+      style: buildStyle(false),
+      center: DEMO_CENTER,
+      zoom: 16.6,
+      pitch: 52,
+      bearing: -12,
+      canvasContextAttributes: { antialias: true },
+      maxPitch: 72,
+      attributionControl: {
+        compact: false,
+        customAttribution: 'Buildings: Overture Maps 2026-12-16 (Google Open Buildings, Microsoft, OpenStreetMap contributors), heights estimated · Streets: © OpenStreetMap contributors',
+      },
+    });
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
+    map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+    map.doubleClickZoom.disable();
+    map.on('load', () => {
+      map.addLayer(envelopeLayer.current, 'plot-fill');
+      setReady(true);
+    });
+
+    map.on('click', (e) => {
+      if (vertexDrag.current !== null) return;
+      if (!propsRef.current.drawing) return;
+      propsRef.current.onAddPoint(e.lngLat.lng, e.lngLat.lat);
+    });
+    map.on('dblclick', (e) => {
+      if (!propsRef.current.drawing) return;
+      e.preventDefault();
+      propsRef.current.onFinishDraw();
+    });
+    map.on('mousedown', 'plot-vertices', (e) => {
+      if (propsRef.current.drawing) return;
+      const i = e.features?.[0]?.properties?.i;
+      if (typeof i !== 'number') return;
+      vertexDrag.current = i;
+      e.preventDefault();
+      map.dragPan.disable();
+    });
+    map.on('mousemove', (e) => {
+      if (vertexDrag.current === null) return;
+      propsRef.current.onMoveVertex(vertexDrag.current, e.lngLat.lng, e.lngLat.lat);
+    });
+    const endDrag = () => {
+      if (vertexDrag.current === null) return;
+      vertexDrag.current = null;
+      map.dragPan.enable();
+      propsRef.current.onEndDrag();
+    };
+    map.on('mouseup', endDrag);
+    map.on('mouseout', endDrag);
+    map.on('contextmenu', 'plot-vertices', (e) => {
+      e.preventDefault();
+      const i = e.features?.[0]?.properties?.i;
+      if (typeof i === 'number') propsRef.current.onDeleteVertex(i);
+    });
+    map.on('click', 'edge-hit', (e) => {
+      if (propsRef.current.drawing) return;
+      const i = e.features?.[0]?.properties?.i;
+      if (typeof i === 'number') propsRef.current.onSetFrontEdge(i);
+    });
+    map.on('mousemove', 'edge-hit', (e) => {
+      map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : 'pointer';
+      if (e.features?.[0]) map.setFeatureState({ source: 'edge-hit', id: e.features[0].properties?.i }, { hover: true });
+    });
+    map.on('mouseleave', 'edge-hit', () => {
+      map.getCanvas().style.cursor = '';
+    });
+    map.on('mousemove', 'plot-vertices', () => {
+      map.getCanvas().style.cursor = 'move';
+    });
+    map.on('mouseleave', 'plot-vertices', () => {
+      map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';
+    });
+    map.on('mousemove', () => {
+      if (map.getCanvas().style.cursor !== 'move' && map.getCanvas().style.cursor !== 'pointer') map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';
+    });
+    mapRef.current = map;
+    return () => {
+      map.remove();
+      mapRef.current = null;
+    };
+  }, []);
+
+  const src = (id: string): GeoJSONSource | undefined => (mapRef.current?.getSource(id) as GeoJSONSource | undefined) ?? undefined;
+
+  useEffect(() => {
+    if (!ready) return;
+    const ll = plot ? llOf(plot.frame) : null;
+    if (plot && ll) {
+      src('plot')?.setData(multiToFC(plot.frame, [{ outer: plot.ring, holes: [] }]));
+      src('vertices')?.setData({ type: 'FeatureCollection', features: plot.ring.map((p, i) => ({ type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: ll(p) } })) });
+      const n = plot.ring.length;
+      const b = plot.ring[(plot.frontEdge + 1) % n];
+      src('front-edge')?.setData(ringToFeature(plot.frame, [plot.ring[plot.frontEdge], b], {}, false));
+      const hits = [];
+      for (let i = 0; i < n; i++) {
+        const a = plot.ring[i];
+        const c = plot.ring[(i + 1) % n];
+        const u = unit(a, c);
+        const m = leftNormal(a, c);
+        const w = 1.6;
+        const q: Ring = [
+          [a[0] + m[0] * w, a[1] + m[1] * w],
+          [c[0] + m[0] * w, c[1] + m[1] * w],
+          [c[0] - m[0] * w, c[1] - m[1] * w],
+          [a[0] - m[0] * w, a[1] - m[1] * w],
+        ];
+        hits.push(multiToFeature(plot.frame, [{ outer: q, holes: [] }], { i }));
+      }
+      src('edge-hit')?.setData({ type: 'FeatureCollection', features: hits.filter(Boolean) });
+    } else {
+      src('plot')?.setData(EMPTY);
+      src('vertices')?.setData(EMPTY);
+      src('front-edge')?.setData(EMPTY);
+      src('edge-hit')?.setData(EMPTY);
+    }
+    if (drawing && pending && pending.ring.length) {
+      const r = pending.ring.length >= 3 ? [...pending.ring, pending.ring[0]] : pending.ring;
+      const line = ringToFeature(pending.frame, r, {}, false);
+      const pts = pending.ring.map((p) => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: llOf(pending.frame)(p) } }));
+      src('pending')?.setData({ type: 'FeatureCollection', features: [line, ...pts] });
+    } else {
+      src('pending')?.setData(EMPTY);
+    }
+  }, [plot, pending, drawing, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const map = mapRef.current!;
+    if (envelope && plot) {
+      const n = plot.ring.length;
+      const fe = plot.frontEdge;
+      const sFront = envelope.setbacks[fe]?.applied ?? 0;
+      const plotPoly: MultiPoly = [{ outer: plot.ring, holes: [] }];
+      const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, fe, sFront)) : [];
+      const privateStrips = difference(difference(plotPoly, envelope.buildable), frontStrip);
+      const f = multiToFeature(plot.frame, frontStrip, { kind: 'front' });
+      const p = multiToFeature(plot.frame, privateStrips, { kind: 'private' });
+      src('setbacks')?.setData({ type: 'FeatureCollection', features: [f, p].filter(Boolean) });
+      src('buildable')?.setData(multiToFC(plot.frame, envelope.buildable));
+      const { width, gap, cap } = envelope.heightPlane;
+      const sCap = cap / 2 - width - gap;
+      const flat = sCap > sFront ? clipToFront(envelope.buildable, plot.ring, fe, sCap) : envelope.buildable;
+      const ramp = sCap > sFront ? difference(envelope.buildable, flat) : [];
+      envelopeLayer.current.setGeometry({
+        flat,
+        ramp,
+        frame: plot.frame,
+        front: { a: plot.ring[fe], b: plot.ring[(fe + 1) % n] },
+        roadWidth: width,
+        gap,
+        cap,
+      });
+    } else {
+      src('setbacks')?.setData(EMPTY);
+      src('buildable')?.setData(EMPTY);
+      envelopeLayer.current.setGeometry(null);
+    }
+    map.triggerRepaint();
+  }, [envelope, plot, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const map = mapRef.current!;
+    const frame = plot?.frame;
+    for (const id of ['A', 'B'] as const) {
+      const d = result?.designs.find((x) => x.id === id) ?? null;
+      const source = src(id === 'A' ? 'design-A' : 'design-B');
+      if (!d || !frame) {
+        source?.setData(EMPTY);
+        continue;
+      }
+      const baseOutline = multiOutline(frame, d.base, { kind: 'base' }).features;
+      source?.setData({ type: 'FeatureCollection', features: [...platesToFC(frame, d.plates, d.floorHeight).features, ...baseOutline] });
+    }
+    const sel = result?.designs.find((x) => x.id === view.selected) ?? null;
+    const works: unknown[] = [];
+    if (sel && frame) {
+      if (sel.parking) {
+        const paved = multiToFeature(frame, sel.parking.paved, { kind: 'paved' });
+        if (paved) works.push(paved);
+        for (const bay of sel.parking.bays) {
+          const b = multiToFeature(frame, [{ outer: bay, holes: [] }], { kind: 'bay' });
+          if (b) works.push(b);
+        }
+      }
+      const planting = multiToFeature(frame, sel.planting, { kind: 'planting' });
+      if (planting) works.push(planting);
+    }
+    src('works')?.setData({ type: 'FeatureCollection', features: works });
+  }, [result, view.selected, plot, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const map = mapRef.current!;
+    map.setFilter('ctx-buildings', ['!', ['in', ['id'], ['literal', hiddenBuildings]]]);
+  }, [hiddenBuildings, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const map = mapRef.current!;
+    for (const group of Object.keys(LAYER_GROUPS) as LayerGroup[]) {
+      let on = view.show[group];
+      if (group === 'designs') on = on && view.selected !== 'none' && !dragging;
+      for (const id of LAYER_GROUPS[group]) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+    }
+    envelopeLayer.current.setVisible(view.show.envelope);
+    envelopeLayer.current.setOpacity(view.selected === 'none' ? 1 : 0.55);
+    const showB = view.compare && view.selected !== 'none' && !dragging;
+    map.setLayoutProperty('design-B-floors', 'visibility', showB ? 'visible' : 'none');
+    map.setLayoutProperty('design-B-line', 'visibility', showB ? 'visible' : 'none');
+    map.setLayoutProperty('satellite', 'visibility', view.satellite ? 'visible' : 'none');
+    map.setPaintProperty('background', 'background-color', view.satellite ? '#1b1f24' : '#e9ebef');
+    for (const id of ['landuse', 'water', 'canal-line']) map.setLayoutProperty(id, 'visibility', view.satellite ? 'none' : view.show.base ? 'visible' : 'none');
+    map.setLayoutProperty('road-label', 'visibility', view.show.context ? 'visible' : 'none');
+    map.triggerRepaint();
+  }, [view, dragging, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const map = mapRef.current!;
+    map.easeTo(view.mode === 'top' ? { pitch: 0, bearing: 0, duration: 500 } : { pitch: 52, bearing: -12, duration: 500 });
+  }, [view.mode, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const map = mapRef.current!;
+    if (plot) {
+      const xs = plot.ring.map((p) => p[0]);
+      const ys = plot.ring.map((p) => p[1]);
+      const pad = 70;
+      const [w, s] = llOf(plot.frame)([Math.min(...xs) - pad, Math.min(...ys) - pad]);
+      const [e, n] = llOf(plot.frame)([Math.max(...xs) + pad, Math.max(...ys) + pad]);
+      map.fitBounds(
+        [
+          [w, s],
+          [e, n],
+        ],
+        { padding: 90, duration: 700, maxZoom: 18.4 },
+      );
+    } else {
+      map.easeTo({ center: DEMO_CENTER, zoom: 16.6, duration: 600 });
+    }
+  }, [fitToken, ready]);
+
+  return <div ref={container} className="map-canvas" />;
+}

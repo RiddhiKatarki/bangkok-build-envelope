@@ -1,0 +1,429 @@
+import type { ReactNode } from 'react';
+import type { Design, Envelope, RuleResult, RuleStatus, ScenarioResult, Use, ParkingStrategy, RoadWidthSource } from '../engine/types';
+import type { LayerGroup, PlotState, ViewState } from '../map/MapCanvas';
+import { CLASS, OPEN_SPACE, PARKING, SETBACK, SOURCES, USE_RULES, ZONE } from '../engine/rules';
+
+export interface RoadState {
+  width: number;
+  widthSource: RoadWidthSource;
+}
+export interface Options {
+  use: Use;
+  floorHeight: number;
+  parking: ParkingStrategy;
+  unitSize: number;
+  efficiency: number;
+  officeRatio: number;
+}
+
+export const fmt = (v: number, d = 0) => v.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+
+const Flag = ({ s }: { s: RuleStatus }) => <span className={`flag ${s}`}>{s === 'pass' ? '✓' : s === 'fail' ? '✕' : s === 'review' ? '!' : s === 'info' ? 'i' : '–'}</span>;
+
+function Section({ title, extra, children }: { title: string; extra?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="section">
+      <div className="section-head">
+        <h3>{title}</h3>
+        {extra}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { v: T; label: string }[]; onChange: (v: T) => void }) {
+  return (
+    <div className="segmented">
+      {options.map((o) => (
+        <button key={o.v} className={o.v === value ? 'on' : ''} onClick={() => onChange(o.v)}>
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function InputPanel(p: {
+  plot: PlotState | null;
+  road: RoadState;
+  options: Options;
+  onRoad: (r: RoadState) => void;
+  onOptions: (o: Options) => void;
+  onDraw: () => void;
+  onReset: () => void;
+  drawing: boolean;
+  onCancel: () => void;
+  onFinish: () => void;
+  hiddenCount: number;
+}) {
+  const o = p.options;
+  const set = (patch: Partial<Options>) => p.onOptions({ ...o, ...patch });
+  return (
+    <div className="panel-inner">
+      <div className="site-card">
+        <div className="site-zone">Zone {SITE_ZONE}</div>
+        <div className="site-name">Soi Ram Inthra 62</div>
+        <div className="site-sub">Ram Inthra, Khan Na Yao, Bangkok</div>
+      </div>
+
+      <Section
+        title="Plot"
+        extra={
+          <span className="muted">
+            {p.plot ? `${p.plot.ring.length} corners` : p.drawing ? 'drawing' : 'none'}
+          </span>
+        }
+      >
+        {p.drawing ? (
+          <div className="row">
+            <button className="btn primary" onClick={p.onFinish}>
+              Finish outline
+            </button>
+            <button className="btn" onClick={p.onCancel}>
+              Cancel
+            </button>
+          </div>
+        ) : (
+          <div className="row">
+            <button className="btn" onClick={p.onDraw} disabled={!p.plot}>
+                Draw new plot
+            </button>
+            <button className="btn" onClick={p.onReset}>
+              Demo plot
+            </button>
+          </div>
+        )}
+        <p className="help">The demo outline is a hypothetical plot over real land. {p.hiddenCount > 0 ? `${p.hiddenCount} existing building${p.hiddenCount === 1 ? '' : 's'} inside it are treated as cleared.` : ''}</p>
+      </Section>
+
+      <Section title="Frontage" extra={<span className="muted">edge {p.plot ? p.plot.frontEdge + 1 : '–'} faces the road</span>}>
+        <label className="field">
+          <span>Road width</span>
+          <em>
+            {p.road.width} m <i className="src">{p.road.widthSource === 'imagery' ? 'imagery estimate' : p.road.widthSource === 'user' ? 'set by you' : 'assumed'}</i>
+          </em>
+        </label>
+        <input type="range" min={4} max={30} step={0.5} value={p.road.width} onChange={(e) => p.onRoad({ width: Number(e.target.value), widthSource: 'user' })} />
+        <div className="range-labels">
+          <span>4 m</span>
+          <span>30 m</span>
+        </div>
+        <p className="help">
+          {p.road.width < 10 ? `Under 10 m: setback is 6 m from the centreline, so ${fmt(Math.max(0, 6 - p.road.width / 2), 1)} m inside the plot.` : p.road.width <= 20 ? `10–20 m: setback is 10% of the width (${fmt(0.1 * p.road.width, 1)} m) from the road boundary.` : 'Over 20 m: setback is 2 m from the road boundary.'}
+        </p>
+      </Section>
+
+      <Section title="Building type">
+        <Segmented value={o.use} options={[{ v: 'condo', label: 'Condominium' }, { v: 'office', label: 'Office' }]} onChange={(use) => set(use === 'office' ? { use, floorHeight: Math.max(o.floorHeight, 3.2) } : { use })} />
+        <div className="rule-hint">
+          {o.use === 'condo' ? 'Housing: 30% of the land must stay open, 1 parking space per unit.' : 'Office: 10% of the land must stay open, 1 space per 60 m² of operating area.'}
+        </div>
+      </Section>
+
+      <Section title="Options">
+        <label className="field">
+          <span>Floor-to-floor height</span>
+          <em>{o.floorHeight.toFixed(1)} m</em>
+        </label>
+        <input type="range" min={o.use === 'office' ? 3 : 2.6} max={o.use === 'office' ? 4.6 : 3.6} step={0.1} value={o.floorHeight} onChange={(e) => set({ floorHeight: Number(e.target.value) })} />
+        <label className="field">
+          <span>Parking</span>
+        </label>
+        <Segmented value={o.parking} options={[{ v: 'surface', label: 'Surface' }, { v: 'capacity', label: 'Capacity study' }]} onChange={(parking) => set({ parking })} />
+        {o.use === 'condo' ? (
+          <>
+            <label className="field">
+              <span>Average unit size</span>
+              <input type="number" min={30} max={300} step={5} value={o.unitSize} onChange={(e) => set({ unitSize: Math.max(30, Number(e.target.value) || 30) })} />
+            </label>
+            <label className="field">
+              <span>Usable share of floor area</span>
+              <input type="number" min={50} max={95} step={1} value={Math.round(o.efficiency * 100)} onChange={(e) => set({ efficiency: Math.min(0.95, Math.max(0.5, Number(e.target.value) / 100)) })} />
+            </label>
+          </>
+        ) : (
+          <label className="field">
+            <span>Operating share of floor area</span>
+            <input type="number" min={50} max={95} step={1} value={Math.round(o.officeRatio * 100)} onChange={(e) => set({ officeRatio: Math.min(0.95, Math.max(0.5, Number(e.target.value) / 100)) })} />
+          </label>
+        )}
+      </Section>
+    </div>
+  );
+}
+
+const SITE_ZONE = 'Y.6-7';
+
+export function Metrics(p: { envelope: Envelope | null; design: Design | null; result: ScenarioResult | null; plot: PlotState | null }) {
+  const e = p.envelope;
+  const d = p.design;
+  const coverage = e ? (e.buildableArea / e.plotArea) * 100 : 0;
+  const cap = e ? e.heightPlane.cap : 0;
+  const frontAllowed = e ? 2 * (e.heightPlane.width + e.heightPlane.gap + (e.setbacks.find((s) => s.type === 'road')?.applied ?? 0)) : 0;
+  return (
+    <div className="metrics">
+      <div className="metric-grid">
+        <div className="metric">
+          <span>Land area</span>
+          <b>{e ? fmt(e.plotArea) : '–'}</b>
+          <i>m²</i>
+        </div>
+        <div className="metric">
+          <span>Footprint after setbacks</span>
+          <b>{e ? fmt(e.buildableArea) : '–'}</b>
+          <i>
+            m² · {coverage.toFixed(0)}% of land
+          </i>
+        </div>
+        <div className="metric">
+          <span>Max footprint</span>
+          <b>{e ? fmt(e.maxFootprint) : '–'}</b>
+          <i>m² · open-space rule</i>
+        </div>
+        <div className="metric">
+          <span>Height limit at front line</span>
+          <b>{e ? fmt(frontAllowed, 1) : '–'}</b>
+          <i>m · rises 2 m per metre back</i>
+        </div>
+        <div className="metric">
+          <span>Floor-area budget</span>
+          <b>{e ? fmt(e.budget) : '–'}</b>
+          <i>
+            m² · FAR {ZONE.far}:1, capped at {e ? e.regime.floors : 0} floors
+          </i>
+        </div>
+        <div className="metric">
+          <span>Scheme floor area</span>
+          <b>{d ? fmt(d.gfa) : '–'}</b>
+          <i>{d ? `FAR ${d.far.toFixed(2)} of ${ZONE.far}` : 'select a scheme'}</i>
+        </div>
+      </div>
+      {d && e && (
+        <div className="bars">
+          <Bar label="Floor area used" value={d.gfa / e.farMax} text={`${((d.gfa / e.farMax) * 100).toFixed(0)}% of FAR`} />
+          <Bar label="Land covered" value={d.footprint / e.plotArea} max={1 - (d.openRatio > 0.3 ? 0.3 : 0.1)} text={`${(d.openRatio * 100).toFixed(0)}% open`} />
+          <Bar label={`Parking ${d.parking ? 'on the surface' : 'needed'}`} value={d.parking ? d.parking.provided / Math.max(1, d.parkingRequired) : 0} text={`${d.parking?.provided ?? 0} of ${d.parkingRequired}`} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Bar({ label, value, text, max }: { label: string; value: number; text: string; max?: number }) {
+  const v = Math.max(0, Math.min(1, value));
+  return (
+    <div className="bar-row">
+      <span>{label}</span>
+      <div className="bar">
+        <div className={`fill ${v >= 0.999 ? 'full' : ''}`} style={{ width: `${v * 100}%` }} />
+        {max !== undefined && <div className="mark" style={{ left: `${max * 100}%` }} />}
+      </div>
+      <em>{text}</em>
+    </div>
+  );
+}
+
+export function Messages(p: { result: ScenarioResult | null; notice: string | null; validity: { ok: boolean; reason?: string } }) {
+  const items = [...(p.validity.ok ? [] : [p.validity.reason ?? 'Plot invalid']), ...(p.notice ? [p.notice] : []), ...(p.result?.messages ?? [])];
+  if (!items.length) return null;
+  return (
+    <div className="messages">
+      {items.map((m, i) => (
+        <div key={i} className="message">
+          {m}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function DesignCards(p: { designs: Design[]; selected: string; compare: boolean; onSelect: (id: 'A' | 'B' | 'none') => void; onCompare: (c: boolean) => void; dragging: boolean }) {
+  if (!p.designs.length) return null;
+  return (
+    <section className="section">
+      <div className="section-head">
+        <h3>Concept schemes</h3>
+        <label className="check">
+          <input type="checkbox" checked={p.compare} onChange={(e) => p.onCompare(e.target.checked)} /> Compare
+        </label>
+      </div>
+      <div className="cards">
+        {p.designs.map((d) => (
+          <button key={d.id} className={`card ${p.selected === d.id ? 'selected' : ''} ${d.feasible ? '' : 'failing'} ${p.dragging ? 'stale' : ''}`} onClick={() => p.onSelect(d.id as 'A' | 'B' | 'none')}>
+            <div className="card-top">
+              <span className="card-id">{d.id}</span>
+              <span className="card-label">{d.label.replace(/^Scheme [AB] · /, '')}</span>
+              <span className={`pill ${d.feasible ? 'ok' : 'bad'}`}>{d.feasible ? 'passes' : 'fails'}</span>
+            </div>
+            <div className="card-stats">
+              <div>
+                <b>{fmt(d.gfa)}</b>
+                <span>m² floor area</span>
+              </div>
+              <div>
+                <b>
+                  {d.floors}
+                  <small> fl</small>
+                </b>
+                <span>{d.height.toFixed(1)} m</span>
+              </div>
+              <div>
+                <b>
+                  {d.parking?.provided ?? '–'}
+                  <small> / {d.parkingRequired}</small>
+                </b>
+                <span>parking {d.parking ? 'surface' : 'structure'}</span>
+              </div>
+              {d.units > 0 && (
+                <div>
+                  <b>{d.units}</b>
+                  <span>units</span>
+                </div>
+              )}
+            </div>
+            <div className="card-foot">{d.limiting.length ? `Binding: ${d.limiting.join(', ')}` : 'Within every checked rule'}</div>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const GROUPS: [RuleResult['group'], string][] = [
+  ['zone', 'Zone and use'],
+  ['area', 'Floor area'],
+  ['space', 'Open space and setbacks'],
+  ['access', 'Parking and access'],
+  ['approval', 'Approvals'],
+];
+
+export function Checklist(p: { design: Design | null; scenario: RuleResult[] }) {
+  if (!p.design) return null;
+  const design: Design = p.design;
+  const counts = { pass: 0, fail: 0, review: 0 };
+  for (const c of design.checks) if (c.status in counts) counts[c.status as keyof typeof counts]++;
+  const rows = [...p.scenario, ...design.checks];
+  return (
+    <section className="section">
+      <div className="section-head">
+        <h3>
+          Scheme {design.id} checklist <span className="muted">{design.summary}</span>
+        </h3>
+      </div>
+      <div className="tally">
+        <span className="t pass">{counts.pass} pass</span>
+        <span className="t fail">{counts.fail} fail</span>
+        <span className="t review">{counts.review} review</span>
+      </div>
+      {rows.map((c, i) => {
+        const firstOfGroup = i === 0 || rows[i - 1].group !== c.group;
+        const heading = GROUPS.find(([g]) => g === c.group)?.[1];
+        return (
+          <div key={c.id}>
+            {firstOfGroup && <div className="group">{heading}</div>}
+            <div className={`check-row ${c.status}`}>
+              <Flag s={c.status} />
+              <div className="check-body">
+                <div className="check-title">
+                  <span>{c.title}</span>
+                  {(c.required !== undefined || c.actual !== undefined) && (
+                    <em>
+                      {c.actual !== undefined && <>{fmt(c.actual, Number.isInteger(c.actual) ? 0 : 1)} </>}
+                      {c.required !== undefined && c.actual !== undefined && <> of </>}
+                      {c.required !== undefined && (
+                        <>
+                          {fmt(c.required, Number.isInteger(c.required) ? 0 : 1)} {c.unit}
+                        </>
+                      )}
+                      {c.required === undefined && c.unit && c.unit}
+                    </em>
+                  )}
+                </div>
+                <div className="check-note">{c.note}</div>
+                {c.source && (
+                  <a className="check-src" href={c.source.url} target="_blank" rel="noreferrer">
+                    {c.source.doc}
+                    {c.source.clause ? ` · ${c.source.clause}` : ''}
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+export function RulesList() {
+  const rows: { t: string; v: string; s: { doc: string; clause?: string; url?: string } }[] = [
+    { t: 'Zone', v: `${ZONE.code} ${ZONE.subarea}: FAR ${ZONE.far}:1, open space ${ZONE.osr * 100}% of floor area, half of it permeable`, s: ZONE.source },
+    { t: 'Open space, land', v: `Housing ${OPEN_SPACE.residentialLand * 100}%, other uses ${OPEN_SPACE.nonResidentialLand * 100}% of the land`, s: OPEN_SPACE.landSource },
+    { t: 'Open space, plate', v: `Housing ${OPEN_SPACE.residentialPlate * 100}% of the largest floor plate`, s: OPEN_SPACE.plateSource },
+    { t: 'Road setback', v: 'Under 10 m road: 6 m from centreline · 10–20 m: 10% of width · over 20 m: 2 m', s: SETBACK.roadSource },
+    { t: 'Private boundary', v: 'Walls with openings: 2 m up to 9 m tall, 3 m from 9 to 23 m', s: SETBACK.openingsSource },
+    { t: 'Surrounding clearance', v: '1 m around buildings up to 15 m, 2 m above', s: SETBACK.clearanceSource },
+    { t: 'Height plane', v: 'Height at any point ≤ 2 × distance to the opposite road boundary', s: SETBACK.heightSource },
+    { t: 'High-rise', v: `23 m or taller: Ministerial Regulation No. 33 applies (not evaluated)`, s: SOURCES.mr33 },
+    { t: 'Condominium in Y.6', v: `Up to ${USE_RULES.condoMaxArea.toLocaleString()} m² on any road; above that a ${USE_RULES.condoRoadWidth} m road or a station within ${USE_RULES.condoTransitRadius} m`, s: USE_RULES.source },
+    { t: 'Office in Y.6', v: '1,000 m² operating area on any road; 2,000 m² needs a 16 m road; 5,000 m² needs 30 m or a station', s: USE_RULES.source },
+    { t: 'Parking', v: '1 space per unit (housing), 1 per 60 m² operating area (office), 1 per 120 m² for large buildings; 15+ spaces need a 6 m access road', s: PARKING.bmaSource },
+  ];
+  return (
+    <section className="section">
+      <div className="section-head">
+        <h3>Rules applied</h3>
+      </div>
+      <div className="rules">
+        {rows.map((r) => (
+          <div key={r.t} className="rule-row">
+            <span>{r.t}</span>
+            <div>
+              <p>{r.v}</p>
+              {r.s.url && (
+                <a href={r.s.url} target="_blank" rel="noreferrer">
+                  {r.s.doc}
+                  {r.s.clause ? ` · ${r.s.clause}` : ''}
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function StageTools(p: { view: ViewState; onView: (v: ViewState) => void }) {
+  const v = p.view;
+  const toggle = (k: LayerGroup) => p.onView({ ...v, show: { ...v.show, [k]: !v.show[k] } });
+  const chips: [LayerGroup, string][] = [
+    ['envelope', 'Envelope'],
+    ['setbacks', 'Setbacks'],
+    ['neighbors', 'Neighbours'],
+    ['works', 'Parking & planting'],
+  ];
+  return (
+    <div className="stage-tools">
+      <div className="segmented small">
+        <button className={v.mode === '3d' ? 'on' : ''} onClick={() => p.onView({ ...v, mode: '3d' })}>
+          3D
+        </button>
+        <button className={v.mode === 'top' ? 'on' : ''} onClick={() => p.onView({ ...v, mode: 'top' })}>
+          Top
+        </button>
+        <button className={v.satellite ? 'on' : ''} onClick={() => p.onView({ ...v, satellite: !v.satellite })}>
+          Satellite
+        </button>
+      </div>
+      <div className="chips">
+        {chips.map(([k, label]) => (
+          <button key={k} className={`chip ${v.show[k] ? 'on' : ''}`} onClick={() => toggle(k)}>
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
