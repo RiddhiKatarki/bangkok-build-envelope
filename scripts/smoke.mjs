@@ -32,13 +32,39 @@ const shot = async (name) => {
       const g = png.data[i + 1];
       const b = png.data[i + 2];
       total++;
-      if (r > 215 && g > 110 && g < 185 && b < 110) orange++;
-      else if (r < 80 && g > 105 && g < 175 && b > 80 && b < 150) teal++;
-      else if (Math.abs(r - g) < 10 && Math.abs(g - b) < 12 && r > 95 && r < 205) gray++;
+      if (r > 200 && r - b > 40 && r - g > 15) orange++;
+      else if (g > r + 35 && g > 95) teal++;
+      else if (Math.abs(r - g) < 14 && Math.abs(g - b) < 16 && r > 95 && r < 212) gray++;
     }
   }
   const pct = (n) => +((100 * n) / total).toFixed(2);
   console.log(`SHOT ${name}: envelope-orange ${pct(orange)}% scheme-teal ${pct(teal)}% building-gray ${pct(gray)}% of map`);
+  const cols = 96;
+  const rows = 40;
+  let ascii = '';
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const x = Math.floor(box.x + ((i + 0.5) * box.width) / cols);
+      const y = Math.floor(box.y + ((j + 0.5) * box.height) / rows);
+      const p = (yy, xx) => { const q = (yy * png.width + xx) * 4; return [png.data[q], png.data[q + 1], png.data[q + 2]]; };
+      const counts = {};
+      for (let dy = -3; dy <= 3; dy += 2) for (let dx = -3; dx <= 3; dx += 2) {
+        const [r, g, b] = p(Math.min(png.height - 1, Math.max(0, y + dy)), Math.min(png.width - 1, Math.max(0, x + dx)));
+        let c = '?';
+        if (r > 225 && g > 225 && b > 225) c = '.';
+        else if (r < 90 && g < 90 && b < 90) c = 'k';
+        else if (r > 200 && r - b > 40 && r - g > 15) c = r > 225 && g < 175 ? 'O' : 'o';
+        else if (g > r + 35 && g > 95) c = 'T';
+        else if (g > r + 15 && g > b + 15) c = 'G';
+        else if (Math.abs(r - g) < 14 && Math.abs(g - b) < 16 && r > 95 && r < 212) c = 'B';
+        else if (r > 212 && g > 212 && b > 212) c = ',';
+        counts[c] = (counts[c] || 0) + 1;
+      }
+      ascii += Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+    }
+    ascii += '\n';
+  }
+  console.log(`ASCII ${name}:\n${ascii}`);
   return { orange: pct(orange), teal: pct(teal), gray: pct(gray) };
 };
 
