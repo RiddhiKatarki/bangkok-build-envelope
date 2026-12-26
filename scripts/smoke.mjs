@@ -59,32 +59,32 @@ try {
   check('road width change updates the envelope live', wider !== metrics, wider.split('|')[1]?.slice(0, 90));
 
   const condoMetrics = await text('.metric');
-  await page.getByRole('button', { name: 'Office' }).click();
+  await page.getByRole('button', { name: 'Office', exact: true }).click();
   await wait(900);
   const office = await text('.check-row');
   const officeMetrics = await text('.metric');
   check('building type change updates the checklist', /Office permitted in Y\.6/.test(office) && officeMetrics !== condoMetrics, officeMetrics.split('|')[2]?.slice(0, 80));
-  await page.getByRole('button', { name: 'Condominium' }).click();
+  await page.getByRole('button', { name: 'Condominium', exact: true }).click();
   await wait(700);
 
-  await page.getByRole('button', { name: 'Capacity study' }).click();
+  await page.getByRole('button', { name: 'Capacity study', exact: true }).click();
   await wait(900);
   const capacity = await text('.card');
   check('capacity study fills the envelope', /5,9\d\dm² floor area/.test(capacity), capacity.slice(0, 140));
   await page.getByRole('button', { name: 'Surface', exact: true }).click();
   await wait(900);
 
-  await page.getByRole('button', { name: 'Top' }).click();
+  await page.getByRole('button', { name: 'Top', exact: true }).click();
   await wait(700);
-  await page.getByRole('button', { name: '3D' }).click();
+  await page.getByRole('button', { name: '3D', exact: true }).click();
   await wait(700);
-  await page.getByRole('button', { name: 'Scheme B' }).count();
+  await page.getByRole('button', { name: 'Scheme B', exact: true }).count();
   await page.locator('.card').nth(1).click();
   await wait(500);
   check('selecting scheme B updates the checklist', /Scheme B checklist/.test(await text('.section-head h3')));
   await page.locator('.card').nth(0).click();
 
-  await page.getByRole('button', { name: 'Draw new plot' }).click();
+  await page.getByRole('button', { name: 'Draw new plot', exact: true }).click();
   const box = await page.locator('.map-canvas').boundingBox();
   const cx = box.x + box.width / 2;
   const cy = box.y + box.height / 2;
@@ -97,13 +97,13 @@ try {
   console.log('DRAWN:', drawn.slice(0, 120), 'NOTICE:', await text('.message'));
   check('drawing a new plot recomputes everything', (await page.locator('.card').count()) >= 1 && !drawn.includes('1,317'), drawn.slice(0, 70));
 
-  if (await page.getByRole('button', { name: 'Cancel' }).count()) await page.getByRole('button', { name: 'Cancel' }).click();
+  if (await page.getByRole('button', { name: 'Cancel', exact: true }).count()) await page.getByRole('button', { name: 'Cancel', exact: true }).click();
   await wait(600);
-  await page.getByRole('button', { name: 'Demo plot' }).click();
+  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
   await wait(1200);
   check('demo plot restores', /1,31[5-9]m²/.test(await text('.metric')));
 
-  await page.getByRole('button', { name: 'Satellite' }).click();
+  await page.getByRole('button', { name: 'Satellite', exact: true }).click();
   await wait(2500);
   check('satellite toggle causes no errors', errors.length === 0, errors.slice(0, 2).join(' ~ '));
 } catch (e) {
