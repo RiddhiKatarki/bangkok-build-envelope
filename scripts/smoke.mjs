@@ -1,6 +1,6 @@
 // Runtime smoke test: loads the built app in headless Chromium, drives the controls and
 // fails on any page error. Run after `npm run build` with playwright installed.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import { mkdirSync, readFileSync } from 'node:fs';
 
@@ -9,7 +9,12 @@ let PNG = null;
 try {
   PNG = (await import('pngjs')).PNG;
 } catch {
-  console.log('WARN pngjs not installed, screenshot pixel checks skipped');
+  spawnSync('npm', ['i', '--no-save', '--no-audit', '--no-fund', '--loglevel=error', 'pngjs'], { stdio: 'ignore' });
+  try {
+    PNG = (await import('pngjs')).PNG;
+  } catch {
+    console.log('WARN pngjs unavailable, screenshot pixel checks skipped');
+  }
 }
 const shot = async (name) => {
   await page.screenshot({ path: `screenshots/${name}.png` });
