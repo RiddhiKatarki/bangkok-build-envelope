@@ -1,0 +1,13 @@
+import { loadClipper, setClipper } from './clipper';
+
+export async function initEngine(): Promise<void> {
+  const lib = await loadClipper();
+  setClipper(lib);
+}
+
+export { evaluateScenario } from './designs';
+export { computeEnvelope, computeSetbacks, allowedHeightAt, floorMinFront, roadFrame } from './envelope';
+export { area, multiArea, ensureCCW, makeFrame, toLocal, toLonLat, validateRing, dedupeRing, signedAreaRing } from './geometry';
+export { ZONE, SOURCES, PARKING, CLASS } from './rules';
+export { loadClipper, setClipper } from './clipper';
+export * from './types';

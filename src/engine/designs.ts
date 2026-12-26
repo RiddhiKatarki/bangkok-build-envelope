@@ -1,0 +1,381 @@
+import { difference, inflate, intersection, loadClipper, setClipper, union } from './clipper';
+import { allPointsInside, area, ensureCCW, multiArea } from './geometry';
+import { CLASS, EIA, FLOOR_MIN, OPEN_SPACE, PARKING, SETBACK, USE_RULES, ZONE } from './rules';
+import { buildableRegion, clipToFront, computeEnvelope, computeSetbacks, floorMinFront, insetWith, rectInFrame, roadFrame } from './envelope';
+import type { Design, Envelope, FloorPlate, MultiPoly, Ring, RuleResult, ScenarioInput, ScenarioResult } from './types';
+import type { RoadFrame } from './envelope';
+
+const pct = (v: number) => Math.round(v * 1000) / 10;
+const clause = <T extends { clause: string }>(s: T, c: string): T => ({ ...s, clause: c });
+
+function parkingRequirement(input: ScenarioInput, gfa: number, height: number) {
+  const large = gfa > CLASS.largeArea || (height >= CLASS.largeHeight && gfa > CLASS.largeHeightArea);
+  const usable = gfa * input.efficiency;
+  const perArea = large ? Math.ceil(gfa / PARKING.perArea) : 0;
+  if (input.use === 'condo') {
+    const units = Math.max(1, Math.round(usable / input.unitSize));
+    const perUnits = Math.ceil(units / (input.unitSize >= 60 ? 1 : 2));
+    return { large, units, usable, operating: 0, required: Math.max(perArea, perUnits), perArea, perUse: perUnits };
+  }
+  const operating = gfa * input.officeRatio;
+  const perOffice = operating >= PARKING.officeMinArea ? Math.ceil(operating / PARKING.officePerArea) : 0;
+  return { large, units: 0, usable, operating, required: Math.max(perArea, perOffice), perArea, perUse: perOffice };
+}
+
+function extentAlong(f: RoadFrame, m: MultiPoly) {
+  let uMin = Infinity;
+  let uMax = -Infinity;
+  for (const p of m) {
+    for (const v of p.outer) {
+      const [uu] = f.toUN(v);
+      if (uu < uMin) uMin = uu;
+      if (uu > uMax) uMax = uu;
+    }
+  }
+  return { uMin, uMax };
+}
+
+function designChecks(input: ScenarioInput, d: Design, env: Envelope): RuleResult[] {
+  const residential = input.use === 'condo';
+  const A = env.plotArea;
+  const W = input.road.width;
+  const out: RuleResult[] = [];
+  const far = d.gfa / A;
+  out.push({
+    id: 'FAR', title: 'Floor area ratio', status: far <= ZONE.far + 1e-9 ? 'pass' : 'fail', required: ZONE.far, actual: Math.round(far * 1000) / 1000, unit: ':1', source: ZONE.source,
+    note: `${d.gfa.toFixed(0)} m² of ${env.farMax.toFixed(0)} m² allowed (${pct(d.gfa / env.farMax)}% used)`, group: 'area',
+  });
+  out.push({
+    id: 'OSR', title: 'Zoning open space ratio', status: d.osr >= ZONE.osr - 1e-9 ? 'pass' : 'fail', required: ZONE.osr * 100, actual: pct(d.osr), unit: '%', source: ZONE.source,
+    note: `Open ground ${d.open.toFixed(0)} m² ÷ floor area ${d.gfa.toFixed(0)} m²`, group: 'space',
+  });
+  const landRatio = residential ? OPEN_SPACE.residentialLand : OPEN_SPACE.nonResidentialLand;
+  out.push({
+    id: 'OPEN_LAND', title: 'Open space, share of land', status: d.openRatio >= landRatio - 1e-9 ? 'pass' : 'fail', required: landRatio * 100, actual: pct(d.openRatio), unit: '%', source: OPEN_SPACE.landSource,
+    note: `${d.open.toFixed(0)} m² open of ${A.toFixed(0)} m² land`, group: 'space',
+  });
+  const maxPlate = Math.max(...d.plates.map((p) => p.area));
+  const plateRatio = residential ? OPEN_SPACE.residentialPlate : OPEN_SPACE.nonResidentialPlate;
+  out.push({
+    id: 'OPEN_PLATE', title: 'Open space vs largest floor plate', status: d.open >= plateRatio * maxPlate - 1e-6 ? 'pass' : 'fail', required: Math.round(plateRatio * maxPlate), actual: Math.round(d.open), unit: 'm²', source: OPEN_SPACE.plateSource,
+    note: `${plateRatio * 100}% of the ${maxPlate.toFixed(0)} m² plate = ${(plateRatio * maxPlate).toFixed(0)} m²`, group: 'space',
+  });
+  const permeableNeeded = ZONE.permeable * d.open;
+  out.push({
+    id: 'PERMEABLE', title: 'Permeable planting area', status: d.parking ? (d.plantingArea >= permeableNeeded - 1e-6 ? 'pass' : 'fail') : 'review', required: Math.round(permeableNeeded), actual: Math.round(d.plantingArea), unit: 'm²', source: clause(ZONE.source, 'Clause 13, permeable area'),
+    note: d.parking ? `${d.parking.pavedArea.toFixed(0)} m² paved parking and driveway leaves ${d.plantingArea.toFixed(0)} m² to plant` : 'Capacity study: planting depends on where a parking structure is placed', group: 'space',
+  });
+  const sFrontRule = SETBACK.road(W);
+  out.push({
+    id: 'SET_ROAD', title: 'Road setback', status: d.frontSetback >= d.frontRequired - 1e-6 ? 'pass' : 'fail', required: Math.round(d.frontRequired * 100) / 100, actual: Math.round(d.frontSetback * 100) / 100, unit: 'm', source: SETBACK.roadSource,
+    note: sFrontRule.kind === 'centreline' ? `6 m from the centreline of a ${W} m road = ${(6 - W / 2 - input.road.gap).toFixed(1)} m inside the plot` : `${sFrontRule.d} m from the road boundary`, group: 'space',
+  });
+  out.push({
+    id: 'SET_PRIVATE', title: 'Private boundary setback', status: 'pass', required: d.privateSetback, actual: d.privateSetback, unit: 'm', source: SETBACK.openingsSource,
+    note: `Walls with openings at ${d.height.toFixed(1)} m: ${SETBACK.openings(d.height)} m; surrounding clearance ${SETBACK.clearance(d.height)} m`, group: 'space',
+  });
+  const top = d.plates[d.plates.length - 1];
+  out.push({
+    id: 'HEIGHT_ROAD', title: 'Road height plane', status: top.top <= 2 * (W + input.road.gap + top.minFront) + 1e-6 ? 'pass' : 'fail', required: top.top, actual: Math.round(2 * (W + input.road.gap + top.minFront) * 10) / 10, unit: 'm', source: SETBACK.heightSource,
+    note: `Top floor at ${top.top.toFixed(1)} m starts ${top.minFront.toFixed(1)} m in; allowed 2 × (${W} + ${input.road.gap} + ${top.minFront.toFixed(1)}) = ${(2 * (W + input.road.gap + top.minFront)).toFixed(1)} m`, group: 'space',
+  });
+  const highRise = d.height >= CLASS.highRiseHeight;
+  out.push({
+    id: 'CLASS_HIGHRISE', title: 'High-rise threshold', status: highRise ? 'review' : 'pass', required: CLASS.highRiseHeight, actual: d.height, unit: 'm', source: CLASS.highRiseSource,
+    note: highRise ? '23 m or taller: high-rise rules apply and are not evaluated here' : 'Below 23 m, so the high-rise regulation does not apply', group: 'zone',
+  });
+  out.push({
+    id: 'CLASS_LARGE', title: 'Large building', status: 'info', source: CLASS.largeSource,
+    note: d.large ? `Over 2,000 m²: large-building rules apply (parking 1 per 120 m², fire stair from 4 floors)` : 'Under 2,000 m² and under 15 m with 1,000 m²', group: 'zone',
+  });
+  out.push({
+    id: 'CLASS_XL', title: 'Extra-large building', status: d.gfa >= CLASS.extraLargeArea ? 'review' : 'pass', required: CLASS.extraLargeArea, actual: Math.round(d.gfa), unit: 'm²', source: CLASS.highRiseSource,
+    note: d.gfa >= CLASS.extraLargeArea ? '10,000 m² or more: extra-large building rules apply' : 'Below 10,000 m²', group: 'zone',
+  });
+  if (input.use === 'condo') {
+    const ok = d.gfa <= USE_RULES.condoMaxArea;
+    out.push({
+      id: 'USE_CONDO', title: 'Condominium permitted in Y.6', status: ok ? 'pass' : 'fail', required: USE_RULES.condoMaxArea, actual: Math.round(d.gfa), unit: 'm²', source: USE_RULES.source,
+      note: ok ? 'Up to 10,000 m² is allowed on any road' : `Above 10,000 m² needs a ${USE_RULES.condoRoadWidth} m road or a station within ${USE_RULES.condoTransitRadius} m`, group: 'zone',
+    });
+  } else {
+    const band = USE_RULES.officeBands.find((b) => d.operating <= b.max);
+    const ok = !!band && (band.road === 0 || W >= band.road);
+    out.push({
+      id: 'USE_OFFICE', title: 'Office permitted in Y.6', status: ok ? 'pass' : 'fail', required: band?.road ?? USE_RULES.officeBands.at(-1)!.road, actual: W, unit: 'm of road', source: USE_RULES.source,
+      note: ok
+        ? `Operating area ${d.operating.toFixed(0)} m² (assumed ${pct(input.officeRatio)}% of floor area): ${band!.road === 0 ? 'no road requirement' : `needs a ${band!.road} m road`}`
+        : `Operating area ${d.operating.toFixed(0)} m² needs a ${USE_RULES.officeBands.at(-1)!.road} m road or a station within 500 m; this road is assumed ${W} m`,
+      group: 'zone',
+    });
+  }
+  const countOk = !!d.parking && d.parking.provided >= d.parking.required;
+  out.push({
+    id: 'PARK_COUNT', title: 'Parking spaces', status: d.parking ? (countOk ? 'pass' : 'fail') : 'review', required: d.parkingRequired, actual: d.parking?.provided ?? 0, unit: 'spaces', source: PARKING.bmaSource,
+    note: d.parking
+      ? countOk ? `${d.parking.rows} surface row${d.parking.rows === 1 ? '' : 's'} hold${d.parking.rows === 1 ? 's' : ''} ${d.parking.provided} bays for ${d.parkingRequired} required (${d.parkingNote})`
+                : `Only ${d.parking.provided} surface bays fit; ${d.parkingRequired} required (${d.parkingNote})`
+      : `Capacity study: ${d.parkingRequired} spaces (${d.parkingNote}) need a parking structure or basement`,
+    group: 'access',
+  });
+  const fifteen = d.parkingRequired >= PARKING.accessMinSpaces;
+  out.push({
+    id: 'PARK_ROAD', title: 'Parking access road width', status: fifteen ? (W >= PARKING.accessRoadWidth ? 'pass' : 'fail') : 'na', required: PARKING.accessRoadWidth, actual: W, unit: 'm', source: clause(PARKING.bmaSource, 'Clause 90'),
+    note: fifteen ? `${d.parkingRequired} spaces is 15 or more: access must connect to a public road of at least 6 m` : 'Fewer than 15 spaces: no minimum road width', group: 'access',
+  });
+  out.push({
+    id: 'DRIVE_JUNCTION', title: 'Driveway distance from junction', status: d.junctionDistance === null ? 'pass' : d.junctionDistance >= PARKING.junction ? 'pass' : 'review',
+    required: PARKING.junction, actual: d.junctionDistance === null ? undefined : Math.round(d.junctionDistance), unit: 'm', source: clause(PARKING.bmaSource, 'Clause 89'),
+    note: d.junctionDistance === null ? 'No other street joins the frontage within 100 m of the driveway'
+      : d.junctionDistance >= PARKING.junction ? `Nearest side street centreline is ${d.junctionDistance.toFixed(0)} m away`
+      : `Side street centreline is ${d.junctionDistance.toFixed(0)} m away; the rule measures 20 m from the junction edge, which the map does not show`,
+    group: 'access',
+  });
+  if (input.use === 'condo') {
+    const eia = d.units >= EIA.condoUnits || d.usableArea >= EIA.condoUsableArea;
+    out.push({
+      id: 'EIA', title: 'Environmental impact assessment', status: eia ? 'review' : 'pass', actual: d.units, unit: 'units', source: EIA.source,
+      note: eia ? `80+ units or 4,000+ m² usable: an EIA is required (${d.units} units, ${d.usableArea.toFixed(0)} m² usable)` : `${d.units} units and ${d.usableArea.toFixed(0)} m² usable, below the 80-unit and 4,000 m² thresholds`, group: 'approval',
+    });
+  } else {
+    out.push({ id: 'EIA', title: 'Environmental impact assessment', status: 'na', source: EIA.source, note: 'Office thresholds are not evaluated', group: 'approval' });
+  }
+  const minFloor = input.use === 'condo' ? FLOOR_MIN.condo : FLOOR_MIN.office;
+  out.push({
+    id: 'FLOOR_HEIGHT', title: 'Floor-to-floor height', status: input.floorHeight >= minFloor ? 'pass' : 'fail', required: minFloor, actual: input.floorHeight, unit: 'm', source: clause(SETBACK.openingsSource, 'Clause 22'),
+    note: `Minimum room height ${minFloor} m for ${input.use === 'condo' ? 'housing' : 'offices'}`, group: 'zone',
+  });
+  return out;
+}
+
+interface Candidate {
+  n: number;
+  yard: number;
+  extra: number;
+  design: Design;
+}
+
+function buildCandidate(input: ScenarioInput, env: Envelope, n: number, yard: number, extra: number, region: MultiPoly, setbacks: ReturnType<typeof computeSetbacks>): Candidate | null {
+  const { ring, frontEdge } = input.plot;
+  const hf = input.floorHeight;
+  const W = input.road.width;
+  const sFront = setbacks[frontEdge].applied;
+  const sBase = Math.max(sFront, yard);
+  const base = clipToFront(region, ring, frontEdge, sBase);
+  const footprint = multiArea(base);
+  if (footprint < 40) return null;
+  if (multiArea(clipToFront(base, ring, frontEdge, sBase + 6)) < footprint * 0.5) return null;
+
+  const plates: FloorPlate[] = [];
+  for (let k = 1; k <= n; k++) {
+    const minFront = Math.max(sBase, floorMinFront(k, hf, W, input.road.gap));
+    const poly = clipToFront(base, ring, frontEdge, minFront);
+    const a = multiArea(poly);
+    if (a < 40) break;
+    plates.push({ k, top: k * hf, minFront, poly, area: a });
+  }
+  if (!plates.length) return null;
+  let trimmed = false;
+  while (plates.length && plates.reduce((s, p) => s + p.area, 0) > env.farMax + 1e-6) {
+    const top = plates[plates.length - 1];
+    const remaining = env.farMax - plates.slice(0, -1).reduce((s, p) => s + p.area, 0);
+    if (remaining < 60) {
+      plates.pop();
+      continue;
+    }
+    let lo = 0;
+    let hi = 60;
+    let best: MultiPoly | null = null;
+    for (let it = 0; it < 34; it++) {
+      const mid = (lo + hi) / 2;
+      const p = inflate(top.poly, -mid);
+      if (multiArea(p) > remaining) lo = mid;
+      else {
+        hi = mid;
+        best = p;
+      }
+    }
+    if (!best || multiArea(best) < 60) {
+      plates.pop();
+      continue;
+    }
+    top.poly = best;
+    top.area = multiArea(best);
+    trimmed = true;
+    break;
+  }
+  const floors = plates.length;
+  const height = floors * hf;
+  const gfa = plates.reduce((s, p) => s + p.area, 0);
+  const open = env.plotArea - footprint;
+  const req = parkingRequirement(input, gfa, height);
+  const f = roadFrame(ring, frontEdge);
+  const { uMin, uMax } = extentAlong(f, base);
+
+  let parking: Design['parking'] = null;
+  let planting: MultiPoly = [];
+  let plantingArea = 0;
+  if (input.parking === 'surface') {
+    const rows = yard >= 16 ? 2 : yard >= 11 ? 1 : 0;
+    const bays: Ring[] = [];
+    for (let r = 0; r < rows; r++) {
+      const n0 = sBase - PARKING.bayLength - (PARKING.bayLength + PARKING.aisle) * r;
+      for (let uu = uMin; uu + PARKING.bayWidth <= uMax + 1e-6; uu += PARKING.bayWidth) {
+        const bay = rectInFrame(f, uu + 0.05, uu + PARKING.bayWidth - 0.05, n0 + 0.05, n0 + PARKING.bayLength - 0.05);
+        if (allPointsInside(bay, ring)) bays.push(bay);
+      }
+    }
+    const plotPoly: MultiPoly = [{ outer: ring, holes: [] }];
+    const paved = intersection(plotPoly, [{ outer: rectInFrame(f, uMin, uMax, 0, sBase), holes: [] }]);
+    const pavedArea = multiArea(paved);
+    planting = difference(difference(plotPoly, base), paved);
+    plantingArea = multiArea(planting);
+    parking = { required: req.required, provided: bays.length, rows, bays, paved, pavedArea };
+  }
+
+  const driveU = (uMin + uMax) / 2;
+  let junctionDistance: number | null = null;
+  for (const j of input.road.junctions) {
+    const [uj, nj] = f.toUN(j);
+    if (Math.abs(nj) <= 25 && Math.abs(uj - driveU) <= 100) {
+      const dist = Math.abs(uj - driveU);
+      if (junctionDistance === null || dist < junctionDistance) junctionDistance = dist;
+    }
+  }
+  const parkingNote = input.use === 'condo'
+    ? `${req.perUse} for ${req.units} units (1 per ${input.unitSize >= 60 ? 'unit' : '2 units'})${req.perArea ? `, ${req.perArea} at 1 per 120 m²` : ''}`
+    : `${req.perUse} at 1 per 60 m² of operating area${req.perArea ? `, ${req.perArea} at 1 per 120 m²` : ''}`;
+  const design: Design = {
+    id: `n${floors}-y${yard}-e${extra}`,
+    label: '',
+    summary: '',
+    floors,
+    height,
+    floorHeight: hf,
+    base,
+    plates,
+    gfa,
+    footprint,
+    open,
+    openRatio: open / env.plotArea,
+    osr: open / gfa,
+    far: gfa / env.plotArea,
+    planting,
+    plantingArea,
+    parking,
+    parkingRequired: req.required,
+    parkingNote,
+    units: req.units,
+    usableArea: req.usable,
+    operating: req.operating,
+    large: req.large,
+    frontSetback: sBase,
+    frontRequired: sFront,
+    privateSetback: setbacks.find((s) => s.index !== frontEdge)?.applied ?? 0,
+    junctionDistance,
+    trimmedByFar: trimmed,
+    checks: [],
+    feasible: false,
+    limiting: [],
+  };
+  return { n, yard, extra, design };
+}
+
+const distinct = (a: Design, b: Design) => a.floors !== b.floors || Math.abs(a.footprint / b.footprint - 1) > 0.15;
+const fails = (d: Design) => d.checks.filter((c) => c.status === 'fail').length;
+
+export function evaluateScenario(rawInput: ScenarioInput): ScenarioResult {
+  const ring = ensureCCW(rawInput.plot.ring);
+  const input: ScenarioInput = { ...rawInput, plot: { ...rawInput.plot, ring } };
+  const envelope = computeEnvelope(input);
+  const messages: string[] = [];
+  const checks: RuleResult[] = [
+    { id: 'ZONE', title: 'Zone', status: 'info', source: ZONE.source, note: `${ZONE.code} ${ZONE.subarea}, ${ZONE.name}. FAR ${ZONE.far}:1 and open space ${ZONE.osr * 100}% of floor area`, group: 'zone' },
+    {
+      id: 'ROAD_WIDTH', title: 'Road width', status: input.road.widthSource === 'user' ? 'info' : 'review', actual: input.road.width, unit: 'm',
+      note: input.road.widthSource === 'imagery' ? 'Estimated from satellite imagery; the legal right-of-way is not confirmed' : input.road.widthSource === 'user' ? 'Set by user' : 'Assumed; confirm the legal right-of-way', group: 'access',
+    },
+  ];
+  if (envelope.buildableArea < 20) {
+    messages.push('Setbacks leave no buildable footprint on this plot.');
+    return { input, envelope, designs: [], checks, messages };
+  }
+  const yards = input.parking === 'surface' ? [0, 11, 16, 21, 26, 31] : [0, 3];
+  const extras = [0, 1.5, 3, 4.5];
+  const regions = new Map<string, { region: MultiPoly; setbacks: ReturnType<typeof computeSetbacks> }>();
+  const candidates: Candidate[] = [];
+  for (let n = 1; n <= envelope.regime.floors; n++) {
+    const setbacks = computeSetbacks(input, n * input.floorHeight);
+    for (const extra of extras) {
+      const key = `${setbacks[input.plot.frontEdge].applied}|${setbacks.find((s) => s.index !== input.plot.frontEdge)?.applied}|${extra}`;
+      let entry = regions.get(key);
+      if (!entry) {
+        entry = {
+          region: insetWith(ring, setbacks.map((s, i) => (i === input.plot.frontEdge ? s.applied : s.applied + extra))),
+          setbacks,
+        };
+        regions.set(key, entry);
+      }
+      for (const yard of yards) {
+        const c = buildCandidate(input, envelope, n, yard, extra, entry.region, setbacks);
+        if (c) candidates.push(c);
+      }
+    }
+  }
+  const seen = new Set<string>();
+  const unique = candidates.filter((c) => {
+    const key = `${c.design.floors}|${c.design.footprint.toFixed(0)}|${c.design.parking?.provided ?? -1}|${c.design.gfa.toFixed(0)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  for (const c of unique) {
+    c.design.checks = designChecks(input, c.design, envelope);
+    c.design.feasible = c.design.checks.every((ch) => ch.status !== 'fail');
+    c.design.limiting = c.design.checks.filter((ch) => ch.status === 'fail').map((ch) => ch.title);
+  }
+  const feasible = unique.filter((c) => c.design.feasible).sort((x, y) => y.design.gfa - x.design.gfa || x.yard - y.yard || x.extra - y.extra);
+  let pickA: Candidate | undefined;
+  let pickB: Candidate | undefined;
+  if (feasible.length) {
+    pickA = feasible[0];
+    const half = feasible.filter((c) => c.design.gfa >= 0.5 * pickA!.design.gfa);
+    const lower = [...half].sort((a, b) => a.design.floors - b.design.floors || b.design.gfa - a.design.gfa);
+    pickB = lower.find((c) => distinct(c.design, pickA!.design)) ?? feasible.find((c) => c !== pickA);
+    const maxFloors = Math.max(...feasible.map((c) => c.design.floors));
+    if (maxFloors < envelope.regime.floors) {
+      messages.push(`The tallest scheme that passes every checked rule has ${maxFloors} floor${maxFloors === 1 ? '' : 's'}; the geometric envelope allows ${envelope.regime.floors}.`);
+    }
+  } else {
+    const ranked = [...unique].sort((a, b) => fails(a.design) - fails(b.design) || b.design.gfa - a.design.gfa);
+    pickA = ranked[0];
+    pickB = ranked.find((c) => distinct(c.design, pickA!.design)) ?? ranked[1];
+    messages.push('No scheme satisfies every checked rule on this plot. The closest options are shown with their failing checks.');
+  }
+  const designs: Design[] = [];
+  if (pickA) {
+    pickA.design.id = 'A';
+    pickA.design.label = pickA.design.feasible ? 'Scheme A · most floor area' : 'Scheme A · closest fit';
+    designs.push(pickA.design);
+  }
+  if (pickB && pickB !== pickA) {
+    pickB.design.id = 'B';
+    pickB.design.label = pickB.design.feasible ? (pickB.design.floors < (pickA?.design.floors ?? 0) ? 'Scheme B · lower, more open' : 'Scheme B · alternative massing') : 'Scheme B · closest fit';
+    designs.push(pickB.design);
+  }
+  for (const d of designs) {
+    if (d.feasible) {
+      const binding: string[] = [];
+      if (d.gfa / envelope.farMax > 0.995) binding.push('FAR');
+      if (d.parking && d.parking.provided === d.parking.required) binding.push('Parking count');
+      if (d.parking && d.plantingArea < ZONE.permeable * d.open * 1.05) binding.push('Permeable planting');
+      if (d.openRatio < (input.use === 'condo' ? OPEN_SPACE.residentialLand : OPEN_SPACE.nonResidentialLand) * 1.02) binding.push('Open space');
+      if (!binding.length && d.parking) binding.push('Parking layout');
+      d.limiting = binding;
+    }
+    d.summary = `${d.floors} floor${d.floors === 1 ? '' : 's'}, ${d.gfa.toFixed(0)} m²${d.parking ? `, ${d.parking.provided} of ${d.parkingRequired} parking spaces on the surface` : `, ${d.parkingRequired} parking spaces need a structure`}`;
+  }
+  return { input, envelope, designs, checks, messages };
+}
+
+export { computeEnvelope, buildableRegion };

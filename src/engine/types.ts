@@ -1,0 +1,145 @@
+export type Pt = [number, number];
+export type Ring = Pt[];
+export interface Poly {
+  outer: Ring;
+  holes: Ring[];
+}
+export type MultiPoly = Poly[];
+
+export type Use = 'condo' | 'office';
+export type ParkingStrategy = 'surface' | 'capacity';
+
+export interface Frame {
+  lon0: number;
+  lat0: number;
+  kx: number;
+  ky: number;
+}
+
+export interface PlotInput {
+  ring: Ring;
+  frontEdge: number;
+  frame: Frame;
+}
+
+export type RoadWidthSource = 'assumed' | 'imagery' | 'user';
+
+export interface RoadInput {
+  width: number;
+  gap: number;
+  widthSource: RoadWidthSource;
+  junctions: Pt[];
+}
+
+export interface ScenarioInput {
+  plot: PlotInput;
+  road: RoadInput;
+  use: Use;
+  floorHeight: number;
+  parking: ParkingStrategy;
+  unitSize: number;
+  efficiency: number;
+  officeRatio: number;
+}
+
+export type RuleStatus = 'pass' | 'fail' | 'review' | 'info' | 'na';
+export type RuleGroup = 'zone' | 'area' | 'space' | 'access' | 'approval';
+
+export interface RuleSource {
+  doc: string;
+  clause: string;
+  url?: string;
+}
+
+export interface RuleResult {
+  id: string;
+  title: string;
+  status: RuleStatus;
+  required?: number;
+  actual?: number;
+  unit?: string;
+  source?: RuleSource;
+  note?: string;
+  group: RuleGroup;
+}
+
+export interface EdgeSetback {
+  index: number;
+  type: 'road' | 'private';
+  distances: { rule: string; value: number }[];
+  applied: number;
+}
+
+export interface FloorPlate {
+  k: number;
+  top: number;
+  minFront: number;
+  poly: MultiPoly;
+  area: number;
+}
+
+export interface Envelope {
+  plotArea: number;
+  perimeter: number;
+  setbacks: EdgeSetback[];
+  buildable: MultiPoly;
+  buildableArea: number;
+  maxFootprint: number;
+  floors: FloorPlate[];
+  geometricCapacity: number;
+  farMax: number;
+  budget: number;
+  heightPlane: { width: number; gap: number; frontEdge: number; cap: number };
+  regime: { floors: number; height: number; highRise: boolean; large: boolean };
+}
+
+export interface ParkingLayout {
+  required: number;
+  provided: number;
+  rows: number;
+  bays: Ring[];
+  paved: MultiPoly;
+  pavedArea: number;
+}
+
+export interface Design {
+  id: string;
+  label: string;
+  summary: string;
+  floors: number;
+  height: number;
+  floorHeight: number;
+  base: MultiPoly;
+  plates: FloorPlate[];
+  gfa: number;
+  footprint: number;
+  open: number;
+  openRatio: number;
+  osr: number;
+  far: number;
+  planting: MultiPoly;
+  plantingArea: number;
+  parking: ParkingLayout | null;
+  parkingRequired: number;
+  parkingNote: string;
+  units: number;
+  usableArea: number;
+  operating: number;
+  large: boolean;
+  frontSetback: number;
+  frontRequired: number;
+  privateSetback: number;
+  junctionDistance: number | null;
+  trimmedByFar: boolean;
+  checks: RuleResult[];
+  feasible: boolean;
+  limiting: string[];
+}
+
+export interface ScenarioResult {
+  input: ScenarioInput;
+  envelope: Envelope;
+  designs: Design[];
+  checks: RuleResult[];
+  messages: string[];
+}

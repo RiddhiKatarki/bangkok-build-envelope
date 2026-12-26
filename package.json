@@ -1,0 +1,31 @@
+{
+  "name": "bangkok-build-envelope",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Bangkok Y.6 buildable envelope and concept feasibility tool",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "fetch:context": "node scripts/fetch-context.mjs"
+  },
+  "dependencies": {
+    "clipper2-wasm": "^0.4.0",
+    "maplibre-gl": "^6.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
