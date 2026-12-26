@@ -93,8 +93,8 @@ export class EnvelopeLayer implements CustomLayerInterface {
     const { a, b } = geo.front;
     const hAt = (p: Pt) => Math.min(cap, 2 * (roadWidth + gap + Math.max(0, signedDistToLine(p, a, b))));
     const o = this.opacity;
-    const topMat = new THREE.MeshLambertMaterial({ color: TOP_COLOR, transparent: true, opacity: 0.42 * o, side: THREE.DoubleSide, depthWrite: false });
-    const wallMat = new THREE.MeshLambertMaterial({ color: WALL_COLOR, transparent: true, opacity: 0.16 * o, side: THREE.DoubleSide, depthWrite: false });
+    const topMat = new THREE.MeshLambertMaterial({ color: TOP_COLOR, transparent: true, opacity: 0.5 * o, side: THREE.DoubleSide, depthWrite: false });
+    const wallMat = new THREE.MeshLambertMaterial({ color: WALL_COLOR, transparent: true, opacity: 0.2 * o, side: THREE.DoubleSide, depthWrite: false });
     const edgeMat = new THREE.LineBasicMaterial({ color: EDGE_COLOR, transparent: true, opacity: 0.95 * o });
 
     const flat = this.topMesh(geo.flat, () => cap, topMat);

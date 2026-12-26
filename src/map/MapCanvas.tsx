@@ -356,7 +356,7 @@ export function MapCanvas(props: Props) {
           [w, s],
           [e, n],
         ],
-        { padding: 90, duration: 700, maxZoom: 18.4 },
+        { padding: 100, duration: 700, maxZoom: 19.5 },
       );
     } else {
       map.easeTo({ center: DEMO_CENTER, zoom: 16.6, duration: 600 });
