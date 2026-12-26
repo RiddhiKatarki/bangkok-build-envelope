@@ -298,7 +298,7 @@ const GROUPS: [RuleResult['group'], string][] = [
   ['approval', 'Approvals'],
 ];
 
-export function Checklist(p: { design: Design | null; scenario: RuleResult[] }) {
+export function Checklist(p: { design: Design | null; scenario: RuleResult[]; onFocus: (id: string) => void }) {
   if (!p.design) return null;
   const design: Design = p.design;
   const counts = { pass: 0, fail: 0, review: 0 };
@@ -311,6 +311,7 @@ export function Checklist(p: { design: Design | null; scenario: RuleResult[] }) 
           Scheme {design.id} checklist <span className="muted">{design.summary}</span>
         </h3>
       </div>
+      <FloorSchedule design={design} />
       <div className="tally">
         <span className="t pass">{counts.pass} pass</span>
         <span className="t fail">{counts.fail} fail</span>
@@ -322,7 +323,7 @@ export function Checklist(p: { design: Design | null; scenario: RuleResult[] }) 
         return (
           <div key={c.id}>
             {firstOfGroup && <div className="group">{heading}</div>}
-            <div className={`check-row ${c.status}`}>
+            <button type="button" className={`check-row ${c.status}`} onClick={() => p.onFocus(c.id)} title="Highlight on the map">
               <Flag s={c.status} />
               <div className="check-body">
                 <div className="check-title">
@@ -348,11 +349,49 @@ export function Checklist(p: { design: Design | null; scenario: RuleResult[] }) 
                   </a>
                 )}
               </div>
-            </div>
+            </button>
           </div>
         );
       })}
     </section>
+  );
+}
+
+function FloorSchedule({ design }: { design: Design }) {
+  let cum = 0;
+  const rows = design.plates.map((p) => {
+    cum += p.area;
+    return { k: p.k, area: p.area, front: p.minFront, top: p.top, cum };
+  });
+  return (
+    <table className="schedule">
+      <thead>
+        <tr>
+          <th>Floor</th>
+          <th>Area</th>
+          <th>Set-back from road edge</th>
+          <th>Top level</th>
+          <th>Running total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.k}>
+            <td>{r.k}</td>
+            <td className="num">{fmt(r.area)} m²</td>
+            <td className="num">{r.front.toFixed(1)} m</td>
+            <td className="num">{r.top.toFixed(1)} m</td>
+            <td className="num">{fmt(r.cum)} m²</td>
+          </tr>
+        ))}
+        <tr className="sum">
+          <td>Sum of floors</td>
+          <td className="num">{fmt(cum)} m²</td>
+          <td colSpan={2} />
+          <td className="num">FAR {design.far.toFixed(2)}</td>
+        </tr>
+      </tbody>
+    </table>
   );
 }
 

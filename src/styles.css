@@ -738,3 +738,76 @@ input[type="range"] {
     min-height: 62vh;
   }
 }
+
+.check-row {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line-2);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+.check-row:hover {
+  background: #fafbfc;
+}
+.schedule {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+.schedule th {
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink-3);
+  font-size: 11px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.schedule th:first-child,
+.schedule td:first-child {
+  text-align: left;
+}
+.schedule td {
+  padding: 4px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--line-2);
+  color: var(--ink-2);
+}
+.schedule td.num {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.schedule tr.sum td {
+  font-weight: 650;
+  color: var(--ink);
+  background: #fafbfc;
+}
+.loading,
+.fatal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  background: rgba(243, 244, 246, 0.92);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.fatal {
+  position: fixed;
+  text-align: center;
+}
+.fatal h2 {
+  font-size: 18px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.fatal p {
+  margin-bottom: 14px;
+}
+.fatal .btn {
+  flex: none;
+  padding: 8px 16px;
+}

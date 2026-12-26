@@ -43,6 +43,7 @@ export default function App() {
   const [dragging, setDragging] = useState(false);
   const [fitToken, setFitToken] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
+  const [focus, setFocus] = useState<{ id: string; n: number } | null>(null);
   const [view, setView] = useState<ViewState>({
     mode: '3d',
     satellite: false,
@@ -233,6 +234,7 @@ export default function App() {
           />
         </aside>
         <main className="stage">
+          {!engineReady && <div className="loading">Loading geometry engine…</div>}
           <MapCanvas
             plot={plot}
             pending={pending}
@@ -243,6 +245,7 @@ export default function App() {
             hiddenBuildings={hiddenBuildings}
             view={view}
             fitToken={fitToken}
+            focus={focus}
             onAddPoint={addPoint}
             onFinishDraw={finishDraw}
             onCancelDraw={cancelDraw}
@@ -262,7 +265,7 @@ export default function App() {
           <Metrics envelope={envelope} design={selected} result={result} plot={plot} />
           <Messages result={result} notice={notice} validity={validity} />
           <DesignCards designs={result?.designs ?? []} selected={view.selected} compare={view.compare} onSelect={(id) => setView((v) => ({ ...v, selected: id }))} onCompare={(c) => setView((v) => ({ ...v, compare: c }))} dragging={dragging} />
-          <Checklist design={selected} scenario={result?.checks ?? []} />
+          <Checklist design={selected} scenario={result?.checks ?? []} onFocus={(id) => setFocus((f) => ({ id, n: (f?.n ?? 0) + 1 }))} />
           <RulesList />
         </aside>
       </div>

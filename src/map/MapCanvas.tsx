@@ -34,6 +34,7 @@ interface Props {
   hiddenBuildings: number[];
   view: ViewState;
   fitToken: number;
+  focus: { id: string; n: number } | null;
   onAddPoint: (lng: number, lat: number) => void;
   onFinishDraw: () => void;
   onCancelDraw: () => void;
@@ -53,7 +54,7 @@ export function MapCanvas(props: Props) {
   propsRef.current = props;
   const vertexDrag = useRef<number | null>(null);
   const [ready, setReady] = useState(false);
-  const { plot, pending, drawing, envelope, result, dragging, hiddenBuildings, view, fitToken } = props;
+  const { plot, pending, drawing, envelope, result, dragging, hiddenBuildings, view, fitToken, focus } = props;
 
   useEffect(() => {
     const map = new maplibregl.Map({
@@ -277,6 +278,63 @@ export function MapCanvas(props: Props) {
     map.setLayoutProperty('road-label', 'visibility', view.show.context ? 'visible' : 'none');
     map.triggerRepaint();
   }, [view, dragging, ready]);
+
+  useEffect(() => {
+    if (!ready || !focus) return;
+    const map = mapRef.current!;
+    const timers: number[] = [];
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+    const paint = (layer: string, prop: string, value: unknown) => {
+      if (map.getLayer(layer)) map.setPaintProperty(layer, prop as never, value as never);
+    };
+    const baseEnvelope = view.selected === 'none' ? 1 : 0.55;
+    switch (focus.id) {
+      case 'SET_ROAD':
+        paint('setback-front', 'fill-opacity', 0.8);
+        paint('setback-private', 'fill-opacity', 0.04);
+        later(() => { paint('setback-front', 'fill-opacity', 0.32); paint('setback-private', 'fill-opacity', 0.2); }, 2200);
+        break;
+      case 'SET_PRIVATE':
+        paint('setback-private', 'fill-opacity', 0.6);
+        paint('setback-front', 'fill-opacity', 0.04);
+        later(() => { paint('setback-front', 'fill-opacity', 0.32); paint('setback-private', 'fill-opacity', 0.2); }, 2200);
+        break;
+      case 'HEIGHT_ROAD':
+        envelopeLayer.current.setOpacity(1);
+        later(() => envelopeLayer.current.setOpacity(baseEnvelope), 2400);
+        break;
+      case 'PARK_COUNT':
+      case 'PARK_ROAD':
+      case 'DRIVE_JUNCTION':
+        paint('bays-fill', 'fill-color', '#f08a2b');
+        paint('paved', 'fill-opacity', 0.85);
+        later(() => { paint('bays-fill', 'fill-color', '#e9ecef'); paint('paved', 'fill-opacity', 0.45); }, 2200);
+        break;
+      case 'PERMEABLE':
+        paint('planting', 'fill-opacity', 0.95);
+        later(() => paint('planting', 'fill-opacity', 0.55), 2200);
+        break;
+      case 'OPEN_LAND':
+      case 'OPEN_PLATE':
+        paint('planting', 'fill-opacity', 0.95);
+        paint('paved', 'fill-opacity', 0.85);
+        later(() => { paint('planting', 'fill-opacity', 0.55); paint('paved', 'fill-opacity', 0.45); }, 2200);
+        break;
+      default:
+        paint('plot-line', 'line-color', '#f08a2b');
+        later(() => paint('plot-line', 'line-color', '#111418'), 1600);
+    }
+    return () => {
+      timers.forEach((t) => clearTimeout(t));
+      paint('setback-front', 'fill-opacity', 0.32);
+      paint('setback-private', 'fill-opacity', 0.2);
+      paint('bays-fill', 'fill-color', '#e9ecef');
+      paint('paved', 'fill-opacity', 0.45);
+      paint('planting', 'fill-opacity', 0.55);
+      paint('plot-line', 'line-color', '#111418');
+      envelopeLayer.current.setOpacity(baseEnvelope);
+    };
+  }, [focus, ready]);
 
   useEffect(() => {
     if (!ready) return;

@@ -5,11 +5,14 @@ import workerUrl from './vendor/maplibre-gl-worker.js?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './styles.css';
 import App from './App';
+import { ErrorBoundary } from './ui/ErrorBoundary';
 
 setWorkerUrl(workerUrl);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 );
