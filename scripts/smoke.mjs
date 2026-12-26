@@ -103,6 +103,7 @@ const check = (name, ok, detail = '') => {
 try {
   await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'load' });
   await page.waitForSelector('.card', { timeout: 60000 });
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
   await wait(1500);
   const metrics = await text('.metric');
   console.log('METRICS:', metrics);

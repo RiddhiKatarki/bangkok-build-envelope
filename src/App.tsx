@@ -44,6 +44,7 @@ export default function App() {
   const [fitToken, setFitToken] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
   const [focus, setFocus] = useState<{ id: string; n: number } | null>(null);
+  const [intro, setIntro] = useState(true);
   const [view, setView] = useState<ViewState>({
     mode: '3d',
     satellite: false,
@@ -273,6 +274,28 @@ export default function App() {
             onSetFrontEdge={(i) => setPlot((p) => (p ? { ...p, frontEdge: i } : p))}
           />
           <StageTools view={view} onView={setView} />
+          <div className="legend">
+            <span><i className="sw envelope" />Allowed envelope</span>
+            <span><i className="sw front" />Road setback</span>
+            <span><i className="sw private" />Private setback</span>
+            <span><i className="sw scheme" />Scheme</span>
+            <span><i className="sw planting" />Planting</span>
+            <span><i className="sw parking" />Parking</span>
+          </div>
+          {intro && (
+            <div className="intro" onClick={() => setIntro(false)} role="dialog" aria-label="How to use">
+              <div className="intro-card">
+                <h2>What can be built on this plot?</h2>
+                <ol>
+                  <li><b>Shape the plot.</b> Drag its corners, or draw a new one. Click an edge to choose which side faces the road.</li>
+                  <li><b>Set the inputs.</b> Road width, building type and parking. Rules, envelope and schemes update as you change them.</li>
+                  <li><b>Read the result.</b> Compare Scheme A and B. Click any checklist row to see the rule, the numbers and the Thai source.</li>
+                </ol>
+                <p>The orange volume is where a building may go. Neighbour heights are estimates; this is a concept-stage check, not a permit review.</p>
+                <button className="btn primary" onClick={() => setIntro(false)}>Start</button>
+              </div>
+            </div>
+          )}
           <div className={`stage-hint ${drawing ? 'active' : ''}`}>
             {drawing
               ? `${pending?.ring.length ?? 0} corners. Click to add, double-click or press Enter to finish, Esc to cancel.`
