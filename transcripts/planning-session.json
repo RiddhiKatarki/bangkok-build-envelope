@@ -20,17 +20,17 @@
     },
     "cost": 0,
     "tokens": {
-      "input": 8143961,
-      "output": 310380,
-      "reasoning": 306230,
+      "input": 9135999,
+      "output": 316199,
+      "reasoning": 323556,
       "cache": {
-        "read": 187472947,
+        "read": 194453171,
         "write": 0
       }
     },
     "time": {
       "created": 1798301355058,
-      "updated": 1798349167861
+      "updated": 1798350344575
     }
   },
   "messages": [
@@ -44208,19 +44208,22 @@
         },
         "cost": 0,
         "tokens": {
-          "input": 0,
-          "output": 0,
-          "reasoning": 0,
+          "total": 871018,
+          "input": 1096,
+          "output": 222,
+          "reasoning": 68,
           "cache": {
-            "read": 0,
-            "write": 0
+            "write": 0,
+            "read": 869632
           }
         },
         "modelID": "glm-5.4",
         "providerID": "surplus",
         "time": {
-          "created": 1798349167857
+          "created": 1798349167857,
+          "completed": 1798349181078
         },
+        "finish": "tool-calls",
         "id": "msg_2b5f69cf1002ZfVBTjp7Vb2k64",
         "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
       },
@@ -44247,22 +44250,992 @@
           "tool": "bash",
           "callID": "call_d44b307ae40847bba797bcfe",
           "state": {
-            "metadata": {
-              "output": "SHOT 3d: envelope-orange 5.33% scheme-teal 0.44% building-gray 41.15% of map\nSHOT top: envelope-orange 5.88% scheme-teal 1.2% building-gray 24.02% of map\nSHOT kept: envelope-orange 3.79% scheme-teal 3.41% building-gray 23.95% of map\nSHOT repaired: envelope-orange 2.04% scheme-teal 0.5% building-gray 40.95% of map\nSHOT satellite: envelope-orange 2.4% scheme-teal 1.22% building-gray 46.97% of map\nSHOT corner: envelope-orange 7.32% scheme-teal 0.14% building-gray 35.8% of map\nSHOT lshape: envelope-orange 6.12% scheme-teal 1.28% building-gray 24.02% of map\nBB..,....BBBBB..BBBB.,,...,,,,,,,.BBBBB.,...,.BBBBBBB..BBBBB\nB...............................................BBBBBBBBBBBB\nBB.........?,.........B..........B...........BBBBBBBB....BBB\nBBBB..BBBBBB.BBBBB....B...BBBBB..BBBBBBBBBBB..BBBB........BB\nBB...............B.................BBBBB.BBBBB.BBBBBB.BBBBBB\n"
-            },
-            "status": "running",
+            "status": "completed",
             "input": {
               "command": "grep -E \"^SHOT\" /tmp/opencode/smoke.log | cut -c1-110; awk '/^ASCII 3d:/,/^ASCII top:/' /tmp/opencode/smoke.log | sed -n '2,6p' | cut -c1-60; opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/planning-session.json && git add transcripts/planning-session.json && git commit -q -m \"Update planning session transcript: zone overlay and zone blocking\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; git log --oneline -1 | cut -c1-70",
               "timeout": 150000,
               "workdir": "/config/workspace"
             },
+            "output": "SHOT 3d: envelope-orange 5.33% scheme-teal 0.44% building-gray 41.15% of map\nSHOT top: envelope-orange 5.88% scheme-teal 1.2% building-gray 24.02% of map\nSHOT kept: envelope-orange 3.79% scheme-teal 3.41% building-gray 23.95% of map\nSHOT repaired: envelope-orange 2.04% scheme-teal 0.5% building-gray 40.95% of map\nSHOT satellite: envelope-orange 2.4% scheme-teal 1.22% building-gray 46.97% of map\nSHOT corner: envelope-orange 7.32% scheme-teal 0.14% building-gray 35.8% of map\nSHOT lshape: envelope-orange 6.12% scheme-teal 1.28% building-gray 24.02% of map\nBB..,....BBBBB..BBBB.,,...,,,,,,,.BBBBB.,...,.BBBBBBB..BBBBB\nB...............................................BBBBBBBBBBBB\nBB.........?,.........B..........B...........BBBBBBBB....BBB\nBBBB..BBBBBB.BBBBB....B...BBBBB..BBBBBBBBBBB..BBBB........BB\nBB...............B.................BBBBB.BBBBB.BBBBBB.BBBBBB\nExporting session: ses_d4ce2f3cdffeWvoSFF2Q6e5C3q\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   e0780bb..bdd378a  main -> main\nbdd378a Update planning session transcript: zone overlay and zone bloc\n",
+            "metadata": {
+              "output": "SHOT 3d: envelope-orange 5.33% scheme-teal 0.44% building-gray 41.15% of map\nSHOT top: envelope-orange 5.88% scheme-teal 1.2% building-gray 24.02% of map\nSHOT kept: envelope-orange 3.79% scheme-teal 3.41% building-gray 23.95% of map\nSHOT repaired: envelope-orange 2.04% scheme-teal 0.5% building-gray 40.95% of map\nSHOT satellite: envelope-orange 2.4% scheme-teal 1.22% building-gray 46.97% of map\nSHOT corner: envelope-orange 7.32% scheme-teal 0.14% building-gray 35.8% of map\nSHOT lshape: envelope-orange 6.12% scheme-teal 1.28% building-gray 24.02% of map\nBB..,....BBBBB..BBBB.,,...,,,,,,,.BBBBB.,...,.BBBBBBB..BBBBB\nB...............................................BBBBBBBBBBBB\nBB.........?,.........B..........B...........BBBBBBBB....BBB\nBBBB..BBBBBB.BBBBB....B...BBBBB..BBBBBBBBBBB..BBBB........BB\nBB...............B.................BBBBB.BBBBB.BBBBBB.BBBBBB\nExporting session: ses_d4ce2f3cdffeWvoSFF2Q6e5C3q\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   e0780bb..bdd378a  main -> main\nbdd378a Update planning session transcript: zone overlay and zone bloc\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "grep -E \"^SHOT\" /tmp/opencode/smoke.log | cut -c1-110; awk '/^ASCII 3d:/,/^ASCII top:/' /tmp/opencode/smoke.log | sed -n '2,6p' | cut -c1-60; opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/planning-session.json && git add transcripts/planning-session.json && git commit -q -m \"Update planning session transcript: zone overlay and zone blocking\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; git log --oneline -1 | cut -c1-70",
             "time": {
-              "start": 1798349178036
+              "start": 1798349178036,
+              "end": 1798349181072
             }
           },
           "id": "prt_2b5f6c4af001yZ8IINUfGNXBsW",
           "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
           "messageID": "msg_2b5f69cf1002ZfVBTjp7Vb2k64"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 871018,
+            "input": 1096,
+            "output": 222,
+            "reasoning": 68,
+            "cache": {
+              "write": 0,
+              "read": 869632
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5f6d092001EtZ4of0XtQ64NO",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5f69cf1002ZfVBTjp7Vb2k64"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5f02eea001UUNU1zgCZQzswr",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 872116,
+          "input": 681,
+          "output": 618,
+          "reasoning": 97,
+          "cache": {
+            "write": 0,
+            "read": 870720
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798349181103,
+          "completed": 1798349194793
+        },
+        "finish": "stop",
+        "id": "msg_2b5f6d0af002lBtzfhfabey3GX",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5f6efd7001JvOURM9e2nx9kK",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5f6d0af002lBtzfhfabey3GX"
+        },
+        {
+          "type": "reasoning",
+          "text": "The ASCII map at close zoom shows the background still reads as '.' (light) — the zone tint at z≈19 is 4% so it doesn't disturb. Good.\n\nNow report concisely. Include: what's live, how the zone was defined, behaviours, the robustness fix (hole orientation), the test-fix slip (pushed with a failing test → pipeline caught it, fixed), and open items (street/road width, through lots, wider data).",
+          "time": {
+            "start": 1798349189081,
+            "end": 1798349189107
+          },
+          "id": "prt_2b5f6efd9001Nh2jb57zkpGQXy",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5f6d0af002lBtzfhfabey3GX"
+        },
+        {
+          "type": "text",
+          "text": "Done and live: **https://riddhikatarki.github.io/bangkok-build-envelope/** (29 browser checks and 59 engine tests pass; transcript pushed).\n\n## What's in\n\n**Zone overlay.** The Y.6-7 area is shaded translucent orange with an outline and a \"Y.6-7\" label where the plan prints it. It's strong when zoomed out and fades to a 4% tint at plot scale, so it never competes with the plot's colours. It's in the legend as \"Y.6-7 area (covered)\" and has its own on/off chip.\n\n**Blocking.** A plot is only evaluated when it sits entirely inside the area, with a 16 m tolerance for the map's accuracy.\n- *Finishing an outline outside:* refused; you stay in drawing mode with *\"This outline is outside the Y.6-7 area, the one zone this tool covers. Draw it inside the shaded area.\"*\n- *Dragging a corner past the line:* the plot is blocked, the outside part turns red, and the message says either the whole plot is outside or \"About N% of this plot lies outside the Y.6-7 area… the plot must sit entirely inside the shaded area.\"\n- The outline turns red while drawing as soon as a corner leaves the area.\n- The checklist's zone row is now a real check: \"Plot inside the Y.6-7 area — pass\".\n\n## How the zone was defined (the one judgement call to know about)\n\nThe plan uses a single orange for Y.4, Y.5 and Y.6, so colour can't isolate Y.6. I took the orange region containing the demo site, which carries exactly one label, Y.6-7: about 2.05 km², with two small non-residential pockets kept as holes. The outline is a 70-vertex, 2.6 KB file traced by a committed script, so anyone can regenerate it.\n\n## Two things worth flagging\n\n- **A robustness fix along the way:** polygon holes must wind the opposite way to their outer ring, or they count as solid. My tracing script happens to produce them correctly, but nothing enforced it. The geometry layer now normalises orientation, so the zone's pockets (and any hole in any polygon) can never silently vanish.\n- **I pushed once with a failing test.** One of my own test fixtures had its expectation wrong; the pipeline's `npm test` step caught it before deploy, and it was fixed in the next commit. The deploy gate did its job.\n\n## Still open\n\n- Road width remains \"assumed 8 m\" pending your Street View check.\n- Street and building data covers only ~650 m around the demo site; junctions only Soi Ram Inthra 62. Both matter only if a reviewer draws near the edge of the zone, which is now 530 m from the demo plot at its nearest point.",
+          "time": {
+            "start": 1798349189108,
+            "end": 1798349194788
+          },
+          "id": "prt_2b5f6eff4001SxO35IUgLJme7B",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5f6d0af002lBtzfhfabey3GX"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 872116,
+            "input": 681,
+            "output": 618,
+            "reasoning": 97,
+            "cache": {
+              "write": 0,
+              "read": 870720
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5f7062600151Gd9y17c2nhuo",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5f6d0af002lBtzfhfabey3GX"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1798349555994
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "surplus",
+          "modelID": "glm-5.4"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_2b5fc891a001GcuU3KjpYz9FtY",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "1) Lets keep the assumption of 8m and since the user can modify it. it can be retained.\n2) we'll evaluate if we can extend the covered a bit later.\n3) The left plotline becomes invisble in the demo plot and it stays that way when I modify it. The boundary seems to be maintained but the edge is not visible and looks like there's end edge from the upper left corner (roughly 45 degrees) that points nowhere. fix the plotlines.",
+          "id": "prt_2b5fc891b0011IlnLQksfOPtlR",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5fc891a001GcuU3KjpYz9FtY"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5fc891a001GcuU3KjpYz9FtY",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 880160,
+          "input": 67802,
+          "output": 1569,
+          "reasoning": 6373,
+          "cache": {
+            "write": 0,
+            "read": 804416
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798349556035,
+          "completed": 1798349770314
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5fc8943002w0D1MGrwN9z8Ff",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5fcb57b001s4t4jtfS4GxxGX",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5fc8943002w0D1MGrwN9z8Ff"
+        },
+        {
+          "type": "reasoning",
+          "text": "The user reports: \"The left plotline becomes invisible in the demo plot and it stays that way when I modify it. The boundary seems to be maintained but the edge is not visible and looks like there's an edge from the upper left corner (roughly 45 degrees) that points nowhere. fix the plotlines.\"\n\nSo the demo plot's left (west) edge — from A (0,0) to E (0,48) — is invisible, and instead there's a line from the upper-left corner going at ~45° \"pointing nowhere\". Let me think about what could cause this:\n\n1. The plot line layer draws the plot ring as a GeoJSON polygon (`multiToFC(plot.frame, [{outer: plot.ring}])`) → the outline should be closed. If the west edge is missing, maybe the ring data is fine but something overdraws it? \"The boundary seems to be maintained\" (i.e., the setbacks/envelope still respect the edge) \"but the edge is not visible\" → the line isn't drawn on that edge, and a diagonal line from the upper-left corner appears. \n\nHypothesis A: The **front-edge line layer** ('front-edge' source): draws the frontage edge in orange width 6 — fine (edge 0). The **'second-edge'** layer (purple, width 6): draws the second street's edge if `envelope.second` exists — for the demo plot no second street → EMPTY ✓.\n\nHypothesis B: The **ringToFeature** with `closed = false` for the front edge; for the plot outline `multiToFC` → polygon → MapLibre line layer on a polygon draws the closed ring ✓.\n\nHypothesis C: The demo plot's west edge coincides with... hmm, \"looks like there's an edge from the upper left corner (roughly 45 degrees) that points nowhere\" — a line from the upper-left corner (E at (0,48)) going 45° — toward where? If a line goes from E toward the north-east or down-right... Could it be the **front-edge line** drawn between the wrong vertices? E.g., `ringToFeature(plot.frame, [plot.ring[plot.frontEdge], b], {}, false)` — frontEdge = 0 → A→B ✓ the front (south) edge.\n\nWhat about the **pending line** ('pending-line' source): when not drawing → EMPTY ✓.\n\nThe **'edge-hit'** fill layer: quads ±1.6 m around each edge, fill-opacity 0.08 (0.35 on hover) — not lines.\n\nThe **plot-fill**: polygon fill white 0.08.\n\nWhat about the **zone outline** or **setbacks**? No.\n\nHmm, \"The left plotline becomes invisible\" — \"becomes\" suggests it's visible initially and then disappears (e.g., after some interaction), and stays invisible when modifying. A line from the upper-left corner at 45°... \n\nThink about the **plot ring in the app**: the demo ring from lon/lat: A (0,0), B (28,0)... wait: in the app's plot frame (origin A, axes east/north — NOT aligned with the front edge), the ring is: A=(0,0), B=(27.69, 4.10), C=(26.57,42.6), D=(19.1,51.2), E=(−7.2,47.5). So the west edge E→A runs from (−7.2,47.5) down to (0,0): that's a line with direction (7.2, −47.5) — nearly vertical, slightly diagonal. And the edge D→E: from (19.1,51.2) to (−7.2,47.5) — the north edge. Hmm, where would a 45° line from the \"upper-left corner\" come from?\n\nWhat if the ring has the vertex order confused: e.g., the GeoJSON polygon ring is closed automatically by MapLibre; if one edge is invisible, maybe the line is drawn but hidden behind something: the **buildings**! The west edge of the demo plot is near the west lane... The plot's west edge E→A at x=0 (demo frame) — are there context buildings over it? The cleared buildings (inside the plot) are excluded from 'ctx-buildings' and drawn as 'cleared-buildings' (red, opacity 0.5) — the house \"at the front-left near the road (208 m², 63% inside, extends past the west boundary)\" straddles the west edge! Its red extrusion (height ~7 m, pitch 52°) could visually cover the west edge line where it passes... but the line layer 'plot-line' is above the buildings in layer order (plot-fill/plot-line come after design layers) → 2D line layers in MapLibre with pitch are drawn on the ground plane; buildings are 3D extrusions rendered with depth; a 2D line on the ground behind a building's extrusion gets occluded by the building (depth testing) ✓. So the west edge line lying under the red house's footprint would be hidden by the extrusion where the house covers it. That's one thing — but \"becomes invisible and stays that way when I modify it\" + \"an edge from the upper-left corner at 45° pointing nowhere\" suggests a geometry glitch rather than occlusion.\n\nHypothesis D: **GeoJSON ring invalid due to `dedupeRing`/ring reversal**? E.g., `ensureCCW(dedupeRing(ring))`. If the ring got mangled (e.g., a vertex dropped or duplicated), the polygon could render with a missing edge and a stray diagonal. For example, if the ring were [A, B, C, D, E, E'] with E' misplaced... A diagonal from the upper-left corner (E) \"pointing nowhere\" (i.e., ending in empty space) suggests a segment from E to a point that isn't a real corner — like E→(something). If the plot-fill polygon had a vertex out of place, the setbacks/envelope would also be off; the user says \"the boundary seems to be maintained\" (the computation is right) \"but the edge is not visible\" → the computed geometry is right; only the drawn plot line is wrong.\n\nSo look at how the plot line is drawn: `src('plot')?.setData(multiToFC(plot.frame, [{ outer: plot.ring, holes: [] }]))` → `multiToFeature` → `llOf(frame)` → toLonLat rounded to 7 decimals ✓ → polygon coordinates [ring.map(ll)] — MapLibre closes rings automatically for polygons in line layers? For a `line` layer rendering polygon geometry, MapLibre draws each ring's outline closed ✓.\n\nHmm, so what about the **'front-edge' layer**: `ringToFeature(plot.frame, [plot.ring[plot.frontEdge], b], {}, false)` → LineString A→B ✓.\n\nAnd **'edge-hit'**... fills.\n\nNow the 45° line from the upper-left corner: In the app frame, the \"upper-left corner\" of the demo plot on screen (with bearing −12°, pitch 52°): the plot's north-west corner is E (demo frame (0,48)) → app frame (−7.2, 47.5). A line from E at ~45° on screen... Which feature starts at E? Edges D–E (north edge) and E–A (west edge). If the west edge is invisible but there's a line from E going 45°... maybe the line drawn is from E to a *wrong* point: e.g., the 'second-edge' layer! If `envelope.second` is non-null for the demo plot (wrongly detected second street?), it draws `ringToFeature(plot.frame, [plot.ring[second.edge], plot.ring[(second.edge + 1) % n]])` in purple width 6... but that would coincide with an actual edge.\n\nWhat about the **'pending' source**: `src('pending')?.setData(EMPTY)` when not drawing ✓.\n\nHmm, what about the **vertex circles / midpoint handles**: 'plot-vertices' circles at each vertex ✓ and 'midpoint-handles' symbols at edge midpoints.\n\nLet me think about \"the left plotline becomes invisible\" differently: the **plot-line** layer is `line-color #111418, width 2.5` — dark. On top of it, the **front-edge** (orange width 6) covers edge 0 only. The **'edge-hit'** layer (fill, orange 0.08) covers ±1.6 m around all edges, drawn ABOVE plot-line (edge-hit is after plot-line in the layer order: plot-fill, plot-line, front-edge, second-edge, edge-hit, plot-vertices, midpoint..., snap-marker). Fine, translucent.\n\nNow — the **zone-fill** layer: inserted before 'satellite'... no.\n\nWhat about the **'conflict'** layer? Empty.\n\nOK here's another thought: **the line is hidden under the clearance hatch**: 'cleared-footprints' (fill-pattern hatch, opacity 0.45) and 'cleared-outline' (red dashed line) are drawn ABOVE ctx-buildings but BELOW setbacks/plot layers ✓ not above plot-line.\n\nHonestly, maybe the issue is **depth occlusion by the red cleared buildings' extrusions plus the 'ctx-buildings' neighbours**: the west edge of the demo plot at x=0: the house at \"front-left near the road, 208 m², 63% inside\" straddles it; its red extrusion (7 m tall) covers the west edge's southern part. With pitch 52° and bearing −12°, looking from the south-west-ish... the camera bearing −12° means looking north (rotated −12°); the west edge line on the ground is occluded where the house footprint covers it. But the user says the edge \"becomes invisible\" entirely and there's a 45° line from the upper-left corner pointing nowhere. The 45° line might be the **edge-hit quad** of... no.\n\nLet me look at the actual rendering: the smoke test's ASCII of the 3D view: the plot region: e.g., from the last '3d' ASCII (corner of the plot region):\n```\n.............BBBBBBBooooooo??????oooo......BBBB.....BBBBBBBBBBBB\n............BBBBBBBoooooooooooooooooo....BBB.................\n............BBBBBBBooooooooooooooooooo.......................\n.............BBBBBB????ooooooooooooooo.......BBBBBBBBB......B\n..................kG?????GTTTTTTTG????ooo.......\n```\nHard to tell.\n\nBetter: reproduce by examining the GeoJSON the app generates for the plot source — I can compute it in Node: replicate `demoPlot()` → `multiToFC(frame, [{outer: ring}])` and print coordinates, checking validity (closed ring, no duplicate points, correct vertex count). Also check `ringToFeature` for the front edge. Also check `dedupeRing` behaviour: `dedupeRing(ring)` removes consecutive points closer than 0.02 m and pops the last if equal to the first ✓.\n\nWait, maybe the issue is with **lon/lat rounding to 7 decimals** (llOf → r7) — 1e-7° ≈ 1.1 cm → fine.\n\nAlternatively the plot **frame** (`makeFrame(lon, lat)` at A): toLonLat(frame, x, y) = [lon0 + x/kx, lat0 + y/ky] ✓.\n\nHmm, what about the **\"edge from the upper left corner at 45° pointing nowhere\"**: could it be the **snap marker** or the **'pending' line** left over from a previous drawing session? After \"Demo plot\" reset: `setPending(null)` → pending source EMPTY ✓. After `finishDraw`, pending → null ✓. After Cancel → `setPending(null)` ✓.\n\nWhat about the **plot-vertices when the plot is modified** (inserting a corner): `insertVertex` → ring slice ✓.\n\nHmm, think about `moveVertex` during a drag: `setPlot(p => ({...p, ring: p.ring.map((q,k) => k===i ? toLocal(p.frame, lng, lat) : q)}))` ✓.\n\nWhat about **MapLibre line layer with `line-cross-slop`/`line-join`**? No.\n\nLet me consider the **fill-pattern hatch image** — no.\n\nOK here's another candidate: **the 'edge-hit' fill layer with hover feature-state** — no.\n\nActually — wait. Let me reconsider: \"The left plotline becomes invisible in the demo plot and it stays that way when I modify it. The boundary seems to be maintained but the edge is not visible and looks like there's an edge from the upper left corner (roughly 45 degrees) that points nowhere.\"\n\nMaybe they're describing the **3D view**: the plot's west edge line is occluded by the *building extrusions to the west* (the neighbours west of the plot are tall (6–7 m) and, with the camera looking north with pitch 52°, the buildings SOUTH of the plot occlude the plot's front edge, not the west edge...). With bearing −12° the camera looks roughly north-north-west... The west edge line (on the ground) could be hidden behind the *red cleared house* straddling it (the 208 m² house at the front-left). And the \"45° edge from the upper-left corner pointing nowhere\" could be the **north edge D–E seen in perspective**? The demo plot's north edge runs from D (22,48) to E (0,48) — horizontal in the plot frame; in the app frame (bearing 81° for the front edge), the north edge is also along bearing 81°; on screen with bearing −12° the edge direction is 81° − (−12°)... = 93° from screen-up → nearly horizontal on screen. Not 45°.\n\nThe angled edge C–D (from (28,39) to (22,48), bearing ~332° i.e. NNW) — on screen: direction 332° + 12° = 344° → nearly vertical. Not 45° either.\n\nHmm, what about the **west lane's purple 'second-edge'**? If the demo plot wrongly got a second street (edge 3 = west edge, gap ≤ 2 m?) — the west lane's centreline is 9 m west → gap 5.5 → no.\n\nWhat about the **zone label / outline**? The zone outline is far (530 m).\n\nLet me test the hypothesis of **GeoJSON polygon rendering with a hole**: `multiToFeature(frame, [{ outer: ring, holes: [] }])` → for `mp.length === 1` → `{ type: 'Polygon', coordinates: coordinates[0] }` where coordinates[0] = [p.outer.map(ll), ...p.holes] = [ [ [lon,lat],... ] ] ✓ → `coordinates: [[ [lon,lat], ... ]]` ✓ fine.\n\nAnd `multiToFC` → FeatureCollection ✓.\n\nNow the **'plot' source data for a *dragged* vertex**: `moveVertex` → `toLocal(p.frame, lng, lat)` ✓.\n\nHonestly, I should look at the actual data in the browser: the smoke test can dump `window.__map.getSource('plot')._data` — MapLibre v6 GeoJSONSource stores data in `this._data` (or `getData()`); there's `source.getData()` in recent versions ✓ (`GeoJSONSource.getData()` returns the data promise). Also I can render a high-res ASCII of the plot area from the screenshot ('3d' shot is at 2-px sampling...). The ASCII at 96×40 chars over 864×922 px is too coarse for a 2.5 px line. I could add a focused screenshot analysis: crop the map region around the plot and print an ASCII map at ~4 px/char detecting dark pixels (the plot line is #111418 → near black; other dark things: labels, the red buildings' outlines (#d64545 not dark), roofs dark gray (building-gray 95–212 → the 'B' class), trees dark (satellite off → no). In our vector style, what's near-black? plot-line (#111418), plot-vertices stroke (#111418), midpoint + icon (#111418), bays-line (#3f454d), road-label text (#4a5160). So dark pixels ≈ plot outline + vertices/handles + labels.\n\nLet me do a quick browser check using the smoke harness? I can't run a browser locally (no Chromium). The CI smoke test is my only browser. I can add a diagnostic step to the smoke test that prints an ASCII map of \"dark\" pixels in a crop around the plot (e.g., the plot's screen bbox ± 60 px) at 2 px/char, and dumps the plot source data (coordinates) → run the pipeline → read. That costs one pipeline run (~4 min). Worth it to actually see the problem instead of guessing.\n\nAlso dump: `__map.getSource('plot').getData()` → the GeoJSON; `__map.queryRenderedFeatures({layers:['plot-line']})` → features; and the computed screen positions of the 5 vertices (`__map.project`) to orient the ASCII.\n\nAdditionally, maybe the user's \"edge at 45° from the upper-left corner\" is the **front-edge highlight of the 'second-edge'**... I'll see in the dump.\n\nLet me also think about what changed recently that could affect the plot line: the `plot` effect in MapCanvas: `src('plot')?.setData(multiToFC(plot.frame, [{ outer: plot.ring, holes: [] }]))` unchanged for a long time. The smoke test's screenshots show 'k' (dark) pixels inside the plot: e.g., in the 3D ASCII earlier: `kkGGGGG` and `k` at the front edge ('O' strong orange = the front edge line; 'k' dark = the plot line). In the \"kept\" top-view ASCII there were 'k' pixels near (13,13) \"kkGGGGG\" → the dark plot line visible at the top-left corner region... \n\nWait, maybe I should re-read the user's message: \"The left plotline becomes invisible in the demo plot and it stays that way when I modify it.\" Perhaps: in the demo plot, the left (west) edge is hidden **behind the red cleared building** (the 208 m² house straddling the west boundary is drawn red and covers the line) → \"the edge is not visible\". And \"looks like there's an edge from the upper left corner (roughly 45 degrees) that points nowhere\": the **'edge-hit' hover highlight**? Or the **setback-private strip**? Or... the **midpoint handle** of the west edge? No...\n\nAlternatively the 45° line could be the **cleared-outline** (red dashed) of the straddling house... not from the corner.\n\nHmm, think about \"upper left corner\" in the *app frame*: the plot's vertices: A(0,0) front-left, B(27.7,4.1) front-right, C(26.6,42.6), D(19.1,51.2) rear-right, E(−7.2,47.5) rear-left. On screen (north up-ish), the upper-left corner is E. The edge from E going \"45° pointing nowhere\"... If the west edge (E→A) were drawn from E to the wrong point — e.g., to the midpoint handle?? Or if the **ring order** in the GeoJSON got rotated so that MapLibre's line closes differently... no, a polygon ring always closes.\n\nWhat if the plot ring passed to the 'plot' source is NOT the ring but something else after an insert: `insertVertex` returns `[...p.ring.slice(0, edge + 1), pt, ...p.ring.slice(edge + 1)]` ✓.\n\nHmm, what about `dedupeRing` in `finishDraw`... not relevant to the demo.\n\nOK let me also consider the **'front-edge' line** with `closed=false`: LineString [A, B] ✓. But `ringToFeature(frame, ring, props, closed)` → `coords.push(coords[0])` if closed. Fine.\n\nAnd the **'second-edge'** when `envelope.second` is null → EMPTY ✓.\n\nSo the data seems right; the rendering issue may be **occlusion**: MapLibre renders `line` layers in the \"3D\" pass with depth testing against fill-extrusions. The plot line at ground level passes under the straddling red house (the house's footprint covers the west edge's lower part) → hidden there. But the user says the whole left line is invisible, and stays invisible when modified (e.g., dragging the west corners further west → still invisible?). If they drag the west corners, the line would move out from under the house... unless the *red cleared building* marking follows? No.\n\nUnless the west edge is hidden by the **'kept-exclusion'**? No kept buildings by default.\n\nHmm, wait. What about the **zone-fill** layer: inserted before 'satellite' at the bottom ✓.\n\nWhat about the **'edge-hit'** fill quads: `hits` built from `leftNormal`... fill-opacity 0.08 → no.\n\nLet me think about **\"roughly 45 degrees\" \"from the upper left corner\" \"points nowhere\"** in terms of the *edge-hit* geometry or the *setback strips*: the private setback strip for the west edge is a 3 m band along the west edge (blue 0.2). The *corner cut*? No corner. The **'conflict'** layer? Empty.\n\nHonestly — get the data from the browser. Add a diagnostic to the smoke test: after the initial load (Start clicked), print: (1) the plot source GeoJSON coordinates (lon/lat) and the vertex screen positions; (2) an ASCII crop of the plot's screen bbox (expanded by 30 px) at 3 px/char with classes: 'K' dark (plot line/vertices), 'o' orange (front edge/setbacks), 'r' red (cleared buildings), 'T' teal, 'B' gray building, '.' light. Then I can see the west edge's presence.\n\nThen also test the hypothesis \"the red house hides it\": in the ASCII, the west edge should be visible as 'K' pixels along the plot's west edge except where 'r' (red) covers.\n\nAlso check `queryRenderedFeatures` for plot-line at a point on the west edge.\n\nLet me add this diagnostic and run the pipeline. Also, since this is a visual bug the user sees on their machine (maybe different zoom/pitch than the smoke's default), consider asking for a screenshot? I can't view images (the model doesn't support image input)... I can only analyze pixels programmatically. OK.\n\nActually, wait. Let me think about the **line rendering with pitch and `line-width` at high zoom**: The plot line is drawn at ground level; with pitch 52°, far parts are foreshortened. Fine.\n\nAnother important candidate: **the plot line is drawn but covered by the 'ctx-buildings' extrusions of neighbours west of the plot?** The neighbours west (the house at x≈−26 m) don't cover the edge.\n\nAnd the **cleared buildings**: the straddling house (208 m²: 63% inside) — its footprint crosses the west edge at the front-left (y≈10 m). And another \"86 m² shed at (−2.5, 34) straddling the west boundary (15 m² inside)\" and \"37 m² at the NW corner (2 m² inside)\". So along the west edge, two structures straddle it (at y≈10 and y≈34) — the red extrusions (3.5–7 m tall) occlude the line at those spots. In a 3D view these red houses would hide most of the west edge if the camera looks from the east... but the camera looks north with bearing −12°, so occlusion is by things *south* of the line; the straddling houses are ON the line (covering it) → the line is hidden where the footprint covers it. With the extrusion top at 7 m drawn over the footprint area (seen from above at pitch 52°, the roof projects northward by ~7×tan(52°)... the roof's screen footprint covers the ground line for a stretch). That could hide the west edge at those two places but not entirely.\n\nHmm, \"becomes invisible\" — maybe the user zoomed/panned, or switched views. I need data. Let me add the diagnostic and run.\n\nActually, hmm, wait. Let me think about `plot-line` once more: `{ id: 'plot-line', type: 'line', source: 'plot', paint: { 'line-color': '#111418', 'line-width': 2.5 } }` ✓.\n\nAnd the plot-fill: `{ id: 'plot-fill', type: 'fill', source: 'plot', paint: { 'fill-color': '#ffffff', 'fill-opacity': 0.08 } }` ✓.\n\nNow **'edge-hit'**: `{ id: 'edge-hit', type: 'fill', source: 'edge-hit', paint: { 'fill-color': '#f08a2b', 'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.35, 0.08] } }` — the edge-hit features are quads ±1.6 m. **Feature-state hover**: `map.setFeatureState({ source: 'edge-hit', id: e.features[0].properties?.i }, { hover: true })` — never reset! Once hovered, an edge stays at 0.35 orange (highlight) forever. That's a minor bug (stuck highlight) — fix: track the hovered edge and clear it on leave/move to another edge.\n\nOK so what could draw a 45° line from the upper-left corner? ... The **'pending'** LineString when `drawing` false → EMPTY... but look at the pending effect: it runs on `[plot, pending, drawing, pendingConflict, ready]`. In `startDraw`: `setPlot(null); setPending(null); setDrawing(true)` → pending EMPTY ✓.\n\nHmm, how about the **'snap' marker**? `clearSnap` on mousemove when not drawing ✓ and on mouseout ✓. The snap marker is a circle (orange 7 px) at the last snap point — only during drawing.\n\n**Midpoint handles**: symbol '+' at edge midpoints; they're small (14 px) → not lines.\n\nSo the only line layers: pending-line, plot-line, front-edge, second-edge, conflict-line, buildable-line, bays-line, design lines, setback lines (kept-exclusion-line), zone-outline, road layers, canal-line, cleared-outline, kept-outline. A 45° line from the plot's upper-left corner \"pointing nowhere\" → maybe **'cleared-outline'** or **'kept-outline'** of a building? Those are building footprints (closed). **'conflict-line'**: red 2 px, from `conflicts` → for the demo plot: none. **'buildable-line'**: dashed orange around the buildable footprint. **'kept-exclusion-line'**: none.\n\n**'zone-outline'**: the zone boundary is 500 m away.\n\nHmm, so maybe it's the **road casing/line** of a road that appears to start at the plot corner: the west lane's north end! The west lane (way 337 in A-frame: from (−9.8, 84.6) down to (−8.6, −4.0)) runs N–S 9 m west of the plot — its drawn road line (grey/white 7 m wide) passes right along the plot's west edge at 9 m distance... that's a road, not an edge.\n\nOK, data needed. Add diagnostics to the smoke and run. Also I could ask the user for a screenshot, but I can't view images. I'll rely on the ASCII crop.\n\nLet me write the diagnostic: after `Start` click and the initial checks, compute the plot's screen bbox from `window.__map.project` of the 5 vertices (from `__plotBuildings`? no — I need the plot ring in lng/lat: `window.__map.getSource('plot').getData()` → Promise<FeatureCollection> → coordinates). Print coordinates. Then take a screenshot and print an ASCII crop around the bbox (expanded by 40 px) at 3 px/char with classes:\n- K: dark (r,g,b all < 90) → plot line, vertex strokes, text\n- o/O: orange (front edge) \n- r: red (cleared buildings) (r>180, g<110, b<110)\n- p: purple (second edge / setback-second) \n- T: teal, B: gray building (95–212 low sat), G: green (planting), b: blue (private setback), .: light\nPrint with column/row indices so I can relate to the vertices. Also print the screen coordinates of the vertices.\n\nThen the pipeline run; then analyze.",
+          "time": {
+            "start": 1798349567358,
+            "end": 1798349631432
+          },
+          "id": "prt_2b5fcb57d001A1OkLioxUmFDHs",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5fc8943002w0D1MGrwN9z8Ff"
+        },
+        {
+          "type": "text",
+          "text": "I can't see the page, so before changing anything I'll make the browser test dump what's actually drawn around the demo plot: the plot's coordinates, the screen positions of its corners, and a fine-grained colour map of the plot area.",
+          "time": {
+            "start": 1798349631435,
+            "end": 1798349643673
+          },
+          "id": "prt_2b5fdafcb001IJL94GRbRGXBpu",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5fc8943002w0D1MGrwN9z8Ff"
+        },
+        {
+          "type": "tool",
+          "tool": "write",
+          "callID": "call_1bd32f8384c84b25ac92d53b",
+          "state": {
+            "status": "completed",
+            "input": {
+              "content": "const fs = require('fs');\nlet s = fs.readFileSync('scripts/smoke.mjs', 'utf8');\nconst a = \"  const clearance = await text('.clearance-label');\";\nif (!s.includes(a)) throw new Error('anchor missing');\ns = s.replace(\n  a,\n  `  // Diagnostic: what is drawn around the demo plot? Coordinates, corner positions, and a fine colour map.\n  const plotDump = await page.evaluate(async () => {\n    const data = await window.__map.getSource('plot').getData();\n    const ring = data.features[0].geometry.coordinates[0];\n    const cam = window.__map.getProjected ? null : null;\n    return { ring, screen: ring.map(([lng, lat]) => { const p = window.__map.project([lng, lat]); return [Math.round(p.x), Math.round(p.y)]; }), bearing: window.__map.getBearing(), pitch: window.__map.getPitch(), zoom: +window.__map.getZoom().toFixed(2) };\n  });\n  console.log('PLOT DUMP:', JSON.stringify(plotDump));\n  const fine = async (name) => {\n    await page.screenshot({ path: \\`screenshots/\\${name}.png\\` });\n    if (!PNG) return;\n    const png = PNG.sync.read(readFileSync(\\`screenshots/\\${name}.png\\`));\n    const box = await page.locator('.map-canvas').boundingBox();\n    const xs = plotDump.screen.map((p) => p[0]), ys = plotDump.screen.map((p) => p[1]);\n    const x0 = Math.max(0, Math.floor(box.x + Math.min(...xs) - 70)), x1 = Math.min(png.width - 1, Math.floor(box.x + Math.max(...xs) + 70));\n    const y0 = Math.max(0, Math.floor(box.y + Math.min(...ys) - 60)), y1 = Math.min(png.height - 1, Math.floor(box.y + Math.max(...ys) + 60));\n    const step = 3;\n    const lines = [];\n    for (let y = y0; y <= y1; y += step) {\n      let line = '';\n      for (let x = x0; x <= x1; x += step) {\n        let dark = 0, orange = 0, red = 0, purple = 0, teal = 0, gray = 0, blue = 0, green = 0;\n        for (let dy = 0; dy < step; dy++) for (let dx = 0; dx < step; dx++) {\n          const i = ((y + dy) * png.width + (x + dx)) * 4;\n          const r = png.data[i], g = png.data[i + 1], b = png.data[i + 2];\n          if (r < 90 && g < 90 && b < 90) dark++;\n          else if (r > 200 && r - b > 40 && r - g > 15) orange++;\n          else if (r > 170 && g < 120 && b < 120) red++;\n          else if (b > r + 30 && b > g + 20) purple++;\n          else if (g > r + 35 && g > 95) teal++;\n          else if (b > r + 25 && b > g + 10) blue++;\n          else if (g > r + 15 && g > b + 15) green++;\n          else if (Math.abs(r - g) < 14 && Math.abs(g - b) < 16 && r > 95 && r < 212) gray++;\n        }\n        line += dark >= 2 ? 'K' : orange >= 3 ? 'o' : red >= 3 ? 'r' : purple >= 2 ? 'p' : teal >= 3 ? 'T' : blue >= 2 ? 'b' : green >= 3 ? 'G' : gray >= 5 ? 'B' : '.';\n      }\n      lines.push(line);\n    }\n    console.log(\\`FINE \\${name}: crop px x \\${x0}-\\${x1}, y \\${y0}-\\${y1}, step \\${step} (plot corners at screen \\${JSON.stringify(plotDump.screen.map(([x, y]) => [x - x0, y - y0]))})\\`);\n    console.log(lines.join('\\\\n'));\n  };\n  await fine('plot3d');\n  await page.getByRole('button', { name: 'Top', exact: true }).click();\n  await wait(900);\n  const topDump = await page.evaluate(async () => { const d = await window.__map.getSource('plot').getData(); return d.features[0].geometry.coordinates[0].map(([lng, lat]) => { const p = window.__map.project([lng, lat]); return [Math.round(p.x), Math.round(p.y)]; }); });\n  console.log('TOP corners:', JSON.stringify(topDump));\n  await fine('plottop');\n  await page.getByRole('button', { name: '3D', exact: true }).click();\n  await wait(700);\n` + a\n);\nfs.writeFileSync('scripts/smoke.mjs', s);\nconsole.log('ok');\n",
+              "filePath": "/tmp/opencode/patch_diag.cjs"
+            },
+            "output": "Wrote file successfully.",
+            "metadata": {
+              "diagnostics": {},
+              "filepath": "/tmp/opencode/patch_diag.cjs",
+              "exists": false,
+              "truncated": false
+            },
+            "title": "tmp/opencode/patch_diag.cjs",
+            "time": {
+              "start": 1798349640926,
+              "end": 1798349640931
+            }
+          },
+          "id": "prt_2b5fdd4d9001MvzQzA1xgDH8X0",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5fc8943002w0D1MGrwN9z8Ff"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_9461332634b445bea68bb281",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node /tmp/opencode/patch_diag.cjs && node --check scripts/smoke.mjs && git add scripts/smoke.mjs && git commit -q -m \"Smoke: dump plot coordinates and a fine colour map of the plot area\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; sleep 25; RUN=$(gh run list --limit 1 --json databaseId,headSha --jq '.[0] | \"\\(.databaseId) \\(.headSha[0:7])\"'); ID=${RUN%% *}; timeout 480 gh run watch \"$ID\" --exit-status --interval 15 2>&1 | grep -E \"X Run\" | tail -1; JOB=$(gh run view \"$ID\" --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | grep -E \"smoke.mjs\" | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' > /tmp/opencode/smoke.log; grep -E \"PLOT DUMP|TOP corners|^FINE|^FAIL\" /tmp/opencode/smoke.log | cut -c1-400; echo \"PASS $(grep -c '^PASS' /tmp/opencode/smoke.log) FAIL $(grep -c '^FAIL' /tmp/opencode/smoke.log)\"",
+              "timeout": 1200000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   bdd378a..f42a721  main -> main\nPLOT DUMP: {\"ring\":[[100.6659087,13.823024],[100.6661649,13.823061],[100.6661121,13.8234097],[100.666045,13.8234823],[100.6658437,13.8234532]],\"screen\":[[351,585],[566,563],[509,390],[460,360],[319,372]],\"bearing\":0,\"pitch\":51.99999999999999,\"zoom\":19.03}\nFINE plot3d: crop px x 553-940, y 358-703, step 3 (plot corners at screen [[-202,227],[13,205],[-44,32],[-93,2],[-234,14]])\nTOP corners: [[359,641],[555,612],[514,338],[463,281],[309,304]]\nFINE plottop: crop px x 553-940, y 358-703, step 3 (plot corners at screen [[-202,227],[13,205],[-44,32],[-93,2],[-234,14]])\nPASS 29 FAIL 0\n",
+            "metadata": {
+              "output": "ok\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   bdd378a..f42a721  main -> main\nPLOT DUMP: {\"ring\":[[100.6659087,13.823024],[100.6661649,13.823061],[100.6661121,13.8234097],[100.666045,13.8234823],[100.6658437,13.8234532]],\"screen\":[[351,585],[566,563],[509,390],[460,360],[319,372]],\"bearing\":0,\"pitch\":51.99999999999999,\"zoom\":19.03}\nFINE plot3d: crop px x 553-940, y 358-703, step 3 (plot corners at screen [[-202,227],[13,205],[-44,32],[-93,2],[-234,14]])\nTOP corners: [[359,641],[555,612],[514,338],[463,281],[309,304]]\nFINE plottop: crop px x 553-940, y 358-703, step 3 (plot corners at screen [[-202,227],[13,205],[-44,32],[-93,2],[-234,14]])\nPASS 29 FAIL 0\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node /tmp/opencode/patch_diag.cjs && node --check scripts/smoke.mjs && git add scripts/smoke.mjs && git commit -q -m \"Smoke: dump plot coordinates and a fine colour map of the plot area\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; sleep 25; RUN=$(gh run list --limit 1 --json databaseId,headSha --jq '.[0] | \"\\(.databaseId) \\(.headSha[0:7])\"'); ID=${RUN%% *}; timeout 480 gh run watch \"$ID\" --exit-status --interval 15 2>&1 | grep -E \"X Run\" | tail -1; JOB=$(gh run view \"$ID\" --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | grep -E \"smoke.mjs\" | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' > /tmp/opencode/smoke.log; grep -E \"PLOT DUMP|TOP corners|^FINE|^FAIL\" /tmp/opencode/smoke.log | cut -c1-400; echo \"PASS $(grep -c '^PASS' /tmp/opencode/smoke.log) FAIL $(grep -c '^FAIL' /tmp/opencode/smoke.log)\"",
+            "time": {
+              "start": 1798349643642,
+              "end": 1798349770306
+            }
+          },
+          "id": "prt_2b5fddf72001PrngF9ixD1dcny",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5fc8943002w0D1MGrwN9z8Ff"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 880160,
+            "input": 67802,
+            "output": 1569,
+            "reasoning": 6373,
+            "cache": {
+              "write": 0,
+              "read": 804416
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5ffce45001o11GyD5g3vz2D6",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5fc8943002w0D1MGrwN9z8Ff"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5fc891a001GcuU3KjpYz9FtY",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 881223,
+          "input": 8323,
+          "output": 168,
+          "reasoning": 540,
+          "cache": {
+            "write": 0,
+            "read": 872192
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798349770347,
+          "completed": 1798349784055
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5ffce6b002tOPm72cK3XBx85",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5ffef2f001aNcroejpxlOxbf",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5ffce6b002tOPm72cK3XBx85"
+        },
+        {
+          "type": "reasoning",
+          "text": "The fine colour maps didn't print (\"FINE plot3d: crop...\" printed but the lines are missing?). The grep pattern \"smoke.mjs\" filter: multi-line console.log output — each log line in the GitHub log is prefixed with the timestamp only for the first line? Subsequent lines of the same log entry have no \"smoke.mjs\" prefix → my grep for \"smoke.mjs\" dropped them. I need to extract the block lines after \"FINE\" without the prefix filter. Let me re-extract from the raw job log: take lines after \"FINE plot3d\" until \"FINE plottop\"/\"TOP corners\".\n\nAlso the crop coordinates are wrong: crop px x 553–940 but the plot corners are at screen x 319–566 (the crop should be 249–636). The bug: `box.x + Math.min(...xs)` — `xs` are already page-absolute (project returns coordinates relative to the map container; `screen` from evaluate is `project()` → container-relative!). Hmm: MapLibre's `map.project()` returns Point relative to the map container ✓ (not the page). So `screen` = container-relative; then I add box.x (page offset of the container) ✓ → x0 = box.x + 319 − 70 = 303 + 249 = 552 ✓ — but the container is positioned at box.x=303 → so the crop at 553–940 corresponds to container-relative 250–637 ✓ correct! And \"plot corners at screen [[-202,227]...]\" is computed as x − x0 where x is container-relative and x0 page-absolute → wrong offset, ignore: the corners in the crop = (xs − (x0 − box.x)). So in the crop (starting at container x=250, y=?): corner A (351,585) → crop col (351−250)/3 = 34, row (585 − (y0 − box.y))/3; y0 = box.y + 360 − 60 → container y start = 300 → row (585−300)/3 = 95. B (566,563) → col 105, row 88. C (509,390) → col 86, row 30. D (460,360) → col 70, row 20. E (319,372) → col 23, row 24.\n\nLet me print the FINE blocks from the raw log.",
+          "time": {
+            "start": 1798349778737,
+            "end": 1798349781829
+          },
+          "id": "prt_2b5ffef31001n5fxp4rHNLTIj3",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5ffce6b002tOPm72cK3XBx85"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_a21fe48e66204560806c69a7",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "GH_TOKEN=$(timeout 20 gh auth token) JOB=$(gh run view $(gh run list --limit 1 --json databaseId --jq '.[0].databaseId') --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' > /tmp/opencode/smoke_full.log; awk '/^FINE plot3d/{f=1} /^FINE plottop/{f=0} f' /tmp/opencode/smoke_full.log | cut -c1-140",
+              "timeout": 120000,
+              "workdir": "/config/workspace"
+            },
+            "output": "! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\nFINE plot3d: crop px x 553-940, y 358-703, step 3 (plot corners at screen [[-202,227],[13,205],[-44,32],[-93,2],[-234,14]])\n....B......BBBBBBBBBBBBBBBBBBBBoooooooooooooooooooooooooooooooooooooooooooooooooooooo......B.......B..............................\n....B......BBBBBBBBBBBBBBBBBBBBooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....B.......B..............................\n....B......BBBBBBBBBBBBBBBBBBBBooooooooooooooooooooooooooooooooooooooooooooooooooooooo......B.......B.............................\n....B......BBBBBBBBBBBBBBBBBBBBoooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....B.......B.............................\n.....B.....BBBBBBBBBBBBBBBBBBBB.ooo.......ooooooooooooooooooooooooooooooooooooooooooooo.....B........B.......................BBBBB\n.....B.....BBBBBBBBBBBBBBBBBBB..........ooooooooooooooooooooooooooooooooooooooooooooooo......B.......B.......BBBBBBBB..BBBBBBBBBBB\n.....B......BBBBBBBBBBBBBBBBB.rroooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....B.......B.......BBBBBBBB..BBBBBBBBBBB\n.....B......BBBBBBBBBBBBBBBBBrrroooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....B........B......BBBBBBBBBBBBBBBBBBBBB\n.....B......BBBBBBBBBBBBBBBBBrrroooooooooooooooooooooooooooooooooooooooooooooooooooooooo......B.......B......BBBBBBBBBBBBBBBBBBBBB\n.....B......BBBBBBBBBBBBBBBBBBrrooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....B........B.....BBBBBBBBBBBBBBBBBBBBB\n.....B......BBBBBBBBBBBBBBBBBBrrooooooooooooooooooooooooooooooooooooooooooooooooooooooooo......B.......B.....BBBBBBBBBBBBBBBBBBBBB\n.....B......BBBBBBBBBBBBBBBBBBrrooooooooooooooooooooooooooooooooooooooooooooooooooooooooo......B.......B.....BBBBBBBBBBBBBBBBBBBBB\n......B.....BBBBBBrrrrrrrBBBBBrrroooooooooooooooooooooooooooooo.......oooooooooooooooooooo.....B........B....BBBBBBBBBBBBBBBBBBBBB\n......B....oorrrrrrrrrrrrBBBBBrrroooooooooooooooooo.....................oooooooooooooooooo......B.......B.....BBBBBBBBBBBBBBBBBBBB\n......B....oorrrrrrrrrrrrrBBBB.rroooooooooooooooo........................ooooooooooooooooo......B.......BB....BBBBBBBBBBBBBBBBBBBB\n......B....oorrrrrrrrrrrrrBKKKKrroooooooooooooooo..........................oooooooooooooooo.....B........B....BBBBBBBBBBBBBBBBBBBB\n......B....oorrrrrrrrrrrrrBKKKKrrooooooooooooooooo...........................oooooooooooooo......B.......B.....BBBBBBBBBBBBBBB....\n......B.....orrrrrrrrrroorBKKKKooooooooooooooooooo............G...oooooooooooooooooooooooooo.....B........B....BBBBBBBBBBBBBBBB...\n......B.....oooooooooooooo.TKKKooooooooooooooooooo...ooooooooooooooooKKKoooooooooooooooooooo.....B........B....BBBBBBBBBBBBBBBB...\n......B.....oooooooooooooo..KKKoooooooooooooooooooooooooooooooooooooK...Kooooooooooooooooooo......B.......B....BBBBBBBBBBBBBBBB...\n.......B....oooooooooooooo..KKToooooooooooooo....oooooooooooKKKoKKK.K...Koooooooooooooooooooo.....B........B...BBBBBBBBBBBBBBBBB..\n.......B....oooooooooooooo..ooooooooooooooooo..KK.KoKKK.KKK..........KKKKKooooooooooooooooooo......B.......B..BBBBBBBBBBBBBBBBBB..\n.......B....ooooooooooKKKo..ooooooooKKKooKK...KKK..................G..K..KKoooooooooooooooooo......B........B.BBBBBBBBBBBBBBBBBBB.\n.......B....oooooooooK...KK.KKK.KKK...........K...G.......oooooooooooo.....K....oooooooooooooo.....B........B.BBBBBBBBBBBBBBBBBBB.\n.......B....oooooooooK...KGTG.................oooo.ooooooooooooooooooooo......KK.ooooooooooooo......B.......B.BBBBBBBBBBBBBBBBBBB.\n.......B....ooooooooooKKKKGTG.TT.G.oooooooooooooooooooooooooooooooooooooo.....KK.ooooooooooooo......B........BBBBBBBBBBBBBBBBBBBB.\n.......B....ooo.o.......TTKKT..oooooooooooooooooooooooooooooooooooooooooooo......Kooooooooooooo.....B........BBBBBBBBBBBBBBBBBBBB.\n.......B.............oooTTTKK.ooooooooooooooooooooooooooooooooooooooooooooooo.....Koooooooooooo......B........BBBBBBBBBBBBBBBBBB..\n.......BB..oooooooooooooGGGGKKoooooooooooooooooooooooooooooooooooooooooooooooo.....KKKKKoooooooo.....B........B.BBBBBBBBBBBBBBBB..\n........B.oooooooooooooooGGGT.Kooooooooooooooooooooooooooooooooooooooooooooooooo....K...Kooooooo.....BB.......BBBBBBBBBBBBBBBBBBBB\n........B.ooooooooooooooo...T.ooooooooooooooooooooooooooooooooooooooooooooooooooo...K...Kooooooo......B........BBBBBBBBBBBBBBBBBBB\n........B.ooooooooooooooo...T..oooooooooooooooooooooooooooooooooooooooooooooooooooG..KKKKoooooooo.....B........B.BBBBBBBBBBBBBBBBB\n........B.ooooooooooooooo...GTooooooooooooooooooooooooooooooooooooooooooooooooooooo...KKooooooooo.....BB.......BBBBBBBBBBBBBBBBBBB\n........B.ooooooooooooooo...GT.oooooooooooooooooooooooooooooooooooooooooooooooooooo....Kooooooooo......B........B.BBBBBBBBBBBBBBBB\n........B..oooooooooooooo....Tooooooooooooooooooooooooooooooooooooooooooooooooooooo....KKooooooooo.....B........B......BBBBBBBBBBB\n........B..oooooooooooooo....T.ooooooooooooooooooooooooooooooooooooooooooooooooooooo....Kooooooooo......B........B.....BBBBBBBBBBB\n........BBoooooooooooooooo...T.ooooooooooooooooooooooooooooooooooooooooooooooooooooo....Kooooooooo......B........B.....BBBBBBBBBBB\nB........B.ooooooooooooooo...T..oooooooooooooooooooooooooooooooooooooooooooooooooooo....KKooooooooo.....B........BB....BBBBBBBBBBB\nB........B.ooooooooooooooo...GT.ooooooooooooooooooooooooooooooooooooooooooooooooooooo....Kooooooooo......B........B...BBBBBBBBBBBB\nB........B.ooooooooooooooo...GT.ooooooooooooooooooooooooooooooooooooooooooooTTTTTTTTT....Kooooooooo......B........B...BBBBBBBBBBBB\nB........B.ooooooooooooooo...GT.oooooooooooooooooooooooooooooooooTTTTTTTTTTTTTTTTTTTT....KKooooooooo.....BB........B..BBBBBBBBBBBB\nB........B.ooooooooooooooo....T.ooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..ooKooooooooo......B........B..BBBBBBBBBBBB\nB........B.oooooooooooooooGGG.T..oooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....ooKooooooooo......B........BB.BBBBBBBBBBBB\nB........B.ooooooooooooooooGGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT................ooKKoooooooo......BB........B.BBBBBBBBBBBB\nB........BBooooooooooooooooGGGGTTTTTTTTTTTTTTTTTTTTTTTTTTTT.G...........................oooKoooooooo.......B........B..BBBBBBBBBBB\nB.........B.oooooooooooooooGGGGTTTTTTTTTTTTTTTTTTTG...............................GGG...o..Koooooooo.......B.........B.BBBBBBBBBBB\nB.........B.oooooooooooooooGGGGTTTTTTTT................................GGGGGGGGGGGGGGG.....KKooooooo........B........B..BBBBBBBBBB\nB.........B.oooooooooooooooGGGGTTTTTTTTT....................GGGGGGGGGGGGGGGGGGGGGGGGGG......Kooooooo........B........B..BBBBBBBBBB\nBB........B.oooooooooooooooGGGGTTTTTTTTT.........GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.........Kooooooo........B.........B.BBBBBBBBBB\nBB........B.oooooooooooooo.TTTTTTTTTTTTTGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG....................KKoooooo.........B........B..BBBBBBBBB\n.B........B.o..............TTTTTTTTTTTTTGGGGGGGGGGGGGGGGGGGGG................................Kooooo..........B........BB.BBBBBBBBB\n.B........B................TTTTTTTTTTTTTGGGGGGGGG............................................Kooooo..........BB........B..BBBBBBBB\n.B........BB...............TTTTTTTTTTT.............ooo.......................................KKoooo...........B........B..BBBBBBBB\n.B........BB.................TTTT.....B.oooo.ooooo.ooo........................................Koooo...........B.........B..BBBBBBB\n.B.........B..................TTT......ooooo.ooooo.oooo.......................................B..oo...........BB........B..BBBBBBB\n.B.........B.........oooo...K...G.....B.ooooooooooooooo..........................ooooooooo....KK..o............B........BB.BBBBBBB\n.B.........B.ooooooooooooo.KKB..G.......ooooooooooooooo...............ooooooooooooooooooooo....KK.o............B.........B..BBBBBB\n.B.........B.ooooooooooooo.KK...G.......ooooooooooooooo....oooooooooooooooooooooooooooooooo...K.K.o.............B........B..BBBBBB\n.BB........B.ooooooooooooooo....GG......ooooo.ooooooooooooooooooooooooooooooooooooooooooooo......oo.............B.........B.......\n.BB........B.oooooooooooooooo...GG......oooooooooooooooooooooooooooooooooooooooooooooooooooo....Koo.............B.........B.......\n..B........BBoooooooooooooooo...GG.....ooooooooooooooooooooooooooooooooooooooooooooooooooooo....Koo..............B........BB......\n..B........BBoooooooooooooooo...GG.....ooooooooooooooooooooooooooooooooooooooooooooooooooooo....KKo..............B.........B......\n..B.........Boooooooooooooooo....G......ooooooooooooooooooooooooooooooooooooooooooooooooooooo....Ko..............BB........B......\n..B.........Boooooooooooooooo....G......ooooooooooooooooooooooooooooooooooooooooooooooooooooo....K................B.........B.....\n..B.........Booooooooooooooooo...G......ooooooooooooooooooooooooooooooooooooooooooooo............KK...............B.........B.....\n..B.........B.oooooooooooooooo...GG.....ooooooooooooooooooooooooooooooooooo.......................K...............BB........BB....\n..B.........B.oooooooooooooooo...GG.....oooooooooooooooooooooooooooooooo..........................K................B.........B....\n..B.........B.oooooooooooooooo....G.....oooooooooooooo...G......oooooooo..........................KK...............B.........B....\n..B.........BBoooooooooooooooo....T.....ooooooo.ooooo...........oooooooo..........................TK................B........BB...\n..BB........BBoooooooooooooooo....G.....ooooooo.oooooo..........oooooooo..........................TK................B.........B...\n..BB.........Booooooooooooooooo...GG....o.oooooooooooo..........ooooooooo.........................TKK...............B.........BB..\n...B.........oooooooooooooooooo...GG....oooooooooooooo..........ooooooooo.........................TTK................B.........B..\n...B.........B.oooooooooooooooo...GG....oooooooooooooo..........ooooooooo.........................TTK................B.........B..\n...B.........Booooooooooooooooo....G....oooooooooooooo..........oooooooooo.......................GTTKK...............BB........BB.\n...B.........BoooooooooooooooooGGGGG....oooooooo.oooooo........ooooooooooo.......................GTTTK................B.........B.\n...B.........B.ooooooooooooooooGGGGG....oooooooo.ooooo.........ooooooooooo.......................GTTTK................B.........B.\n...B.........BoooooooooooooooooGGGGG.....o.o...................ooooooooooo.......................TTTTKK...............BB.........B\n...B.........BBooooooooooooooooGGGGGGGGG.......................oooooooooooo......................TTTTTK................B.........B\n...B.........BBrooooooooooooooooGGGGGGGGG......................oooooooooooo......................TTTTTK................B.........B\n...BB.........BoooooooooooooooooGGGGGGGG.......................oooooooooooo......................TTTTTKK...............BB.........\n...BB.........B.ooooooooooooooooGGGGGGG.G......................oooooooooooo......................TTTTTTK................B.........\n...BB.........BoooooooooooooooooGGGGGGGG.......................ooooooooooooo.....................TTTTTTK................B.........\n....B.........B.ooooooooooooooooGGGGGGGG.......................ooooooooooooo.....................TTTTTTKK................B........\n....B.........B.ooooooooooooooooGGGGGGGG.......................ooooooooooooo.....................TTTTTTTK................B........\n....B.........BooooooooooooooooooGGGGGGG.......................ooooooooooooo..............GGGGGGGTTTTTTGK................BB.......\n....B.........BBoooooooooooooooooGGGGGGG.......................oooooooooooooo...GGGGGGGGGGGGGGGGGGGGG...KKKK..............B.......\n....B.........BooooooooooooooooooGGGGGGGG......................oooooooooooooGGGGGGGGGGGGGGGGGGGGGGGGGG.KK..K..............B.......\n....B..........BoooooooooooooooooGGTTTTTT...................G..oooBBBB.......GGGGGGGGGGGGGGGGGGGGooooooK...KK.............BB......\n....B..........Booooooooooooooo..TTTTTTTT.........GGGGGGGGGGGGT..............GGGGGGGGGGGoooooooooooooooK...K...............B......\n....BB.........B.oooo............TTTTTTTT.GGGGGGGGGGGGGGGGGGGGG.............oooooooooooooooooooooo......KKKK...........BBBBB......\n....BB.........B.................TTTTTTTTGGGGGGGGGGGGGGGGGGGGG....o...KKoooooooooooooooo..................B..BBBBBBBB.............\n....BB.........B.................GGGGGGGGGGGGGGGGGGGGGGGGGoooooooooooKKBooooooo....................BBBBBBBBB......................\n....BB.........BB...............KKK..GGGGGGGGGGGooooooooooooooooooo....K.................BBBBBBBBB................................\n.....B.........BB..............KK..K..ooooooooooooooooooooo....................BBBBBBBBB..........................................\n.....B.........BB..............K...KKoooooooooooo.....................BBBBBBBB....................................................\n.....B..........B..............K...KKoo.....................BBBBBBBBB.............................................................\n.....B..........B...............KKKK..............BBBBBBBBB......................B..B.B.BB.B.............................BBBBBB...\n.....B..........B................KK.....BBBBBBBBB.............................BBBB.B.BB..BB.....................BBBBBBBB......BB..\n.....B..........B.............BBBBBBBBB.............................BBBBB..B.B...B....................BBBBBBBBB................B..\n.....B..........BB...BBBBBBBB.................................BBBBB.BBBB....................BBBBBBBBB..........................B..\n.....BB.........BBBB..........................................B....................BBBBBBBBB...................................BB.\n..BBBBB..................................................................BBBBBBBBB..............................................B.\nBB..............................................................BBBBBBBBB.......................................................BB\n......................................................BBBBBBBBB..................................................................B\n......B.....................................BBBBBBBBB............................................................................B\nB..BB.B............................BBBBBBBBB.....................................................................................B\nBB..B....................BBBBBBBBB................................................................................................\n................BBBBBBBBB.........................................................................................................\n.......BBBBBBBB...................................................................................................................\nBBBBBB............................................................................................................................\n..................................................................................................................................\n..................................................................................................................................\n....................................................................................................................B.............\n...........................................................................................................BBBBBBBBBBB............\n....BBB............................................................................................BBBBBBBBBBBBBBBBBBB............\nBBBBBBB...................................................................................BBBBBBBBBBBBBBBBBBBBBBBBBBBB............\nTOP corners: [[359,641],[555,612],[514,338],[463,281],[309,304]]\n",
+            "metadata": {
+              "output": "! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\nFINE plot3d: crop px x 553-940, y 358-703, step 3 (plot corners at screen [[-202,227],[13,205],[-44,32],[-93,2],[-234,14]])\n....B......BBBBBBBBBBBBBBBBBBBBoooooooooooooooooooooooooooooooooooooooooooooooooooooo......B.......B..............................\n....B......BBBBBBBBBBBBBBBBBBBBooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....B.......B..............................\n....B......BBBBBBBBBBBBBBBBBBBBooooooooooooooooooooooooooooooooooooooooooooooooooooooo......B.......B.............................\n....B......BBBBBBBBBBBBBBBBBBBBoooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....B.......B.............................\n.....B.....BBBBBBBBBBBBBBBBBBBB.ooo.......ooooooooooooooooooooooooooooooooooooooooooooo.....B........B.......................BBBBB\n.....B.....BBBBBBBBBBBBBBBBBBB..........ooooooooooooooooooooooooooooooooooooooooooooooo......B.......B.......BBBBBBBB..BBBBBBBBBBB\n.....B......BBBBBBBBBBBBBBBBB.rroooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....B.......B.......BBBBBBBB..BBBBBBBBBBB\n.....B......BBBBBBBBBBBBBBBBBrrroooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....B........B......BBBBBBBBBBBBBBBBBBBBB\n.....B......BBBBBBBBBBBBBBBBBrrroooooooooooooooooooooooooooooooooooooooooooooooooooooooo......B.......B......BBBBBBBBBBBBBBBBBBBBB\n.....B......BBBBBBBBBBBBBBBBBBrrooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....B........B.....BBBBBBBBBBBBBBBBBBBBB\n.....B......BBBBBBBBBBBBBBBBBBrrooooooooooooooooooooooooooooooooooooooooooooooooooooooooo......B.......B.....BBBBBBBBBBBBBBBBBBBBB\n.....B......BBBBBBBBBBBBBBBBBBrrooooooooooooooooooooooooooooooooooooooooooooooooooooooooo......B.......B.....BBBBBBBBBBBBBBBBBBBBB\n......B.....BBBBBBrrrrrrrBBBBBrrroooooooooooooooooooooooooooooo.......oooooooooooooooooooo.....B........B....BBBBBBBBBBBBBBBBBBBBB\n......B....oorrrrrrrrrrrrBBBBBrrroooooooooooooooooo.....................oooooooooooooooooo......B.......B.....BBBBBBBBBBBBBBBBBBBB\n......B....oorrrrrrrrrrrrrBBBB.rroooooooooooooooo........................ooooooooooooooooo......B.......BB....BBBBBBBBBBBBBBBBBBBB\n......B....oorrrrrrrrrrrrrBKKKKrroooooooooooooooo..........................oooooooooooooooo.....B........B....BBBBBBBBBBBBBBBBBBBB\n......B....oorrrrrrrrrrrrrBKKKKrrooooooooooooooooo...........................oooooooooooooo......B.......B.....BBBBBBBBBBBBBBB....\n......B.....orrrrrrrrrroorBKKKKooooooooooooooooooo............G...oooooooooooooooooooooooooo.....B........B....BBBBBBBBBBBBBBBB...\n......B.....oooooooooooooo.TKKKooooooooooooooooooo...ooooooooooooooooKKKoooooooooooooooooooo.....B........B....BBBBBBBBBBBBBBBB...\n......B.....oooooooooooooo..KKKoooooooooooooooooooooooooooooooooooooK...Kooooooooooooooooooo......B.......B....BBBBBBBBBBBBBBBB...\n.......B....oooooooooooooo..KKToooooooooooooo....oooooooooooKKKoKKK.K...Koooooooooooooooooooo.....B........B...BBBBBBBBBBBBBBBBB..\n.......B....oooooooooooooo..ooooooooooooooooo..KK.KoKKK.KKK..........KKKKKooooooooooooooooooo......B.......B..BBBBBBBBBBBBBBBBBB..\n.......B....ooooooooooKKKo..ooooooooKKKooKK...KKK..................G..K..KKoooooooooooooooooo......B........B.BBBBBBBBBBBBBBBBBBB.\n.......B....oooooooooK...KK.KKK.KKK...........K...G.......oooooooooooo.....K....oooooooooooooo.....B........B.BBBBBBBBBBBBBBBBBBB.\n.......B....oooooooooK...KGTG.................oooo.ooooooooooooooooooooo......KK.ooooooooooooo......B.......B.BBBBBBBBBBBBBBBBBBB.\n.......B....ooooooooooKKKKGTG.TT.G.oooooooooooooooooooooooooooooooooooooo.....KK.ooooooooooooo......B........BBBBBBBBBBBBBBBBBBBB.\n.......B....ooo.o.......TTKKT..oooooooooooooooooooooooooooooooooooooooooooo......Kooooooooooooo.....B........BBBBBBBBBBBBBBBBBBBB.\n.......B.............oooTTTKK.ooooooooooooooooooooooooooooooooooooooooooooooo.....Koooooooooooo......B........BBBBBBBBBBBBBBBBBB..\n.......BB..oooooooooooooGGGGKKoooooooooooooooooooooooooooooooooooooooooooooooo.....KKKKKoooooooo.....B........B.BBBBBBBBBBBBBBBB..\n........B.oooooooooooooooGGGT.Kooooooooooooooooooooooooooooooooooooooooooooooooo....K...Kooooooo.....BB.......BBBBBBBBBBBBBBBBBBBB\n........B.ooooooooooooooo...T.ooooooooooooooooooooooooooooooooooooooooooooooooooo...K...Kooooooo......B........BBBBBBBBBBBBBBBBBBB\n........B.ooooooooooooooo...T..oooooooooooooooooooooooooooooooooooooooooooooooooooG..KKKKoooooooo.....B........B.BBBBBBBBBBBBBBBBB\n........B.ooooooooooooooo...GTooooooooooooooooooooooooooooooooooooooooooooooooooooo...KKooooooooo.....BB.......BBBBBBBBBBBBBBBBBBB\n........B.ooooooooooooooo...GT.oooooooooooooooooooooooooooooooooooooooooooooooooooo....Kooooooooo......B........B.BBBBBBBBBBBBBBBB\n........B..oooooooooooooo....Tooooooooooooooooooooooooooooooooooooooooooooooooooooo....KKooooooooo.....B........B......BBBBBBBBBBB\n........B..oooooooooooooo....T.ooooooooooooooooooooooooooooooooooooooooooooooooooooo....Kooooooooo......B........B.....BBBBBBBBBBB\n........BBoooooooooooooooo...T.ooooooooooooooooooooooooooooooooooooooooooooooooooooo....Kooooooooo......B........B.....BBBBBBBBBBB\nB........B.ooooooooooooooo...T..oooooooooooooooooooooooooooooooooooooooooooooooooooo....KKooooooooo.....B........BB....BBBBBBBBBBB\nB........B.ooooooooooooooo...GT.ooooooooooooooooooooooooooooooooooooooooooooooooooooo....Kooooooooo......B........B...BBBBBBBBBBBB\nB........B.ooooooooooooooo...GT.ooooooooooooooooooooooooooooooooooooooooooooTTTTTTTTT....Kooooooooo......B........B...BBBBBBBBBBBB\nB........B.ooooooooooooooo...GT.oooooooooooooooooooooooooooooooooTTTTTTTTTTTTTTTTTTTT....KKooooooooo.....BB........B..BBBBBBBBBBBB\nB........B.ooooooooooooooo....T.ooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..ooKooooooooo......B........B..BBBBBBBBBBBB\nB........B.oooooooooooooooGGG.T..oooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....ooKooooooooo......B........BB.BBBBBBBBBBBB\nB........B.ooooooooooooooooGGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT................ooKKoooooooo......BB........B.BBBBBBBBBBBB\nB........BBooooooooooooooooGGGGTTTTTTTTTTTTTTTTTTTTTTTTTTTT.G...........................oooKoooooooo.......B........B..BBBBBBBBBBB\nB.........B.oooooooooooooooGGGGTTTTTTTTTTTTTTTTTTTG...............................GGG...o..Koooooooo.......B.........B.BBBBBBBBBBB\nB.........B.oooooooooooooooGGGGTTTTTTTT................................GGGGGGGGGGGGGGG.....KKooooooo........B........B..BBBBBBBBBB\nB.........B.oooooooooooooooGGGGTTTTTTTTT....................GGGGGGGGGGGGGGGGGGGGGGGGGG......Kooooooo........B........B..BBBBBBBBBB\nBB........B.oooooooooooooooGGGGTTTTTTTTT.........GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.........Kooooooo........B.........B.BBBBBBBBBB\nBB........B.oooooooooooooo.TTTTTTTTTTTTTGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG....................KKoooooo.........B........B..BBBBBBBBB\n.B........B.o..............TTTTTTTTTTTTTGGGGGGGGGGGGGGGGGGGGG................................Kooooo..........B........BB.BBBBBBBBB\n.B........B................TTTTTTTTTTTTTGGGGGGGGG............................................Kooooo..........BB........B..BBBBBBBB\n.B........BB...............TTTTTTTTTTT.............ooo.......................................KKoooo...........B........B..BBBBBBBB\n.B........BB.................TTTT.....B.oooo.ooooo.ooo........................................Koooo...........B.........B..BBBBBBB\n.B.........B..................TTT......ooooo.ooooo.oooo.......................................B..oo...........BB........B..BBBBBBB\n.B.........B.........oooo...K...G.....B.ooooooooooooooo..........................ooooooooo....KK..o............B........BB.BBBBBBB\n.B.........B.ooooooooooooo.KKB..G.......ooooooooooooooo...............ooooooooooooooooooooo....KK.o............B.........B..BBBBBB\n.B.........B.ooooooooooooo.KK...G.......ooooooooooooooo....oooooooooooooooooooooooooooooooo...K.K.o.............B........B..BBBBBB\n.BB........B.ooooooooooooooo....GG......ooooo.ooooooooooooooooooooooooooooooooooooooooooooo......oo.............B.........B.......\n.BB........B.oooooooooooooooo...GG......oooooooooooooooooooooooooooooooooooooooooooooooooooo....Koo.............B.........B.......\n..B........BBoooooooooooooooo...GG.....ooooooooooooooooooooooooooooooooooooooooooooooooooooo....Koo..............B........BB......\n..B........BBoooooooooooooooo...GG.....ooooooooooooooooooooooooooooooooooooooooooooooooooooo....KKo..............B.........B......\n..B.........Boooooooooooooooo....G......ooooooooooooooooooooooooooooooooooooooooooooooooooooo....Ko..............BB........B......\n..B.........Boooooooooooooooo....G......ooooooooooooooooooooooooooooooooooooooooooooooooooooo....K................B.........B.....\n..B.........Booooooooooooooooo...G......ooooooooooooooooooooooooooooooooooooooooooooo............KK...............B.........B.....\n..B.........B.oooooooooooooooo...GG.....ooooooooooooooooooooooooooooooooooo.......................K...............BB........BB....\n..B.........B.oooooooooooooooo...GG.....oooooooooooooooooooooooooooooooo..........................K................B.........B....\n..B.........B.oooooooooooooooo....G.....oooooooooooooo...G......oooooooo..........................KK...............B.........B....\n..B.........BBoooooooooooooooo....T.....ooooooo.ooooo...........oooooooo..........................TK................B........BB...\n..BB........BBoooooooooooooooo....G.....ooooooo.oooooo..........oooooooo..........................TK................B.........B...\n..BB.........Booooooooooooooooo...GG....o.oooooooooooo..........ooooooooo.........................TKK...............B.........BB..\n...B.........oooooooooooooooooo...GG....oooooooooooooo..........ooooooooo.........................TTK................B.........B..\n...B.........B.oooooooooooooooo...GG....oooooooooooooo..........ooooooooo.........................TTK................B.........B..\n...B.........Booooooooooooooooo....G....oooooooooooooo..........oooooooooo.......................GTTKK...............BB........BB.\n...B.........BoooooooooooooooooGGGGG....oooooooo.oooooo........ooooooooooo.......................GTTTK................B.........B.\n...B.........B.ooooooooooooooooGGGGG....oooooooo.ooooo.........ooooooooooo.......................GTTTK................B.........B.\n...B.........BoooooooooooooooooGGGGG.....o.o...................ooooooooooo.......................TTTTKK...............BB.........B\n...B.........BBooooooooooooooooGGGGGGGGG.......................oooooooooooo......................TTTTTK................B.........B\n...B.........BBrooooooooooooooooGGGGGGGGG......................oooooooooooo......................TTTTTK................B.........B\n...BB.........BoooooooooooooooooGGGGGGGG.......................oooooooooooo......................TTTTTKK...............BB.........\n...BB.........B.ooooooooooooooooGGGGGGG.G......................oooooooooooo......................TTTTTTK................B.........\n...BB.........BoooooooooooooooooGGGGGGGG.......................ooooooooooooo.....................TTTTTTK................B.........\n....B.........B.ooooooooooooooooGGGGGGGG.......................ooooooooooooo.....................TTTTTTKK................B........\n....B.........B.ooooooooooooooooGGGGGGGG.......................ooooooooooooo.....................TTTTTTTK................B........\n....B.........BooooooooooooooooooGGGGGGG.......................ooooooooooooo..............GGGGGGGTTTTTTGK................BB.......\n....B.........BBoooooooooooooooooGGGGGGG.......................oooooooooooooo...GGGGGGGGGGGGGGGGGGGGG...KKKK..............B.......\n....B.........BooooooooooooooooooGGGGGGGG......................oooooooooooooGGGGGGGGGGGGGGGGGGGGGGGGGG.KK..K..............B.......\n....B..........BoooooooooooooooooGGTTTTTT...................G..oooBBBB.......GGGGGGGGGGGGGGGGGGGGooooooK...KK.............BB......\n....B..........Booooooooooooooo..TTTTTTTT.........GGGGGGGGGGGGT..............GGGGGGGGGGGoooooooooooooooK...K...............B......\n....BB.........B.oooo............TTTTTTTT.GGGGGGGGGGGGGGGGGGGGG.............oooooooooooooooooooooo......KKKK...........BBBBB......\n....BB.........B.................TTTTTTTTGGGGGGGGGGGGGGGGGGGGG....o...KKoooooooooooooooo..................B..BBBBBBBB.............\n....BB.........B.................GGGGGGGGGGGGGGGGGGGGGGGGGoooooooooooKKBooooooo....................BBBBBBBBB......................\n....BB.........BB...............KKK..GGGGGGGGGGGooooooooooooooooooo....K.................BBBBBBBBB................................\n.....B.........BB..............KK..K..ooooooooooooooooooooo....................BBBBBBBBB..........................................\n.....B.........BB..............K...KKoooooooooooo.....................BBBBBBBB....................................................\n.....B..........B..............K...KKoo.....................BBBBBBBBB.............................................................\n.....B..........B...............KKKK..............BBBBBBBBB......................B..B.B.BB.B.............................BBBBBB...\n.....B..........B................KK.....BBBBBBBBB.............................BBBB.B.BB..BB.....................BBBBBBBB......BB..\n.....B..........B.............BBBBBBBBB.............................BBBBB..B.B...B....................BBBBBBBBB................B..\n.....B..........BB...BBBBBBBB.................................BBBBB.BBBB....................BBBBBBBBB..........................B..\n.....BB.........BBBB..........................................B....................BBBBBBBBB...................................BB.\n..BBBBB..................................................................BBBBBBBBB..............................................B.\nBB..............................................................BBBBBBBBB.......................................................BB\n......................................................BBBBBBBBB..................................................................B\n......B.....................................BBBBBBBBB............................................................................B\nB..BB.B............................BBBBBBBBB.....................................................................................B\nBB..B....................BBBBBBBBB................................................................................................\n................BBBBBBBBB.........................................................................................................\n.......BBBBBBBB...................................................................................................................\nBBBBBB............................................................................................................................\n..................................................................................................................................\n..................................................................................................................................\n....................................................................................................................B.............\n...........................................................................................................BBBBBBBBBBB............\n....BBB............................................................................................BBBBBBBBBBBBBBBBBBB............\nBBBBBBB...................................................................................BBBBBBBBBBBBBBBBBBBBBBBBBBBB............\nTOP corners: [[359,641],[555,612],[514,338],[463,281],[309,304]]\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "GH_TOKEN=$(timeout 20 gh auth token) JOB=$(gh run view $(gh run list --limit 1 --json databaseId --jq '.[0].databaseId') --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' > /tmp/opencode/smoke_full.log; awk '/^FINE plot3d/{f=1} /^FINE plottop/{f=0} f' /tmp/opencode/smoke_full.log | cut -c1-140",
+            "time": {
+              "start": 1798349781837,
+              "end": 1798349784050
+            }
+          },
+          "id": "prt_2b5fffb47001rZ5mjTFzPqQNaY",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5ffce6b002tOPm72cK3XBx85"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 881223,
+            "input": 8323,
+            "output": 168,
+            "reasoning": 540,
+            "cache": {
+              "write": 0,
+              "read": 872192
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b60003f4001Kr2ufQTbPOKaDI",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5ffce6b002tOPm72cK3XBx85"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5fc891a001GcuU3KjpYz9FtY",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 889240,
+          "input": 4084,
+          "output": 122,
+          "reasoning": 4522,
+          "cache": {
+            "write": 0,
+            "read": 880512
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798349784079,
+          "completed": 1798349855238
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b600040f002kPm0sFo0TqOo0f",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b60071a1001FAI3mwahhe07LH",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b600040f002kPm0sFo0TqOo0f"
+        },
+        {
+          "type": "reasoning",
+          "text": "Now I can see the plot in the 3D view. The crop covers 129 cols × 3 px = 387 px wide, starting at container x=250; rows of 3 px starting at container y=300.\n\nPlot corners (3D view, container coords): A (351,585) → col (351−250)/3 ≈ 34, row (585−300)/3 = 95; B (566,563) → col 105, row 88; C (509,390) → col 86, row 30; D (460,360) → col 70, row 20; E (319,372) → col 23, row 24.\n\nWhat's drawn (dark 'K' pixels):\n- Top edge: the orange band at the top (rows 0–11, cols 31–92) = the zone? No — that's the \"o\" region at the very top: cols 31–92, rows 0–11 — an orange filled band: that's probably the setback-front? No... The plot's north edge D–E is at row 20–24 (cols 23–70). The orange band at rows 0–11 is above (north of) the plot's north edge → it's... the 'edge-hit' of the north edge? No, that's ±1.6 m. Hmm, rows 0–11 = 33 px ≈ 4 m at this zoom (0.13 m/px → 33 px ≈ 4.3 m) → the front... wait, which side is the front? The front edge A–B is at the BOTTOM (rows 88–95) (the soi is south). The orange band at the top (north of the plot's rear edge) — orange = 'setback-front' colour (#f08a2b 0.32) or the zone fill (orange 0.04 → too faint) or the edge-hit (0.08)... The classification 'o' needs orange ≥ 3 of 9 px → fairly saturated orange. Hmm, at the top of the crop, above the plot — that's where the road... no, the soi is at the bottom.\n\nOH WAIT. I think I mislabelled: maybe the front of the plot (A–B) is at the TOP: A (351,585) is at the bottom-left... In the 3D view with bearing 0 (north up), screen y increases downward; A at y=585 (lower), E at y=372 (upper). A–B (y≈563–585) is the lower edge = south edge = the soi side ✓ front at the bottom.\n\nSo the orange band at the top rows 0–11 (y ≈ 300–333 container) is north of D (y=360): 27–60 px north ≈ 3.5–8 m beyond the rear edge. What's there? The north lane? No, the soi... The rear of the demo plot borders \"The Plant Citi Nawamin\" (a gated community) — no street. Orange there = the 'edge-hit' quads (±1.6 m = ±12 px → rows 15–24) — not rows 0–11. Unless it's the **red house** ('r' at rows 6–16, cols 26–35 = the NW straddling shed/house) no...\n\nHmm, the orange band spans cols 31–92 (x = 343–526 container) — from x=343 to 526 ≈ the plot's width (A x=351 to B x=566?). Hmm, the band's right end (col 92 → x=526) vs B (566). Not exactly.\n\nWait, maybe the band is the **buildable-line** (dashed orange) or the **'setback-private'** (blue)... it's orange.\n\nLet me reconsider: maybe the plot is NOT where I think: the `screen` coordinates come from `project()` of the ring coords in the *current* camera; then the 'Top' click changes the camera → but the FINE plot3d screenshot was taken BEFORE the Top click ✓ (fine('plot3d') then Top). OK.\n\nHmm, so is the orange band at the top the front-edge line + front setback of ANOTHER orientation... Let me compute the pitch: 52° → the ground is foreshortened; at zoom 19.03, the vertical screen extent of the plot: A (y=585) to E (y=372) → 213 px for 48 m → 4.4 px/m; horizontally 215 px for 28 m → 7.7 px/m ✓ consistent with the pitch foreshortening (cos 52° = 0.62 → 7.7×0.62 = 4.8 ✓).\n\nSo rows 0–11 above D/E (row 20–24): 20 rows × 3 px = 60 px → 60/4.4 = 13.6 m north of the rear edge. The orange band spans ~13 m north of the plot's rear edge. What is orange and 13 m wide north of the plot? **The road?** The rear of the plot... wait, maybe I have the orientation wrong: maybe A–B (bottom) is NOT on the soi; maybe the soi is at the top?! Let me check with the TOP view corners: A (359,641), B (555,612), C (514,338), D (463,281), E (309,304) → A at the bottom-left, E at the top-left ✓ same orientation. The soi is south of the plot → at the bottom ✓ (y larger). So the top is north.\n\nIn the app, the front edge is A–B (frontEdge 0) → the 'front-edge' orange line should be drawn at the bottom (A–B). In the ASCII, the bottom rows (88–95): \"TTTTTTK\" (teal scheme + K) and the plot's front edge... I see at the bottom-left (rows 53–60, cols 14–20): 'oooooooo' patch and 'KK' — and the rows 88–95 have \"...TTTTK\" at col 80–86. The front edge (A→B) from (34,95) to (105,88): along that line I'd expect a 6 px orange line → 'o' at rows 88–95 across cols 34–105: in the ASCII rows 88–95: `..KK...........K.....` etc. Hmm, rows 88–95 show: row 88: `...B.........B.oooooooooooooooo...GG....oooooooooooooo..........ooooooooo.........................TK....` — there's 'o' from col 14 to 34 (x 292–352) then a gap, then 'oooo' at col 40–52... These look like scattered orange, not a clean line.\n\nHmm, wait. Now I doubt the crop offset. The crop's x0 = 553 (page) → container x = 553 − box.x. What's box.x? The `.map-canvas` boundingBox x. From the earlier `PLOT DUMP` screen coords (container-relative) and the 3D ASCII earlier (the plot appeared around cols 40–70 of 96 → page x ≈ 303 + 360–630...). If box.x = 303 → x0 container = 250 ✓. And y: box.y = 58 (top bar height 58) → y0 container = 358 − 58 = 300 ✓ (as I assumed).\n\nSo the plot corners in crop coordinates: col = (x − 250)/3, row = (y − 300)/3: A (351,585) → (33.7, 95); B (566,563) → (105, 87.7); C (509,390) → (86.3, 30); D (460,360) → (70, 20); E (319,372) → (23, 24).\n\nNow look at the ASCII near these corners:\n- D at (70,20): row 20: `.......B....ooooooooooKKKo..ooooooooKKKooKK...KKK...` → cols 70–72: 'KKK' ✓ a dark mark at D (vertex circle stroke) ✓. Row 19: `.......B....oooooooooooooo..oooooooooooooooooooooooooooooooooooooK...Kooo` → 'K' at col 69 and col 73 → the vertex circle ✓.\n- E at (23,24): row 24: `.......B....oooooooooK...KK.KKK.KKK...........K...G.......oooooooooooo.....K....oooooo` → 'K' at col 22, 'KK' at 26–27, 'KKK' at 29–31 → marks near E ✓ (vertex circle + maybe the '+' handle of the west/north edge midpoints? no, midpoints are far).\n- C at (86,30): row 30: `.......B.ooooooooooooooKKKKGTG.TT.G.oooooooooooooooooooooooooooooooooooooo.....KK.ooo` → 'KK' at cols 85–86 ✓ vertex C.\n- A at (34,95): row 95: `.....B..........BB...BBBBBBBB.................................BBBBB.BBBB....` → no K near col 34; row 92: `.....B.........BB..............KKK..GGGGGGGGGGGooooooooooooooooooo....K...` → 'KKK' at cols 30–32 and 'K' at col 65 → hmm, at row 92, col 30–32 → (340, 576) → near A (351,585)? 11 px off → plausible vertex A circle (5.5 px radius) hmm, A should be at col 33.7,row 95. Row 92 col 31 → x=343,y=576 → 12 px from A. Not exact but the ASCII cells are 3 px; the vertex circle radius 5.5 → should be at row 93–97. Row 93: `.....BB.........BBBB..........................................B....................BBBBBBBBB...` no K. Hmm, so A's vertex circle isn't at (34,95)? Row 92 has KKK at 30–32 and row 90–91 have 'K' at col 30–31. So the dark marks are at rows 90–92, cols 29–32 → (337–346, 570–576) → about 12 px above-left of A's projected position (351,585). Interesting: maybe the plot line/vertices are offset from the `project()`-computed positions because `project()` returns container coords while the canvas has a device pixel ratio... no.\n\nHmm, wait. Actually, maybe the plot outline IS there but the classification only marks 'K' when ≥2 dark pixels per 9 → a 2.5 px dark line at 3 px cells → typically 2–3 dark px per cell → 'K' borderline. Lines appear as scattered K's ✓ consistent with the scattered pattern.\n\nLet me trace the expected edges and see if K's lie on them:\n- West edge E(23,24) → A(34,95): nearly vertical line from col 23 (row 24) to col 34 (row 95). K's along it: row 24: K at 22, 26–27, 29–31; row 25: K at 22–24('K...KGTG' → K at 22, 26); row 26: 'ooooooooooKKKKGTG' → K at 22–25; row 27: 'TTKKT' → K at 26–27; row 28: 'TTTKK' → 26–27; row 29: 'GGGGKK' → 28–29; row 30: K at 28; row 31: K at 27; row 32–38: no K along cols 25–28 ('...T.' / '...GT') ✗ — the west edge from row 32 to 60 has NO dark pixels except the 'T'/'G' (teal scheme/planting) at cols 27–29. Rows 60–65: 'G' at 26–27... rows 66–77: '...GG' at 26–27, '....G' — these are green (planting) not K. Rows 78–87: 'TT' at 27–28. Row 88: nothing; rows 90–92: K at 30–32 ✓ (near A).\n\nSo the west edge line is NOT drawn between rows ~31 and ~88 (from about y≈12 m north of A up to near E). That's what the user sees: the left plotline is invisible over most of its length. In the top rows (24–31) there are K's at cols 22–31 — a short diagonal segment going from E (23,24) down-right to (29,30) — \"an edge from the upper-left corner at roughly 45° pointing nowhere\" ✓✓ That's exactly the user's description!\n\nSo: the west edge is drawn only for a short diagonal stub near E, heading 45° right-down, then nothing until A. Why would the plot line be missing along the west edge? And the stub: from E going 45° down-right to about (29–31, 30) → x = 337–343, y = 390 → in metres: 6–8 m east of E and 5–7 m south?? That stub might be the 'edge-hit' hover highlight? No, it's dark (K).\n\nHmm! Think about what else is dark and could form a stub: the **plot-vertices circle stroke** (#111418, 2 px) — at E only. The **midpoint '+' handles** — at edge midpoints, not at E. The **plot-line** itself.\n\nWhat if the plot polygon drawn isn't the 5-corner ring but has the west edge replaced...: the K pattern near E: (22,24),(26,25),(22–25,26),(26–27,27),(26–27,28),(28–29,29),(28,30),(27,31) → a line from (22,24) to (28,30) → i.e., from E going down-right at 45° on screen, ~6 cols = 18 px ≈ 2.5 m, then it stops. Also another K at (31,24), (29–31,24) → 'K...KK.KKK' at row 24 → K at 22, 26–27, 29–31 → things at the same row as E extending right (east) along the rear edge D–E (row 24 from col 23 to 70): the rear edge is at rows 20–24 (E row 24, D row 20) → K's along it? Row 24: K at 22, 26–27, 29–31; row 23: 'oooooooooK...KK.KKK' → K at 22, 26–27, 29–31; row 22: 'ooooooooooKKKo' → K at 23–25; row 21: 'oooooooooK...KK' → K at 22, 26–27; row 20: K at 70–72 (D). So between col 31 and col 70 along the rear edge (rows 20–24) there are NO K's → the rear (north) edge D–E is also not drawn except stubs near E and the vertex at D!\n\nAnd the east edge D(70,20) → C(86,30): K's: row 20: 70–72; row 21: 73 ('KK' at 72–73); row 22: 'KKK' at 69–71?; row 23: 65–67 ('KKK' at 64–66) hmm; row 24: 52–54, 58 ('K...G')... row 25: 'KKK' at 64–66; row 26: 'KKK' at 66–68; row 27: 'K' at 70, 'K' at 75; row 28: 'K' at 74; row 29: 'KKKKK' at 71–75; row 30: 'KK' at 85–86 (C). So between D and C the line is only partially marked (K's scattered) — the edge D→C should run from (70,20) to (86,30): at row 25 → col 78: no K at 78 in row 25 ('...KKK..........' → K at 64–66, and 'KKK' at 68–70?). Hmm, it's hard.\n\nAnd the orange band at the top (rows 0–11, cols 31–92) → what is it? Its bottom edge at row 11 spans cols 31–92; the plot's rear edge spans cols 23–70. The band is shifted right by ~20 cols (60 px ≈ 8 m) relative to the rear edge, and it's ~13 m deep. Orange with 'o' (≥3 of 9 px orange). The **front-edge line** (orange, 6 px wide) is at the FRONT (bottom) — but what if the front edge is drawn at the TOP instead? The band is 11 rows × 3 = 33 px tall ≈ a filled area, not a 6 px line.\n\nHmm, is this band the **'setback-front'** fill (orange 0.32)? It would be a 2 m strip along the front edge (bottom). Not at the top.\n\nUnless... the camera isn't north-up in the way I think: bearing 0 → north up ✓, E (upper-left) is the NW corner ✓.\n\nSo what is the orange band north of the plot, 13 m deep and 24 m wide, shifted 8 m east? → Could be the **roof of a red building**? No ('r' class). The **zone-fill**? (0.04 opacity at z19 → not 'o'). **edge-hit** quads (±1.6 m → 3.2 m wide → 14 px → 5 rows) hmm, 11 rows = 33 px → 7.5 m... with the pitch foreshortening: 3.2 m on the ground → 3.2 × 4.4 = 14 px vertical → 5 rows. The band is 11 rows → ~7 m → not edge-hit.\n\nWhat about the **'setback-front'** of a DIFFERENT plot... no. **'cleared-footprints' hatch** is red. **'buildable-fill'** (orange 0.14) → 14% → probably below my 'o' threshold (needs r>200, r−b>40: a 14% orange over light grey (233,235,239) → (233, 221, 211) → r−b = 22 → not 'o'). The **'setback-front'** (32%): (233→236, 235→206, 239→177) → r−b = 59 ✓ 'o'. The **front-edge line** (orange 0.95, 6 px) ✓ 'o'. **'edge-hit'** hover 0.35 → 'o'; non-hover 0.08 → no.\n\nSo the band is something at ≥32% orange: setback-front fill or the front-edge line or hovered edge-hit. The band is 33 px tall — the 'front-edge' LINE is 6 px wide... but with `line-width` 6 at pitch... no.\n\nHmm, could the band be the front setback strip + front edge line of the plot but the *plot is drawn in the wrong place*?! I.e., the plot's data is offset from where `project()` says the corners are... no wait, `project()` uses the same coordinates as the data. Unless the *rendered* layers are offset due to... the custom Three.js layer? No, that's separate.\n\nHmm, hold on. Is it possible that the top band is the **soi (road) drawn orange**? No, roads are grey/white.\n\nLet me look at the top-view ASCII instead, which should be easier to read (no pitch). Let me print the 'plottop' block.",
+          "time": {
+            "start": 1798349812132,
+            "end": 1798349854182
+          },
+          "id": "prt_2b60071a4001HYmE9f8f3AmIzU",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b600040f002kPm0sFo0TqOo0f"
+        },
+        {
+          "type": "text",
+          "text": "Now I can see it. In the 3D crop, the west edge has dark line pixels only for a short diagonal stub near the upper-left corner and then nothing until the bottom corner, exactly as you described; the north edge is largely missing too. Let me read the top-view crop for a cleaner picture.",
+          "time": {
+            "start": 1798349854186,
+            "end": 1798349855230
+          },
+          "id": "prt_2b60115ea001Fbj3wqB8D7BNnr",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b600040f002kPm0sFo0TqOo0f"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_0839b45affd34d299c9986cb",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "awk '/^FINE plottop/{f=1} f' /tmp/opencode/smoke_full.log | cut -c1-140 | head -120",
+              "timeout": 10000,
+              "workdir": "/config/workspace"
+            },
+            "output": "FINE plottop: crop px x 553-940, y 358-703, step 3 (plot corners at screen [[-202,227],[13,205],[-44,32],[-93,2],[-234,14]])\n..B....oooooooooooK..KKKKKKKKK....o.o..o..........GGGGGGGGGGGGGGGGGGGGGG.oTTTK.........................B........BB............BBBB\n..B....ooooooooooKK..KKGTTTo..o.o...............GGGGGGGGGGGGGGGTTTTTTTGGG..TTTBK.......................B........BB.....BBBBBBBBBBB\n..BB...oooooooooooKK.K.G....................ooooGGGGGGGGTTTTTTTTTTTTTTTGGG..T.KK.K.....................B.........B.BBBBBBBBBBBBBBB\n..BB...ooooooooooooKKKKG.............oooooooooooGTTTTTTTTTTTTTTTTTTTTTTTGGT.o.KKK......................B.........BBBBBBBBBBBBBBBBB\n...B...oooooooooooooGGKKGTGG..oooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTGGGT...KKB.....................B.........B.BBBBBBBBBBBBBBB\n...B....oooooo......TTTK.GGGoooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTGGGG.....K....................BB........BBBBBBBBBBBBBBBBB\n...B.................TTTKGGGoooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTGGGG.oTTKK....................B........BBBBBBBBBBBBBBBBB\n...B.................TTTKKGTTooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTGGGG.oTTKK...................B........B.BBBBBBBBBBBBBBB\n...B.................TTTTKKTTooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTGGGG.TTTKK..................B........BBBBBBBBBBBBBBBBB\n...BB................TTTTGKKTooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTGGG..TTTK..................B.........BBBBBBBBBBBBBBBB\n....B................TTTTGGKKooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTooo...o.TKKKK..............B.........BBBBBBBBBBBBBBBB\n....B................TTTTTTTKooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTooooooooooo....TKK.KK.............B.........B.BBBBBBBBBBBBBB\n....B................TTTTTGGTTTTTTTTTTTTTTToooooTTTTTTTTTTTTTTTooooooooooooooooooo..oTK...K.............BB........BBBBBBBBBBBBBBBB\n....B.................TTTTGGTTTTTTTTooooooooooooTTTTTTTTooooooooooooooooooooooooooo.oGK...K..............B........B.BBBBBBBBBBBBBB\n....B.................TTTTGGGToooooooooooooooooooTooooooooooooooooooooooooooooooooooo.TKKK...............B........B.BBBBBBBBBBBBBB\n....BB................TTTT.oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTKK...............B........BBBBBBBBBBBBBBBB\n.....B................TTTT.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..TTKK...............B.........BBBBBBBBBBBBBBB\n.....B................TTTT.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.oTTKK...............B.........BBBBBBBBBBBBBBB\n.....B................TTTT.ooooooooooooooooooooooTooooooooooooooooooooooooooooooooooooTTTK...............B.........B.BBBBBBBBBBBBB\n.....B............ooooo..G..oooooooooooooooooooooTooooooooooooooooooooooooooooooooooooTTTK...............BB........B.BBBBBBBB.....\n.....B.....oooooooooooo..G..oooooooooooooooooooooToooooooooooooooooooooooooooooooooooo.TTK................B........B.B............\n.....BBooooooooooooooooG.G..ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.GTTK................B........B..............\n.....BBooooooooooooooooG..G.oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTKK...............B........BB.............\n......Booooooooooooooooo..G.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..TTKK...............B.........B.............\n......Booooooooooooooooo..Goooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.oTTKK...............B.........B.............\n......Booooooooooooooooo..G.ooooooooooooooooooooooTooooooooooooooooooooooooooooooooooooTTTK...............B.........B.............\n......B.oooooooooooooooo..G..oooooooooooooooooooooTooooooooooooooooooooooooooooooooooooTTTK...............BB........B.............\n......B.ooooooooooooooooG.G..oooooooooooooooooooooTooooooooooooooooooooooooooooooooooooGTTK................B........B.............\n......BBooooooooooooooooG....oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTK................B........B.............\n.......BooooooooooooooooG..G.oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTKK...............B........BB............\n.......Booooooooooooooooo..G.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..TTKK...............B........BB............\n.......Booooooooooooooooo..G.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.oTTTK...............B.........B............\n.......Booooooooooooooooo.....oooooooooooooooooooooTooooooooooooooooooooooooooooooooooo.TTTK...............B.........B............\n.......B.oooooooooooooooo..G..oooooooooooooooooooooTooooooooooooooooooooooooooooooooooooTTTK...............BB........B............\n.......BBoooooooooooooooo..G..oooooooooooooooooooooTooooooooooooooooooooooooooooooooooooGTTK...............BB........B........BBBB\n........BooooooooooooooooG....oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTKK...............B........B..BBBBBBBBBB\n........BooooooooooooooooG..G.oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTKK...............B........BB.BBBBBBBBBB\n........Booooooooooooooooo..G.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTTKK...............B........BB.BBBBBBBBBB\n........Booooooooooooooooo..G.ooooooooooooooooooooooooooooooooooooooooooooooooooTTTTTT..TTTTK...............B.........B.BBBBBBBBBB\n........Booooooooooooooooo..G..oooooooooooooooooooooTooooooooooooooooooooTTTTTTTTTTTTT..TTTTK...............B.........B.BBBBBBBBBB\n........BBoooooooooooooooo..G..oooooooooooooooooooooToooooooooooooTTTTTTTTTTTTTTTTTTTT...TTTK...............BB........B..BBBBBBBBB\n.........BooooooooooooooooG.G..oooooooooooooooooooooTooooooTTTTTTTTTTTTTTTTTTTTTTTTTTT...TTTK...............BB........B..BBBBBBBBB\n.........BooooooooooooooooG....oooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTG..TTTKK...............B........B..BBBBBBBBB\n.........BooooooooooooooooG..G.oooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTKK...............B........B..BBBBBBBBB\nB........Booooooooooooooooo....oooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTGG...oTTKK...............B........BB.BBBBBBBBB\nB........BoooooooooooooooooG.G..oooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTToGoooooo....oTTTK...............B.........B.BBBBBBBBB\nB........BBooooooooooooooo.TTTTGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTooooooooooooooo....oTTTK...............B.........B.BBBBBBBBB\nB.........Boooooooo........TTTTGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTTToooooooooooooooooooooo....oTTTK...............B.........B..BBBBBBBB\nB.........B................TTTTGGTTTTTTTTTTTTTTTTTTTTTTTToooooooooooooooooooooooooooo....oTTTK...............BB........B..BBBBBBBB\nB.........B................TTTTGGTTTTTTTTTTTTTTTTTooooooooooooooooooooooooooooooooooo....oTTTKK...............B........B..BBBBBBBB\nBB........B................TTTTGGGTTTTTTTTTGoooooooooooooooooooooooooooooooooooooooooo...oTTTKK...............B........B..BBBBBBBB\n.B........B................TTTTGGGTTTooooooooooooooooooooooooooooooooooooooooooooooooo....oTTKK...............B........BB.BBBBBBBB\n.B........BB...............TTTTToooooooooooooooooooooooooooooooooooooooooooooooooooooo....oTTTK...............B.........B.BBBBBBBB\n.B........BB...............TTTTToooooooooooooooooooooooooooooooooooooooooooooooooooooo....oTTTK...............B.........B..BBBBBBB\n.B.........B................TTTToooooooooooooooooooooooooooooooooooooooooooooooooooooo....oTTTK...............B.........B..BBBBBBB\n.B.........B..................TT.ooooooooooooooooooooooooooooooooooooooooooooooooooooo...ooTTTK...............BB........B..BBBBBBB\n.BB........B................BK.T.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooTT..K...............B........B..BBBBBBB\n.BB........B................KK.T.ooooooooooooooooooooooooooooooooooooooooo.ooooooooooooooooTT..KK..............B........B..BBBBBBB\n..B........B...............K.K.T.ooooooooooooooooooooooooooooooooooo.oooooooooooooooooooooooT.KK...............B........BB.BBBBBBB\n..B........BB.................TTToooooooooooooooooooooooooooooooooooooooooooooooooooooooooooT.K................B.........B..BBBBBB\n..B.........B................TTTToooooooooooooooooooooooooooooooooooooooooooooooooooooooooooTT.B...............B.........B..BBB...\n..B.........B................TTTToooooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTK...............B.........B........\n..B.........B................TTTT.ooooo.ooooooooooooooooooooooooooooooooooooooooooooooooooooTTTK...............BB........B........\n..BB........B................TTTT.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTKK...............B........B........\n...B........B................TTTT...oooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTKK...............B........B........\n...B........BB...............TTTTT..oooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTK...............B........BB.......\n...B.........B...............TTTTT..oooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTK...............B........BB.......\n...B.........B................TTTT..oooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTK...............B.........B.......\n...B.........B................TTTT...ooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTK...............B.........B.......\n...BB........B................TTTT...ooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTKK..............BB........B.......\n....B........B................TTTT...ooooooooooooooooooooooooooooooooooooooooooooooooooo....oTTTKK..............BB........B.......\n....B........BB...............TTTT...oooooooooooooooooooooooooooooooooooooooooooooooooooo....oTTKK...............B........B.......\n....B.........B...............TTTTT...ooooooooooooooooooooooooooooooooooooooooooooooooooo....oTTTK...............B........BB......\n....B.........B...............TTTTT..ooooooooooooo.oooooooooooooooooooooooooooooooooooooo....oTTTK...............B........BB......\n....B.........B................TTTT..ooooooo..ooooooooooooo..G..ooooooooooooooooooooooooo....oTTTK...............B.........B......\n....BB........B................TTTT...o.ooooooooooooo...........ooooooooooooooooooooooooo....oTTTK...............B.........B......\n.....B........B.............o.oTGGG.o.ooooooooo.oooooo..........ooooooooooooooooooooooooo....oTTTKK..............BB........B......\n.....B........BB.......o.o..oooG....o.oooooooooooooooo...G......oooooooooooooooooooooooooo...oTTTKK..............BB........B......\n.....B........BB.....o.ooooooooo....oooooooooooooooooo..........oooooooooooooooooooooooooo....oTTKK...............B........B......\n.....B..........oooooooooooooooo....oooooooooooooooooo...G......oooooooooooooooooooooooooo....oTTTK...............B........B......\n.....B........oooooooooooooooooo....oooooooooooooooooo..........oooooooooooooooooooooooooo....oTTTK...............B........BB.....\n.....BB.......oooooooooooooooooo....oooooooooooooooooo....G.....oooooooooooooooooooooooooo....oTTTK...............B.........B.....\n......B.......oooooooooooooooooo....ooooooooooooooooooo........ooooooooooooooooooooo..........oTTTK...............B.........B.....\n......B........oooooooooooooooooG....oooooooooooooooooo........ooooooooooooooo................oTTTKK..............B.........B.....\n......B........oooooooooooooooooo....oooooooooooooooooo........oooooooooo.....................oTTTKK..............BB........B.....\n......B........oooooooooooooooooo...ooooooooooooooooooo........oooooooooo......................oTTKK...............B........B.....\n......B........oooooooooooooooooo....oooooooooooooooooo........oooooooooo......................oTTTK...............B........B.....\n......B........oooooooooooooooooo....ooooooooooooooo...........oooooooooo......................oTTTK...............B........BB....\n......BB.......ooooooooooooooooooG...oooooo.o..................oooooooooo......................oTTTK...............B.........B....\n.......B........oooooooooooooooooG.............................ooooooooooo.....................oTTTK...............B.........B....\n.......B........oooooooooooooooooG.............................ooooooooooo.....................oTTTKK..............B.........B....\n.......B........oooooooooooooooooo.............................ooooooooooo.....................oTTTKK..............BB........B....\n.......B........oooooooooooooooooo.............................ooooooooooo......................oTTTK...............B........B....\n.......B........oooooooooooooooooo.............................ooooooooooo......................oTTTK...............B........B....\n.......BB........ooooooooooooooooo...o.........................ooooooooooo......................oTTTK...............B........BB...\n........B........oooooooooooooooooG............................ooooooooooo......................oTTTK...............B.........B...\n........B........oooooooooooooooooG............................oooooooooooo.....................oTTTK...............B.........B...\n........B........ooooooooooooooooo.............................oooooooooooo.....................oTTTKK..............B.........B...\n........B........oooooooooooooooooo............................oooooooooooo.....................oTTTKK..............BB........B...\n........B........oooooooooooooooooo............................oooooooooooo......................oTTGK...............B........B...\n........BB........ooooooooooooooooo............................oooooooooooo......................oGGGK...............B........B...\n.........B........ooooooooooooooooo............................oooooooooooo....................ooo...K...............B........BB..\n.........B........oooooooooooooooooG.........................Goooooooooooooo....................oo..KKKK.............B........BB..\n.........B........oooooooooooooooooG...o......................oooooooooooooo....................oooKK..K.............B.........B..\n.........B........ooooooooooooooooo...........................oooooooooooooo..............oooooooooKK..K.............B.........BBB\n.........B........oooooooooooooooooo.G........................oooooooooooooo.......oooooooooooooooooKKKK.............BB........B..\n.........BB........ooooooooooooooooTTTTT......................ooooooo.oooooo.ooooooooooooooooooo.....KK...........BBBBB...........\n..........B........ooooooooooo.....TTTTT......................ooooo.KK.oooooooooooooooooo..................BBBBBBBB...............\n..........B........oooooo...........TTTG......................oooooKKKKoooooooooooo.................BBBBBBBB......................\n..........B........BB...............GGG.o...............oooooooooooK.K.ooooo.................BBBBBBBB.............................\n..........B.........B............................oooooooooooooooooo....................BBBBBBBB...................................\n..........B.........B..............KKK....oooooooooooooooooooo..................BBBBBBBB..........................................\n..........B.........B.............KK.KKooooooooooooooooo.................BBBBBBBB.................................................\n..........BB........B.............K...Koooooooooo.................BBBBBBBB........................................................\n...........B........B.............K...Kooo..................BBBBBBBB............................................................BB\n...........B........BB.............KKKK..............BBBBBBBB.........................B...............................BB.........B\nCLEARANCE: 6 to be cleared · about 479 m² :: 6to be clearedabout 479 m²0keptclick one to keep it\nPASS buildings to be cleared are marked on the map and counted :: 6 to be cleared · about 479 m²\nSHOT 3d: envelope-orange 5.05% scheme-teal 0.57% building-gray 38.98% of map\n",
+            "metadata": {
+              "output": "FINE plottop: crop px x 553-940, y 358-703, step 3 (plot corners at screen [[-202,227],[13,205],[-44,32],[-93,2],[-234,14]])\n..B....oooooooooooK..KKKKKKKKK....o.o..o..........GGGGGGGGGGGGGGGGGGGGGG.oTTTK.........................B........BB............BBBB\n..B....ooooooooooKK..KKGTTTo..o.o...............GGGGGGGGGGGGGGGTTTTTTTGGG..TTTBK.......................B........BB.....BBBBBBBBBBB\n..BB...oooooooooooKK.K.G....................ooooGGGGGGGGTTTTTTTTTTTTTTTGGG..T.KK.K.....................B.........B.BBBBBBBBBBBBBBB\n..BB...ooooooooooooKKKKG.............oooooooooooGTTTTTTTTTTTTTTTTTTTTTTTGGT.o.KKK......................B.........BBBBBBBBBBBBBBBBB\n...B...oooooooooooooGGKKGTGG..oooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTGGGT...KKB.....................B.........B.BBBBBBBBBBBBBBB\n...B....oooooo......TTTK.GGGoooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTGGGG.....K....................BB........BBBBBBBBBBBBBBBBB\n...B.................TTTKGGGoooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTGGGG.oTTKK....................B........BBBBBBBBBBBBBBBBB\n...B.................TTTKKGTTooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTGGGG.oTTKK...................B........B.BBBBBBBBBBBBBBB\n...B.................TTTTKKTTooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTGGGG.TTTKK..................B........BBBBBBBBBBBBBBBBB\n...BB................TTTTGKKTooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTGGG..TTTK..................B.........BBBBBBBBBBBBBBBB\n....B................TTTTGGKKooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTooo...o.TKKKK..............B.........BBBBBBBBBBBBBBBB\n....B................TTTTTTTKooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTooooooooooo....TKK.KK.............B.........B.BBBBBBBBBBBBBB\n....B................TTTTTGGTTTTTTTTTTTTTTToooooTTTTTTTTTTTTTTTooooooooooooooooooo..oTK...K.............BB........BBBBBBBBBBBBBBBB\n....B.................TTTTGGTTTTTTTTooooooooooooTTTTTTTTooooooooooooooooooooooooooo.oGK...K..............B........B.BBBBBBBBBBBBBB\n....B.................TTTTGGGToooooooooooooooooooTooooooooooooooooooooooooooooooooooo.TKKK...............B........B.BBBBBBBBBBBBBB\n....BB................TTTT.oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTKK...............B........BBBBBBBBBBBBBBBB\n.....B................TTTT.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..TTKK...............B.........BBBBBBBBBBBBBBB\n.....B................TTTT.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.oTTKK...............B.........BBBBBBBBBBBBBBB\n.....B................TTTT.ooooooooooooooooooooooTooooooooooooooooooooooooooooooooooooTTTK...............B.........B.BBBBBBBBBBBBB\n.....B............ooooo..G..oooooooooooooooooooooTooooooooooooooooooooooooooooooooooooTTTK...............BB........B.BBBBBBBB.....\n.....B.....oooooooooooo..G..oooooooooooooooooooooToooooooooooooooooooooooooooooooooooo.TTK................B........B.B............\n.....BBooooooooooooooooG.G..ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.GTTK................B........B..............\n.....BBooooooooooooooooG..G.oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTKK...............B........BB.............\n......Booooooooooooooooo..G.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..TTKK...............B.........B.............\n......Booooooooooooooooo..Goooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.oTTKK...............B.........B.............\n......Booooooooooooooooo..G.ooooooooooooooooooooooTooooooooooooooooooooooooooooooooooooTTTK...............B.........B.............\n......B.oooooooooooooooo..G..oooooooooooooooooooooTooooooooooooooooooooooooooooooooooooTTTK...............BB........B.............\n......B.ooooooooooooooooG.G..oooooooooooooooooooooTooooooooooooooooooooooooooooooooooooGTTK................B........B.............\n......BBooooooooooooooooG....oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTK................B........B.............\n.......BooooooooooooooooG..G.oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTKK...............B........BB............\n.......Booooooooooooooooo..G.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..TTKK...............B........BB............\n.......Booooooooooooooooo..G.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.oTTTK...............B.........B............\n.......Booooooooooooooooo.....oooooooooooooooooooooTooooooooooooooooooooooooooooooooooo.TTTK...............B.........B............\n.......B.oooooooooooooooo..G..oooooooooooooooooooooTooooooooooooooooooooooooooooooooooooTTTK...............BB........B............\n.......BBoooooooooooooooo..G..oooooooooooooooooooooTooooooooooooooooooooooooooooooooooooGTTK...............BB........B........BBBB\n........BooooooooooooooooG....oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTKK...............B........B..BBBBBBBBBB\n........BooooooooooooooooG..G.oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTKK...............B........BB.BBBBBBBBBB\n........Booooooooooooooooo..G.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.TTTKK...............B........BB.BBBBBBBBBB\n........Booooooooooooooooo..G.ooooooooooooooooooooooooooooooooooooooooooooooooooTTTTTT..TTTTK...............B.........B.BBBBBBBBBB\n........Booooooooooooooooo..G..oooooooooooooooooooooTooooooooooooooooooooTTTTTTTTTTTTT..TTTTK...............B.........B.BBBBBBBBBB\n........BBoooooooooooooooo..G..oooooooooooooooooooooToooooooooooooTTTTTTTTTTTTTTTTTTTT...TTTK...............BB........B..BBBBBBBBB\n.........BooooooooooooooooG.G..oooooooooooooooooooooTooooooTTTTTTTTTTTTTTTTTTTTTTTTTTT...TTTK...............BB........B..BBBBBBBBB\n.........BooooooooooooooooG....oooooooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTG..TTTKK...............B........B..BBBBBBBBB\n.........BooooooooooooooooG..G.oooooooooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..TTTKK...............B........B..BBBBBBBBB\nB........Booooooooooooooooo....oooooooooooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTGG...oTTKK...............B........BB.BBBBBBBBB\nB........BoooooooooooooooooG.G..oooTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTToGoooooo....oTTTK...............B.........B.BBBBBBBBB\nB........BBooooooooooooooo.TTTTGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTooooooooooooooo....oTTTK...............B.........B.BBBBBBBBB\nB.........Boooooooo........TTTTGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTTToooooooooooooooooooooo....oTTTK...............B.........B..BBBBBBBB\nB.........B................TTTTGGTTTTTTTTTTTTTTTTTTTTTTTToooooooooooooooooooooooooooo....oTTTK...............BB........B..BBBBBBBB\nB.........B................TTTTGGTTTTTTTTTTTTTTTTTooooooooooooooooooooooooooooooooooo....oTTTKK...............B........B..BBBBBBBB\nBB........B................TTTTGGGTTTTTTTTTGoooooooooooooooooooooooooooooooooooooooooo...oTTTKK...............B........B..BBBBBBBB\n.B........B................TTTTGGGTTTooooooooooooooooooooooooooooooooooooooooooooooooo....oTTKK...............B........BB.BBBBBBBB\n.B........BB...............TTTTToooooooooooooooooooooooooooooooooooooooooooooooooooooo....oTTTK...............B.........B.BBBBBBBB\n.B........BB...............TTTTToooooooooooooooooooooooooooooooooooooooooooooooooooooo....oTTTK...............B.........B..BBBBBBB\n.B.........B................TTTToooooooooooooooooooooooooooooooooooooooooooooooooooooo....oTTTK...............B.........B..BBBBBBB\n.B.........B..................TT.ooooooooooooooooooooooooooooooooooooooooooooooooooooo...ooTTTK...............BB........B..BBBBBBB\n.BB........B................BK.T.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooTT..K...............B........B..BBBBBBB\n.BB........B................KK.T.ooooooooooooooooooooooooooooooooooooooooo.ooooooooooooooooTT..KK..............B........B..BBBBBBB\n..B........B...............K.K.T.ooooooooooooooooooooooooooooooooooo.oooooooooooooooooooooooT.KK...............B........BB.BBBBBBB\n..B........BB.................TTToooooooooooooooooooooooooooooooooooooooooooooooooooooooooooT.K................B.........B..BBBBBB\n..B.........B................TTTToooooooooooooooooooooooooooooooooooooooooooooooooooooooooooTT.B...............B.........B..BBB...\n..B.........B................TTTToooooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTK...............B.........B........\n..B.........B................TTTT.ooooo.ooooooooooooooooooooooooooooooooooooooooooooooooooooTTTK...............BB........B........\n..BB........B................TTTT.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTKK...............B........B........\n...B........B................TTTT...oooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTKK...............B........B........\n...B........BB...............TTTTT..oooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTK...............B........BB.......\n...B.........B...............TTTTT..oooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTK...............B........BB.......\n...B.........B................TTTT..oooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTK...............B.........B.......\n...B.........B................TTTT...ooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTK...............B.........B.......\n...BB........B................TTTT...ooooooooooooooooooooooooooooooooooooooooooooooooooooooooTTTKK..............BB........B.......\n....B........B................TTTT...ooooooooooooooooooooooooooooooooooooooooooooooooooo....oTTTKK..............BB........B.......\n....B........BB...............TTTT...oooooooooooooooooooooooooooooooooooooooooooooooooooo....oTTKK...............B........B.......\n....B.........B...............TTTTT...ooooooooooooooooooooooooooooooooooooooooooooooooooo....oTTTK...............B........BB......\n....B.........B...............TTTTT..ooooooooooooo.oooooooooooooooooooooooooooooooooooooo....oTTTK...............B........BB......\n....B.........B................TTTT..ooooooo..ooooooooooooo..G..ooooooooooooooooooooooooo....oTTTK...............B.........B......\n....BB........B................TTTT...o.ooooooooooooo...........ooooooooooooooooooooooooo....oTTTK...............B.........B......\n.....B........B.............o.oTGGG.o.ooooooooo.oooooo..........ooooooooooooooooooooooooo....oTTTKK..............BB........B......\n.....B........BB.......o.o..oooG....o.oooooooooooooooo...G......oooooooooooooooooooooooooo...oTTTKK..............BB........B......\n.....B........BB.....o.ooooooooo....oooooooooooooooooo..........oooooooooooooooooooooooooo....oTTKK...............B........B......\n.....B..........oooooooooooooooo....oooooooooooooooooo...G......oooooooooooooooooooooooooo....oTTTK...............B........B......\n.....B........oooooooooooooooooo....oooooooooooooooooo..........oooooooooooooooooooooooooo....oTTTK...............B........BB.....\n.....BB.......oooooooooooooooooo....oooooooooooooooooo....G.....oooooooooooooooooooooooooo....oTTTK...............B.........B.....\n......B.......oooooooooooooooooo....ooooooooooooooooooo........ooooooooooooooooooooo..........oTTTK...............B.........B.....\n......B........oooooooooooooooooG....oooooooooooooooooo........ooooooooooooooo................oTTTKK..............B.........B.....\n......B........oooooooooooooooooo....oooooooooooooooooo........oooooooooo.....................oTTTKK..............BB........B.....\n......B........oooooooooooooooooo...ooooooooooooooooooo........oooooooooo......................oTTKK...............B........B.....\n......B........oooooooooooooooooo....oooooooooooooooooo........oooooooooo......................oTTTK...............B........B.....\n......B........oooooooooooooooooo....ooooooooooooooo...........oooooooooo......................oTTTK...............B........BB....\n......BB.......ooooooooooooooooooG...oooooo.o..................oooooooooo......................oTTTK...............B.........B....\n.......B........oooooooooooooooooG.............................ooooooooooo.....................oTTTK...............B.........B....\n.......B........oooooooooooooooooG.............................ooooooooooo.....................oTTTKK..............B.........B....\n.......B........oooooooooooooooooo.............................ooooooooooo.....................oTTTKK..............BB........B....\n.......B........oooooooooooooooooo.............................ooooooooooo......................oTTTK...............B........B....\n.......B........oooooooooooooooooo.............................ooooooooooo......................oTTTK...............B........B....\n.......BB........ooooooooooooooooo...o.........................ooooooooooo......................oTTTK...............B........BB...\n........B........oooooooooooooooooG............................ooooooooooo......................oTTTK...............B.........B...\n........B........oooooooooooooooooG............................oooooooooooo.....................oTTTK...............B.........B...\n........B........ooooooooooooooooo.............................oooooooooooo.....................oTTTKK..............B.........B...\n........B........oooooooooooooooooo............................oooooooooooo.....................oTTTKK..............BB........B...\n........B........oooooooooooooooooo............................oooooooooooo......................oTTGK...............B........B...\n........BB........ooooooooooooooooo............................oooooooooooo......................oGGGK...............B........B...\n.........B........ooooooooooooooooo............................oooooooooooo....................ooo...K...............B........BB..\n.........B........oooooooooooooooooG.........................Goooooooooooooo....................oo..KKKK.............B........BB..\n.........B........oooooooooooooooooG...o......................oooooooooooooo....................oooKK..K.............B.........B..\n.........B........ooooooooooooooooo...........................oooooooooooooo..............oooooooooKK..K.............B.........BBB\n.........B........oooooooooooooooooo.G........................oooooooooooooo.......oooooooooooooooooKKKK.............BB........B..\n.........BB........ooooooooooooooooTTTTT......................ooooooo.oooooo.ooooooooooooooooooo.....KK...........BBBBB...........\n..........B........ooooooooooo.....TTTTT......................ooooo.KK.oooooooooooooooooo..................BBBBBBBB...............\n..........B........oooooo...........TTTG......................oooooKKKKoooooooooooo.................BBBBBBBB......................\n..........B........BB...............GGG.o...............oooooooooooK.K.ooooo.................BBBBBBBB.............................\n..........B.........B............................oooooooooooooooooo....................BBBBBBBB...................................\n..........B.........B..............KKK....oooooooooooooooooooo..................BBBBBBBB..........................................\n..........B.........B.............KK.KKooooooooooooooooo.................BBBBBBBB.................................................\n..........BB........B.............K...Koooooooooo.................BBBBBBBB........................................................\n...........B........B.............K...Kooo..................BBBBBBBB............................................................BB\n...........B........BB.............KKKK..............BBBBBBBB.........................B...............................BB.........B\nCLEARANCE: 6 to be cleared · about 479 m² :: 6to be clearedabout 479 m²0keptclick one to keep it\nPASS buildings to be cleared are marked on the map and counted :: 6 to be cleared · about 479 m²\nSHOT 3d: envelope-orange 5.05% scheme-teal 0.57% building-gray 38.98% of map\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "awk '/^FINE plottop/{f=1} f' /tmp/opencode/smoke_full.log | cut -c1-140 | head -120",
+            "time": {
+              "start": 1798349855193,
+              "end": 1798349855206
+            }
+          },
+          "id": "prt_2b60119d4001iwtqel1nMW34wK",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b600040f002kPm0sFo0TqOo0f"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 889240,
+            "input": 4084,
+            "output": 122,
+            "reasoning": 4522,
+            "cache": {
+              "write": 0,
+              "read": 880512
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b6011a01001FBDx6lQMWfKvmz",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b600040f002kPm0sFo0TqOo0f"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5fc891a001GcuU3KjpYz9FtY",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 897473,
+          "input": 8270,
+          "output": 1069,
+          "reasoning": 3590,
+          "cache": {
+            "write": 0,
+            "read": 884544
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798349855262,
+          "completed": 1798350099756
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b6011a1e001ZwPqmZAdQgztm1",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b601429c001M4gYEhN6DXbvL5",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b6011a1e001ZwPqmZAdQgztm1"
+        },
+        {
+          "type": "reasoning",
+          "text": "The top view (pitch 0): plot corners (container coords): A (359,641) → crop col (359−250)/3 = 36.3, row (641−300)/3 = 113.7; B (555,612) → col 101.7, row 104; C (514,338) → col 88, row 12.7; D (463,281) → col 71, row −6.3 (above the crop top! The crop starts at y0=300 → D is at y=281 → outside the crop → the crop's top row (row 0) is at y=300, i.e., 19 px south of D); E (309,304) → col 19.7, row 1.3.\n\nIn the top view ASCII:\n- K's: a nearly vertical line of K's at col 22–23 from row 0 down to row ~9 (`oooooooooooK..KKKKKKKKK` row 0: K at 22, 25–33; row 1: KK at 20–21, KK at 24–25; row 2: KK at 19–20; row 3: KKKK at 19–22; row 4: 'GGKKGTGG' → K at 22–23; row 5: K at 23; row 6: K at 23; row 7: KK at 23–24; row 8: KK at 23–24; row 9: KK at 23–24; row 10: GGKK → K at 24–25; row 11: K at 25; row 12: GG → no K; row 13: none; ... row 15+ none along col 25–26 ... all the way down to row ~113 where: row 112: 'KKKK' at 30–33; row 113: 'K...K' at 30, 34; row 114: 'K...K' at 30, 34; row 115: 'KKKK' at 30–33; → the vertex circle at A (36,114)? The K's at cols 30–34, rows 112–115 → that's the A vertex circle (centered ~(32,113.5)) — hmm, A should be at col 36.3; the circle spans cols 30–34 → centered at 32 → 4 cols (12 px) left of the projected A. Hmm, that's odd: the vertex circle drawn 12 px left of where `project()` says A is.\n\nSimilarly E: projected (19.7, 1.3); the K's at the top: row 0: K at 22 and KKKKKKKKK at 25–33 (that's the 'K' of ... hmm, a horizontal run at row 0 cols 25–33 → the north edge E→D going right from E: E at col 19.7 → the run starts at col 25?? and the vertical run at col 22–24 (rows 0–11) → the west edge going down from (22,0) to (25,11) → but the projected west edge should be at col 20 (E) → col 36 (A): over 112 rows, the col shifts by 16 → 0.14 col/row. The observed K run: col 22 (row 0) → col 25 (row 11) → slope 0.27 col/row → ~45° on screen ✓ \"roughly 45 degrees\". Then it stops at row 11.\n\nSo the drawn plot outline is: a stub from near E going down-right at ~45° for ~11 rows (33 px ≈ 4.3 m at 7.7 px/m), then nothing. Also the top horizontal run at row 0, cols 25–33 (8 cols = 24 px ≈ 3 m) — maybe the start of the north edge heading toward D... but the north edge should start at E (col 20) and go right along row ~−6..1 (D at row −6.3, E at row 1.3) → a nearly horizontal line at rows −6..1 → within the crop only rows 0–1 → cols 20→71: K's at row 0: 22, 25–33 only (not up to 71) ✗; row 1: 20–21, 24–25 ✗. So the north edge is drawn only for ~3 m then stops.\n\nSo in both views the plot outline consists of short stubs near E (about 3–4 m long) and the vertex circles at... the vertex circle near A is 12 px left of A's projected position. And the B vertex: projected (101.7, 104); K's near there: row 103: 'K' at 94? ('oooooooooKKKKoooooooooooo' row 103: K at 62–65?) hmm: row 103: `..........B........oooooo...........TTTG......................oooooKKKKoooooooooooo.........` → K at 62–65; row 104: 'K.K' at 62, 64; row 105: 'K' at 61 → these K's at cols 61–65, rows 103–105 → a vertex circle at (63,104)?? That's not B (101.7,104) — it's at col 63 → x = 250 + 63×3 = 439 → 116 px left of B. Hmm! So there's a vertex-like circle at (439, ~614) in the top view. Which vertex is that? The midpoint of the front edge A–B: ((359+555)/2, (641+612)/2) = (457, 626) → col 69, row 108.7 → not (63,104). Hmm, (439,614)...\n\nLet me reconsider: maybe the crop origin isn't (250,300). box.x/box.y: the `.map-canvas` element is inside `.stage`; the page layout: left panel 304 px → stage starts at x=304 → map-canvas x = 304 (box.x = 304) → x0 = 304 + 319 − 70 = 553 ✓ (matches the printed x0 = 553 ✓). y: topbar 58 → box.y = 58 → y0 = 58 + 281 − 60 = 279?? But the printed y0 = 358. Hmm: the printed crop \"y 358-703\": y0 = box.y + Math.min(...ys) − 60 where ys are from the 3D-view `plotDump.screen` (min y = 360) → 58 + 360 − 60 = 358 ✓. So the crop was computed from the 3D screen positions, and then the SAME crop (x0,y0) was reused for the top view (`fine()` recomputes x0,y0 from plotDump.screen (3D) each call → same crop) → for the top view, the crop origin is (553,358) page → container (249, 300) ✓ as I assumed. OK.\n\nSo in the top view: A projected at container (359,641) → crop (36.3, 113.7). The vertex circle K's at cols 30–34 → x = 340–352 → the circle center ≈ 346 → 13 px left of 359. Hmm, so is `project()` off by 13 px, or is the drawn geometry offset? `map.project(lngLat)` returns the point relative to the map container ✓... but the `.map-canvas` container might have the canvas offset? No.\n\nHmm, wait. Maybe the plotted data isn't what `project()` used: `getData()` returns the source's data (the GeoJSON) ✓ and `project()` on those coords ✓ — consistent with the drawn data (if the layer renders the same data) → the K circle should be at A. Unless MapLibre's `project()` for pitch≠0 and then the Top view: `fine('plottop')` used `plotDump.screen` from the 3D view only for the crop; the TOP corners were computed separately: TOP corners: A (359,641), B (555,612), C (514,338), D (463,281), E (309,304) → consistent scale: A→B = 196 px for 27.7 m → 7.1 px/m; A→E: (309−359, 304−641) = (−50, −337) → 340 px for 48 m → 7.1 px/m ✓.\n\nThe K circle near the bottom at cols 30–34, rows 112–115 → x 340–352, y 636–645 → center (346, 641) vs A (359,641): offset −13 px in x only. Hmm, in x only (y matches). And the E stub: K's at col 22–24 → x 316–322 vs E x=309 → offset +7..13 px (to the right) hmm, opposite direction? Rows 0–11 → y 300–333 vs E y=304 ✓.\n\nAnd the \"B\" circle at cols 61–65, rows 103–105 → x 433–445, y 609–615 → vs B (555,612): offset −110 px?! That's not B. What is at (439, 612)? Hmm, 439 = 250 + 189 → container x 439 → relative to A (359): +80 px = 11.3 m east of A along the front edge; y 612 vs A's 641: 29 px up... The front edge A→B goes from (359,641) to (555,612): at x=439, y = 641 − (80/196)×29 = 629. So (439,612) is 17 px (2.4 m) north of the front edge line, at 11 m east of A → that's roughly where the \"front-left house\" (208 m² at (5,10) demo frame) ... no, this is a dark circle → a *vertex* circle or the '+' handle icon (dark stroke + dark plus). The midpoint handle of the front edge would be at ((359+555)/2, (641+612)/2) = (457, 626) → 18 px from (439,612)... not exact. The midpoint handle of the WEST edge (A–E): ((359+309)/2, (641+304)/2) = (334, 472) → col 28, row 57 → row 57: `..G..` → a 'G' at col 26 → no K. Hmm, the '+' icon is white with a dark border → should be K-ish (dark ≥ 2 of 9 px? The icon is 14 px: border 1.5 px + plus 2.2 px lines → in a 3×3 cell, the dark plus line (2.2 px wide) → ~6 dark px → 'K' ✓). At (28,57) there's no K → the west edge's midpoint handle is NOT drawn either!\n\nSo: west edge line missing, its midpoint handle missing, the rear edge mostly missing... but the vertex circles: A's circle drawn (offset?), E's vertex? at (19.7,1.3) → K's at row 0–3 cols 19–22 ✓ roughly (a circle at (20,1))... \n\nNew idea: the drawn features are those of a DIFFERENT ring: e.g., the plot source has the ring in a different vertex order/positions: The K's form: a circle at ~(32,113.5) [A'], a line from ~(22,0) going down-right to (25,11) then... maybe continuing as a line that's too thin to register as K (the 2.5 px line at 3-px cells → 2–3 dark px → K requires ≥2 → should register...). The front edge A→B along rows 104–114: K's at: row 104: col 62–64 (the circle-ish), 'K' at ...; row 108: 'K' at 63?; row 109: 'K' at 62–65 ('KKKK'); rows 110–113: K at 63, 65–66; row 115: 'K' at 30–33... The front edge from (36,114) to (102,104) → K's expected along it: rows 113–114 near col 36–40, row 110 near col 60–70 ✓ (there are K's at 62–66 rows 103–113 — a vertical run at col ~63–66 from row 103 to 113!) → that's a vertical line segment at x≈440–448 from y≈609 to 639 → hmm, 10 rows = 30 px ≈ 4 m tall vertical segment at 11 m east of A. That doesn't match any plot edge. Unless... it's the '+' handle of the front edge drawn at a wrong place? The handles are small (14 px) not 30 px tall.\n\nHonestly the drawn features look like a *different polygon*: pieces: vertical segment at col 63 (rows 103–113), circle at (32,113), stub at top-left. Perhaps the actual rendered plot polygon is tiny/shifted: e.g., the plot source data has coordinates in a different order of magnitude... \n\nWait, maybe I should question `getData()`: In MapLibre v6, `GeoJSONSource.getData()` returns the data as set via setData ✓.\n\nAlternatively the K's might be the **'bays-line'** (#3f454d dark-ish: r=63 → dark<90 ✓ counts as dark!) → parking bay outlines (2.4 × 5 m rectangles) are 'dark' in my classifier! And 'plot-vertices' stroke, '+' handles, 'bays-line' (63,69,77 → all <90 ✓ K). So the K pattern at the bottom = parking bays (the scheme's parking layout: bays along the front yard: 14–15 bays in 2 rows...) ✓✓ That explains the K's at rows 103–115 (the bay outlines near the front) and the \"circle\" at (32,113) is a bay corner, and the top-left stub... hmm, what dark thing is at the top-left? The scheme (teal) is in the middle; the top-left stub at E...\n\nSo my 'K' class is contaminated by bay lines. The plot line (#111418, 17,20,24) is also dark. To isolate the plot line, I'd need to distinguish bay-line grey (63,69,77) from plot-line near-black (17,20,24): use threshold r<40 for the plot line.\n\nLet me redo the diagnostic with 'K' = r<40 && g<40 && b<45 (plot line, vertex strokes (same colour), '+' icon stroke (#111418), text), and 'x' = bay-line grey (r 50–80). And also print the full crop including above D (rows negative) by using the current view's corners (compute corners inside fine() for the current camera).\n\nAlso to directly test whether the plot-line layer renders the west edge: `queryRenderedFeatures` at points along the west edge with `{layers:['plot-line']}` → count features at each sample (e.g., 9 points from E to A). That's precise and independent of pixel classification. Let me add that: for each edge, sample 7 interior points, project, query rendered features at the point (with a small bbox ±2 px) in layer 'plot-line' → report hit counts per edge. Also for 'plot-vertices' at each corner and 'midpoint-handles' at each midpoint.\n\nLet me rewrite the diagnostic accordingly (replace the earlier `fine` block).",
+          "time": {
+            "start": 1798349865630,
+            "end": 1798349901482
+          },
+          "id": "prt_2b601429e001vDZx5jtecYVyvt",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b6011a1e001ZwPqmZAdQgztm1"
+        },
+        {
+          "type": "text",
+          "text": "The dark-pixel class is contaminated: the parking-bay outlines are dark grey too, so that crop mostly shows bays. I'll switch to a precise test: sample points along each plot edge and ask the map whether the plot-line layer actually rendered there.",
+          "time": {
+            "start": 1798349901485,
+            "end": 1798349910055
+          },
+          "id": "prt_2b601cead001aaWGhEw2BlaO33",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b6011a1e001ZwPqmZAdQgztm1"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_30f77de28a0f4d36bbac8ade",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");let s=fs.readFileSync(\"scripts/smoke.mjs\",\"utf8\");\nconst i=s.indexOf(\"  // Diagnostic: what is drawn around the demo plot?\");\nconst j=s.indexOf(\"  const clearance = await text(\\x27.clearance-label\\x27);\",i);\nif(i<0||j<0)throw new Error(\"diag block not found\");\nconst block=`  // Diagnostic: is the plot outline actually rendered along every edge?\n  const edgeProbe = async (label) => {\n    const res = await page.evaluate(() => {\n      const m = window.__map;\n      return m.getSource(\\x27plot\\x27).getData().then((d) => {\n        const ring = d.features[0].geometry.coordinates[0];\n        const n = ring.length - 1;\n        const out = [];\n        for (let e = 0; e < n; e++) {\n          const a = ring[e], b = ring[e + 1];\n          const hits = [];\n          for (let k = 1; k <= 9; k++) {\n            const t = k / 10;\n            const lng = a[0] + (b[0] - a[0]) * t, lat = a[1] + (b[1] - a[1]) * t;\n            const p = m.project([lng, lat]);\n            const q = m.queryRenderedFeatures([[p.x - 3, p.y - 3], [p.x + 3, p.y + 3]], { layers: [\\x27plot-line\\x27] });\n            hits.push(q.length);\n          }\n          out.push({ edge: e, hits: hits.join(\\x27\\x27), total: hits.filter((h) => h > 0).length });\n        }\n        const layers = [\\x27plot-line\\x27, \\x27plot-fill\\x27, \\x27front-edge\\x27, \\x27second-edge\\x27, \\x27edge-hit\\x27, \\x27plot-vertices\\x27, \\x27midpoint-handles\\x27, \\x27pending-line\\x27].map((id) => {\n          const l = m.getLayer(id);\n          return id + \\x27:\\x27 + (l ? m.getLayoutProperty(id, \\x27visibility\\x27) ?? \\x27visible\\x27 : \\x27missing\\x27);\n        });\n        return { ring: ring.map(([x, y]) => [+x.toFixed(7), +y.toFixed(7)]), edges: out, layers, bearing: m.getBearing(), pitch: Math.round(m.getPitch()), zoom: +m.getZoom().toFixed(2) };\n      });\n    });\n    console.log(\\x27EDGE PROBE\\x27, label, JSON.stringify(res));\n  };\n  await edgeProbe(\\x273d\\x27);\n  await page.getByRole(\\x27button\\x27, { name: \\x27Top\\x27, exact: true }).click();\n  await wait(900);\n  await edgeProbe(\\x27top\\x27);\n  await page.getByRole(\\x27button\\x27, { name: \\x273D\\x27, exact: true }).click();\n  await wait(700);\n`;\ns=s.slice(0,i)+block+s.slice(j);\nfs.writeFileSync(\"scripts/smoke.mjs\",s);console.log(\"ok\");' && node --check scripts/smoke.mjs && git add scripts/smoke.mjs && git commit -q -m \"Smoke: probe whether the plot outline renders along each edge\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; sleep 25; RUN=$(gh run list --limit 1 --json databaseId,headSha --jq '.[0] | \"\\(.databaseId) \\(.headSha[0:7])\"'); ID=${RUN%% *}; timeout 480 gh run watch \"$ID\" --exit-status --interval 15 2>&1 | grep -E \"X Run\" | tail -1; JOB=$(gh run view \"$ID\" --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | grep -E \"EDGE PROBE|PLOT DUMP|^FAIL\" | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' | cut -c1-700",
+              "timeout": 1200000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   f42a721..d355b9a  main -> main\nEDGE PROBE 3d {\"ring\":[[100.6659087,13.823024],[100.6661649,13.823061],[100.6661121,13.8234097],[100.666045,13.8234823],[100.6658437,13.8234532]],\"edges\":[{\"edge\":0,\"hits\":\"111111111\",\"total\":9},{\"edge\":1,\"hits\":\"111111111\",\"total\":9},{\"edge\":2,\"hits\":\"211111111\",\"total\":9},{\"edge\":3,\"hits\":\"111111111\",\"total\":9}],\"layers\":[\"plot-line:visible\",\"plot-fill:visible\",\"front-edge:visible\",\"second-edge:visible\",\"edge-hit:visible\",\"plot-vertices:visible\",\"midpoint-handles:visible\",\"pending-line:visible\"],\"bearing\":0,\"pitch\":52,\"zoom\":19.03}\nEDGE PROBE top {\"ring\":[[100.6659087,13.823024],[100.6661649,13.823061],[100.6661121,13.8234097],[100.666045,13.8234823],[100.6658437,13.8234532]],\"edges\":[{\"edge\":0,\"hits\":\"111111111\",\"total\":9},{\"edge\":1,\"hits\":\"111111111\",\"total\":9},{\"edge\":2,\"hits\":\"211111111\",\"total\":9},{\"edge\":3,\"hits\":\"111111111\",\"total\":9}],\"layers\":[\"plot-line:visible\",\"plot-fill:visible\",\"front-edge:visible\",\"second-edge:visible\",\"edge-hit:visible\",\"plot-vertices:visible\",\"midpoint-handles:visible\",\"pending-line:visible\"],\"bearing\":0,\"pitch\":0,\"zoom\":19.03}\n",
+            "metadata": {
+              "output": "ok\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   f42a721..d355b9a  main -> main\nEDGE PROBE 3d {\"ring\":[[100.6659087,13.823024],[100.6661649,13.823061],[100.6661121,13.8234097],[100.666045,13.8234823],[100.6658437,13.8234532]],\"edges\":[{\"edge\":0,\"hits\":\"111111111\",\"total\":9},{\"edge\":1,\"hits\":\"111111111\",\"total\":9},{\"edge\":2,\"hits\":\"211111111\",\"total\":9},{\"edge\":3,\"hits\":\"111111111\",\"total\":9}],\"layers\":[\"plot-line:visible\",\"plot-fill:visible\",\"front-edge:visible\",\"second-edge:visible\",\"edge-hit:visible\",\"plot-vertices:visible\",\"midpoint-handles:visible\",\"pending-line:visible\"],\"bearing\":0,\"pitch\":52,\"zoom\":19.03}\nEDGE PROBE top {\"ring\":[[100.6659087,13.823024],[100.6661649,13.823061],[100.6661121,13.8234097],[100.666045,13.8234823],[100.6658437,13.8234532]],\"edges\":[{\"edge\":0,\"hits\":\"111111111\",\"total\":9},{\"edge\":1,\"hits\":\"111111111\",\"total\":9},{\"edge\":2,\"hits\":\"211111111\",\"total\":9},{\"edge\":3,\"hits\":\"111111111\",\"total\":9}],\"layers\":[\"plot-line:visible\",\"plot-fill:visible\",\"front-edge:visible\",\"second-edge:visible\",\"edge-hit:visible\",\"plot-vertices:visible\",\"midpoint-handles:visible\",\"pending-line:visible\"],\"bearing\":0,\"pitch\":0,\"zoom\":19.03}\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");let s=fs.readFileSync(\"scripts/smoke.mjs\",\"utf8\");\nconst i=s.indexOf(\"  // Diagnostic: what is drawn around the demo plot?\");\nconst j=s.indexOf(\"  const clearance = await text(\\x27.clearance-label\\x27);\",i);\nif(i<0||j<0)throw new Error(\"diag block not found\");\nconst block=`  // Diagnostic: is the plot outline actually rendered along every edge?\n  const edgeProbe = async (label) => {\n    const res = await page.evaluate(() => {\n      const m = window.__map;\n      return m.getSource(\\x27plot\\x27).getData().then((d) => {\n        const ring = d.features[0].geometry.coordinates[0];\n        const n = ring.length - 1;\n        const out = [];\n        for (let e = 0; e < n; e++) {\n          const a = ring[e], b = ring[e + 1];\n          const hits = [];\n          for (let k = 1; k <= 9; k++) {\n            const t = k / 10;\n            const lng = a[0] + (b[0] - a[0]) * t, lat = a[1] + (b[1] - a[1]) * t;\n            const p = m.project([lng, lat]);\n            const q = m.queryRenderedFeatures([[p.x - 3, p.y - 3], [p.x + 3, p.y + 3]], { layers: [\\x27plot-line\\x27] });\n            hits.push(q.length);\n          }\n          out.push({ edge: e, hits: hits.join(\\x27\\x27), total: hits.filter((h) => h > 0).length });\n        }\n        const layers = [\\x27plot-line\\x27, \\x27plot-fill\\x27, \\x27front-edge\\x27, \\x27second-edge\\x27, \\x27edge-hit\\x27, \\x27plot-vertices\\x27, \\x27midpoint-handles\\x27, \\x27pending-line\\x27].map((id) => {\n          const l = m.getLayer(id);\n          return id + \\x27:\\x27 + (l ? m.getLayoutProperty(id, \\x27visibility\\x27) ?? \\x27visible\\x27 : \\x27missing\\x27);\n        });\n        return { ring: ring.map(([x, y]) => [+x.toFixed(7), +y.toFixed(7)]), edges: out, layers, bearing: m.getBearing(), pitch: Math.round(m.getPitch()), zoom: +m.getZoom().toFixed(2) };\n      });\n    });\n    console.log(\\x27EDGE PROBE\\x27, label, JSON.stringify(res));\n  };\n  await edgeProbe(\\x273d\\x27);\n  await page.getByRole(\\x27button\\x27, { name: \\x27Top\\x27, exact: true }).click();\n  await wait(900);\n  await edgeProbe(\\x27top\\x27);\n  await page.getByRole(\\x27button\\x27, { name: \\x273D\\x27, exact: true }).click();\n  await wait(700);\n`;\ns=s.slice(0,i)+block+s.slice(j);\nfs.writeFileSync(\"scripts/smoke.mjs\",s);console.log(\"ok\");' && node --check scripts/smoke.mjs && git add scripts/smoke.mjs && git commit -q -m \"Smoke: probe whether the plot outline renders along each edge\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; sleep 25; RUN=$(gh run list --limit 1 --json databaseId,headSha --jq '.[0] | \"\\(.databaseId) \\(.headSha[0:7])\"'); ID=${RUN%% *}; timeout 480 gh run watch \"$ID\" --exit-status --interval 15 2>&1 | grep -E \"X Run\" | tail -1; JOB=$(gh run view \"$ID\" --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | grep -E \"EDGE PROBE|PLOT DUMP|^FAIL\" | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' | cut -c1-700",
+            "time": {
+              "start": 1798349910040,
+              "end": 1798350099722
+            }
+          },
+          "id": "prt_2b601f00b001r1e2iKsHRPM0nA",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b6011a1e001ZwPqmZAdQgztm1"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 897473,
+            "input": 8270,
+            "output": 1069,
+            "reasoning": 3590,
+            "cache": {
+              "write": 0,
+              "read": 884544
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b604d524001QqxecjceeonIFy",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b6011a1e001ZwPqmZAdQgztm1"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5fc891a001GcuU3KjpYz9FtY",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 900194,
+          "input": 897939,
+          "output": 276,
+          "reasoning": 1979,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798350099786,
+          "completed": 1798350170369
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b604d549002PcqgXqaN5QQhgK",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b6057ef4001hk1U0zSNsYdPf7",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b604d549002PcqgXqaN5QQhgK"
+        },
+        {
+          "type": "reasoning",
+          "text": "The probe shows the ring has only 5 coordinates (4 edges!): [A, B, C, D, E] — the ring passed to the 'plot' source is NOT closed (5 points, no repeat of A at the end) and the probe treats n = ring.length − 1 = 4 edges: edge 0: A→B, 1: B→C, 2: C→D, 3: D→E. The closing edge E→A (the WEST edge, the left plotline) is the 5th edge — I didn't probe it (n = 4). But more importantly: the GeoJSON polygon ring has 5 coordinates without closing → **invalid GeoJSON polygon ring** (rings should be closed: first == last). MapLibre's line layer on polygon geometry: for an unclosed ring, MapLibre (via geojson-vt / vector tile encoding) — vector tiles encode polygon rings as closed linestrings implicitly (the closing point is implicit in the MVT encoding), and the line layer rendering a polygon ring should close it... but apparently the closing segment isn't rendered: in the ASCII, the west edge was missing and a 45° stub appeared. Hmm, a stub from E toward... the stub at the top-left: from E going down-right 45°. That's consistent with the ring being closed NOT back to A but to a *different* point? E.g., geojson-vt with an unclosed ring: it may auto-close by connecting the last point to the first — which is the same as the west edge... The west edge E→A is nearly vertical (slope: 50 px over 337 px → nearly vertical), not 45°.\n\nWait, in the 3D ASCII: the stub from (22,24) to (25,11)?? That goes UP-right (row 11 is above row 24). From E's area (row 24) upward to row 11 → toward D's row (20)... not exactly. Honestly the K's near the top-left could be the '+' handle of the rear edge? no...\n\nLet me now focus on the key finding: **the ring is unclosed**. Does MapLibre close polygon rings when rendering with a line layer? For `fill` layers, geojson-vt closes rings (the tile geometry is closed by construction when tessellating). For `line` layers on polygon features: MapLibre converts polygon features to line features (`toLineString`?) in `line` layers — in `draw_line.ts`, for polygon features it uses `feature.geometries` which are closed linestrings (the first vertex equals the last?) — In vector tiles, polygon rings are encoded WITHOUT repeating the first point (closing is implicit). MapLibre's line shader for polygon geometry... In `line_program` → `loadGeometry` for lines: for polygon features, the geometry arrays from the tile are closed: in `vector_tile_geometry.goToGeometry`, polygons are returned as closed LineString (the closing vertex is added?). I recall that drawing a `line` layer from polygon GeoJSON does render the full outline including the closing segment ✓ (commonly used for outlines). But here the ring is unclosed in the *source GeoJSON*: geojson-vt (the client-side tiler) processes polygons: for an unclosed ring, geojson-vt's `project` closes rings: \"if (first != last) push first\" — I believe geojson-vt does `if (!last.equals(first)) ring.push(first)`? Hmm, not sure. In MapLibre's geojson wrapper (`geojson_wrapper.ts`), `getGeometry` → the features; then `geojsonvt` is called on the raw GeoJSON: geojson-vt's `createTile`/`addFeature` → `project`: `if (isPolygon) { ... }` In geojson-vt `project()`:\n```js\nfunction project(data, minX, minY, invSize) {\n    for (let i = 0; i < data.length; i++) {\n        let ring = data[i];\n        for (let j = 0; j < ring.length; j++) projectPoint(ring[j], ...);\n        // ring closed?\n        if (isPolygon) { ... }\n```\nAnd in `geojson-vt/src/feature.js` → `createFeature`: `if (feature.type === 3) { // polygon ...` hmm, I don't remember closing.\n\nRather than theorize: the fix is clear and cheap — **close the ring explicitly** in `multiToFeature` (repeat the first coordinate) for polygons, i.e., produce valid GeoJSON. Let me check `multiToFeature`: `const coordinates = mp.map((p) => [p.outer.map(ll), ...p.holes.map((h) => h.map(ll))]);` → unclosed rings ✗ (invalid GeoJSON; the MVT spec says rings are implicitly closed, but GeoJSON requires explicit closure). MapLibre's GeoJSON source with unclosed rings: the `fill` works (the fill's tessellator closes rings), while the `line` rendering of an unclosed ring may produce the weird artifact: the 45° stub. Also other places that render polygon outlines: `multiOutline` explicitly pushes coords[0] ✓ (design lines), `ringToFeature` with closed=true pushes coords[0] ✓; `multiToFeature` ✗ — used for: plot, setbacks, buildable, conflict, edge-hit, kept-exclusion, works (paved/planting/bays — bays as polygons with 'bays-line' outline → the bay outlines are also missing their closing edge!). Also the zone overlay (polygon from zone.json — closed? the traced ring: Clipper's output rings are closed (first == last) in Clipper2 C++ (yes, Clipper2 paths are closed with the first point repeated) → zone.json's ring: I printed 70 vertices — closed probably ✓).\n\nAnd the `fill-extrusion` layers using polygon features from `platesToFC` (via multiToFeature) → fills fine.\n\nSo the 45° stub: for an unclosed ring, geojson-vt's `project` function does: \n```js\nif (isPolygon) { // ring: remove last point if equal to first?\n```\nHonestly whatever: closing the ring fixes it. But why would the missing closing segment produce a *stub*? Possibly MapLibre's line rendering of polygon features closes the ring by connecting the last vertex to the *tile-local* first vertex — fine — unless the geometry spans tile boundaries: with z19 the plot is within one tile... whatever.\n\nHmm, wait. Actually, let me reconsider: maybe the \"45° stub from the upper-left corner pointing nowhere\" = the `plot-line` layer rendering the ring's closing segment from E (last) to A (first) — but projected incorrectly? No — the west edge is nearly vertical on screen, not 45°.\n\nAlternatively the stub might be the 'edge-hit' hover... Let me not worry; fix the closure and re-probe including the closing edge, with a stricter pixel diagnostic (near-black only) to confirm the west edge renders. Also fix other producers that create unclosed rings: any `geometry: { type: 'Polygon' ... }` built without closure: `multiToFeature` (all), `zoneFeature` (from JSON; check closure), `contextGeo.buildings/water/landuse` (from context.json rings: `poly = (r) => [line(r)]` → `line = r.map(ll)` → unclosed!) → the building outlines (none drawn as lines except cleared-outline/kept-outline → they use the ctx-buildings source → their outlines also miss the closing edge!). So fix centrally: make `llOf`-based ring builders close rings. In `multiToFeature` and `context.ts`'s `poly`.\n\nLet me verify the hypothesis quickly in Node with geojson-vt? Not necessary. Just fix and verify via the probe (include the closing edge) + pixel check of near-black along the west edge.\n\nImplementation:\n- `src/map/geojson.ts` `multiToFeature`: close each ring: `const close = (r: [number,number][]) => (r.length > 1 && (r[0][0] !== r.at(-1)![0] || r[0][1] !== r.at(-1)![1]) ? [...r, r[0]] : r)`.\n- `src/map/context.ts`: `const poly = (r) => [close(line(r))]`.\n- `zone.ts`: zoneFeature from JSON: ensure closure (check).\n- `edge-hit` quads via multiToFeature ✓ fixed by the same change.\n- Also `MapCanvas` 'pending' line uses ringToFeature(closed=false for drawing) ✓ intended.\n\nAlso fix the stuck 'edge-hit' hover highlight (minor): track hovered edge and clear it.\n\nThen update the smoke probe to include the closing edge (n = ring.length − 1 only if closed; else ring.length). After the fix the ring will be closed (6 coords) → n = 5 ✓ (ring.length − 1 = 5). Add assertion: every edge 9/9 hits, and `ring[0] === ring.at(-1)`.\n\nLet me apply.",
+          "time": {
+            "start": 1798350143223,
+            "end": 1798350167154
+          },
+          "id": "prt_2b6057ef7001W6PW8ESc1ordmj",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b604d549002PcqgXqaN5QQhgK"
+        },
+        {
+          "type": "text",
+          "text": "Found it. The plot polygon sent to the map is **not closed**: its ring lists the five corners but never repeats the first, so the edge that closes the ring, which is the west edge (E back to A), is the one that goes missing, and the renderer leaves a stray stub at that corner. The probe above only tested four edges because of exactly this. The same helper builds every other polygon outline (setbacks, parking bays, building outlines), so they're all affected. Fixing it at the source.",
+          "time": {
+            "start": 1798350167157,
+            "end": 1798350170336
+          },
+          "id": "prt_2b605dc75001DL9sIGDLOPl1EN",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b604d549002PcqgXqaN5QQhgK"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_b419667f0cf9481489d47248",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "grep -n \"coordinates\\[0\\]\\|const poly = \\|export const zoneFeature\" src/map/geojson.ts src/map/context.ts src/map/zone.ts | cut -c1-160; node -e 'const z=require(\"./src/data/zone.json\");const r=z.geometry.coordinates[0];console.log(\"zone ring closed:\",r[0][0]===r.at(-1)[0]&&r[0][1]===r.at(-1)[1],\"| holes closed:\",z.geometry.coordinates.slice(1).map(h=>h[0][0]===h.at(-1)[0]&&h[0][1]===h.at(-1)[1]))'",
+              "timeout": 10000,
+              "workdir": "/config/workspace"
+            },
+            "output": "src/map/geojson.ts:21:    geometry: mp.length === 1 ? { type: 'Polygon', coordinates: coordinates[0] } : { type: 'MultiPolygon', coordinates },\nsrc/map/context.ts:30:const poly = (r: Ring) => [line(r)];\nsrc/map/zone.ts:16:export const zoneFeature = { type: 'Feature', properties: { name: zone.name }, geometry: zone.geometry };\nzone ring closed: false | holes closed: [ false, false ]\n",
+            "metadata": {
+              "output": "src/map/geojson.ts:21:    geometry: mp.length === 1 ? { type: 'Polygon', coordinates: coordinates[0] } : { type: 'MultiPolygon', coordinates },\nsrc/map/context.ts:30:const poly = (r: Ring) => [line(r)];\nsrc/map/zone.ts:16:export const zoneFeature = { type: 'Feature', properties: { name: zone.name }, geometry: zone.geometry };\nzone ring closed: false | holes closed: [ false, false ]\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "grep -n \"coordinates\\[0\\]\\|const poly = \\|export const zoneFeature\" src/map/geojson.ts src/map/context.ts src/map/zone.ts | cut -c1-160; node -e 'const z=require(\"./src/data/zone.json\");const r=z.geometry.coordinates[0];console.log(\"zone ring closed:\",r[0][0]===r.at(-1)[0]&&r[0][1]===r.at(-1)[1],\"| holes closed:\",z.geometry.coordinates.slice(1).map(h=>h[0][0]===h.at(-1)[0]&&h[0][1]===h.at(-1)[1]))'",
+            "time": {
+              "start": 1798350170326,
+              "end": 1798350170364
+            }
+          },
+          "id": "prt_2b605e8d1001SFvs1CFuPJTEgq",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b604d549002PcqgXqaN5QQhgK"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 900194,
+            "input": 897939,
+            "output": 276,
+            "reasoning": 1979,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b605e8fe001jKzKoHeKVu2w2h",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b604d549002PcqgXqaN5QQhgK"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5fc891a001GcuU3KjpYz9FtY",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 901715,
+          "input": 2385,
+          "output": 1361,
+          "reasoning": 49,
+          "cache": {
+            "write": 0,
+            "read": 897920
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798350170393,
+          "completed": 1798350191550
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b605e919002CtdDy9FpDzpumS",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b606287e001fdml1stbWzP1Hf",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b605e919002CtdDy9FpDzpumS"
+        },
+        {
+          "type": "reasoning",
+          "text": "The zone ring isn't closed either. Fix all three: geojson.ts multiToFeature, context.ts poly, zone.ts zoneFeature (close rings). Then the stuck edge-hit hover. Then smoke probe with assertion. Then run pipeline.",
+          "time": {
+            "start": 1798350186624,
+            "end": 1798350186649
+          },
+          "id": "prt_2b6062880001clVXAsHC1mBDf8",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b605e919002CtdDy9FpDzpumS"
+        },
+        {
+          "type": "tool",
+          "tool": "write",
+          "callID": "call_ff8d76fb3c9c435a90d2cfd7",
+          "state": {
+            "status": "completed",
+            "input": {
+              "content": "const fs = require('fs');\nconst patch = (file, pairs) => {\n  let s = fs.readFileSync(file, 'utf8');\n  for (const [a, b] of pairs) {\n    if (!s.includes(a)) throw new Error(file + ' missing: ' + a.slice(0, 80));\n    s = s.replace(a, b);\n  }\n  fs.writeFileSync(file, s);\n};\n\npatch('src/map/geojson.ts', [\n  [\n    \"export function multiToFeature(f: Frame, mp: MultiPoly, props: Json = {}) {\\n  const ll = llOf(f);\\n  if (!mp.length) return null;\\n  const coordinates = mp.map((p) => [p.outer.map(ll), ...p.holes.map((h) => h.map(ll))]);\",\n    \"type LngLat = [number, number];\\n// GeoJSON rings must end where they start; an unclosed ring loses its closing edge when drawn as a line.\\nconst closeRing = (ring: LngLat[]): LngLat[] => {\\n  const first = ring[0];\\n  const last = ring[ring.length - 1];\\n  return first && last && (first[0] !== last[0] || first[1] !== last[1]) ? [...ring, first] : ring;\\n};\\n\\nexport function multiToFeature(f: Frame, mp: MultiPoly, props: Json = {}) {\\n  const ll = llOf(f);\\n  if (!mp.length) return null;\\n  const coordinates = mp.map((p) => [closeRing(p.outer.map(ll)), ...p.holes.map((h) => closeRing(h.map(ll)))]);\",\n  ],\n]);\npatch('src/map/context.ts', [\n  [\"const poly = (r: Ring) => [line(r)];\", \"const closeRing = (ring: [number, number][]) => (ring.length > 1 && (ring[0][0] !== ring.at(-1)![0] || ring[0][1] !== ring.at(-1)![1]) ? [...ring, ring[0]] : ring);\\nconst poly = (r: Ring) => [closeRing(line(r))];\"],\n]);\npatch('src/map/zone.ts', [\n  [\n    \"export const zoneFeature = { type: 'Feature', properties: { name: zone.name }, geometry: zone.geometry };\",\n    \"const closeRing = (ring: [number, number][]) => (ring.length > 1 && (ring[0][0] !== ring.at(-1)![0] || ring[0][1] !== ring.at(-1)![1]) ? [...ring, ring[0]] : ring);\\nexport const zoneFeature = { type: 'Feature', properties: { name: zone.name }, geometry: { type: 'Polygon', coordinates: zone.geometry.coordinates.map(closeRing) } };\",\n  ],\n]);\n// Clear the edge hover highlight when the pointer leaves an edge for another one.\npatch('src/map/MapCanvas.tsx', [\n  [\n    \"    map.on('mousemove', 'edge-hit', (e) => {\\n      map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : 'pointer';\\n      if (e.features?.[0]) map.setFeatureState({ source: 'edge-hit', id: e.features[0].properties?.i }, { hover: true });\\n    });\",\n    \"    let hoveredEdge: number | null = null;\\n    map.on('mousemove', 'edge-hit', (e) => {\\n      map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : 'pointer';\\n      const i = e.features?.[0]?.properties?.i;\\n      if (typeof i === 'number' && i !== hoveredEdge) {\\n        if (hoveredEdge !== null) map.setFeatureState({ source: 'edge-hit', id: hoveredEdge }, { hover: false });\\n        hoveredEdge = i;\\n        map.setFeatureState({ source: 'edge-hit', id: i }, { hover: true });\\n      }\\n    });\",\n  ],\n  [\n    \"    map.on('mouseleave', 'edge-hit', () => {\\n      map.getCanvas().style.cursor = '';\\n    });\",\n    \"    map.on('mouseleave', 'edge-hit', () => {\\n      map.getCanvas().style.cursor = '';\\n      if (hoveredEdge !== null) map.setFeatureState({ source: 'edge-hit', id: hoveredEdge }, { hover: false });\\n      hoveredEdge = null;\\n    });\",\n  ],\n]);\n// Smoke: assert the ring is closed and every edge, including the closing one, renders.\npatch('scripts/smoke.mjs', [\n  [\n    \"        const ring = d.features[0].geometry.coordinates[0];\\n        const n = ring.length - 1;\",\n    \"        const ring = d.features[0].geometry.coordinates[0];\\n        const n = ring.length - 1;\",\n  ],\n  [\n    \"    console.log('EDGE PROBE', label, JSON.stringify(res));\\n  };\",\n    \"    console.log('EDGE PROBE', label, JSON.stringify(res));\\n    const closed = res.ring.length === 6 && res.ring[0][0] === res.ring[5][0] && res.ring[0][1] === res.ring[5][1];\\n    check(`the plot outline is closed and drawn along all ${res.edges.length} edges (${label})`, closed && res.edges.every((e) => e.total === 9), JSON.stringify(res.edges.map((e) => e.hits)));\\n  };\",\n  ],\n]);\nconsole.log('ok');\n",
+              "filePath": "/tmp/opencode/patch_ring.cjs"
+            },
+            "output": "Wrote file successfully.",
+            "metadata": {
+              "diagnostics": {},
+              "filepath": "/tmp/opencode/patch_ring.cjs",
+              "exists": false,
+              "truncated": false
+            },
+            "title": "tmp/opencode/patch_ring.cjs",
+            "time": {
+              "start": 1798350186655,
+              "end": 1798350186658
+            }
+          },
+          "id": "prt_2b606289b001EiHPNBqTSY6uBk",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b605e919002CtdDy9FpDzpumS"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_d08d440492ac4c958b941dea",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node /tmp/opencode/patch_ring.cjs && npx tsc --noEmit -p tsconfig.json 2>&1 | head -6; npx vitest run 2>&1 | grep -E \"Tests|FAIL\" | head -2; npx vite build 2>&1 | grep -E \"built in|rror\" | head -2",
+              "timeout": 300000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\n      Tests  59 passed (59)\n✓ built in 542ms\n",
+            "metadata": {
+              "output": "ok\n      Tests  59 passed (59)\n✓ built in 542ms\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node /tmp/opencode/patch_ring.cjs && npx tsc --noEmit -p tsconfig.json 2>&1 | head -6; npx vitest run 2>&1 | grep -E \"Tests|FAIL\" | head -2; npx vite build 2>&1 | grep -E \"built in|rror\" | head -2",
+            "time": {
+              "start": 1798350187343,
+              "end": 1798350191545
+            }
+          },
+          "id": "prt_2b6062b49001NWw9i9BLyzBVzW",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b605e919002CtdDy9FpDzpumS"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 901715,
+            "input": 2385,
+            "output": 1361,
+            "reasoning": 49,
+            "cache": {
+              "write": 0,
+              "read": 897920
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b6063bbb001nxFkqqEtUHLA4g",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b605e919002CtdDy9FpDzpumS"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5fc891a001GcuU3KjpYz9FtY",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 902268,
+          "input": 1458,
+          "output": 414,
+          "reasoning": 108,
+          "cache": {
+            "write": 0,
+            "read": 900288
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798350191573,
+          "completed": 1798350344542
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b6063bd5002HHlgd383RVeHRi",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b6065e9400118S2C6fdn1q2CK",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b6063bd5002HHlgd383RVeHRi"
+        },
+        {
+          "type": "reasoning",
+          "text": "Typecheck clean. Before pushing, add a pixel-level check too: near-black pixels along the west edge (A–E) in the top view. Simpler: the probe now includes 5 edges (ring closed → n = 5) → the closing edge (edge 4: E→A) will be probed ✓ with the layer 'plot-line'. Also add the same closure check for bays? The probe is enough.\n\nCommit, push, pipeline; then check EDGE PROBE lines and the new check.",
+          "time": {
+            "start": 1798350200471,
+            "end": 1798350200493
+          },
+          "id": "prt_2b6065e97001a2C53APinxP7R7",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b6063bd5002HHlgd383RVeHRi"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_8ff21ab4a7c644b297e2e515",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node --check scripts/smoke.mjs && git add -A src scripts && git commit -q -m \"Close every GeoJSON ring so outlines keep their closing edge; clear edge hover on leave\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; sleep 25; RUN=$(gh run list --limit 1 --json databaseId,headSha --jq '.[0] | \"\\(.databaseId) \\(.headSha[0:7])\"'); ID=${RUN%% *}; timeout 480 gh run watch \"$ID\" --exit-status --interval 15 2>&1 | grep -E \"X Run\" | tail -1; gh run view \"$ID\" --json conclusion,jobs --jq '\"conclusion: \\(.conclusion) deploy: \\(.jobs[] | select(.name==\"deploy\") | .conclusion)\"'; JOB=$(gh run view \"$ID\" --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | grep -E \"EDGE PROBE|plot outline is closed|^FAIL|ERRORS|console:|pageerror\" | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' | cut -c1-420; echo \"PASS $(gh run view --job \"$JOB\" --log 2>/dev/null | grep -c \"smoke.mjs.*PASS \") FAIL $(gh run view --job \"$JOB\" --log 2>/dev/null | grep -c \"smoke.mjs.*FAIL \")\"",
+              "timeout": 1200000,
+              "workdir": "/config/workspace"
+            },
+            "output": "! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   d355b9a..3475e9b  main -> main\nconclusion: success deploy: success\nEDGE PROBE 3d {\"ring\":[[100.6659087,13.823024],[100.6661649,13.823061],[100.6661121,13.8234097],[100.666045,13.8234823],[100.6658437,13.8234532],[100.6659087,13.823024]],\"edges\":[{\"edge\":0,\"hits\":\"111111111\",\"total\":9},{\"edge\":1,\"hits\":\"111111111\",\"total\":9},{\"edge\":2,\"hits\":\"211111111\",\"total\":9},{\"edge\":3,\"hits\":\"111111111\",\"total\":9},{\"edge\":4,\"hits\":\"211111111\",\"total\":9}],\"layers\":[\"plot-line:visible\",\"plot-fill\nPASS the plot outline is closed and drawn along all 5 edges (3d) :: [\"111111111\",\"111111111\",\"211111111\",\"111111111\",\"211111111\"]\nEDGE PROBE top {\"ring\":[[100.6659087,13.823024],[100.6661649,13.823061],[100.6661121,13.8234097],[100.666045,13.8234823],[100.6658437,13.8234532],[100.6659087,13.823024]],\"edges\":[{\"edge\":0,\"hits\":\"111111111\",\"total\":9},{\"edge\":1,\"hits\":\"111111111\",\"total\":9},{\"edge\":2,\"hits\":\"211111111\",\"total\":9},{\"edge\":3,\"hits\":\"111111111\",\"total\":9},{\"edge\":4,\"hits\":\"211111111\",\"total\":9}],\"layers\":[\"plot-line:visible\",\"plot-fil\nPASS the plot outline is closed and drawn along all 5 edges (top) :: [\"111111111\",\"111111111\",\"211111111\",\"111111111\",\"211111111\"]\nPASS 31 FAIL 0\n",
+            "metadata": {
+              "output": "! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   d355b9a..3475e9b  main -> main\nconclusion: success deploy: success\nEDGE PROBE 3d {\"ring\":[[100.6659087,13.823024],[100.6661649,13.823061],[100.6661121,13.8234097],[100.666045,13.8234823],[100.6658437,13.8234532],[100.6659087,13.823024]],\"edges\":[{\"edge\":0,\"hits\":\"111111111\",\"total\":9},{\"edge\":1,\"hits\":\"111111111\",\"total\":9},{\"edge\":2,\"hits\":\"211111111\",\"total\":9},{\"edge\":3,\"hits\":\"111111111\",\"total\":9},{\"edge\":4,\"hits\":\"211111111\",\"total\":9}],\"layers\":[\"plot-line:visible\",\"plot-fill\nPASS the plot outline is closed and drawn along all 5 edges (3d) :: [\"111111111\",\"111111111\",\"211111111\",\"111111111\",\"211111111\"]\nEDGE PROBE top {\"ring\":[[100.6659087,13.823024],[100.6661649,13.823061],[100.6661121,13.8234097],[100.666045,13.8234823],[100.6658437,13.8234532],[100.6659087,13.823024]],\"edges\":[{\"edge\":0,\"hits\":\"111111111\",\"total\":9},{\"edge\":1,\"hits\":\"111111111\",\"total\":9},{\"edge\":2,\"hits\":\"211111111\",\"total\":9},{\"edge\":3,\"hits\":\"111111111\",\"total\":9},{\"edge\":4,\"hits\":\"211111111\",\"total\":9}],\"layers\":[\"plot-line:visible\",\"plot-fil\nPASS the plot outline is closed and drawn along all 5 edges (top) :: [\"111111111\",\"111111111\",\"211111111\",\"111111111\",\"211111111\"]\nPASS 31 FAIL 0\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node --check scripts/smoke.mjs && git add -A src scripts && git commit -q -m \"Close every GeoJSON ring so outlines keep their closing edge; clear edge hover on leave\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; sleep 25; RUN=$(gh run list --limit 1 --json databaseId,headSha --jq '.[0] | \"\\(.databaseId) \\(.headSha[0:7])\"'); ID=${RUN%% *}; timeout 480 gh run watch \"$ID\" --exit-status --interval 15 2>&1 | grep -E \"X Run\" | tail -1; gh run view \"$ID\" --json conclusion,jobs --jq '\"conclusion: \\(.conclusion) deploy: \\(.jobs[] | select(.name==\"deploy\") | .conclusion)\"'; JOB=$(gh run view \"$ID\" --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | grep -E \"EDGE PROBE|plot outline is closed|^FAIL|ERRORS|console:|pageerror\" | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' | cut -c1-420; echo \"PASS $(gh run view --job \"$JOB\" --log 2>/dev/null | grep -c \"smoke.mjs.*PASS \") FAIL $(gh run view --job \"$JOB\" --log 2>/dev/null | grep -c \"smoke.mjs.*FAIL \")\"",
+            "time": {
+              "start": 1798350200498,
+              "end": 1798350344534
+            }
+          },
+          "id": "prt_2b6065eae001xDvlm0wmGtQ8Dq",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b6063bd5002HHlgd383RVeHRi"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 902268,
+            "input": 1458,
+            "output": 414,
+            "reasoning": 108,
+            "cache": {
+              "write": 0,
+              "read": 900288
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b6089159001M5TQnDeR1iPqHS",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b6063bd5002HHlgd383RVeHRi"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5fc891a001GcuU3KjpYz9FtY",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798350344571
+        },
+        "id": "msg_2b608917b002plJ9GwgiP3DX6s",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b608b24d0019eMoUMx0zpeGgw",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b608917b002plJ9GwgiP3DX6s"
+        },
+        {
+          "type": "reasoning",
+          "text": "The ring is now closed (6 coordinates) and all 5 edges render in both views (edge 4 = the west closing edge, 9/9 hits). Deployed; 31 browser checks pass, 59 unit tests.\n\nPush the transcript and report. Also mention: the same bug affected the closing edge of every polygon outline (parking bays, cleared/kept building outlines, setbacks outline... wait: 'setback' layers are fills only; 'cleared-outline'/'kept-outline' are lines from ctx-buildings polygons → affected → fixed by closing rings in context.ts ✓; 'bays-line' ✓ fixed; 'conflict-line' ✓ (multiToFeature); zone-outline ✓). And the stuck hover fix.\n\nAlso note on #1 (8 m assumption retained) and #2 (extend coverage later) — acknowledged.",
+          "time": {
+            "start": 1798350352976,
+            "end": 1798350353015
+          },
+          "id": "prt_2b608b250001qg9Di9IqJnNhRT",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b608917b002plJ9GwgiP3DX6s"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_ef821c106922466481375de6",
+          "state": {
+            "metadata": {
+              "output": ""
+            },
+            "status": "running",
+            "input": {
+              "command": "opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/planning-session.json && git add transcripts/planning-session.json && git commit -q -m \"Update planning session transcript: unclosed ring fix for plot outlines\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c 'credential.helper=!gh auth git-credential' -c credential.helper= push origin main 2>&1 | grep -v \"This token\" | tail -1; git log --oneline -1 | cut -c1-70",
+              "timeout": 150000,
+              "workdir": "/config/workspace"
+            },
+            "time": {
+              "start": 1798350353023
+            }
+          },
+          "id": "prt_2b608b2790012WoMOXUtQhBmNu",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b608917b002plJ9GwgiP3DX6s"
         }
       ]
     }
