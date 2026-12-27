@@ -110,9 +110,17 @@ export function MapCanvas(props: Props) {
       setReady(true);
     });
 
+    // One click can hit several building layers at once, so toggling is handled in a single place.
+    const buildingLayers = new Set(['cleared-buildings', 'kept-buildings', 'cleared-footprints']);
     map.on('click', (e) => {
       if (vertexDrag.current !== null) return;
-      if (!propsRef.current.drawing) return;
+      if (!propsRef.current.drawing) {
+        if (suppressEdgeClick) return;
+        const hit = map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] })[0];
+        const id = hit?.properties?.id;
+        if (typeof id === 'number') propsRef.current.onToggleBuilding(id);
+        return;
+      }
       if ((e.originalEvent as MouseEvent).detail > 1) return;
       const ll = snapPoint.current ?? e.lngLat;
       propsRef.current.onAddPoint(ll.lng, ll.lat);
@@ -197,12 +205,8 @@ export function MapCanvas(props: Props) {
       const i = e.features?.[0]?.properties?.i;
       if (typeof i === 'number') propsRef.current.onDeleteVertex(i);
     });
-    for (const layer of ['cleared-buildings', 'kept-buildings', 'cleared-footprints']) {
-      map.on('click', layer, (e) => {
-        if (propsRef.current.drawing || suppressEdgeClick) return;
-        const id = e.features?.[0]?.properties?.id;
-        if (typeof id === 'number') propsRef.current.onToggleBuilding(id);
-      });
+    // One click can hit several building layers at once, so toggling is handled in a single place.
+    for (const layer of buildingLayers) {
       map.on('mousemove', layer, () => {
         map.getCanvas().style.cursor = 'pointer';
       });
