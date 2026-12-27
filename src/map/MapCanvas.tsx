@@ -1,6 +1,6 @@
 import * as maplibregl from 'maplibre-gl';
 import type { GeoJSONSource, Map as MLMap } from 'maplibre-gl';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { EnvelopeLayer } from './EnvelopeLayer';
 import { buildStyle, LAYER_GROUPS } from './style';
 import { DEMO_CENTER } from '../data/site';
@@ -283,8 +283,6 @@ export function MapCanvas(props: Props) {
     mapRef.current = map;
     (window as unknown as { __map?: MLMap }).__map = map;
     return () => {
-      markerRef.current?.remove();
-      markerRef.current = null;
       map.remove();
       mapRef.current = null;
     };
@@ -431,32 +429,22 @@ export function MapCanvas(props: Props) {
     src('works')?.setData({ type: 'FeatureCollection', features: works });
   }, [result, view.selected, plot, ready]);
 
-  const markerRef = useRef<maplibregl.Marker | null>(null);
+  const clearance = useMemo(() => {
+    const inside = plotBuildings.map((b) => b.id);
+    const kept = keptIds.filter((id) => inside.includes(id));
+    const cleared = plotBuildings.filter((b) => !kept.includes(b.id));
+    return { inside, kept, cleared, area: cleared.reduce((t, b) => t + b.areaInside, 0) };
+  }, [plotBuildings, keptIds]);
   useEffect(() => {
     if (!ready) return;
     const map = mapRef.current!;
-    const inside = plotBuildings.map((b) => b.id);
-    const kept = keptIds.filter((id) => inside.includes(id));
-    const cleared = inside.filter((id) => !kept.includes(id));
-    map.setFilter('ctx-buildings', ['!', ['in', ['id'], ['literal', inside]]]);
-    for (const layer of ['cleared-buildings', 'cleared-footprints', 'cleared-outline']) map.setFilter(layer, ['in', ['id'], ['literal', cleared]]);
-    for (const layer of ['kept-buildings', 'kept-outline']) map.setFilter(layer, ['in', ['id'], ['literal', kept]]);
-    const label = inside.length && view.show.clearMarks && plot ? `${cleared.length} to be cleared` : '';
-    if (label) {
-      const c: [number, number] = plotBuildings.reduce((s, b) => [s[0] + b.center[0] / plotBuildings.length, s[1] + b.center[1] / plotBuildings.length], [0, 0]);
-      const area = plotBuildings.filter((b) => cleared.includes(b.id)).reduce((t, b) => t + b.areaInside, 0);
-      if (!markerRef.current) {
-        const element = document.createElement('div');
-        element.className = 'clearance-label';
-        markerRef.current = new maplibregl.Marker({ element, anchor: 'center' }).setLngLat(c).addTo(map);
-      }
-      markerRef.current.getElement().innerHTML = `<b>${cleared.length}</b> to be cleared <span>· about ${Math.round(area)} m²</span>${kept.length ? ` · <b class="kept">${kept.length}</b> kept` : ''}`;
-      markerRef.current.setLngLat(c);
-    } else if (markerRef.current) {
-      markerRef.current.remove();
-      markerRef.current = null;
-    }
-  }, [plotBuildings, keptIds, view.show.clearMarks, plot, ready]);
+    map.setFilter('ctx-buildings', ['!', ['in', ['id'], ['literal', clearance.inside]]]);
+    for (const layer of ['cleared-buildings', 'cleared-footprints', 'cleared-outline']) map.setFilter(layer, ['in', ['id'], ['literal', clearance.cleared.map((b) => b.id)]]);
+    for (const layer of ['kept-buildings', 'kept-outline']) map.setFilter(layer, ['in', ['id'], ['literal', clearance.kept]]);
+  }, [clearance, ready]);
+  // The clearance note sits at the top edge of the map, never over the plot, and steps aside while a corner is being moved.
+  const showClearance = !!plot && !!clearance.inside.length && view.show.clearMarks && !drawing && !dragging;
+
 
   useEffect(() => {
     if (!ready) return;
@@ -468,6 +456,10 @@ export function MapCanvas(props: Props) {
     }
     envelopeLayer.current.setVisible(view.show.envelope);
     envelopeLayer.current.setOpacity(view.selected === 'none' ? 1 : 0.55);
+    // While a corner is being moved the red markings fade, so edges and + handles stay readable.
+    map.setPaintProperty('cleared-buildings', 'fill-extrusion-opacity', dragging ? 0.12 : 0.5);
+    map.setPaintProperty('cleared-footprints', 'fill-opacity', dragging ? 0.1 : 0.45);
+    map.setPaintProperty('cleared-outline', 'line-opacity', dragging ? 0.25 : 1);
     const showB = view.compare && view.selected !== 'none' && !dragging;
     map.setLayoutProperty('design-B-floors', 'visibility', showB ? 'visible' : 'none');
     map.setLayoutProperty('design-B-line', 'visibility', showB ? 'visible' : 'none');
@@ -562,5 +554,19 @@ export function MapCanvas(props: Props) {
     }
   }, [fitToken, ready]);
 
-  return <div ref={container} className="map-canvas" />;
+  return (
+    <div ref={container} className="map-canvas">
+      {showClearance && (
+        <div className="clearance-label" role="status">
+          <b>{clearance.cleared.length}</b> to be cleared <span>· about {Math.round(clearance.area)} m²</span>
+          {clearance.kept.length ? (
+            <>
+              {' · '}
+              <b className="kept">{clearance.kept.length}</b> kept
+            </>
+          ) : null}
+        </div>
+      )}
+    </div>
+  );
 }
