@@ -1,6 +1,6 @@
-# Bangkok Build Envelope · Zone Y.6
+# Plotform
 
-A browser tool that shows what can be built on a Bangkok plot: the rules that apply, the 3D space the building may fill, and concept schemes with pass/fail checklists.
+A 3D mapper for what can be built on a plot. Draw a plot in Bangkok's Y.6-7 zone and see the rules that apply, the 3D space the building may fill, and concept schemes with pass/fail checklists.
 
 **Live:** https://riddhikatarki.github.io/bangkok-build-envelope/
 
@@ -82,7 +82,7 @@ Every checklist row links to the Thai source document (hosted by the Association
 
 ## The covered zone
 
-The tool covers one zone: the **Y.6-7** area of medium-density residential land that contains the demo site. Its outline is traced from the published plan map by `scripts/fetch-zone.mjs` into `src/data/zone.json`, shaded on the map and drawn as a dark orange line with a pale halo. The plan uses one orange for Y.4, Y.5 and Y.6, so the area was taken as the orange region containing the site, which carries the single label ย.6-7; its boundary is accurate to about 16 m (the map's pixel size). A plot is only evaluated when it sits entirely inside the area (with a 16 m tolerance): finishing an outline outside it is refused, and dragging a corner past the line blocks the plot with a message.
+The tool covers one zone: the **Y.6-7** area of medium-density residential land that contains the demo site. Its outline is traced from the published plan map by `scripts/fetch-zone.mjs` into `src/data/zone.json`, shaded on the map and drawn as a dark orange line with a pale halo. The plan uses one orange for Y.4, Y.5 and Y.6, so the area was taken as the orange region containing the site, which carries the single label ย.6-7; its boundary is accurate to about 16 m (the map's pixel size). A plot is only evaluated when it sits entirely inside the area (with a 16 m tolerance): finishing an outline outside it is refused, and dragging a corner past the line blocks the plot with a message. Two pockets inside the outline (about 22,000 m² each) were traced as not Y.6-7: they are left unshaded and plots there are refused. The tint is drawn above the map's land-use polygons, so it covers the whole covered area evenly; water and roads stay untinted.
 
 ## Limitations
 

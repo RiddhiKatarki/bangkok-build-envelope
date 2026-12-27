@@ -459,7 +459,9 @@ export default function App() {
         <div className="brand">
           <span className="brand-mark" />
           <div>
-            <h1>Bangkok Build Envelope</h1>
+            <h1>
+              Plotform <span className="brand-what">3D build-envelope mapper</span>
+            </h1>
             <p>
               {SITE.area} · {SITE.road} · Zone <b>{SITE.zone}</b>
             </p>

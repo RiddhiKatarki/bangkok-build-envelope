@@ -488,6 +488,43 @@ try {
   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
   await wait(1000);
   check('the covered zone is shaded on the map', (await page.evaluate(() => window.__map.getLayer('zone-fill') ? window.__map.getLayoutProperty('zone-fill', 'visibility') : 'missing')) === 'visible');
+  // The tint must cover the whole zone: it is drawn above the land-use polygons that used to hide it.
+  const zoneOrder = await page.evaluate(() => {
+    const o = window.__map.style.getLayersOrder();
+    return { fill: o.indexOf('zone-fill'), landuse: o.indexOf('landuse'), water: o.indexOf('water') };
+  });
+  check('the zone tint is drawn above land use and under water and roads', zoneOrder.fill > zoneOrder.landuse && zoneOrder.fill < zoneOrder.water, JSON.stringify(zoneOrder));
+  await page.evaluate(() => window.__map.jumpTo({ center: [100.6649, 13.823], zoom: 15, pitch: 0, bearing: 0 }));
+  await wait(4000);
+  const shaded = await (async () => {
+    if (!PNG) return null;
+    const box = await page.locator('.map-canvas').boundingBox();
+    const png = PNG.sync.read(await page.screenshot({ clip: box }));
+    const W = png.width;
+    const rings = await page.evaluate(async () => {
+      const d = await window.__map.getSource('zone').getData();
+      return (d.features ? d.features[0].geometry : d.geometry).coordinates.map((r) => r.map(([lng, lat]) => {
+        const p = window.__map.project([lng, lat]);
+        return [p.x, p.y];
+      }));
+    });
+    const blockers = await page.evaluate(() => { const m = document.querySelector('.map-canvas').getBoundingClientRect(); return [...document.querySelectorAll('.stage-tools, .map-notes, .stage-hint, .maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left')].map((e) => { const r = e.getBoundingClientRect(); return [r.x - m.x, r.y - m.y, r.right - m.x, r.bottom - m.y]; }); });
+    const pip = (p, r) => { let c = false; for (let i = 0; i < r.length; i++) { const [x1, y1] = r[i]; const [x2, y2] = r[(i + 1) % r.length]; if (y1 > p[1] !== y2 > p[1] && p[0] < ((x2 - x1) * (p[1] - y1)) / (y2 - y1) + x1) c = !c; } return c; };
+    let inside = 0;
+    let tinted = 0;
+    for (let y = 0; y < png.height; y += 3) for (let x = 0; x < W; x += 3) {
+      if (!pip([x, y], rings[0]) || rings.slice(1).some((h) => pip([x, y], h))) continue;
+      if (blockers.some(([x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1)) continue;
+      const p = (y * W + x) * 4;
+      inside++;
+      if (png.data[p] - png.data[p + 2] >= 14 && png.data[p] >= png.data[p + 1]) tinted++;
+    }
+    return { inside, tinted, share: +((100 * tinted) / Math.max(1, inside)).toFixed(1) };
+  })();
+  console.log('ZONE SHADING:', JSON.stringify(shaded));
+  check('the whole zone reads as shaded', !shaded || shaded.share >= 40, shaded ? `${shaded.tinted} of ${shaded.inside} samples orange-tinted (${shaded.share}%)` : 'pngjs unavailable');
+  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
+  await wait(1500);
   await shot('lshape');
   check('satellite toggle causes no errors', errors.length === 0, errors.slice(0, 2).join(' ~ '));
 } catch (e) {

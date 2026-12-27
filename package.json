@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Bangkok Y.6 buildable envelope and concept feasibility tool",
+  "description": "Plotform: a 3D mapper for what can be built on a plot. Rules, buildable envelope and concept schemes for one Bangkok zone (Y.6-7)",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.json && vite build",

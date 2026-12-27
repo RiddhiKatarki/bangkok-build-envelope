@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Bangkok build-envelope tool (Zone Y.6-7): what can be built on a plot, in 3D, with pass/fail checks. Live at https://riddhikatarki.github.io/bangkok-build-envelope/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`).
+Plotform (repo `bangkok-build-envelope`): a 3D mapper for what can be built on a plot in Bangkok's Y.6-7 zone, with pass/fail checks. Live at https://riddhikatarki.github.io/bangkok-build-envelope/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`).
 
 ## Standing instructions
 

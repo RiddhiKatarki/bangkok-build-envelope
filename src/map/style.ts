@@ -77,12 +77,7 @@ export function buildStyle(satellite: boolean): StyleSpecification {
     },
     layers: [
       { id: 'background', type: 'background', paint: { 'background-color': satellite ? '#1b1f24' : '#e9ebef' } },
-      {
-        id: 'zone-fill',
-        type: 'fill',
-        source: 'zone',
-        paint: { 'fill-color': '#f08a2b', 'fill-opacity': expr(['interpolate', ['linear'], ['zoom'], 12, 0.32, 15, 0.2, 17, 0.1, 19, 0.06]) },
-      },
+
       { id: 'zone-halo', type: 'line', source: 'zone', paint: { 'line-color': '#ffffff', 'line-opacity': 0.8, 'line-width': expr(['interpolate', ['linear'], ['zoom'], 12, 5.5, 15, 6.5, 17, 7.5, 19, 9]) } },
       { id: 'zone-outline', type: 'line', source: 'zone', paint: { 'line-color': '#b45309', 'line-width': expr(['interpolate', ['linear'], ['zoom'], 12, 2.5, 15, 3.5, 17, 4.5, 19, 6]), 'line-opacity': 1 } },
       {
@@ -115,6 +110,13 @@ export function buildStyle(satellite: boolean): StyleSpecification {
           ]),
           'fill-opacity': 0.9,
         },
+      },
+      // Above the land-use polygons, which would otherwise hide the tint over about 40% of the zone; under water and roads, which stay untinted.
+      {
+        id: 'zone-fill',
+        type: 'fill',
+        source: 'zone',
+        paint: { 'fill-color': '#f08a2b', 'fill-opacity': expr(['interpolate', ['linear'], ['zoom'], 12, 0.32, 15, 0.2, 17, 0.1, 19, 0.06]) },
       },
       { id: 'water', type: 'fill', source: 'ctx-water', paint: { 'fill-color': '#c4d9e8', 'fill-opacity': 1 } },
       { id: 'canal-line', type: 'line', source: 'ctx-canals', paint: { 'line-color': '#aecfe4', 'line-width': px(expr(9)) } },
