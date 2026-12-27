@@ -144,6 +144,7 @@ export function MapCanvas(props: Props) {
       if (vertexDrag.current !== null) return;
       if (!propsRef.current.drawing) {
         if (suppressEdgeClick) return;
+        if (!map.getLayer('cleared-buildings')) return;
         const hit = map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] })[0];
         const id = hit?.properties?.id;
         if (typeof id === 'number') propsRef.current.onToggleBuilding(id);
@@ -243,7 +244,7 @@ export function MapCanvas(props: Props) {
       if (propsRef.current.drawing) return;
       if (suppressEdgeClick) return;
       // A click on a building keeps or clears it; it must not also change the frontage.
-      if (map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] }).length) return;
+      if (map.getLayer('cleared-buildings') && map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] }).length) return;
       const i = e.features?.[0]?.properties?.i;
       if (typeof i !== 'number') return;
       propsRef.current.onSetFrontEdge(i);

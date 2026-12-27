@@ -171,8 +171,8 @@ export function buildStyle(satellite: boolean): StyleSpecification {
       { id: 'front-edge', type: 'line', source: 'front-edge', paint: { 'line-color': '#f08a2b', 'line-width': 6, 'line-opacity': 0.95 } },
       { id: 'edge-hit', type: 'fill', source: 'edge-hit', paint: { 'fill-color': '#f08a2b', 'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.35, 0.08] } },
       { id: 'plot-vertices', type: 'circle', source: 'vertices', paint: { 'circle-radius': 5.5, 'circle-color': '#ffffff', 'circle-stroke-color': '#111418', 'circle-stroke-width': 2 } },
-      { id: 'midpoint-fallback', type: 'circle', source: 'midpoints', paint: { 'circle-radius': 3, 'circle-color': '#111418', 'circle-opacity': 0.55 } },
-      { id: 'midpoint-handles', type: 'symbol', source: 'midpoints', layout: { 'icon-image': 'plus-handle', 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-size': ['case', ['boolean', ['feature-state', 'hover'], false], 1.3, 1] } },
+      { id: 'midpoint-fallback', type: 'circle', source: 'midpoints', paint: { 'circle-radius': ['case', ['boolean', ['feature-state', 'hover'], false], 12, 9], 'circle-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#f08a2b', '#ffffff'], 'circle-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.55, 0.75] } },
+      { id: 'midpoint-handles', type: 'symbol', source: 'midpoints', layout: { 'icon-image': 'plus-handle', 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-size': 1 } },
       { id: 'snap-marker', type: 'circle', source: 'snap', paint: { 'circle-radius': 7, 'circle-color': '#f08a2b', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5 } },
     ],
   };
