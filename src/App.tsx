@@ -291,6 +291,25 @@ export default function App() {
   const repairFront = () =>
     setPlot((p) => (p && report?.frontage ? { ...p, ring: repairFrontEdge(p.ring, p.frontEdge, report.frontage as Street) } : p));
 
+  const insertVertex = (edge: number, lng: number, lat: number) =>
+    setPlot((p) => {
+      if (!p) return p;
+      const pt = toLocal(p.frame, lng, lat);
+      const n = p.ring.length;
+      const a = p.ring[edge];
+      const b = p.ring[(edge + 1) % n];
+      if (!a || !b) return p;
+      const ring = [...p.ring.slice(0, edge + 1), pt, ...p.ring.slice(edge + 1)] as Ring;
+      let frontEdge = p.frontEdge;
+      if (frontEdge > edge) frontEdge += 1;
+      else if (frontEdge === edge) {
+        const first = Math.hypot(pt[0] - a[0], pt[1] - a[1]);
+        const second = Math.hypot(b[0] - pt[0], b[1] - pt[1]);
+        frontEdge = first >= second ? edge : edge + 1;
+      }
+      return { ...p, ring, frontEdge };
+    });
+
   const resetDemo = () => {
     setPlot(demoPlot());
     setRoad(defaultRoad);
@@ -359,6 +378,7 @@ export default function App() {
             onEndDrag={() => setDragging(false)}
             onDeleteVertex={deleteVertex}
             onSetFrontEdge={(i) => setPlot((p) => (p ? { ...p, frontEdge: i } : p))}
+            onInsertVertex={insertVertex}
           />
           <StageTools view={view} onView={setView} />
           <div className="legend">
@@ -386,7 +406,7 @@ export default function App() {
           <div className={`stage-hint ${drawing ? 'active' : ''}`}>
             {drawing
               ? `${pending?.ring.length ?? 0} corners. Click to add, double-click or press Enter to finish, Esc to cancel.`
-              : 'Drag corners to reshape · click an edge to set the frontage · right-click a corner to remove it'}
+              : 'Drag corners to reshape · double-click an edge or drag a + handle to add a corner · click an edge to set the frontage · right-click a corner to remove it'}
           </div>
         </main>
         <aside className="panel right">

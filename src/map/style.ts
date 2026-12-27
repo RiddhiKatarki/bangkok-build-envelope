@@ -57,6 +57,7 @@ export function buildStyle(satellite: boolean): StyleSpecification {
       plot: { type: 'geojson', data: EMPTY_FC as never },
       conflict: { type: 'geojson', data: EMPTY_FC as never },
       snap: { type: 'geojson', data: EMPTY_FC as never },
+      midpoints: { type: 'geojson', data: EMPTY_FC as never },
       pending: { type: 'geojson', data: EMPTY_FC as never },
       vertices: { type: 'geojson', data: EMPTY_FC as never },
       'front-edge': { type: 'geojson', data: EMPTY_FC as never },
@@ -161,6 +162,7 @@ export function buildStyle(satellite: boolean): StyleSpecification {
       { id: 'front-edge', type: 'line', source: 'front-edge', paint: { 'line-color': '#f08a2b', 'line-width': 6, 'line-opacity': 0.95 } },
       { id: 'edge-hit', type: 'fill', source: 'edge-hit', paint: { 'fill-color': '#f08a2b', 'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.35, 0.08] } },
       { id: 'plot-vertices', type: 'circle', source: 'vertices', paint: { 'circle-radius': 5.5, 'circle-color': '#ffffff', 'circle-stroke-color': '#111418', 'circle-stroke-width': 2 } },
+      { id: 'midpoint-handles', type: 'circle', source: 'midpoints', paint: { 'circle-radius': 4.5, 'circle-color': '#ffffff', 'circle-stroke-color': '#111418', 'circle-stroke-width': 1.5, 'circle-opacity': 0.9 } },
       { id: 'snap-marker', type: 'circle', source: 'snap', paint: { 'circle-radius': 7, 'circle-color': '#f08a2b', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5 } },
     ],
   };

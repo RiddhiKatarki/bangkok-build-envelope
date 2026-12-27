@@ -106,7 +106,7 @@ export function InputPanel(p: {
         <p className="help">
           The demo outline is a hypothetical plot over real land. {p.hiddenCount > 0 ? `About ${p.hiddenCount} existing building${p.hiddenCount === 1 ? "" : "s"} inside it are treated as cleared.` : ""}
         </p>
-        <p className="help">While drawing, corners within 4 m of a street snap to its boundary, and the outline turns red if it would cover a street or canal. A plot cannot include a public street.</p>
+        <p className="help">Double-click an edge, or drag one of the small + handles on an edge, to add a corner. Right-click a corner to remove it. While drawing, corners within 4 m of a street snap to its boundary, and the outline turns red if it would cover a street or canal. A plot cannot include a public street.</p>
       </Section>
 
       <Section title="Frontage" extra={<span className="muted">edge {p.plot ? p.plot.frontEdge + 1 : '–'} faces the road</span>}>

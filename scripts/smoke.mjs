@@ -156,8 +156,8 @@ try {
   await page.locator('.card').nth(0).click();
 
   // Drawing: coordinates are metres along the demo plot's own axes (x along its front edge, y back from the street).
-  const clickAt = async (dx, dy, double = false) => {
-    const c = await page.evaluate(([dx, dy]) => {
+  const screenAt = (dx, dy) =>
+    page.evaluate(([dx, dy]) => {
       const ax = 100.66590869, ay = 13.823024, kx = 108090, ky = 110574;
       const bx = (100.66616488 - ax) * kx, by = (13.82306103 - ay) * ky;
       const l = Math.hypot(bx, by), ux = bx / l, uy = by / l, nx = -uy, ny = ux;
@@ -167,6 +167,8 @@ try {
       const b = document.querySelector('.map-canvas').getBoundingClientRect();
       return [b.x + p.x, b.y + p.y];
     }, [dx, dy]);
+  const clickAt = async (dx, dy, double = false) => {
+    const c = await screenAt(dx, dy);
     if (double) await page.mouse.dblclick(c[0], c[1]);
     else await page.mouse.click(c[0], c[1]);
     await wait(150);
@@ -198,6 +200,37 @@ try {
   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
   await wait(1200);
   check('demo plot restores', /1,31[5-9]m²/.test(await text('.metric')));
+
+  // Adding a corner: double-click a point on the east edge, then drag the new corner outward.
+  const onEdge = await screenAt(28, 10);
+  await page.mouse.dblclick(onEdge[0], onEdge[1]);
+  await wait(700);
+  const afterInsert = await text('.section-head');
+  console.log('INSERT:', afterInsert.slice(0, 90), '::', (await text('.metric')).slice(0, 70));
+  check('double-clicking an edge adds a corner', /6 corners/.test(afterInsert), afterInsert.slice(0, 60));
+  const outward = await screenAt(35, 10);
+  await page.mouse.move(onEdge[0], onEdge[1]);
+  await page.mouse.down();
+  await page.mouse.move(outward[0], outward[1], { steps: 8 });
+  await page.mouse.up();
+  await wait(900);
+  const grown = await text('.metric');
+  console.log('DRAGGED:', grown.slice(0, 110), '::', (await text('.message')).slice(0, 80));
+  check('the new corner drags and the plot recalculates', /1,4\d\dm²/.test(grown) && !/covers part of/.test(await text('.message')), grown.slice(0, 80));
+  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
+  await wait(1000);
+  const handle = await screenAt(11, 48);
+  const back = await screenAt(11, 56);
+  await page.mouse.move(handle[0], handle[1]);
+  await page.mouse.down();
+  await page.mouse.move(back[0], back[1], { steps: 8 });
+  await page.mouse.up();
+  await wait(900);
+  const handleResult = await text('.section-head');
+  console.log('HANDLE:', handleResult.slice(0, 90), '::', (await text('.metric')).slice(0, 70));
+  check('dragging a + handle adds and places a corner', /6 corners/.test(handleResult) && /1,4\d\dm²/.test(await text('.metric')), (await text('.metric')).slice(0, 70));
+  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
+  await wait(1000);
 
   await page.getByRole('button', { name: 'Satellite', exact: true }).click();
   await wait(3500);

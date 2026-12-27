@@ -47,6 +47,7 @@ interface Props {
   onEndDrag: () => void;
   onDeleteVertex: (i: number) => void;
   onSetFrontEdge: (i: number) => void;
+  onInsertVertex: (edge: number, lng: number, lat: number) => void;
 }
 
 const EMPTY = { type: 'FeatureCollection', features: [] };
@@ -97,17 +98,45 @@ export function MapCanvas(props: Props) {
       e.preventDefault();
       propsRef.current.onFinishDraw();
     });
+    let frontageTimer: number | null = null;
+    let suppressEdgeClick = false;
+    let lastHandleInsert = 0;
+    const snapLngLat = (lngLat: { lng: number; lat: number }, maxDist: number) => {
+      const p = toLocal(siteFrame, lngLat.lng, lngLat.lat);
+      const hit = nearestSnap(p, propsRef.current.snapStreets, maxDist);
+      if (!hit) return lngLat;
+      const [lng, lat] = toLonLat(siteFrame, hit.point[0], hit.point[1]);
+      return { lng, lat };
+    };
+    const beginDrag = (index: number) => {
+      vertexDrag.current = index;
+      suppressEdgeClick = true;
+      window.setTimeout(() => {
+        suppressEdgeClick = false;
+      }, 350);
+      map.dragPan.disable();
+    };
     map.on('mousedown', 'plot-vertices', (e) => {
       if (propsRef.current.drawing) return;
       const i = e.features?.[0]?.properties?.i;
       if (typeof i !== 'number') return;
-      vertexDrag.current = i;
       e.preventDefault();
-      map.dragPan.disable();
+      beginDrag(i);
+    });
+    map.on('mousedown', 'midpoint-handles', (e) => {
+      if (propsRef.current.drawing) return;
+      const i = e.features?.[0]?.properties?.i;
+      if (typeof i !== 'number') return;
+      e.preventDefault();
+      lastHandleInsert = Date.now();
+      const ll = snapLngLat(e.lngLat, 4);
+      propsRef.current.onInsertVertex(i, ll.lng, ll.lat);
+      beginDrag(i + 1);
     });
     map.on('mousemove', (e) => {
       if (vertexDrag.current === null) return;
-      propsRef.current.onMoveVertex(vertexDrag.current, e.lngLat.lng, e.lngLat.lat);
+      const ll = snapLngLat(e.lngLat, 2);
+      propsRef.current.onMoveVertex(vertexDrag.current, ll.lng, ll.lat);
     });
     const endDrag = () => {
       if (vertexDrag.current === null) return;
@@ -146,8 +175,34 @@ export function MapCanvas(props: Props) {
     });
     map.on('click', 'edge-hit', (e) => {
       if (propsRef.current.drawing) return;
+      if (suppressEdgeClick) return;
       const i = e.features?.[0]?.properties?.i;
-      if (typeof i === 'number') propsRef.current.onSetFrontEdge(i);
+      if (typeof i !== 'number') return;
+      // Wait briefly so a double-click can insert a corner instead of changing the frontage.
+      if (frontageTimer) window.clearTimeout(frontageTimer);
+      frontageTimer = window.setTimeout(() => {
+        frontageTimer = null;
+        propsRef.current.onSetFrontEdge(i);
+      }, 260);
+    });
+    map.on('dblclick', 'edge-hit', (e) => {
+      if (propsRef.current.drawing) return;
+      e.preventDefault();
+      if (frontageTimer) {
+        window.clearTimeout(frontageTimer);
+        frontageTimer = null;
+      }
+      if (Date.now() - lastHandleInsert < 450) return;
+      const i = e.features?.[0]?.properties?.i;
+      if (typeof i !== 'number') return;
+      const ll = snapLngLat(e.lngLat, 4);
+      propsRef.current.onInsertVertex(i, ll.lng, ll.lat);
+    });
+    map.on('mousemove', 'midpoint-handles', () => {
+      map.getCanvas().style.cursor = 'copy';
+    });
+    map.on('mouseleave', 'midpoint-handles', () => {
+      map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';
     });
     map.on('mousemove', 'edge-hit', (e) => {
       map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : 'pointer';
@@ -200,11 +255,19 @@ export function MapCanvas(props: Props) {
         hits.push(multiToFeature(plot.frame, [{ outer: q, holes: [] }], { i }));
       }
       src('edge-hit')?.setData({ type: 'FeatureCollection', features: hits.filter(Boolean) });
+      const handles = drawing
+        ? []
+        : plot.ring.map((a, i) => {
+            const b = plot.ring[(i + 1) % n];
+            return { type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: ll([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]) } };
+          });
+      src('midpoints')?.setData({ type: 'FeatureCollection', features: handles });
     } else {
       src('plot')?.setData(EMPTY);
       src('vertices')?.setData(EMPTY);
       src('front-edge')?.setData(EMPTY);
       src('edge-hit')?.setData(EMPTY);
+      src('midpoints')?.setData(EMPTY);
     }
     if (drawing && pending && pending.ring.length) {
       const r = pending.ring.length >= 3 ? [...pending.ring, pending.ring[0]] : pending.ring;
