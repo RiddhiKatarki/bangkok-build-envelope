@@ -215,6 +215,11 @@ export default function App() {
 
   const envelope: Envelope | null = useMemo(() => (scenario ? computeEnvelope(scenario) : null), [scenario]);
 
+  // Read by the browser smoke test to tell a paused evaluation from a missing one.
+  useEffect(() => {
+    (window as unknown as { __dragging?: boolean }).__dragging = dragging;
+  }, [dragging]);
+
   useEffect(() => {
     if (!scenario) {
       setResult(null);
@@ -407,7 +412,6 @@ export default function App() {
     return list;
   }, [report, plot, zoneReport]);
   const showClearance = !!plot && plotBuildings.length > 0 && view.show.clearMarks && !drawing && !dragging;
-  (window as unknown as { __dragging?: boolean }).__dragging = dragging;
   const clearedBuildings = plotBuildings.filter((b) => !keptIds.has(b.id));
 
   const repairFront = () =>
