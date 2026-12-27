@@ -1000,3 +1000,13 @@ input[type="range"] {
   opacity: 0.35;
   border: 1px solid #c96a12;
 }
+.sw.canal {
+  background: #2a8fa8;
+  opacity: 0.5;
+}
+.sw.station {
+  background: #1d4ed8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #1d4ed8;
+  border-radius: 50%;
+}

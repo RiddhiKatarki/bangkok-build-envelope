@@ -1,6 +1,6 @@
 import { capsule, difference, inflate, intersection, signedAreaRing, union } from './clipper';
 import { area, ensureCCW, halfPlane, multiArea, perimeter, unit, leftNormal } from './geometry';
-import { CLASS, CORNER, HEIGHT, OPEN_SPACE, SETBACK, ZONE } from './rules';
+import { CANAL, CLASS, CORNER, HEIGHT, OPEN_SPACE, SETBACK, ZONE } from './rules';
 import { keptExclusion, keptFootprintsInside } from './separation';
 import type { EdgeSetback, Envelope, MultiPoly, Pt, Ring, ScenarioInput } from './types';
 
@@ -11,8 +11,10 @@ export function computeSetbacks(input: ScenarioInput, buildingHeight: number): E
   const road = SETBACK.road(input.road.width);
   const fromBoundary = road.kind === 'centreline' ? road.d - input.road.width / 2 : road.d;
   const roadFromEdge = Math.max(0, fromBoundary - input.road.gap);
+  const clearanceRule = { rule: `Surrounding clearance (building ${buildingHeight.toFixed(1)} m)`, value: clearance };
   const out: EdgeSetback[] = [];
   for (let i = 0; i < n; i++) {
+    const canal = input.plot.canals?.find((c) => c.edge === i);
     if (input.plot.secondStreet && i === input.plot.secondStreet.edge) {
       const second = input.plot.secondStreet;
       const rule = SETBACK.road(second.width);
@@ -25,7 +27,20 @@ export function computeSetbacks(input: ScenarioInput, buildingHeight: number): E
             rule: rule.kind === 'centreline' ? `Second street under 10 m: 6 m from its centreline (${second.width / 2} m of road)` : `Second street ${second.width} m: ${rule.d} m from its boundary`,
             value: fromEdge,
           },
-          { rule: `Surrounding clearance (building ${buildingHeight.toFixed(1)} m)`, value: clearance },
+          clearanceRule,
+        ],
+        applied: Math.max(fromEdge, clearance),
+      });
+    } else if (canal) {
+      // The canal is off the plot, so its bank is the plot edge, less any gap between the two.
+      const d = CANAL.setback(canal.width);
+      const fromEdge = Math.max(0, d - canal.gap);
+      out.push({
+        index: i,
+        type: 'canal',
+        distances: [
+          { rule: canal.width < CANAL.wide ? `${canal.name}: canal under 10 m wide, ${d} m from its bank` : `${canal.name}: canal ${canal.width} m wide, ${d} m from its bank`, value: fromEdge },
+          clearanceRule,
         ],
         applied: Math.max(fromEdge, clearance),
       });
@@ -40,7 +55,7 @@ export function computeSetbacks(input: ScenarioInput, buildingHeight: number): E
               : `Road ${input.road.width} m: ${road.d.toFixed(1)} m from road boundary`,
             value: roadFromEdge,
           },
-          { rule: `Surrounding clearance (building ${buildingHeight.toFixed(1)} m)`, value: clearance },
+          clearanceRule,
         ],
         applied: Math.max(roadFromEdge, clearance),
       });
@@ -48,10 +63,7 @@ export function computeSetbacks(input: ScenarioInput, buildingHeight: number): E
       out.push({
         index: i,
         type: 'private',
-        distances: [
-          { rule: `Wall with openings (building ${buildingHeight.toFixed(1)} m)`, value: openings },
-          { rule: `Surrounding clearance (building ${buildingHeight.toFixed(1)} m)`, value: clearance },
-        ],
+        distances: [{ rule: `Wall with openings (building ${buildingHeight.toFixed(1)} m)`, value: openings }, clearanceRule],
         applied: Math.max(openings, clearance),
       });
     }

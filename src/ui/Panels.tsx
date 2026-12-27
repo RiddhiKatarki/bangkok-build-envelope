@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import type { Design, Envelope, RuleResult, RuleStatus, ScenarioResult, Use, ParkingStrategy, RoadWidthSource } from '../engine/types';
+import type { Design, Envelope, RuleResult, RuleStatus, ScenarioResult, TransitAccess, Use, ParkingStrategy, RoadWidthSource } from '../engine/types';
 import type { LayerGroup, PlotState, ViewState } from '../map/MapCanvas';
-import { CLASS, OPEN_SPACE, PARKING, SETBACK, SOURCES, USE_RULES, ZONE } from '../engine/rules';
+import { CANAL, CLASS, OPEN_SPACE, PARKING, SETBACK, SOURCES, USE_RULES, ZONE } from '../engine/rules';
+import type { PresetKind } from '../data/site';
 
 export interface RoadState {
   width: number;
@@ -53,10 +54,14 @@ export function InputPanel(p: {
   onOptions: (o: Options) => void;
   onDraw: () => void;
   onReset: () => void;
-  onPreset: (kind: 'demo' | 'lshape' | 'narrow' | 'office' | 'corner') => void;
+  onPreset: (kind: PresetKind) => void;
   corner: { name: string; edge: number; throughLot: boolean; enabled: boolean; width: number; assumed: boolean } | null;
   onCornerToggle: (on: boolean) => void;
   onCornerWidth: (w: number) => void;
+  canal: { names: string; edges: number[]; enabled: boolean; width: number; assumed: boolean; mapped: boolean } | null;
+  onCanalToggle: (on: boolean) => void;
+  onCanalWidth: (w: number) => void;
+  transit: TransitAccess | null;
   buildings: { total: number; kept: number; clearedArea: number };
   drawing: boolean;
   onCancel: () => void;
@@ -106,6 +111,8 @@ export function InputPanel(p: {
             <button className="chip on" onClick={() => p.onPreset('narrow')}>Narrow plot</button>
             <button className="chip on" onClick={() => p.onPreset('corner')}>Corner plot</button>
             <button className="chip on" onClick={() => p.onPreset('office')}>Office on demo plot</button>
+            <button className="chip on" onClick={() => p.onPreset('transit')}>Office by the station</button>
+            <button className="chip on" onClick={() => p.onPreset('canal')}>Canal-side plot</button>
           </div>
         )}
         <p className="help">The demo outline is a hypothetical plot over real land.</p>
@@ -140,6 +147,11 @@ export function InputPanel(p: {
         <p className="help">
           {p.road.width < 10 ? `Under 10 m: setback is 6 m from the centreline, so ${fmt(Math.max(0, 6 - p.road.width / 2), 1)} m inside the plot.` : p.road.width <= 20 ? `10–20 m: setback is 10% of the width (${fmt(0.1 * p.road.width, 1)} m) from the road boundary.` : 'Over 20 m: setback is 2 m from the road boundary.'}
         </p>
+        <p className="help">
+          {p.transit
+            ? <>Rapid transit: <b>{p.transit.station}</b> ({p.transit.line}) is {fmt(p.transit.distance)} m away, {p.transit.distance <= USE_RULES.transitRadius ? <>within {USE_RULES.transitRadius} m, so the road-width conditions for large condominiums and offices do not apply</> : <>over {USE_RULES.transitRadius} m, so the road-width conditions apply</>}.</>
+            : 'No open rapid-transit station within 1 km of the plot.'}
+        </p>
       </Section>
 
       {p.corner && (
@@ -166,6 +178,27 @@ export function InputPanel(p: {
                   ? 'Two streets on opposite sides. Each gets its own setback. The clause 45 wider-street height rule for through lots is not evaluated, so height is measured from the frontage.'
                   : 'Each street gets its own setback, the corner is cut 4 m along both streets, and height is measured from the wider street while the building stays within 60 m along the narrower one (clause 46).'}
                 {p.corner.assumed ? ' Width assumed from the street type.' : ''}
+              </p>
+            </>
+          )}
+        </Section>
+      )}
+
+      {p.canal && (
+        <Section title="Canal" extra={<span className="muted">detected, override below</span>}>
+          <label className="check">
+            <input type="checkbox" checked={p.canal.enabled} onChange={(e) => p.onCanalToggle(e.target.checked)} />
+            {p.canal.names} runs along edge{p.canal.edges.length > 1 ? 's' : ''} {p.canal.edges.map((e) => e + 1).join(' and ')}
+          </label>
+          {p.canal.enabled && (
+            <>
+              <label className="field">
+                <span>Its width</span>
+                <input type="number" min={2} max={40} step={0.5} value={p.canal.width} onChange={(e) => p.onCanalWidth(Math.min(40, Math.max(2, Number(e.target.value) || 2)))} />
+              </label>
+              <p className="help">
+                {p.canal.width < CANAL.wide ? 'Under 10 m wide: buildings stay 3 m from its bank.' : '10 m or wider: buildings stay 6 m from its bank.'} Parking areas, fences and drains may stay in the strip.
+                {p.canal.assumed ? (p.canal.mapped ? ' Width as mapped.' : ' Canals are mapped as lines without a width, so 10 m is assumed: set it if you know it.') : ''}
               </p>
             </>
           )}
@@ -488,8 +521,9 @@ export function RulesList() {
     { t: 'Surrounding clearance', v: '1 m around buildings up to 15 m, 2 m above', s: SETBACK.clearanceSource },
     { t: 'Height plane', v: 'Height at any point ≤ 2 × distance to the opposite road boundary', s: SETBACK.heightSource },
     { t: 'High-rise', v: `23 m or taller: Ministerial Regulation No. 33 applies (not evaluated)`, s: SOURCES.mr33 },
-    { t: 'Condominium in Y.6', v: `Up to ${USE_RULES.condoMaxArea.toLocaleString()} m² on any road; above that a ${USE_RULES.condoRoadWidth} m road or a station within ${USE_RULES.condoTransitRadius} m`, s: USE_RULES.source },
-    { t: 'Office in Y.6', v: '1,000 m² operating area on any road; 2,000 m² needs a 16 m road; 5,000 m² needs 30 m or a station', s: USE_RULES.source },
+    { t: 'Condominium in Y.6', v: `Up to ${USE_RULES.condoMaxArea.toLocaleString()} m² on any road; above that a ${USE_RULES.condoRoadWidth} m road or a station within ${USE_RULES.transitRadius} m`, s: USE_RULES.source },
+    { t: 'Office in Y.6', v: `Up to 1,000 m² operating area on any road; 2,000 m² needs a 16 m road; ${USE_RULES.officeMaxArea.toLocaleString()} m² needs a ${USE_RULES.officeBands.at(-1)!.road} m road; within ${USE_RULES.transitRadius} m of a station the road widths do not apply; more is not permitted`, s: USE_RULES.source },
+    { t: 'Canal setback', v: 'Canal under 10 m wide: 3 m from its bank · 10 m or wider: 6 m. Parking areas, fences and drains are exempt', s: CANAL.source },
     { t: 'Parking', v: '1 space per unit (housing), 1 per 60 m² operating area (office), 1 per 120 m² for large buildings; 15+ spaces need a 6 m access road', s: PARKING.bmaSource },
   ];
   return (

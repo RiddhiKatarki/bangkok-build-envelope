@@ -23,11 +23,21 @@ export interface SecondStreet {
   widthSource: RoadWidthSource;
 }
 
+/** A plot edge that fronts a public canal. Ministerial Regulation No. 55, clause 42, sets its setback. */
+export interface CanalSide {
+  edge: number;
+  name: string;
+  width: number;
+  widthSource: RoadWidthSource;
+  gap: number;
+}
+
 export interface PlotInput {
   ring: Ring;
   frontEdge: number;
   frame: Frame;
   secondStreet?: SecondStreet | null;
+  canals?: CanalSide[];
 }
 
 export interface Street {
@@ -62,7 +72,7 @@ export interface KeptBuilding {
   areaInside: number;
 }
 
-export type RoadWidthSource = 'assumed' | 'imagery' | 'user';
+export type RoadWidthSource = 'assumed' | 'mapped' | 'imagery' | 'user';
 
 export interface RoadInput {
   width: number;
@@ -71,9 +81,17 @@ export interface RoadInput {
   junctions: Pt[];
 }
 
+/** The nearest open rapid-transit station, as the crow flies from the plot. */
+export interface TransitAccess {
+  station: string;
+  line: string;
+  distance: number;
+}
+
 export interface ScenarioInput {
   plot: PlotInput;
   road: RoadInput;
+  transit?: TransitAccess | null;
   use: Use;
   floorHeight: number;
   parking: ParkingStrategy;
@@ -109,7 +127,7 @@ export interface RuleResult {
 
 export interface EdgeSetback {
   index: number;
-  type: 'road' | 'private';
+  type: 'road' | 'private' | 'canal';
   distances: { rule: string; value: number }[];
   applied: number;
 }

@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { MapCanvas, type LayerGroup, type PlotState, type ViewState } from './map/MapCanvas';
 import { context, siteFrame } from './map/context';
 import { FRONTAGE_SEARCH, ROAD_TOLERANCE, area, bbox, checkZone, computeEnvelope, dedupeRing, detectConflicts, detectFrontage, ensureCCW, evaluateScenario, frontageStreetFor, initEngine, intersection, makeFrame, multiArea, pointInMulti, repairFrontEdge, roadHalfWidth, toLocal, toLonLat, validateRing } from './engine';
+import { canalEdgesFor, junctionsNear, nearestStation, streetsNear } from './map/site';
 import { ZONE_INFO, zoneRings } from './map/zone';
-import { DEMO_PLOT_LONLAT, ROAD, SITE } from './data/site';
+import { CANAL_PLOT_LONLAT, DEMO_PLOT_LONLAT, ROAD, SITE, TRANSIT_PLOT_LONLAT, type PresetKind } from './data/site';
 import { Checklist, DesignCards, InputPanel, Metrics, Messages, RulesList, StageTools, type RoadState, type Options } from './ui/Panels';
-import type { Conflict, Design, Envelope, Frame, KeptBuilding, MultiPoly, Pt, Ring, ScenarioInput, ScenarioResult, Street } from './engine/types';
+import type { CanalSide, Conflict, Design, Envelope, Frame, KeptBuilding, MultiPoly, Pt, Ring, ScenarioInput, ScenarioResult, Street } from './engine/types';
 
 const buildingBoxes = context.buildings.map((b) => {
   const xs = b.r.map((p) => p[0]);
@@ -13,37 +14,10 @@ const buildingBoxes = context.buildings.map((b) => {
   return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] as [number, number, number, number];
 });
 
-const roadBoxes = context.roads.map((r) => bbox(r.g));
-const canalBoxes = context.canals.map((c) => bbox(c.g));
-
 const toFrame = (frame: Frame, x: number, y: number): Pt => {
   const [lon, lat] = toLonLat(siteFrame, x, y);
   return toLocal(frame, lon, lat);
 };
-
-function streetsNear(frame: Frame, ring: Ring, kind: 'roads' | 'canals'): Street[] {
-  const ringSite = ring.map((p) => {
-    const [lon, lat] = toLonLat(frame, p[0], p[1]);
-    return toLocal(siteFrame, lon, lat);
-  });
-  const [x0, y0, x1, y1] = bbox(ringSite);
-  const R = 220;
-  const out: Street[] = [];
-  const source = kind === 'roads' ? context.roads : context.canals;
-  const boxes = kind === 'roads' ? roadBoxes : canalBoxes;
-  source.forEach((r, i) => {
-    const b = boxes[i];
-    if (b[2] < x0 - R || b[0] > x1 + R || b[3] < y0 - R || b[1] > y1 + R) return;
-    out.push({
-      id: i,
-      name: kind === 'roads' ? (context.roads[i].n || context.roads[i].c) : context.canals[i].n || 'canal',
-      cls: kind === 'roads' ? context.roads[i].c : 'canal',
-      halfWidth: kind === 'roads' ? roadHalfWidth(context.roads[i].c) : 5,
-      g: r.g.map(([x, y]) => toFrame(frame, x, y)),
-    });
-  });
-  return out;
-}
 
 const pip = (p: Pt, r: Ring) => {
   let c = false;
@@ -95,6 +69,8 @@ export default function App() {
   const [keptIds, setKeptIds] = useState<Set<number>>(() => new Set());
   const [secondOverride, setSecondOverride] = useState<boolean | null>(null);
   const [secondWidth, setSecondWidth] = useState<number | null>(null);
+  const [canalOverride, setCanalOverride] = useState<boolean | null>(null);
+  const [canalWidth, setCanalWidth] = useState<number | null>(null);
   const [view, setView] = useState<ViewState>({
     mode: '3d',
     satellite: false,
@@ -161,6 +137,12 @@ export default function App() {
   const secondCandidate = streetEdges[0] ?? null;
   const secondEnabled = secondOverride ?? true;
   const secondStreet = secondCandidate && secondEnabled ? { edge: secondCandidate.edge, name: secondCandidate.name, width: secondWidth ?? secondCandidate.width, widthSource: secondWidth === null ? ('assumed' as const) : ('user' as const) } : null;
+  // A canal along an edge gets its own setback (MR55 clause 42).
+  const canalEdges = useMemo(() => (plot && engineReady && validity.ok ? canalEdgesFor(ensureCCW(plot.ring), plot.frontEdge, canals, streetEdges.map((s) => s.edge)) : []), [plot, canals, engineReady, validity.ok, streetEdges]);
+  const canalEnabled = canalOverride ?? true;
+  const canalSides = useMemo<CanalSide[]>(() => (canalEnabled ? canalEdges.map((c) => ({ edge: c.edge, name: c.name, width: canalWidth ?? c.width, widthSource: canalWidth === null ? (c.mapped ? ('mapped' as const) : ('assumed' as const)) : ('user' as const), gap: c.gap })) : []), [canalEnabled, canalEdges, canalWidth]);
+  // The plan waives its road-width conditions within 500 m of a rapid-transit station.
+  const transit = useMemo(() => (plot ? nearestStation(plot.frame, plot.ring) : null), [plot]);
   const pendingConflict = useMemo(() => {
     if (!pending || pending.ring.length < 3 || !engineReady) return false;
     const ring = ensureCCW(dedupeRing(pending.ring));
@@ -178,7 +160,7 @@ export default function App() {
     }
     const R = 450;
     return context.roads
-      .map((r, i) => ({ r, i, b: roadBoxes[i] }))
+      .map((r, i) => ({ r, i, b: bbox(r.g) }))
       .filter(({ b }) => b[2] >= o[0] - R && b[0] <= o[0] + R && b[3] >= o[1] - R && b[1] <= o[1] + R)
       .map(({ r, i }) => ({ id: i, name: r.n || r.c, cls: r.c, halfWidth: roadHalfWidth(r.c), g: r.g }));
   }, [plot, pending]);
@@ -216,21 +198,19 @@ export default function App() {
 
   const scenario: ScenarioInput | null = useMemo(() => {
     if (!plot || !engineReady || !validity.ok) return null;
-    const junctions = context.junctions.map((j) => {
-      const [lon, lat] = toLonLat(siteFrame, j[0], j[1]);
-      return toLocal(plot.frame, lon, lat);
-    });
+    const junctions = junctionsNear(plot.frame, plot.ring);
     const cleared = plotBuildings.filter((b) => !keptIds.has(b.id));
     return {
-      plot: { ...plot, secondStreet },
+      plot: { ...plot, secondStreet, canals: canalSides },
       road: { ...road, gap: 0, junctions },
+      transit,
       ...options,
       solidWalls: options.solidWalls,
       keptBuildings,
       clearedCount: cleared.length,
       clearedArea: cleared.reduce((s, b) => s + b.areaInside, 0),
     };
-  }, [plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings, secondStreet]);
+  }, [plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings, secondStreet, canalSides, transit]);
 
   const envelope: Envelope | null = useMemo(() => (scenario ? computeEnvelope(scenario) : null), [scenario]);
 
@@ -262,12 +242,19 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  // Street and canal detections go back to automatic whenever the plot itself is replaced.
+  const resetOverrides = () => {
+    setSecondOverride(null);
+    setSecondWidth(null);
+    setCanalOverride(null);
+    setCanalWidth(null);
+  };
+
   const startDraw = () => {
     previousPlot.current = plot;
     setPlot(null);
     setKeptIds(new Set());
-    setSecondOverride(null);
-    setSecondWidth(null);
+    resetOverrides();
     setPending(null);
     setResult(null);
     setDrawing(true);
@@ -307,8 +294,7 @@ export default function App() {
     const frontage = detectFrontage(ring, streetsNear(pending.frame, ring, 'roads'));
     setPlot({ ring, frame: pending.frame, frontEdge: frontage.street ? frontage.index : 0 });
     setKeptIds(new Set());
-    setSecondOverride(null);
-    setSecondWidth(null);
+    resetOverrides();
     setPending(null);
     setDrawing(false);
     setNotice(null);
@@ -349,7 +335,7 @@ export default function App() {
     });
   };
 
-  const loadPreset = (kind: 'demo' | 'lshape' | 'narrow' | 'office' | 'corner') => {
+  const loadPreset = (kind: PresetKind) => {
     const demo = demoPlot();
     const shapes: Record<string, Ring> = {
       demo: demo.ring,
@@ -366,15 +352,28 @@ export default function App() {
     const n: Pt = [-u[1], u[0]];
     // Presets are written along the street (x along the front edge, y back from it) and rotated into the plot frame.
     const ring = (shapes[kind] ?? demo.ring).map(([x, y]) => [a[0] + x * u[0] + y * n[0], a[1] + x * u[1] + y * n[1]] as Pt);
-    setPlot({ ring, frame: demo.frame, frontEdge: kind === 'corner' ? 3 : 0 });
+    let plot: PlotState = { ring, frame: demo.frame, frontEdge: kind === 'corner' ? 3 : 0 };
+    let road: RoadState = defaultRoad;
+    let options: Options = defaultOptions;
+    if (kind === 'transit' || kind === 'canal') {
+      // Plots elsewhere in the zone: a 7 m soi is assumed for both, as the street class suggests.
+      const lonlat = kind === 'transit' ? TRANSIT_PLOT_LONLAT : CANAL_PLOT_LONLAT;
+      const frame = makeFrame(lonlat[0][0], lonlat[0][1]);
+      const r = ensureCCW(dedupeRing(lonlat.map(([lo, la]) => toLocal(frame, lo, la))));
+      const frontage = detectFrontage(r, streetsNear(frame, r, 'roads'));
+      plot = { ring: r, frame, frontEdge: frontage.street ? frontage.index : 0 };
+      road = { width: 7, widthSource: 'assumed' };
+      if (kind === 'transit') options = { ...defaultOptions, use: 'office', floorHeight: 3.6, parking: 'capacity' };
+    } else if (kind === 'corner') road = { width: 5, widthSource: 'user' };
+    if (kind === 'office') options = { ...defaultOptions, use: 'office', floorHeight: 3.6 };
+    setPlot(plot);
     setKeptIds(new Set());
-    setSecondOverride(null);
-    setSecondWidth(null);
-    setRoad(kind === 'corner' ? { width: 5, widthSource: 'user' } : defaultRoad);
+    resetOverrides();
+    setRoad(road);
     setPending(null);
     setDrawing(false);
     setNotice(null);
-    setOptions(kind === 'office' ? { ...defaultOptions, use: 'office', floorHeight: 3.6 } : defaultOptions);
+    setOptions(options);
     setFitToken((t) => t + 1);
   };
 
@@ -413,8 +412,7 @@ export default function App() {
   const resetDemo = () => {
     setPlot(demoPlot());
     setKeptIds(new Set());
-    setSecondOverride(null);
-    setSecondWidth(null);
+    resetOverrides();
     setRoad(defaultRoad);
     setOptions(defaultOptions);
     setPending(null);
@@ -462,6 +460,14 @@ export default function App() {
             }
             onCornerToggle={(on) => setSecondOverride(on)}
             onCornerWidth={(w) => setSecondWidth(w)}
+            canal={
+              canalEdges.length
+                ? { names: [...new Set(canalEdges.map((c) => c.name))].join(' and '), edges: canalEdges.map((c) => c.edge), enabled: canalEnabled, width: canalWidth ?? canalEdges[0].width, assumed: canalWidth === null, mapped: canalEdges[0].mapped }
+                : null
+            }
+            onCanalToggle={(on) => setCanalOverride(on)}
+            onCanalWidth={(w) => setCanalWidth(w)}
+            transit={transit}
             buildings={{ total: plotBuildings.length, kept: keptBuildings.length, clearedArea: plotBuildings.filter((b) => !keptIds.has(b.id)).reduce((t, b) => t + b.areaInside, 0) }}
           />
         </aside>
@@ -507,8 +513,10 @@ export default function App() {
             <span><i className="sw front" />Road setback</span>
             <span><i className="sw private" />Private setback</span>
             <span><i className="sw second" />Second street setback</span>
+            <span><i className="sw canal" />Canal setback</span>
             <span><i className="sw chamfer" />Corner cut</span>
             <span><i className="sw zone" />Y.6-7 area (covered)</span>
+            <span><i className="sw station" />Rapid-transit station</span>
             <span><i className="sw scheme" />Scheme</span>
             <span><i className="sw planting" />Planting</span>
             <span><i className="sw parking" />Parking</span>

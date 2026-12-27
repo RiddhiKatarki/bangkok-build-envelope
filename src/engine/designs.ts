@@ -1,6 +1,6 @@
 import { difference, inflate, intersection, loadClipper, setClipper, union } from './clipper';
 import { allPointsInside, area, ensureCCW, multiArea } from './geometry';
-import { CLASS, CORNER, EIA, FLOOR_MIN, OPEN_SPACE, PARKING, SETBACK, USE_RULES, ZONE } from './rules';
+import { CANAL, CLASS, CORNER, EIA, FLOOR_MIN, OPEN_SPACE, PARKING, SETBACK, USE_RULES, ZONE } from './rules';
 import { buildableRegion, clipToFront, computeEnvelope, computeSetbacks, floorMinFront, insetWith, rectInFrame, roadFrame } from './envelope';
 import type { Design, Envelope, FloorPlate, MultiPoly, Ring, RuleResult, ScenarioInput, ScenarioResult } from './types';
 import type { RoadFrame } from './envelope';
@@ -43,6 +43,8 @@ function designChecks(input: ScenarioInput, d: Design, env: Envelope): RuleResul
   const W = input.road.width;
   const out: RuleResult[] = [];
   const far = d.gfa / A;
+  const transit = input.transit && input.transit.distance <= USE_RULES.transitRadius ? input.transit : null;
+  const transitText = transit ? `${transit.station} is ${Math.round(transit.distance)} m away` : input.transit ? `${input.transit.station} is ${Math.round(input.transit.distance)} m away, over ${USE_RULES.transitRadius} m` : '';
   out.push({
     id: 'FAR', title: 'Floor area ratio', status: far <= ZONE.far + 1e-9 ? 'pass' : 'fail', required: ZONE.far, actual: Math.round(far * 1000) / 1000, unit: ':1', source: ZONE.source,
     note: `${d.gfa.toFixed(0)} m² of ${env.farMax.toFixed(0)} m² allowed (${pct(d.gfa / env.farMax)}% used)`, group: 'area',
@@ -76,6 +78,14 @@ function designChecks(input: ScenarioInput, d: Design, env: Envelope): RuleResul
     id: 'SET_PRIVATE', title: 'Private boundary setback', status: 'pass', required: d.privateSetback, actual: d.privateSetback, unit: 'm', source: SETBACK.openingsSource,
     note: `Walls with openings at ${d.height.toFixed(1)} m: ${SETBACK.openings(d.height)} m; surrounding clearance ${SETBACK.clearance(d.height)} m`, group: 'space',
   });
+  for (const s of env.setbacks) {
+    if (s.type !== 'canal') continue;
+    const canal = input.plot.canals?.find((c) => c.edge === s.index)!;
+    out.push({
+      id: 'SET_CANAL', title: 'Canal setback', status: 'pass', required: CANAL.setback(canal.width), actual: Math.round((s.applied + canal.gap) * 10) / 10, unit: 'm', source: CANAL.source,
+      note: `${canal.name} runs along edge ${s.index + 1}, taken as ${canal.width} m wide: ${canal.width < CANAL.wide ? 'a canal under 10 m wide needs 3 m' : 'a canal 10 m or wider needs 6 m'} from its bank. Parking areas, fences and drains may stay in the strip`, group: 'space',
+    });
+  }
   const top = d.plates[d.plates.length - 1];
   out.push({
     id: 'HEIGHT_ROAD',
@@ -167,19 +177,35 @@ function designChecks(input: ScenarioInput, d: Design, env: Envelope): RuleResul
     note: d.gfa >= CLASS.extraLargeArea ? '10,000 m² or more: extra-large building rules apply' : 'Below 10,000 m²', group: 'zone',
   });
   if (input.use === 'condo') {
-    const ok = d.gfa <= USE_RULES.condoMaxArea;
+    const over = d.gfa > USE_RULES.condoMaxArea;
+    const byRoad = W >= USE_RULES.condoRoadWidth;
+    const ok = !over || byRoad || !!transit;
+    const byStation = ok && over && !byRoad;
     out.push({
-      id: 'USE_CONDO', title: 'Condominium permitted in Y.6', status: ok ? 'pass' : 'fail', required: USE_RULES.condoMaxArea, actual: Math.round(d.gfa), unit: 'm²', source: USE_RULES.source,
-      note: ok ? 'Up to 10,000 m² is allowed on any road' : `Above 10,000 m² needs a ${USE_RULES.condoRoadWidth} m road or a station within ${USE_RULES.condoTransitRadius} m`, group: 'zone',
+      id: 'USE_CONDO', title: 'Condominium permitted in Y.6', status: ok ? 'pass' : 'fail', required: byStation ? USE_RULES.transitRadius : USE_RULES.condoMaxArea, actual: byStation ? Math.round(transit!.distance) : Math.round(d.gfa), unit: byStation ? 'm to the station' : 'm²', source: USE_RULES.source,
+      note: !over
+        ? `Up to ${USE_RULES.condoMaxArea.toLocaleString()} m² is allowed on any road`
+        : byRoad
+          ? `Over ${USE_RULES.condoMaxArea.toLocaleString()} m²: allowed on a ${USE_RULES.condoRoadWidth} m road`
+          : transit
+            ? `Over ${USE_RULES.condoMaxArea.toLocaleString()} m²: ${transitText}, within ${USE_RULES.transitRadius} m of a station, so the ${USE_RULES.condoRoadWidth} m road condition does not apply`
+            : `Over ${USE_RULES.condoMaxArea.toLocaleString()} m² needs a ${USE_RULES.condoRoadWidth} m road or a station within ${USE_RULES.transitRadius} m; this road is assumed ${W} m${transitText ? ` and ${transitText}` : ''}`,
+      group: 'zone',
     });
   } else {
     const band = USE_RULES.officeBands.find((b) => d.operating <= b.max);
-    const ok = !!band && (band.road === 0 || W >= band.road);
+    const byRoad = !!band && (band.road === 0 || W >= band.road);
+    const ok = byRoad || (!!band && !!transit);
+    const byStation = ok && !byRoad;
     out.push({
-      id: 'USE_OFFICE', title: 'Office permitted in Y.6', status: ok ? 'pass' : 'fail', required: band?.road ?? USE_RULES.officeBands.at(-1)!.road, actual: W, unit: 'm of road', source: USE_RULES.source,
-      note: ok
-        ? `Operating area ${d.operating.toFixed(0)} m² (assumed ${pct(input.officeRatio)}% of floor area): ${band!.road === 0 ? 'no road requirement' : `needs a ${band!.road} m road`}`
-        : `Operating area ${d.operating.toFixed(0)} m² needs a ${USE_RULES.officeBands.at(-1)!.road} m road or a station within 500 m; this road is assumed ${W} m`,
+      id: 'USE_OFFICE', title: 'Office permitted in Y.6', status: ok ? 'pass' : 'fail', required: !band ? USE_RULES.officeMaxArea : byStation ? USE_RULES.transitRadius : band.road, actual: !band ? Math.round(d.operating) : byStation ? Math.round(transit!.distance) : W, unit: !band ? 'm²' : byStation ? 'm to the station' : 'm of road', source: USE_RULES.source,
+      note: !band
+        ? `Operating area ${d.operating.toFixed(0)} m² (assumed ${pct(input.officeRatio)}% of floor area) is over ${USE_RULES.officeMaxArea.toLocaleString()} m²: not permitted in Y.6 on any road`
+        : byStation
+          ? `Operating area ${d.operating.toFixed(0)} m² (assumed ${pct(input.officeRatio)}% of floor area): ${transitText}, within ${USE_RULES.transitRadius} m of a station, so the ${band.road} m road condition does not apply`
+          : ok
+            ? `Operating area ${d.operating.toFixed(0)} m² (assumed ${pct(input.officeRatio)}% of floor area): ${band.road === 0 ? 'no road requirement' : `needs a ${band.road} m road, this one is ${W} m`}`
+            : `Operating area ${d.operating.toFixed(0)} m² needs a ${band.road} m road or a station within ${USE_RULES.transitRadius} m; this road is assumed ${W} m${transitText ? ` and ${transitText}` : ''}`,
       group: 'zone',
     });
   }
@@ -389,7 +415,7 @@ function buildCandidate(input: ScenarioInput, env: Envelope, n: number, yard: nu
     large: req.large,
     frontSetback: sBase,
     frontRequired: sFront,
-    privateSetback: setbacks.find((s) => s.index !== frontEdge)?.applied ?? 0,
+    privateSetback: setbacks.find((s) => s.index !== frontEdge && s.type === 'private')?.applied ?? 0,
     junctionDistance,
     trimmedByFar: trimmed,
     separationRequired: kept.length ? Math.max(...kept.map((k) => requiredSeparation(n * hf, k.height, !!input.solidWalls))) : null,
@@ -447,8 +473,25 @@ export function evaluateScenario(rawInput: ScenarioInput): ScenarioResult {
   const input: ScenarioInput = { ...rawInput, plot: { ...rawInput.plot, ring } };
   const envelope = computeEnvelope(input);
   const messages: string[] = [];
+  // The plan waives its road-width conditions for large condominiums and offices within 500 m of a rapid-transit station.
+  const transit = input.transit ?? null;
+  const nearTransit = !!transit && transit.distance <= USE_RULES.transitRadius;
   const checks: RuleResult[] = [
     { id: 'ZONE', title: 'Plot inside the Y.6-7 area', status: 'pass', source: ZONE.source, note: `The one zone this tool covers, traced from the published plan map (boundary accurate to about 16 m). FAR ${ZONE.far}:1 and open space ${ZONE.osr * 100}% of floor area.`, group: 'zone' },
+    {
+      id: 'TRANSIT',
+      title: 'Rapid-transit station',
+      status: nearTransit ? 'info' : 'na',
+      actual: transit ? Math.round(transit.distance) : undefined,
+      unit: 'm',
+      group: 'zone',
+      source: USE_RULES.source,
+      note: !transit
+        ? 'No open rapid-transit station within 1 km of the plot, so the road-width conditions apply in full'
+        : nearTransit
+          ? `${transit.station} (${transit.line}) is ${Math.round(transit.distance)} m from the plot, within ${USE_RULES.transitRadius} m: condominiums over 10,000 m² and offices over 1,000 m² do not need a wide road`
+          : `${transit.station} (${transit.line}) is ${Math.round(transit.distance)} m from the plot, over ${USE_RULES.transitRadius} m, so the road-width conditions apply`,
+    },
     {
       id: 'ROAD_WIDTH', title: 'Road width', status: input.road.widthSource === 'user' ? 'info' : 'review', actual: input.road.width, unit: 'm',
       note: input.road.widthSource === 'imagery' ? 'Estimated from satellite imagery; the legal right-of-way is not confirmed' : input.road.widthSource === 'user' ? 'Set by user' : 'Assumed; confirm the legal right-of-way', group: 'access',
@@ -475,7 +518,8 @@ export function evaluateScenario(rawInput: ScenarioInput): ScenarioResult {
   for (let n = 1; n <= envelope.regime.floors; n++) {
     const setbacks = computeSetbacks(input, n * input.floorHeight);
     for (const extra of extras) {
-      const key = `${setbacks[input.plot.frontEdge].applied}|${setbacks.find((s) => s.index !== input.plot.frontEdge)?.applied}|${extra}`;
+      // Every edge's distance belongs in the key: which ones change with height differs between corner and plain plots.
+      const key = `${setbacks.map((s) => s.applied).join('|')}|${extra}`;
       let entry = regions.get(key);
       if (!entry) {
         entry = {
@@ -519,7 +563,7 @@ export function evaluateScenario(rawInput: ScenarioInput): ScenarioResult {
     const ranked = [...unique].sort((a, b) => fails(a.design) - fails(b.design) || b.design.gfa - a.design.gfa);
     pickA = ranked[0];
     pickB = ranked.find((c) => distinct(c.design, pickA!.design)) ?? ranked[1];
-    messages.push('No scheme satisfies every checked rule on this plot. The closest options are shown with their failing checks.');
+    messages.push(unique.length ? 'No scheme satisfies every checked rule on this plot. The closest options are shown with their failing checks.' : 'After the setbacks less than 6 m of depth is left behind the front line, too little for a building and its parking.');
   }
   const designs: Design[] = [];
   if (pickA) {

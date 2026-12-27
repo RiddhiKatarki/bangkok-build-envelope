@@ -19,3 +19,21 @@ export const ROAD = {
   width: 8,
   widthSource: 'assumed' as const,
 };
+
+/** Office plot at the east tip of the zone, 496 m from the Outer Ring Road-Ram Inthra monorail station (MRT Pink Line). */
+export const TRANSIT_PLOT_LONLAT: [number, number][] = [
+  [100.6723986, 13.8239291],
+  [100.6726012, 13.8239096],
+  [100.6726266, 13.8241616],
+  [100.6724241, 13.8241811],
+];
+
+/** Condominium plot between Soi Nawamin 74 and Khlong Khru, which runs along its back edge. */
+export const CANAL_PLOT_LONLAT: [number, number][] = [
+  [100.6727202, 13.8185397],
+  [100.6728341, 13.8182564],
+  [100.6731123, 13.8183554],
+  [100.6729984, 13.8186387],
+];
+
+export type PresetKind = 'demo' | 'lshape' | 'narrow' | 'office' | 'corner' | 'transit' | 'canal';

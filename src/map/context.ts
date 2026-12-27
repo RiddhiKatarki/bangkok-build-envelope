@@ -4,16 +4,17 @@ import type { Frame, Pt, Ring } from '../engine/types';
 
 export interface ContextData {
   center: [number, number];
-  radius: number;
+  extent: [number, number, number, number];
+  marginM: number;
   generated: string;
   release: string;
-  frontage: { id: number; name: string; g: Ring };
   junctions: Pt[];
+  transit: { id: number; n: string; l: string; g: Pt }[];
   sources: Record<string, string>;
-  counts: { overtureRows: number; mergedBuildings: number };
+  counts: { overtureRows: number; mergedBuildings: number; roads: number; junctions: number; stations: number };
   buildings: { r: Ring; h: number; o: boolean }[];
   roads: { c: string; n: string; l: string; g: Ring }[];
-  canals: { n: string; g: Ring }[];
+  canals: { n: string; w?: number; g: Ring }[];
   water: Ring[];
   landuse: { t: string; n: string; g: Ring }[];
 }
@@ -49,11 +50,17 @@ export const contextGeo = {
     })),
   ),
   canals: fc(context.canals.map((c) => ({ type: 'Feature', properties: { n: c.n }, geometry: { type: 'LineString', coordinates: line(c.g) } }))),
+  transit: fc(
+    context.transit.map((s) => ({
+      type: 'Feature',
+      properties: { n: s.n, l: s.l },
+      geometry: { type: 'Point', coordinates: ll(s.g) },
+    })),
+  ),
   water: fc(context.water.map((g) => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: poly(g) } }))),
   landuse: fc(
     context.landuse.map((l) => ({ type: 'Feature', properties: { t: l.t, n: l.n }, geometry: { type: 'Polygon', coordinates: poly(l.g) } })),
   ),
-  frontage: { type: 'Feature', properties: { n: context.frontage.name }, geometry: { type: 'LineString', coordinates: line(context.frontage.g) } },
 };
 
 export const EMPTY_FC = { type: 'FeatureCollection', features: [] as unknown[] };

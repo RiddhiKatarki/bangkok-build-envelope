@@ -56,16 +56,27 @@ export const SETBACK = {
   heightBmaSource: withClause(SOURCES.bma, 'Clause 49'),
 };
 
+export const CANAL = {
+  /** Ministerial Regulation No. 55, clause 42: 3 m from a canal under 10 m wide, 6 m from a wider one. */
+  wide: 10,
+  setback: (w: number): number => (w < 10 ? 3 : 6),
+  source: withClause(SOURCES.mr55, 'Clause 42'),
+  /** Canals are mapped as centrelines without a width; this is assumed until the user sets one. */
+  assumedWidth: 10,
+};
+
 export const USE_RULES = {
   condoMaxArea: 10000,
   condoRoadWidth: 30,
-  condoTransitRadius: 500,
   officeBands: [
     { max: 1000, road: 0 },
     { max: 2000, road: 16 },
     { max: 5000, road: 30 },
   ],
-  source: withClause(SOURCES.plan, 'Clause 13, items 1 and 13'),
+  /** Larger offices are not on the Y.6 list at all, whatever the road or the station. */
+  officeMaxArea: 5000,
+  transitRadius: 500,
+  source: withClause(SOURCES.plan, 'Clause 13, items 11 and 13'),
 };
 
 export const PARKING = {

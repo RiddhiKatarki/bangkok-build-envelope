@@ -16,7 +16,7 @@ npm run build      # production build in dist/
 
 `scripts/smoke.mjs` loads the built app in headless Chromium, drives the controls and fails on any page error. It runs in GitHub Actions on every push (`.github/workflows/pages.yml`) before the site is deployed.
 
-`scripts/fetch-context.mjs` regenerates `src/data/context.json` (buildings, streets, canals, junctions around the demo site). It needs `npm i --no-save @duckdb/node-api`; the generated file is committed so normal installs do not need DuckDB.
+`scripts/fetch-context.mjs` regenerates `src/data/context.json`: buildings, streets, canals, land use, every street junction and the open rapid-transit stations over the whole covered zone plus 150 m. It needs `npm i --no-save @duckdb/node-api` and reads stations from Overpass (falling back to the OpenStreetMap extract); the generated file is committed so normal installs do not need either.
 
 ## How the allowed space is calculated
 
@@ -27,6 +27,7 @@ All geometry runs in a local metre grid. The engine is pure TypeScript (`src/eng
 3. **Find each setback.** For every edge, collect the rules that apply and take the largest:
    road under 10 m: 6 m from the centreline; 10–20 m: 10% of the width from the boundary; over 20 m: 2 m.
    Private walls with openings: 2 m up to 9 m tall, 3 m from 9 to 23 m. Surrounding clearance: 1 m up to 15 m, 2 m above.
+   A plot edge along a public canal: 3 m from the bank of a canal under 10 m wide, 6 m from a wider one. Parking areas, fences and drains may stay in the strip.
 4. **Cut the strips off.** Each edge is offset inward by its own distance (not scaled), so angled and concave plots keep true perpendicular distances.
 5. **Coverage cap.** Housing must leave 30% of the land open, other uses 10%.
 6. **Height at every point.** Height ≤ 2 × horizontal distance to the opposite road boundary, so the limit rises 2 m for every metre back from the road.
@@ -35,7 +36,9 @@ All geometry runs in a local metre grid. The engine is pure TypeScript (`src/eng
 
 Buildings inside a drawn plot are shown marked for clearance (red, hatched, with a count and area on the map). Click one to keep it instead: the new building then has to keep the clause 48 distance from it, its footprint counts against open space, and the checklist gains a "Distance to kept buildings" row. All start as cleared.
 
-A second street touching another edge is detected automatically (with an override in the Frontage panel): each street gets its own setback, the corner is cut, and height comes from the wider street.
+A second street touching another edge is detected automatically (with an override in the Frontage panel): each street gets its own setback, the corner is cut, and height comes from the wider street. A canal along another edge is detected the same way and gets its own strip. Canals are mapped as lines without a width, so 10 m is assumed (the 6 m rule) until you set the width in the Canal panel; under 10 m the rule drops to 3 m. The `Canal-side plot` preset shows it between Soi Nawamin 74 and Khlong Khru.
+
+The plan waives its road-width conditions for condominiums over 10,000 m² and for offices over 1,000 m² when the plot is within 500 m of a rapid-transit station. Open stations come from OpenStreetMap; two are near this zone, both on the MRT Pink Line. The distance is the straight line from the station to the nearest point of the plot, shown in the Frontage panel and as the first checklist row. Only the east tip of the zone is within 500 m of one, and the `Office by the station` preset sits there: its 1,700 m² of office need a 16 m road, which its 7 m soi is not, and pass on the station. Offices over 5,000 m² of operating area are not permitted in Y.6 at all, whatever the road.
 
 Plots are drawn by clicking corners, and reshaped by dragging corners, right-clicking to remove one, or adding one by dragging the small + mark at an edge's midpoint (double-clicking is deliberately inert, so the zoom reflex cannot add corners by accident). When a plot is drawn, corners within 4 m of a street boundary snap to it. Each street and canal is buffered to a typical width for its street class and intersected with the plot (the road width you set only drives the rules, never the plot); anything beyond a 1.5 m tolerance blocks the calculation, paints the overlap red, and offers a one-click repair that projects the front corners onto the street boundary. The frontage is chosen automatically as the edge closest to and parallel with a street.
 
@@ -53,8 +56,9 @@ Scheme generation then searches floor counts, front-yard depths and side margins
 | Private boundary | see above | MR55 clause 50, BMA clause 55 |
 | Height plane | 2 × distance to opposite road boundary | MR55 clause 44, BMA clause 49 |
 | High-rise | ≥ 23 m: MR33 applies (not evaluated) | MR33 |
-| Condominium in Y.6 | up to 10,000 m² on any road | Plan clause 13 |
-| Office in Y.6 | 1,000 m² operating area; 2,000 m² needs a 16 m road; 5,000 m² needs 30 m | Plan clause 13 |
+| Condominium in Y.6 | up to 10,000 m² on any road; above that a 30 m road or a station within 500 m | Plan clause 13, item 11 |
+| Office in Y.6 | up to 1,000 m² operating area on any road; to 2,000 m² a 16 m road; to 5,000 m² a 30 m road; a station within 500 m replaces the road width; more than 5,000 m² is not permitted | Plan clause 13, item 13 |
+| Canal setback | Canal under 10 m wide: 3 m from its bank · 10 m or wider: 6 m. Parking areas, fences and drains are exempt | MR55 clause 42 |
 | Parking | 1 per unit, 1 per 60 m² office, 1 per 120 m² for large buildings; 15+ spaces need a 6 m access road; driveway 20 m from junctions | BMA clauses 83–90, MR7 |
 | Corner plot, height | Streets of different widths: height measured from the wider street while the building is 60 m or less along the narrower one (through lots, clause 45, are detected and flagged but not evaluated) | MR55 clauses 45-46 |
 | Corner plot, cut | Corner under 135°: cut back 4 m along each street, nothing built in the cut | BMA clause 51 |
@@ -65,9 +69,9 @@ Every checklist row links to the Thai source document (hosted by the Association
 
 ## Site data
 
-- **Buildings:** Overture Maps release 2026-12-16, buildings theme (Google Open Buildings, Microsoft ML Buildings, OpenStreetMap), 650 m around the site, overlapping footprints merged at build time (2,761 buildings).
-- **Heights:** estimated from footprint size and type. No open dataset has heights for this area (0 of 3,014 source rows).
-- **Streets, canals, land use, junctions:** © OpenStreetMap contributors, extracted once into `context.json`.
+- **Buildings:** Overture Maps release 2026-12-16, buildings theme (Google Open Buildings, Microsoft ML Buildings, OpenStreetMap), over the whole zone plus 150 m, overlapping footprints merged at build time (5,603 buildings).
+- **Heights:** estimated from footprint size and type. No open dataset has heights for this area (0 of 6,214 source rows).
+- **Streets, canals, land use, junctions, rapid-transit stations:** © OpenStreetMap contributors, extracted once into `context.json`. A junction is a node where three or more road arms meet, so a street merely split into two ways does not count. Only open rail stations count: bus stops and stations under construction do not.
 - **Map:** MapLibre GL JS with our own style; optional satellite view from Esri World Imagery (attribution shown; a production deployment would need a licensed imagery provider).
 
 ## The covered zone
@@ -81,5 +85,6 @@ The tool covers one zone: the **Y.6-7** area of medium-density residential land 
 - The demo outline is a hypothetical plot over real land; it is not a registered parcel.
 - Road width is an assumption (8 m) unless the user changes it; the legal right-of-way is not in the data.
 - Office operating area and residential unit counts are derived from assumed ratios the user can change.
-- Only the Y.6-7 area around the demo site is covered; other Y.6 sub-areas have their own permitted-use lists and are not evaluated.
-- Street and building data covers about 650 m around the demo site; the junction list covers Soi Ram Inthra 62 only.
+- Only the Y.6-7 area is covered, so a plot outside it is refused. The Y.6 rules in the plan are one list for all of Y.6; the numbered sub-areas are map labels.
+- Canal widths are not in the map data: 10 m is assumed until set. The station distance is a straight line from the mapped station point, not a walking route.
+- The frontage setback is always measured from the plot's front edge, even where the plot stands back from the street; that is conservative by the size of the gap (0.5 m on the demo plot).

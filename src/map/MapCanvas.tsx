@@ -7,7 +7,7 @@ import { DEMO_CENTER } from '../data/site';
 import { multiOutline, multiToFC, multiToFeature, platesToFC, ringToFeature, llOf } from './geojson';
 import { leftNormal, toLocal, toLonLat, unit } from '../engine/geometry';
 import { nearestSnap } from '../engine/conflicts';
-import { siteFrame } from './context';
+import { context, siteFrame } from './context';
 import { difference, union } from '../engine/clipper';
 import { clipToFront, frontHalf } from '../engine/envelope';
 import type { Conflict, Envelope, Frame, MultiPoly, Pt, Ring, ScenarioResult, Street } from '../engine/types';
@@ -78,7 +78,7 @@ export function MapCanvas(props: Props) {
       maxPitch: 72,
       attributionControl: {
         compact: false,
-        customAttribution: 'Buildings: Overture Maps 2026-12-16 (Google Open Buildings, Microsoft, OpenStreetMap contributors), heights estimated · Streets: © OpenStreetMap contributors',
+        customAttribution: `Buildings: Overture Maps ${context.release.slice(0, 7)} (Google Open Buildings, Microsoft, OpenStreetMap contributors), heights estimated · Streets, canals and stations: © OpenStreetMap contributors`,
       },
     });
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
@@ -334,6 +334,7 @@ export function MapCanvas(props: Props) {
       src('plot')?.setData(EMPTY);
       src('vertices')?.setData(EMPTY);
       src('front-edge')?.setData(EMPTY);
+      src('canal-edge')?.setData(EMPTY);
       src('edge-hit')?.setData(EMPTY);
       src('midpoints')?.setData(EMPTY);
     }
@@ -369,20 +370,29 @@ export function MapCanvas(props: Props) {
       const second = envelope.second;
       const secondStrip = second ? difference(difference(plotPoly, frontHalf(plot.ring, second.edge, second.applied)), frontStrip) : [];
       const chamfer = envelope.corner?.chamfer.length ? difference(difference(envelope.corner.chamfer, frontStrip), secondStrip) : [];
-      const privateStrips = difference(difference(difference(difference(plotPoly, envelope.buildable), frontStrip), union(secondStrip, chamfer)), keptExclusion);
+      // Each canal edge gets its own strip; where it meets a private boundary the canal colour wins.
+      const canalEdges = envelope.setbacks.filter((s) => s.type === 'canal');
+      let canalStrips: MultiPoly = [];
+      for (const s of canalEdges) {
+        const strip = difference(difference(difference(plotPoly, frontHalf(plot.ring, s.index, s.applied)), frontStrip), union(secondStrip, chamfer));
+        canalStrips = union(canalStrips, strip);
+      }
+      const privateStrips = difference(difference(difference(difference(plotPoly, envelope.buildable), frontStrip), union(union(secondStrip, chamfer), canalStrips)), keptExclusion);
       const keptPoly = multiToFeature(plot.frame, keptExclusion, { kind: 'kept' });
       src('kept-exclusion')?.setData({ type: 'FeatureCollection', features: keptPoly ? [keptPoly] : [] });
       const f = multiToFeature(plot.frame, frontStrip, { kind: 'front' });
       const s = multiToFeature(plot.frame, secondStrip, { kind: 'second' });
       const c = multiToFeature(plot.frame, chamfer, { kind: 'chamfer' });
+      const k = multiToFeature(plot.frame, canalStrips, { kind: 'canal' });
       const p = multiToFeature(plot.frame, privateStrips, { kind: 'private' });
-      src('setbacks')?.setData({ type: 'FeatureCollection', features: [f, s, c, p].filter(Boolean) });
+      src('setbacks')?.setData({ type: 'FeatureCollection', features: [f, s, c, k, p].filter(Boolean) });
       if (second) {
         const n = plot.ring.length;
         src('second-edge')?.setData(ringToFeature(plot.frame, [plot.ring[second.edge], plot.ring[(second.edge + 1) % n]], {}, false));
       } else {
         src('second-edge')?.setData(EMPTY);
       }
+      src('canal-edge')?.setData({ type: 'FeatureCollection', features: canalEdges.map((s) => ringToFeature(plot.frame, [plot.ring[s.index], plot.ring[(s.index + 1) % n]], {}, false)) });
       src('buildable')?.setData(multiToFC(plot.frame, envelope.buildable));
       const { width, gap, cap } = envelope.heightPlane;
       const sCap = cap / 2 - width - gap;
@@ -400,6 +410,7 @@ export function MapCanvas(props: Props) {
     } else {
       src('setbacks')?.setData(EMPTY);
       src('second-edge')?.setData(EMPTY);
+      src('canal-edge')?.setData(EMPTY);
       src('buildable')?.setData(EMPTY);
       envelopeLayer.current.setGeometry(null);
     }
@@ -472,7 +483,7 @@ export function MapCanvas(props: Props) {
     map.setLayoutProperty('satellite', 'visibility', view.satellite ? 'visible' : 'none');
     map.setPaintProperty('background', 'background-color', view.satellite ? '#1b1f24' : '#e9ebef');
     for (const id of ['landuse', 'water', 'canal-line']) map.setLayoutProperty(id, 'visibility', view.satellite ? 'none' : view.show.base ? 'visible' : 'none');
-    map.setLayoutProperty('road-label', 'visibility', view.show.context ? 'visible' : 'none');
+    for (const id of ['road-label', 'transit-label', 'transit-station']) map.setLayoutProperty(id, 'visibility', view.show.context ? 'visible' : 'none');
     map.triggerRepaint();
   }, [view, dragging, ready]);
 
@@ -489,12 +500,20 @@ export function MapCanvas(props: Props) {
       case 'SET_ROAD':
         paint('setback-front', 'fill-opacity', 0.8);
         paint('setback-private', 'fill-opacity', 0.04);
-        later(() => { paint('setback-front', 'fill-opacity', 0.32); paint('setback-private', 'fill-opacity', 0.2); }, 2200);
+        paint('setback-canal', 'fill-opacity', 0.08);
+        later(() => { paint('setback-front', 'fill-opacity', 0.32); paint('setback-private', 'fill-opacity', 0.2); paint('setback-canal', 'fill-opacity', 0.42); }, 2200);
         break;
       case 'SET_PRIVATE':
         paint('setback-private', 'fill-opacity', 0.6);
         paint('setback-front', 'fill-opacity', 0.04);
-        later(() => { paint('setback-front', 'fill-opacity', 0.32); paint('setback-private', 'fill-opacity', 0.2); }, 2200);
+        paint('setback-canal', 'fill-opacity', 0.08);
+        later(() => { paint('setback-front', 'fill-opacity', 0.32); paint('setback-private', 'fill-opacity', 0.2); paint('setback-canal', 'fill-opacity', 0.42); }, 2200);
+        break;
+      case 'SET_CANAL':
+        paint('setback-canal', 'fill-opacity', 0.9);
+        paint('setback-front', 'fill-opacity', 0.04);
+        paint('setback-private', 'fill-opacity', 0.04);
+        later(() => { paint('setback-front', 'fill-opacity', 0.32); paint('setback-private', 'fill-opacity', 0.2); paint('setback-canal', 'fill-opacity', 0.42); }, 2200);
         break;
       case 'HEIGHT_ROAD':
         envelopeLayer.current.setOpacity(1);
@@ -525,6 +544,7 @@ export function MapCanvas(props: Props) {
       timers.forEach((t) => clearTimeout(t));
       paint('setback-front', 'fill-opacity', 0.32);
       paint('setback-private', 'fill-opacity', 0.2);
+      paint('setback-canal', 'fill-opacity', 0.42);
       paint('bays-fill', 'fill-color', '#e9ecef');
       paint('paved', 'fill-opacity', 0.45);
       paint('planting', 'fill-opacity', 0.55);

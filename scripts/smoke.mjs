@@ -310,6 +310,23 @@ try {
   check('corner plot preset detects the second street', /Corner plot/.test(cornerPanel) && /Soi Ram Inthra 62 runs along edge 1/.test(cornerPanel), cornerPanel.slice(cornerPanel.indexOf('Corner plot'), cornerPanel.indexOf('Corner plot') + 80));
   check('corner plot applies the corner rules', /Corner cut kept clear/.test(cornerChecks) && /Corner plot: height measured from the wider street/.test(cornerChecks) && /Height plane from the wider street/.test(cornerChecks) && !/covers part of/.test(await text('.message')), cornerChecks.slice(0, 120));
   await shot('corner');
+  // Station exception: an office at the east tip of the zone, 496 m from the Outer Ring Road-Ram Inthra monorail station.
+  await page.getByRole('button', { name: 'Office by the station', exact: true }).click();
+  await wait(1500);
+  const stationPanel = await text('.panel.left');
+  const stationChecks = await text('.check-row');
+  console.log('STATION:', stationPanel.slice(stationPanel.indexOf('Rapid transit'), stationPanel.indexOf('Rapid transit') + 170), '::', stationChecks.slice(0, 300));
+  check('the station preset finds the monorail station within 500 m', /Rapid transit: Outer Ring Road-Ram Inthra \(MRT Pink Line\) is 496 m away, within 500 m/.test(stationPanel), stationPanel.slice(stationPanel.indexOf('Rapid transit'), stationPanel.indexOf('Rapid transit') + 130));
+  check('the station lets an office over 1,000 m² pass on a 7 m soi', /Office permitted in Y\.6/.test(stationChecks) && /is 496 m away, within 500 m of a station, so the \d+ m road condition does not apply/.test(stationChecks) && (await page.locator('.card').count()) >= 1, stationChecks.slice(0, 200));
+  await shot('station');
+  // Canal setback: a plot between Soi Nawamin 74 and Khlong Khru.
+  await page.getByRole('button', { name: 'Canal-side plot', exact: true }).click();
+  await wait(1500);
+  const canalPanel = await text('.panel.left');
+  const canalChecks = await text('.check-row');
+  console.log('CANAL:', canalPanel.slice(canalPanel.indexOf('Canal'), canalPanel.indexOf('Canal') + 200), '::', canalChecks.slice(0, 200));
+  check('the canal preset detects the canal along one edge', /Khlong Khru runs along edge 3/.test(canalPanel), canalPanel.slice(canalPanel.indexOf('Canal'), canalPanel.indexOf('Canal') + 120));
+  check('the canal setback is applied and explained', /Canal setback/.test(canalChecks) && /taken as 10 m wide: a canal 10 m or wider needs 6 m from its bank/.test(canalChecks) && (await page.locator('.card').count()) >= 1, canalChecks.slice(0, 200));
   // Drawing 1.8 km east of the demo site, outside the covered Y.6-7 area, must be refused.
   await page.evaluate(() => {
     const ax = 100.66590869, ay = 13.823024, kx = 108090, ky = 110574;
