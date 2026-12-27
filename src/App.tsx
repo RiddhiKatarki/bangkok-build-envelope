@@ -226,7 +226,6 @@ export default function App() {
   }, [scenario, dragging]);
 
   useEffect(() => {
-    if (result && view.selected === 'none') return;
     if (result && !result.designs.some((d) => d.id === view.selected)) {
       setView((v) => ({ ...v, selected: (result.designs[0]?.id ?? 'none') as ViewState['selected'] }));
     }
