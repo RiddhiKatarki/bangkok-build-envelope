@@ -95,6 +95,7 @@ const setRange = (index, value) =>
     el.dispatchEvent(new Event('change', { bubbles: true }));
   }, value);
 const wait = (ms) => page.waitForTimeout(ms);
+const uiState = () => page.evaluate(() => ({ dragging: window.__dragging, cards: document.querySelectorAll('.card').length, stale: document.querySelectorAll('.card.stale').length, corners: document.querySelectorAll('.plot-handle.corner').length, hidden: document.querySelectorAll('.plot-handle[hidden]').length }));
 // Reads an element's text until it matches: a check must not depend on how fast the runner evaluates a scheme.
 const seeText = async (sel, re, timeout = 8000) => {
   const t0 = Date.now();
@@ -350,12 +351,13 @@ try {
   await page.mouse.up();
   await wait(1000);
   const afterDrag = await text('.metric');
-  console.log('DRAG CORNER:', beforeDrag.slice(0, 60), '->', afterDrag.slice(0, 60), '::', (await text('.message')).slice(0, 80));
+  console.log('DRAG CORNER:', beforeDrag.slice(0, 60), '->', afterDrag.slice(0, 60), '::', (await text('.message')).slice(0, 80), '::', JSON.stringify(await uiState()));
   check('dragging a corner reshapes the plot', afterDrag !== beforeDrag && /Plot4 corners/.test(await text('.panel.left')), afterDrag.slice(0, 70));
   const selectAt = await centre(corners.nth(0));
   await page.mouse.click(selectAt[0], selectAt[1]);
   await page.locator('.plot-handle.corner.selected').waitFor({ timeout: 3000 }).catch(() => {});
   check('clicking a corner selects it', (await page.locator('.plot-handle.corner.selected').count()) === 1, `${await page.locator('.plot-handle.corner.selected').count()} selected`);
+  console.log('SELECT:', JSON.stringify(await uiState()));
   await page.keyboard.press('Delete');
   const afterDelete = await seeText('.panel.left', /Plot3 corners/);
   check('Delete removes the selected corner', /Plot3 corners/.test(afterDelete), afterDelete.slice(0, 70));
@@ -376,6 +378,7 @@ try {
   const handleResult = await text('.section-head');
   console.log('HANDLE:', handleResult.slice(0, 90), '::', (await text('.metric')).slice(0, 70));
   check('dragging a + handle adds and places a corner', /6 corners/.test(handleResult) && /1,4\d\dm²/.test(await text('.metric')), (await text('.metric')).slice(0, 70));
+  console.log('AFTER + HANDLE:', JSON.stringify(await uiState()));
   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
   await wait(1000);
 
@@ -391,7 +394,7 @@ try {
   await wait(1400);
   const cornerPanel = await text('.panel.left');
   const cornerChecks = await text('.check-row');
-  console.log('CORNER:', cornerPanel.slice(cornerPanel.indexOf('Corner plot'), cornerPanel.indexOf('Corner plot') + 120), '::', (await text('.metric')).slice(0, 170));
+  console.log('CORNER:', cornerPanel.slice(cornerPanel.indexOf('Corner plot'), cornerPanel.indexOf('Corner plot') + 120), '::', (await text('.metric')).slice(0, 170), '::', JSON.stringify(await uiState()));
   check('corner plot preset detects the second street', /Corner plot/.test(cornerPanel) && /Soi Ram Inthra 62 runs along edge 1/.test(cornerPanel), cornerPanel.slice(cornerPanel.indexOf('Corner plot'), cornerPanel.indexOf('Corner plot') + 80));
   check('corner plot applies the corner rules', /Corner cut kept clear/.test(cornerChecks) && /Corner plot: height measured from the wider street/.test(cornerChecks) && /Height plane from the wider street/.test(cornerChecks) && !/covers part of/.test(await text('.message')), cornerChecks.slice(0, 120));
   await shot('corner');

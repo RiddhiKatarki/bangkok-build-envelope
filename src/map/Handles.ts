@@ -104,7 +104,6 @@ export class Handles {
     this.drag = { index, x, y, moved: false };
     this.cb.select(null);
     // The click that follows a drag would land on whatever is under the pointer now; it must not reach the map.
-    window.addEventListener('click', this.swallow, true);
     window.addEventListener('pointermove', this.onDragMove);
     window.addEventListener('pointerup', this.onDragEnd);
     window.addEventListener('pointercancel', this.onDragEnd);
@@ -121,7 +120,11 @@ export class Handles {
     if (!d) return;
     // A press that moves less than this is a click, not a drag.
     if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 3) return;
-    d.moved = true;
+    if (!d.moved) {
+      d.moved = true;
+      // From here on the click that ends the drag would land on whatever is under the pointer; it must not reach the map.
+      window.addEventListener('click', this.swallow, true);
+    }
     const [lng, lat] = this.cb.snap(...this.at(e), 2);
     this.cb.move(d.index, lng, lat);
   };

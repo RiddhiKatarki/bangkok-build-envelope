@@ -408,6 +408,7 @@ export default function App() {
     return list;
   }, [report, plot, zoneReport]);
   const showClearance = !!plot && plotBuildings.length > 0 && view.show.clearMarks && !drawing && !dragging;
+  (window as unknown as { __dragging?: boolean }).__dragging = dragging;
   const clearedBuildings = plotBuildings.filter((b) => !keptIds.has(b.id));
 
   const repairFront = () =>
