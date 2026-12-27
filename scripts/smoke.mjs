@@ -180,11 +180,19 @@ try {
     page.evaluate(() => {
       const m = window.__map;
       const features = m.querySourceFeatures('design-A').map((f) => f.properties.kind);
+      const envelope = m.getLayer('envelope-3d');
       return {
         opacity: m.getPaintProperty('design-A-floors', 'fill-extrusion-opacity'),
         bands: m.getLayoutProperty('design-A-bands', 'visibility'),
         walls: features.filter((k) => k === 'floor').length,
         bandFeatures: features.filter((k) => k === 'band').length,
+        wallColor: m.getPaintProperty('design-A-floors', 'fill-extrusion-color'),
+        bandColor: m.getPaintProperty('design-A-bands', 'fill-extrusion-color'),
+        gradient: m.getPaintProperty('design-A-floors', 'fill-extrusion-vertical-gradient'),
+        envelopeVolume: envelope ? (envelope.visible ?? envelope.implementation?.visible) : null,
+        outlineLayer: m.getLayoutProperty('buildable-line', 'visibility') ?? 'visible',
+        zoneLine: m.getPaintProperty('zone-outline', 'line-opacity'),
+        zoneHalo: !!m.getLayer('zone-halo'),
       };
     });
   // The map re-tiles the scheme in a worker, so wait for its features as well as for the paint change.
@@ -201,17 +209,19 @@ try {
       { timeout: 8000 },
     );
   const seeThrough = await schemeState();
-  check('the scheme starts see-through', seeThrough.opacity === 0.96 && seeThrough.bands === 'none' && seeThrough.bandFeatures === 0 && seeThrough.walls >= 2, JSON.stringify(seeThrough));
+  check('the scheme starts see-through', seeThrough.opacity === 0.96 && seeThrough.bands === 'none' && seeThrough.bandFeatures === 0 && seeThrough.walls >= 2 && seeThrough.envelopeVolume === true, JSON.stringify(seeThrough));
+  check('the zone boundary is drawn at full opacity over a halo', seeThrough.zoneLine === 1 && seeThrough.zoneHalo === true, JSON.stringify({ zoneLine: seeThrough.zoneLine, zoneHalo: seeThrough.zoneHalo }));
   await page.getByRole('button', { name: 'Solid scheme', exact: true }).click();
   await waitScheme(true);
   const solid = await schemeState();
   console.log('SOLID SCHEME:', JSON.stringify(solid));
   check('the solid chip makes the scheme opaque with a band at every floor', solid.opacity === 1 && solid.bands === 'visible' && solid.bandFeatures === solid.walls && solid.walls >= 2, JSON.stringify(solid));
+  check('solid mode reads as a building: lighter walls, off-white bands, no orange volume over it', solid.wallColor === '#2aa586' && solid.bandColor === '#f3eee2' && solid.gradient === false && solid.envelopeVolume === false && solid.outlineLayer === 'visible', JSON.stringify(solid));
   await shot('solid');
   await page.getByRole('button', { name: 'Solid scheme', exact: true }).click();
   await waitScheme(false);
   const backToSeeThrough = await schemeState();
-  check('switching it off restores the see-through scheme', backToSeeThrough.opacity === 0.96 && backToSeeThrough.bands === 'none' && backToSeeThrough.bandFeatures === 0, JSON.stringify(backToSeeThrough));
+  check('switching it off restores the see-through scheme and the orange volume', backToSeeThrough.opacity === 0.96 && backToSeeThrough.bands === 'none' && backToSeeThrough.bandFeatures === 0 && backToSeeThrough.envelopeVolume === true && backToSeeThrough.wallColor === '#1d8a70', JSON.stringify(backToSeeThrough));
   await page.locator('.check-row').nth(1).click();
   await wait(300);
 

@@ -36,7 +36,7 @@ All geometry runs in a local metre grid. The engine is pure TypeScript (`src/eng
 
 A label on the map, under the clearance count, states the selected scheme's floor count and height, and follows the scheme card you pick.
 
-The selected scheme is drawn slightly translucent by default, so the buildings marked for clearance and its neighbours stay visible through it. The "Solid scheme" chip on the map draws it opaque instead, with a dark band at the top of every floor: whatever stands inside its footprint is then hidden, as a real wall would hide it. Scheme B, shown only in compare mode, stays translucent.
+The selected scheme is drawn slightly translucent by default, so the buildings marked for clearance and its neighbours stay visible through it. The "Solid scheme" chip on the map draws it opaque instead, in a lighter teal with an off-white band at the top of every floor, and hides the orange envelope volume (its dashed outline stays on the ground): whatever stands inside its footprint is then hidden, as a real wall would hide it. Scheme B, shown only in compare mode, stays translucent.
 
 Buildings inside a drawn plot are shown marked for clearance (red, hatched, with a count and area on the map). Click one to keep it instead: the new building then has to keep the clause 48 distance from it, its footprint counts against open space, and the checklist gains a "Distance to kept buildings" row. All start as cleared.
 
@@ -82,7 +82,7 @@ Every checklist row links to the Thai source document (hosted by the Association
 
 ## The covered zone
 
-The tool covers one zone: the **Y.6-7** area of medium-density residential land that contains the demo site. Its outline is traced from the published plan map by `scripts/fetch-zone.mjs` into `src/data/zone.json` and shaded on the map. The plan uses one orange for Y.4, Y.5 and Y.6, so the area was taken as the orange region containing the site, which carries the single label ย.6-7; its boundary is accurate to about 16 m (the map's pixel size). A plot is only evaluated when it sits entirely inside the area (with a 16 m tolerance): finishing an outline outside it is refused, and dragging a corner past the line blocks the plot with a message.
+The tool covers one zone: the **Y.6-7** area of medium-density residential land that contains the demo site. Its outline is traced from the published plan map by `scripts/fetch-zone.mjs` into `src/data/zone.json`, shaded on the map and drawn as a dark orange line with a pale halo. The plan uses one orange for Y.4, Y.5 and Y.6, so the area was taken as the orange region containing the site, which carries the single label ย.6-7; its boundary is accurate to about 16 m (the map's pixel size). A plot is only evaluated when it sits entirely inside the area (with a 16 m tolerance): finishing an outline outside it is refused, and dragging a corner past the line blocks the plot with a message.
 
 ## Limitations
 

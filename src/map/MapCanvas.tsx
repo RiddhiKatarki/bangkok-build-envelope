@@ -404,7 +404,11 @@ export function MapCanvas(props: Props) {
     }
     // See-through keeps the buildings marked for clearance visible through the scheme; solid hides them as a real wall would.
     map.setPaintProperty('design-A-floors', 'fill-extrusion-opacity', view.solid ? 1 : 0.96);
-    envelopeLayer.current.setVisible(view.show.envelope);
+    // Solid reads as a building: uniform shading, lighter walls under off-white slab bands, and no orange volume over it.
+    map.setPaintProperty('design-A-floors', 'fill-extrusion-color', view.solid ? '#2aa586' : '#1d8a70');
+    map.setPaintProperty('design-A-floors', 'fill-extrusion-vertical-gradient', !view.solid);
+    map.setPaintProperty('design-B-floors', 'fill-extrusion-color', view.solid ? '#6c7ee8' : '#5b6ee1');
+    envelopeLayer.current.setVisible(view.show.envelope && !view.solid);
     envelopeLayer.current.setOpacity(view.selected === 'none' ? 1 : 0.55);
     // While a corner is being moved the red markings fade, so edges and + handles stay readable.
     map.setPaintProperty('cleared-buildings', 'fill-extrusion-opacity', dragging ? 0.12 : 0.5);

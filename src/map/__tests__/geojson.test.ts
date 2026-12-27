@@ -21,9 +21,9 @@ describe('scheme floors on the map', () => {
     ]);
   });
   it('scales the band with the floor height, within limits', () => {
-    expect(floorBand(3)).toBeCloseTo(0.45, 5);
-    expect(floorBand(2.6)).toBeCloseTo(0.39, 5);
-    expect(floorBand(3.6)).toBeCloseTo(0.54, 5);
-    expect(floorBand(4.6)).toBe(0.6);
+    expect(floorBand(3)).toBeCloseTo(0.6, 5);
+    expect(floorBand(2.6)).toBeCloseTo(0.52, 5);
+    expect(floorBand(3.6)).toBe(0.7);
+    expect(floorBand(4.6)).toBe(0.7);
   });
 });

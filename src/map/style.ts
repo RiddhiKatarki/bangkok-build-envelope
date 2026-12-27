@@ -29,7 +29,7 @@ const named = expr(['match', ['get', 'c'], ['motorway', 'trunk', 'primary', 'sec
 const minorLine = expr(['match', ['get', 'c'], ['service', 'pedestrian'], '#eceef1', '#fbfbfc']);
 
 export const LAYER_GROUPS = {
-  zone: ['zone-fill', 'zone-outline', 'zone-label'],
+  zone: ['zone-fill', 'zone-halo', 'zone-outline', 'zone-label'],
   base: ['landuse', 'water', 'canal-line'],
   context: ['road-casing', 'road-line', 'road-label', 'transit-station', 'transit-label'],
   neighbors: ['ctx-buildings'],
@@ -81,9 +81,10 @@ export function buildStyle(satellite: boolean): StyleSpecification {
         id: 'zone-fill',
         type: 'fill',
         source: 'zone',
-        paint: { 'fill-color': '#f08a2b', 'fill-opacity': expr(['interpolate', ['linear'], ['zoom'], 12, 0.32, 15, 0.2, 17, 0.09, 19, 0.04]) },
+        paint: { 'fill-color': '#f08a2b', 'fill-opacity': expr(['interpolate', ['linear'], ['zoom'], 12, 0.32, 15, 0.2, 17, 0.1, 19, 0.06]) },
       },
-      { id: 'zone-outline', type: 'line', source: 'zone', paint: { 'line-color': '#c96a12', 'line-width': expr(['interpolate', ['linear'], ['zoom'], 12, 1.5, 17, 2.5]), 'line-opacity': 0.9 } },
+      { id: 'zone-halo', type: 'line', source: 'zone', paint: { 'line-color': '#ffffff', 'line-opacity': 0.8, 'line-width': expr(['interpolate', ['linear'], ['zoom'], 12, 5.5, 15, 6.5, 17, 7.5, 19, 9]) } },
+      { id: 'zone-outline', type: 'line', source: 'zone', paint: { 'line-color': '#b45309', 'line-width': expr(['interpolate', ['linear'], ['zoom'], 12, 2.5, 15, 3.5, 17, 4.5, 19, 6]), 'line-opacity': 1 } },
       {
         id: 'zone-label',
         type: 'symbol',
@@ -191,8 +192,8 @@ export function buildStyle(satellite: boolean): StyleSpecification {
         filter: expr(['==', ['get', 'kind'], 'floor']),
         paint: { 'fill-extrusion-color': '#1d8a70', 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'height'], 'fill-extrusion-opacity': 0.96, 'fill-extrusion-vertical-gradient': true },
       },
-      { id: 'design-B-bands', type: 'fill-extrusion', source: 'design-B', filter: expr(['==', ['get', 'kind'], 'band']), paint: { 'fill-extrusion-color': '#2d3aa3', 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'height'], 'fill-extrusion-opacity': 0.42, 'fill-extrusion-vertical-gradient': false } },
-      { id: 'design-A-bands', type: 'fill-extrusion', source: 'design-A', filter: expr(['==', ['get', 'kind'], 'band']), paint: { 'fill-extrusion-color': '#0b4a3b', 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'height'], 'fill-extrusion-opacity': 1, 'fill-extrusion-vertical-gradient': false } },
+      { id: 'design-B-bands', type: 'fill-extrusion', source: 'design-B', filter: expr(['==', ['get', 'kind'], 'band']), paint: { 'fill-extrusion-color': '#f3eee2', 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'height'], 'fill-extrusion-opacity': 0.42, 'fill-extrusion-vertical-gradient': false } },
+      { id: 'design-A-bands', type: 'fill-extrusion', source: 'design-A', filter: expr(['==', ['get', 'kind'], 'band']), paint: { 'fill-extrusion-color': '#f3eee2', 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'height'], 'fill-extrusion-opacity': 1, 'fill-extrusion-vertical-gradient': false } },
       { id: 'design-B-line', type: 'line', source: 'design-B', filter: expr(['==', ['get', 'kind'], 'base']), paint: { 'line-color': '#2d3aa3', 'line-width': 1.2 } },
       { id: 'design-A-line', type: 'line', source: 'design-A', filter: expr(['==', ['get', 'kind'], 'base']), paint: { 'line-color': '#0d5c49', 'line-width': 1.4 } },
       { id: 'conflict-fill', type: 'fill', source: 'conflict', paint: { 'fill-color': '#d64545', 'fill-opacity': 0.5 } },

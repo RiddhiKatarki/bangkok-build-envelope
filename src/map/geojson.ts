@@ -50,7 +50,7 @@ export function ringsToFC(f: Frame, rings: { ring: Ring; props?: Json }[]) {
 }
 
 /** Height of the slab band drawn at the top of every floor when the scheme is solid. */
-export const floorBand = (floorHeight: number): number => Math.min(0.6, Math.max(0.3, floorHeight * 0.15));
+export const floorBand = (floorHeight: number): number => Math.min(0.7, Math.max(0.4, floorHeight * 0.2));
 
 /** One extrusion per floor; when solid, each floor is a wall plus a dark band up to the next floor. */
 export function platesToFC(f: Frame, plates: { poly: MultiPoly; k: number; top: number }[], floorHeight: number, solid = false) {
