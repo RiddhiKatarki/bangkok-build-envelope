@@ -187,16 +187,29 @@ try {
         bandFeatures: features.filter((k) => k === 'band').length,
       };
     });
+  // The map re-tiles the scheme in a worker, so wait for its features as well as for the paint change.
+  const waitScheme = (solid) =>
+    page.waitForFunction(
+      (solid) => {
+        const m = window.__map;
+        const kinds = m.querySourceFeatures('design-A').map((f) => f.properties.kind);
+        const walls = kinds.filter((k) => k === 'floor').length;
+        const bands = kinds.filter((k) => k === 'band').length;
+        return m.getPaintProperty('design-A-floors', 'fill-extrusion-opacity') === (solid ? 1 : 0.96) && walls > 0 && (solid ? bands === walls : bands === 0);
+      },
+      solid,
+      { timeout: 8000 },
+    );
   const seeThrough = await schemeState();
   check('the scheme starts see-through', seeThrough.opacity === 0.96 && seeThrough.bands === 'none' && seeThrough.bandFeatures === 0 && seeThrough.walls >= 2, JSON.stringify(seeThrough));
   await page.getByRole('button', { name: 'Solid scheme', exact: true }).click();
-  await page.waitForFunction(() => window.__map.getPaintProperty('design-A-floors', 'fill-extrusion-opacity') === 1, null, { timeout: 5000 });
+  await waitScheme(true);
   const solid = await schemeState();
   console.log('SOLID SCHEME:', JSON.stringify(solid));
   check('the solid chip makes the scheme opaque with a band at every floor', solid.opacity === 1 && solid.bands === 'visible' && solid.bandFeatures === solid.walls && solid.walls >= 2, JSON.stringify(solid));
   await shot('solid');
   await page.getByRole('button', { name: 'Solid scheme', exact: true }).click();
-  await page.waitForFunction(() => window.__map.getPaintProperty('design-A-floors', 'fill-extrusion-opacity') === 0.96, null, { timeout: 5000 });
+  await waitScheme(false);
   const backToSeeThrough = await schemeState();
   check('switching it off restores the see-through scheme', backToSeeThrough.opacity === 0.96 && backToSeeThrough.bands === 'none' && backToSeeThrough.bandFeatures === 0, JSON.stringify(backToSeeThrough));
   await page.locator('.check-row').nth(1).click();
