@@ -21,7 +21,10 @@ const toFrame = (frame: Frame, x: number, y: number): Pt => {
 };
 
 function streetsNear(frame: Frame, ring: Ring, kind: 'roads' | 'canals'): Street[] {
-  const ringSite = ring.map((p) => toFrame(siteFrame, p[0], p[1]));
+  const ringSite = ring.map((p) => {
+    const [lon, lat] = toLonLat(frame, p[0], p[1]);
+    return toLocal(siteFrame, lon, lat);
+  });
   const [x0, y0, x1, y1] = bbox(ringSite);
   const R = 220;
   const out: Street[] = [];
@@ -98,13 +101,19 @@ export default function App() {
     const front = frontageStreetFor(ring, plot.frontEdge, streets);
     // Street corridors use mapped street classes, not the user-set width: a wider road changes the rules, never the plot.
     const conflicts = detectConflicts(ring, streets, canals);
-    const fixable = conflicts.length > 0 && conflicts.every((c) => c.kind === 'road' && c.id === front.street?.id);
+    const sameStreet = (c: { kind: string; id: number; name: string }) =>
+      c.kind === 'road' && (c.id === front.street?.id || (!!front.street?.name && !/^(residential|service|unclassified|tertiary|secondary|primary)$/.test(front.street.name) && c.name === front.street.name));
+    const fixable = conflicts.length > 0 && conflicts.every(sameStreet);
     return { conflicts, frontage: front.street, gap: front.gap, fixable };
   }, [plot, streets, canals, road.width, engineReady]);
   const validity = useMemo(() => {
     const shape = plot && engineReady ? validateRing(plot.ring) : { ok: true as boolean, reason: undefined };
     const c = report?.conflicts[0];
-    if (c) return { ok: false, reason: `Plot covers part of ${c.name} by up to ${c.depth.toFixed(1)} m. A plot cannot include a public street.` };
+    if (c) {
+      const uniq = [...new Map(report!.conflicts.map((x) => [x.name, x])).values()].slice(0, 3);
+      const what = uniq.map((x) => `${x.name} by up to ${x.depth.toFixed(1)} m`).join(', and ');
+      return { ok: false, reason: `Plot covers part of ${what}. A plot cannot include a public street.` };
+    }
     return shape;
   }, [plot, report, engineReady]);
   const pendingConflict = useMemo(() => {

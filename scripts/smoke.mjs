@@ -155,11 +155,14 @@ try {
   check('selecting scheme B updates the checklist', /Scheme B checklist/.test(await text('.section-head h3')));
   await page.locator('.card').nth(0).click();
 
-  // Drawing: coordinates are metres east/north of the demo plot's first corner, projected to the screen.
+  // Drawing: coordinates are metres along the demo plot's own axes (x along its front edge, y back from the street).
   const clickAt = async (dx, dy, double = false) => {
     const c = await page.evaluate(([dx, dy]) => {
-      const lng = 100.66590869 + dx / 108090;
-      const lat = 13.823024 + dy / 110574;
+      const ax = 100.66590869, ay = 13.823024, kx = 108090, ky = 110574;
+      const bx = (100.66616488 - ax) * kx, by = (13.82306103 - ay) * ky;
+      const l = Math.hypot(bx, by), ux = bx / l, uy = by / l, nx = -uy, ny = ux;
+      const lng = ax + (dx * ux + dy * nx) / kx;
+      const lat = ay + (dx * uy + dy * ny) / ky;
       const p = window.__map.project([lng, lat]);
       const b = document.querySelector('.map-canvas').getBoundingClientRect();
       return [b.x + p.x, b.y + p.y];
@@ -175,7 +178,7 @@ try {
     await clickAt(pts.at(-1)[0], pts.at(-1)[1], true);
     await wait(1100);
   };
-  await drawPlot([[-12, -14], [12, -14], [12, 20], [-12, 20]]);
+  await drawPlot([[4, -14], [18, -14], [18, 20], [4, 20]]);
   const blocked = await text('.message');
   console.log('BLOCKED:', blocked.slice(0, 220));
   check('a plot covering the street is blocked', /covers part of .* by up to /.test(blocked) && (await page.locator('.card').count()) === 0, blocked.slice(0, 140));
@@ -187,10 +190,10 @@ try {
   console.log('REPAIRED:', repaired.slice(0, 140), '::', (await text('.message')).slice(0, 100));
   check('repair moves the front edge onto the street boundary', (await page.locator('.card').count()) >= 1 && !/covers part of/.test(await text('.message')), repaired.slice(0, 110));
   await shot('repaired');
-  await drawPlot([[-12, -3.5], [12, -3.5], [12, 20], [-12, 20]]);
+  await drawPlot([[4, -3.5], [18, -3.5], [18, 20], [4, 20]]);
   const snapped = await text('.metric');
   console.log('SNAPPED:', snapped.slice(0, 140), '::', (await text('.message')).slice(0, 100));
-  check('corners near the street snap to its boundary', (await page.locator('.card').count()) >= 1 && !/covers part of/.test(await text('.message')) && /4[7-9]\dm²|50\dm²/.test(snapped), snapped.slice(0, 110));
+  check('corners near the street snap to its boundary', (await page.locator('.card').count()) >= 1 && !/covers part of/.test(await text('.message')) && /2[89]\dm²/.test(snapped), snapped.slice(0, 110));
   await wait(600);
   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
   await wait(1200);
