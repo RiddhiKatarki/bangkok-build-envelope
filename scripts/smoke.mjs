@@ -118,6 +118,55 @@ try {
   check('map renders building data through the worker', mapState.buildings > 500, JSON.stringify(mapState));
   check('demo plot measures about 1,317 m²', /1,31[5-9]m²/.test(metrics), metrics.slice(0, 60));
   check('checklist lists rules', (await page.locator('.check-row').count()) >= 12, `${await page.locator('.check-row').count()} checks`);
+  // Diagnostic: what is drawn around the demo plot? Coordinates, corner positions, and a fine colour map.
+  const plotDump = await page.evaluate(async () => {
+    const data = await window.__map.getSource('plot').getData();
+    const ring = data.features[0].geometry.coordinates[0];
+    const cam = window.__map.getProjected ? null : null;
+    return { ring, screen: ring.map(([lng, lat]) => { const p = window.__map.project([lng, lat]); return [Math.round(p.x), Math.round(p.y)]; }), bearing: window.__map.getBearing(), pitch: window.__map.getPitch(), zoom: +window.__map.getZoom().toFixed(2) };
+  });
+  console.log('PLOT DUMP:', JSON.stringify(plotDump));
+  const fine = async (name) => {
+    await page.screenshot({ path: `screenshots/${name}.png` });
+    if (!PNG) return;
+    const png = PNG.sync.read(readFileSync(`screenshots/${name}.png`));
+    const box = await page.locator('.map-canvas').boundingBox();
+    const xs = plotDump.screen.map((p) => p[0]), ys = plotDump.screen.map((p) => p[1]);
+    const x0 = Math.max(0, Math.floor(box.x + Math.min(...xs) - 70)), x1 = Math.min(png.width - 1, Math.floor(box.x + Math.max(...xs) + 70));
+    const y0 = Math.max(0, Math.floor(box.y + Math.min(...ys) - 60)), y1 = Math.min(png.height - 1, Math.floor(box.y + Math.max(...ys) + 60));
+    const step = 3;
+    const lines = [];
+    for (let y = y0; y <= y1; y += step) {
+      let line = '';
+      for (let x = x0; x <= x1; x += step) {
+        let dark = 0, orange = 0, red = 0, purple = 0, teal = 0, gray = 0, blue = 0, green = 0;
+        for (let dy = 0; dy < step; dy++) for (let dx = 0; dx < step; dx++) {
+          const i = ((y + dy) * png.width + (x + dx)) * 4;
+          const r = png.data[i], g = png.data[i + 1], b = png.data[i + 2];
+          if (r < 90 && g < 90 && b < 90) dark++;
+          else if (r > 200 && r - b > 40 && r - g > 15) orange++;
+          else if (r > 170 && g < 120 && b < 120) red++;
+          else if (b > r + 30 && b > g + 20) purple++;
+          else if (g > r + 35 && g > 95) teal++;
+          else if (b > r + 25 && b > g + 10) blue++;
+          else if (g > r + 15 && g > b + 15) green++;
+          else if (Math.abs(r - g) < 14 && Math.abs(g - b) < 16 && r > 95 && r < 212) gray++;
+        }
+        line += dark >= 2 ? 'K' : orange >= 3 ? 'o' : red >= 3 ? 'r' : purple >= 2 ? 'p' : teal >= 3 ? 'T' : blue >= 2 ? 'b' : green >= 3 ? 'G' : gray >= 5 ? 'B' : '.';
+      }
+      lines.push(line);
+    }
+    console.log(`FINE ${name}: crop px x ${x0}-${x1}, y ${y0}-${y1}, step ${step} (plot corners at screen ${JSON.stringify(plotDump.screen.map(([x, y]) => [x - x0, y - y0]))})`);
+    console.log(lines.join('\n'));
+  };
+  await fine('plot3d');
+  await page.getByRole('button', { name: 'Top', exact: true }).click();
+  await wait(900);
+  const topDump = await page.evaluate(async () => { const d = await window.__map.getSource('plot').getData(); return d.features[0].geometry.coordinates[0].map(([lng, lat]) => { const p = window.__map.project([lng, lat]); return [Math.round(p.x), Math.round(p.y)]; }); });
+  console.log('TOP corners:', JSON.stringify(topDump));
+  await fine('plottop');
+  await page.getByRole('button', { name: '3D', exact: true }).click();
+  await wait(700);
   const clearance = await text('.clearance-label');
   console.log('CLEARANCE:', clearance, '::', (await text('.summary-row')).slice(0, 80));
   check('buildings to be cleared are marked on the map and counted', /6 to be cleared/.test(clearance) && /about 4[78]\d m²/.test(clearance) && /6to be cleared/.test(await text('.summary-row')), clearance);
