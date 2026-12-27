@@ -7,7 +7,7 @@ Plotform (repo `bangkok-build-envelope`): a 3D mapper for what can be built on a
 ### Session transcripts
 - At each milestone, export this chat's session and update **only** `transcripts/coding-session.json`:
   `opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/coding-session.json`, then commit and push.
-- Do **not** modify `transcripts/planning-session-1.json` (the MCP session) or `transcripts/planning-session-2.json` (research and planning) unless the user explicitly asks. They are submission artefacts and must stay raw and unchanged.
+- Do **not** modify `transcripts/planning-session-1.json` (the MCP session), `transcripts/planning-session-2.json` (this chat's research and planning, cut at "Lets proceed.") or `transcripts/planning-session-3.json` (this chat's later planning: the status review and three-item plan, the rule re-check against the Thai texts, and the floor-limit plan, copied as 40 whole messages in four stretches, 27 Dec 05:53–07:21 UTC) unless the user explicitly asks. They are submission artefacts and must stay raw and unchanged.
 - These exports are raw and unedited: never hand-edit their content.
 
 ## Working with this repo
