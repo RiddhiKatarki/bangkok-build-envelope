@@ -124,8 +124,11 @@ export default function App() {
   }, [pending, engineReady]);
   const snapStreets = useMemo<Street[]>(() => {
     const frame = plot?.frame ?? pending?.frame;
-    if (!frame) return [];
-    const o = toFrame(siteFrame, 0, 0);
+    let o: Pt = [0, 0];
+    if (frame) {
+      const [lon, lat] = toLonLat(frame, 0, 0);
+      o = toLocal(siteFrame, lon, lat);
+    }
     const R = 450;
     return context.roads
       .map((r, i) => ({ r, i, b: roadBoxes[i] }))
@@ -265,11 +268,18 @@ export default function App() {
     const demo = demoPlot();
     const shapes: Record<string, Ring> = {
       demo: demo.ring,
-      lshape: [[0, 0], [34, 0], [34, 22], [14, 22], [14, 40], [0, 40]],
+      lshape: [[0, 0], [32, 0], [32, 22], [14, 22], [14, 40], [0, 40]],
       narrow: [[0, 0], [12, 0], [12, 50], [0, 50]],
       office: demo.ring,
     };
-    setPlot({ ring: shapes[kind] ?? demo.ring, frame: demo.frame, frontEdge: 0 });
+    const a = demo.ring[0];
+    const b = demo.ring[1];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const u: Pt = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+    const n: Pt = [-u[1], u[0]];
+    // Presets are written along the street (x along the front edge, y back from it) and rotated into the plot frame.
+    const ring = (shapes[kind] ?? demo.ring).map(([x, y]) => [a[0] + x * u[0] + y * n[0], a[1] + x * u[1] + y * n[1]] as Pt);
+    setPlot({ ring, frame: demo.frame, frontEdge: 0 });
     setRoad(defaultRoad);
     setPending(null);
     setDrawing(false);
