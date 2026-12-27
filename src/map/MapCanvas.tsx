@@ -217,6 +217,8 @@ export function MapCanvas(props: Props) {
     map.on('click', 'edge-hit', (e) => {
       if (propsRef.current.drawing) return;
       if (suppressEdgeClick) return;
+      // A click on a building keeps or clears it; it must not also change the frontage.
+      if (map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] }).length) return;
       const i = e.features?.[0]?.properties?.i;
       if (typeof i !== 'number') return;
       // Wait briefly so a double-click can insert a corner instead of changing the frontage.

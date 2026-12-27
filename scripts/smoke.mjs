@@ -162,7 +162,8 @@ try {
   await page.getByRole('button', { name: 'Top', exact: true }).click();
   await wait(900);
   const buildingAt = await page.evaluate(() => {
-    const b = window.__plotBuildings?.[0];
+    const list = window.__plotBuildings ?? [];
+    const b = [...list].sort((x, y) => y.areaInside - x.areaInside)[0];
     if (!b) return null;
     const p = window.__map.project(b.center);
     const r = document.querySelector('.map-canvas').getBoundingClientRect();
