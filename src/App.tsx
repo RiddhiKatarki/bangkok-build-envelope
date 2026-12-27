@@ -96,8 +96,8 @@ export default function App() {
     if (!plot || !engineReady) return null;
     const ring = ensureCCW(plot.ring);
     const front = frontageStreetFor(ring, plot.frontEdge, streets);
-    const widths = streets.map((s) => (s.id === front.street?.id ? { ...s, halfWidth: road.width / 2 } : s));
-    const conflicts = detectConflicts(ring, widths, canals);
+    // Street corridors use mapped street classes, not the user-set width: a wider road changes the rules, never the plot.
+    const conflicts = detectConflicts(ring, streets, canals);
     const fixable = conflicts.length > 0 && conflicts.every((c) => c.kind === 'road' && c.id === front.street?.id);
     return { conflicts, frontage: front.street, gap: front.gap, fixable };
   }, [plot, streets, canals, road.width, engineReady]);
@@ -121,8 +121,8 @@ export default function App() {
     return context.roads
       .map((r, i) => ({ r, i, b: roadBoxes[i] }))
       .filter(({ b }) => b[2] >= o[0] - R && b[0] <= o[0] + R && b[3] >= o[1] - R && b[1] <= o[1] + R)
-      .map(({ r, i }) => ({ id: i, name: r.n || r.c, cls: r.c, halfWidth: report?.frontage?.id === i && plot ? road.width / 2 : roadHalfWidth(r.c), g: r.g }));
-  }, [plot, pending, report, road.width]);
+      .map(({ r, i }) => ({ id: i, name: r.n || r.c, cls: r.c, halfWidth: roadHalfWidth(r.c), g: r.g }));
+  }, [plot, pending]);
 
   const scenario: ScenarioInput | null = useMemo(() => {
     if (!plot || !engineReady || !validity.ok) return null;
