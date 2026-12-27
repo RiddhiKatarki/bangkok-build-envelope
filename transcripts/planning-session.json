@@ -20,17 +20,17 @@
     },
     "cost": 0,
     "tokens": {
-      "input": 6045877,
-      "output": 239443,
-      "reasoning": 233680,
+      "input": 6117213,
+      "output": 246070,
+      "reasoning": 238254,
       "cache": {
-        "read": 112895475,
+        "read": 121962931,
         "write": 0
       }
     },
     "time": {
       "created": 1798301355058,
-      "updated": 1798341498952
+      "updated": 1798342517561
     }
   },
   "messages": [
@@ -34014,19 +34014,22 @@
         },
         "cost": 0,
         "tokens": {
-          "input": 0,
-          "output": 0,
-          "reasoning": 0,
+          "total": 696104,
+          "input": 771,
+          "output": 618,
+          "reasoning": 251,
           "cache": {
-            "read": 0,
-            "write": 0
+            "write": 0,
+            "read": 694464
           }
         },
         "modelID": "glm-5.4",
         "providerID": "surplus",
         "time": {
-          "created": 1798341498949
+          "created": 1798341498949,
+          "completed": 1798341514429
         },
+        "finish": "tool-calls",
         "id": "msg_2b58198450025kOGHswR2YLoXB",
         "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
       },
@@ -34064,22 +34067,1298 @@
           "tool": "bash",
           "callID": "call_e78d89621f714233a34b8722",
           "state": {
-            "metadata": {
-              "output": "ok\n"
-            },
-            "status": "running",
+            "status": "completed",
             "input": {
               "command": "node -e '\nconst fs=require(\"fs\");let r=fs.readFileSync(\"README.md\",\"utf8\");\nconst rep=(a,b)=>{if(!r.includes(a))throw new Error(\"readme missing: \"+a.slice(0,60));r=r.replace(a,b)};\nrep(\"| Parking | 1 per unit, 1 per 60 m² office, 1 per 120 m² for large buildings; 15+ spaces need a 6 m access road; driveway 20 m from junctions | BMA clauses 83–90, MR7 |\",\n\"| Parking | 1 per unit, 1 per 60 m² office, 1 per 120 m² for large buildings; 15+ spaces need a 6 m access road; driveway 20 m from junctions | BMA clauses 83–90, MR7 |\\n| Buildings on one plot | Walls with openings: 4 m (both up to 9 m), 5 m (one up to 9 m), 6 m (both 9–23 m). Solid wall: 2 / 3 m (new up to 15 m), 2.5 / 3.5 m (new 15–23 m), with a 1.8 m solid parapet | MR55 clause 48 |\");\nrep(\"Plots are drawn by clicking corners,\",\"Buildings inside a drawn plot are shown marked for clearance (red, hatched, with a count and area on the map). Click one to keep it instead: the new building then has to keep the clause 48 distance from it, its footprint counts against open space, and the checklist gains a \\\"Distance to kept buildings\\\" row. All start as cleared.\\n\\nPlots are drawn by clicking corners,\");\nfs.writeFileSync(\"README.md\",r);console.log(\"ok\");' && git add README.md && git commit -q -m \"README: clearance marking, keep/clear and the building separation rule\" && opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/planning-session.json && git add transcripts/planning-session.json && git commit -q -m \"Update planning session transcript: clearance marking and clause 48 keep/clear\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; git log --oneline -1 | cut -c1-60; date -u",
               "timeout": 150000,
               "workdir": "/config/workspace"
             },
+            "output": "ok\nExporting session: ses_d4ce2f3cdffeWvoSFF2Q6e5C3q\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   dc15b7c..5e0c4bd  main -> main\n5e0c4bd Update planning session transcript: clearance markin\nSun Dec 27 03:18:34 AM UTC 2026\n",
+            "metadata": {
+              "output": "ok\nExporting session: ses_d4ce2f3cdffeWvoSFF2Q6e5C3q\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   dc15b7c..5e0c4bd  main -> main\n5e0c4bd Update planning session transcript: clearance markin\nSun Dec 27 03:18:34 AM UTC 2026\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");let r=fs.readFileSync(\"README.md\",\"utf8\");\nconst rep=(a,b)=>{if(!r.includes(a))throw new Error(\"readme missing: \"+a.slice(0,60));r=r.replace(a,b)};\nrep(\"| Parking | 1 per unit, 1 per 60 m² office, 1 per 120 m² for large buildings; 15+ spaces need a 6 m access road; driveway 20 m from junctions | BMA clauses 83–90, MR7 |\",\n\"| Parking | 1 per unit, 1 per 60 m² office, 1 per 120 m² for large buildings; 15+ spaces need a 6 m access road; driveway 20 m from junctions | BMA clauses 83–90, MR7 |\\n| Buildings on one plot | Walls with openings: 4 m (both up to 9 m), 5 m (one up to 9 m), 6 m (both 9–23 m). Solid wall: 2 / 3 m (new up to 15 m), 2.5 / 3.5 m (new 15–23 m), with a 1.8 m solid parapet | MR55 clause 48 |\");\nrep(\"Plots are drawn by clicking corners,\",\"Buildings inside a drawn plot are shown marked for clearance (red, hatched, with a count and area on the map). Click one to keep it instead: the new building then has to keep the clause 48 distance from it, its footprint counts against open space, and the checklist gains a \\\"Distance to kept buildings\\\" row. All start as cleared.\\n\\nPlots are drawn by clicking corners,\");\nfs.writeFileSync(\"README.md\",r);console.log(\"ok\");' && git add README.md && git commit -q -m \"README: clearance marking, keep/clear and the building separation rule\" && opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/planning-session.json && git add transcripts/planning-session.json && git commit -q -m \"Update planning session transcript: clearance marking and clause 48 keep/clear\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; git log --oneline -1 | cut -c1-60; date -u",
             "time": {
-              "start": 1798341511173
+              "start": 1798341511173,
+              "end": 1798341514425
             }
           },
           "id": "prt_2b581c7fd001I5OuGgHvvw0e6Z",
           "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
           "messageID": "msg_2b58198450025kOGHswR2YLoXB"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 696104,
+            "input": 771,
+            "output": 618,
+            "reasoning": 251,
+            "cache": {
+              "write": 0,
+              "read": 694464
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b581d4bb001BS5Zt6cDX9KMfh",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58198450025kOGHswR2YLoXB"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5721d92001xczHLctT0EmKP7",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 696756,
+          "input": 989,
+          "output": 535,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 695232
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798341514451,
+          "completed": 1798341525445
+        },
+        "finish": "stop",
+        "id": "msg_2b581d4d2002BRHDRDD3s9Y5Z5",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b581e7fd001Bi10XfBi11Ce0F",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b581d4d2002BRHDRDD3s9Y5Z5"
+        },
+        {
+          "type": "text",
+          "text": "Done and live: **https://riddhikatarki.github.io/bangkok-build-envelope/** (26 browser checks and 42 engine tests pass; README and transcript pushed).\n\n## Part 1: Buildings to be cleared are now marked\n\n- They're no longer hidden. Each one is drawn as a **red translucent massing with a hatched red footprint**, and a label on the map reads **\"6 to be cleared · about 479 m²\"**.\n- The left panel has an \"Existing buildings\" section with the cleared count, the area, and the kept count.\n- A map toggle (\"Marked for clearance\") hides or shows the marking.\n\n## Part 2: Keep or clear, with the Clause 48 rule\n\n- **All start as cleared.** Click a building on the map to keep it; click again to clear it. Kept buildings turn teal.\n- The new building must keep the **Clause 48 distance** from every kept one (4–6 m for walls with windows, by height; 2–3.5 m with a \"solid walls\" checkbox). A pink exclusion zone is drawn around each kept building and cut out of the allowed space.\n- Kept footprints **count against open space**, and parking bays avoid them.\n- New checklist row: *\"Distance to kept buildings: 20.5 of 5 m — pass\"*, with the clause source and a note that kept heights are estimates.\n- On the demo plot, keeping the largest house (208 m²) drops the allowed footprint from 929 to 563 m².\n\n## Three things the work turned up\n\n1. **A latent typo.** Newly drawn plots were being saved with `frontage:` instead of `frontEdge:`, so they had no road edge and every side was treated as a private boundary. Fixed; the test now confirms \"edge 1 faces the road\" after drawing.\n2. **One click, two toggles.** The red massing and its hatched footprint are separate layers, so a click fired twice and cancelled itself. Now handled once.\n3. **A click on a building that straddles the plot edge also changed the frontage.** The smoke test happened to hit the small shed on the west boundary. A building click now never changes the frontage.\n\n## One judgement call to flag\n\nThe law lists \"up to 9 m vs 9–23 m\" as 5 m but doesn't separately list the reverse pairing. I apply 5 m both ways, since it's the same two walls.",
+          "time": {
+            "start": 1798341519360,
+            "end": 1798341525440
+          },
+          "id": "prt_2b581e800001TnENX7U5pA2Odn",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b581d4d2002BRHDRDD3s9Y5Z5"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 696756,
+            "input": 989,
+            "output": 535,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 695232
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b581ffc20011RzpqrGnDrLgSP",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b581d4d2002BRHDRDD3s9Y5Z5"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1798342151008
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "surplus",
+          "modelID": "glm-5.4"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "That is a reasonable conclusion to justify the current implementation. The feature to add vertices to the plot line by clicking on it is clunky. Too many vertices get inserted if I double-click and its not user friendly. Also the current demo plot has a lot of corners , you can keep it as the 5 we originally had.",
+          "id": "prt_2b58b8b61001Y1DAYEZMSmLuua",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 699861,
+          "input": 57463,
+          "output": 167,
+          "reasoning": 2871,
+          "cache": {
+            "write": 0,
+            "read": 639360
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342151042,
+          "completed": 1798342213446
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b58b8b82002YHIyA1iQnAlwFe",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b58c011f0014HFXy1sTKmvyEV",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58b8b82002YHIyA1iQnAlwFe"
+        },
+        {
+          "type": "reasoning",
+          "text": "The user says:\n1. Adding vertices by double-clicking on the plot line is clunky: \"Too many vertices get inserted if I double-click\" — a double-click inserts a vertex, but then additional clicks (e.g., if the user clicks again or the double-click is registered multiple times, or a triple-click) insert more vertices. Also the midpoint handles: maybe they feel the \"+\" handles are okay or not? They said \"The feature to add vertices to the plot line by clicking on it is clunky. Too many vertices get inserted if I double-click and it's not user friendly.\" So the double-click insert is the problem: each double-click (and each extra click after) inserts a vertex — e.g., a double-click = click, click, dblclick → the two single clicks... in my implementation: single click on edge-hit schedules frontage selection (260 ms) — and the dblclick inserts one vertex. But if the user double-clicks twice quickly or clicks again on the edge where the new vertex now is (the new vertex sits at the double-click point), the next click may hit the *new vertex* (drag start) or the edge (inserting another vertex between...). Also: with a new vertex inserted at the click point, the edge is split into two; the midpoint handles move; the user's second double-click (if any) inserts another. Also the browser may deliver 'dblclick' then further 'click' events with detail 3, 4 (triple-click) → MapLibre fires 'click' each time → but insertion only on dblclick. Hmm, but on some platforms a double-click fires: mousedown, up, click, mousedown, up, click, dblclick — and MapLibre may also fire 'dblclick' only once. So one double-click = one insertion... unless the user's \"double-click\" is slower and registers as two single clicks + maybe the 'dblclick' event; two single clicks on the edge: the first schedules frontage; the second schedules frontage; dblclick clears and inserts one vertex. So where do \"too many vertices\" come from? Possibly: the midpoint handles — when the user clicks near the midpoint (mousedown on handle inserts a vertex immediately and starts a drag), then the dblclick on the edge-hit ALSO inserts (I guarded with lastHandleInsert < 450 ms). Hmm, but if the double-click's second click lands after 450 ms... unlikely.\n\nMore likely: a double-click at a point on the edge → insert vertex V1 at the point. Then the edge-hit layer now has two edges meeting at V1, and the midpoint handles for the two halves. The user double-clicks again slightly elsewhere → another insert. If the user double-clicks repeatedly (e.g., trying to \"select\" or just because the UI didn't respond as expected), they accumulate vertices. Also, the 260 ms frontage delay + double-click interplay may feel laggy: single click on edge → nothing visible for 260 ms (then the frontage changes!) — so a user who single-clicks an edge expecting to insert a vertex (common mental model from other editors: click on edge to add a vertex) instead changes the frontage after a delay — confusing. And double-click inserts a vertex AND may also change the frontage (if the dblclick is slow and the 260 ms timer fires between the clicks → frontage changes, then dblclick inserts). That's the clunkiness.\n\nWhat does the user want? \"The feature to add vertices to the plot line by clicking on it is clunky... not user friendly.\" They want a friendlier way to add vertices. Options:\n(a) Remove double-click insert; rely on the midpoint \"+\" handles (drag to add a corner) — which is the standard pattern (e.g., geojson editors, Figma). Make the handles more visible (a \"+\" symbol via a text symbol or a small SVG marker) so the affordance is clear. Single click on an edge = set frontage (immediate, no 260 ms delay).\n(b) Replace double-click with a dedicated \"Add corner\" mode/button: click \"Add corner\" then click on the edge where you want it. Mode-based is explicit but more clicks.\n(c) Alt+click / Shift+click on an edge to insert (power-user shortcut) — not discoverable.\n\nBest: (a) as the primary mechanism + make the handles look like \"+\" and keep single-click = frontage immediate. Also keep a modifier shortcut (Shift+click on an edge inserts) as an optional secondary path? Keep it simple: midpoint handles only; remove double-click insertion entirely (as requested: \"clunky\").\n\nAlso the handles should be reasonably large hit area: use a circle with radius 6 + a \"+\" text symbol on top? A symbol layer with text \"+\" requires glyphs (OpenFreeMap glyph endpoint; the road labels use it; unknown if it loads in the smoke... the smoke doesn't check labels). Alternative: draw the \"+\" with two short line features per handle (a tiny cross of 2 line segments in screen space isn't possible with data coordinates at all zooms... but at the plot's zoom range (z18–21) a 0.5 m cross looks fine: at z19 ≈ 0.29 m/px → 0.5 m = 1.7 px — too small; at z20.4 (fit) ≈ 0.13 m/px → 0.5 m = 4 px ✓ borderline; the cross size would vary with zoom. Could scale via line-width expressions... messy. Better: use a symbol layer with text \"+\" and `text-size: 14`, `text-allow-overlap: true`; glyph dependency: the style's glyphs URL = OpenFreeMap; if glyphs fail to load, the \"+\" won't render but the circle still shows (we can keep the circle beneath). I'll add both: circle (white, dark stroke) + symbol \"+\" (dark). \n\nAlso, maybe make the handles only visible when hovering the plot or always? Always visible but subtle; bigger on hover (feature-state hover → radius 7). Fine.\n\nAdditionally, clicking a handle (without dragging) inserts a vertex at the midpoint (current behavior) — fine and standard.\n\n2. \"Also the current demo plot has a lot of corners, you can keep it as the 5 we originally had.\" — The demo plot now has many corners?! Why would the demo plot have more than 5 corners? Because of my double-click handling? The user may have double-clicked on the demo plot edges (inserting vertices), then clicked \"Demo plot\" expecting a reset — does resetDemo restore the 5 corners? `demoPlot()` builds the ring from DEMO_PLOT_LONLAT (5 points) ✓. Unless... the demo plot in the live app shows more than 5 corners after load? Let me think: could the double-click insert have been triggered accidentally in normal use: e.g., the user double-clicks to zoom/rotate? Double-click on the map: MapLibre's doubleClickZoom is disabled; our dblclick handler on 'edge-hit' inserts if the double-click lands on an edge-hit feature (±1.6 m band around the plot edges). When a user double-clicks near the plot edge (e.g., to zoom in — a common reflex!), a vertex gets inserted. With the camera fit at z20, 1.6 m ≈ 12 px band → easy to hit. So vertices accumulate from innocent double-clicks (zoom attempts) → \"too many vertices get inserted if I double-click\". Yes, that's the clunkiness: double-click zoom reflex inserts vertices. And then \"Demo plot\" would restore 5 corners... unless the user's demo plot still shows many corners because resetDemo... wait, actually, maybe reset isn't the issue: the user says \"the current demo plot has a lot of corners, you can keep it as the 5 we originally had\" — perhaps in the live app after their interactions, or perhaps... the initial demo plot shows 5 corners on load (DEMO_PLOT_LONLAT has 5 points; `dedupeRing` keeps 5). The smoke test \"Plot6 corners\" after insert... and 'demo plot restores' check passes. Hmm, but maybe the persisted state? No persistence.\n\nHmm, wait: is it possible that the handles/double-click insert happened during their session and then they pressed \"Demo plot\" and it restored 5 — then why complain? Perhaps they never pressed reset and just saw many corners on the demo plot due to accidental double-clicks. Or perhaps the user is referring to the *default* view: after loading, the demo plot has 5 corners, but the midpoint handles (6 handles: one per edge... 5 edges → 5 handles) + 5 vertices → visually \"a lot of corners\"? Each edge midpoint handle is a white circle like the vertices (vertices are 5.5 px white circles with dark stroke; handles 4.5 px white circles with dark stroke) → they look like additional vertices! So the demo plot appears to have 10 \"corners\" (5 vertices + 5 handles). That's probably what they mean: \"the current demo plot has a lot of corners, you can keep it as the 5 we originally had.\" Yes! The handles look like vertices. So: make handles visually distinct (a \"+\" glyph, smaller, semi-transparent) so they don't read as corners. And remove the double-click insert (clunky). \n\nSo the plan (build mode — the system reminder says plan → build; the user is giving feedback; I should fix):\n1. Remove double-click-to-insert entirely (and the 260 ms frontage delay; single click = immediate frontage).\n2. Redesign midpoint handles: small \"+\" marks (symbol layer with text \"+\", dark grey, on a faint white halo circle) — distinct from corner circles; hover enlarges slightly. Keep drag/click to insert.\n3. Keep the vertex circles as the only \"corners\".\n4. Update hint text: \"Drag corners to reshape · drag a + on an edge to add a corner · click an edge to set the frontage · right-click a corner to remove it\".\n5. Smoke: replace the double-click insert test with a handle-only test (already have one for the handle; remove the dblclick test; keep the drag test using a handle).\n6. Ensure \"Demo plot\" resets to 5 corners (it does).\n\nAlso consider \"Too many vertices get inserted if I double-click\": with handles: a double-click ON a handle → mousedown inserts (1), mouseup, click (suppressed), mousedown again → the handle at that position has moved (the edge is split; the handle for the first half is at the midpoint of the first half, not under the cursor) → no second insert ✓. But if the new vertex's position coincides with a new handle's position (e.g., when the original edge is split at its midpoint, the new handles are at quarter points → not under the cursor ✓).\n\nEdge case: the drag of a handle: after mousedown insert, `beginDrag(i+1)`; then a mousemove moves the new vertex. If the user just clicks (no move), the vertex stays at the midpoint ✓.\n\nNow about the symbol layer for \"+\": MapLibre symbol layer needs `text-font` and glyphs; the style has glyphs URL ✓ (OpenFreeMap). If glyphs fail (CORS?), the road labels also wouldn't render... unknown. Risk: if the \"+\" doesn't render, the handles would be nearly invisible (just a faint halo). Fallback: render the \"+\" using a circle with... Alternatively use an icon image: create a small canvas with a \"+\" drawn, `map.addImage('plus', imageData)` (like the hatch) → symbol layer with `icon-image: 'plus'`, `icon-allow-overlap: true`, `icon-size: 1` → no glyph dependency ✓✓. Do that: draw a white filled circle with a dark \"+\" in a 24×24 canvas (pixelRatio 2 → crisp).\n\nLet me implement:\n- In onAdd (load): create the 'plus-handle' image (canvas 28×28: white circle r=9 with 1.5px dark border, dark + of length 8, width 2).\n- Style: replace 'midpoint-handles' circle layer with a symbol layer: `{ id: 'midpoint-handles', type: 'symbol', source: 'midpoints', layout: { 'icon-image': 'plus-handle', 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-size': ['case', ['boolean', ['feature-state', 'hover'], false], 1.25, 1] } }`.\n- Hover: set feature-state on mousemove (like edge-hit) and clear on mouseleave.\n- The mousedown handler on 'midpoint-handles' stays (symbol layer events work).\n- Remove the dblclick insert handler; restore immediate frontage click (no timer), keep `suppressEdgeClick` for drags; remove `lastHandleInsert` (no longer needed... keep harmless? remove).\n- Hint/help text updates; README update.\n- Smoke: remove the double-click test (and its drag) — keep \"dragging a + handle adds and places a corner\"; add a check that double-clicking an edge does NOT add a corner (count stays 5) and doesn't change the frontage? (Double-click on edge → two clicks → frontage set to that edge — acceptable (single click semantic); test: after dblclick on the east edge, corners still 5.)\n\nLet me make the changes.",
+          "time": {
+            "start": 1798342181155,
+            "end": 1798342211893
+          },
+          "id": "prt_2b58c01230015SQufBYMu4VgxJ",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58b8b82002YHIyA1iQnAlwFe"
+        },
+        {
+          "type": "text",
+          "text": "You're right on both counts, and I think they're the same root cause: the small white midpoint handles look almost identical to corner circles, so the five-corner demo reads as ten \"corners\", and double-clicking anywhere near an edge (the natural zoom reflex) silently inserts vertices. I'll remove double-click insertion completely, restore instant frontage selection, and turn the handles into clearly different \"+\" marks that you drag to add a corner.",
+          "time": {
+            "start": 1798342211896,
+            "end": 1798342213435
+          },
+          "id": "prt_2b58c7938001wXY7yBnDOj4BBx",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58b8b82002YHIyA1iQnAlwFe"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_f7d17b0109e64c99912d5a3d",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "grep -n \"dblclick', 'edge-hit'\\|frontageTimer\\|lastHandleInsert\\|midpoint-handles\\|Wait briefly\\|suppressEdgeClick = true\" src/map/MapCanvas.tsx | cut -c1-150",
+              "timeout": 10000,
+              "workdir": "/config/workspace"
+            },
+            "output": "133:    let frontageTimer: number | null = null;\n135:    let lastHandleInsert = 0;\n145:      suppressEdgeClick = true;\n158:    map.on('mousedown', 'midpoint-handles', (e) => {\n163:      lastHandleInsert = Date.now();\n224:      // Wait briefly so a double-click can insert a corner instead of changing the frontage.\n225:      if (frontageTimer) window.clearTimeout(frontageTimer);\n226:      frontageTimer = window.setTimeout(() => {\n227:        frontageTimer = null;\n231:    map.on('dblclick', 'edge-hit', (e) => {\n234:      if (frontageTimer) {\n235:        window.clearTimeout(frontageTimer);\n236:        frontageTimer = null;\n238:      if (Date.now() - lastHandleInsert < 450) return;\n244:    map.on('mousemove', 'midpoint-handles', () => {\n247:    map.on('mouseleave', 'midpoint-handles', () => {\n",
+            "metadata": {
+              "output": "133:    let frontageTimer: number | null = null;\n135:    let lastHandleInsert = 0;\n145:      suppressEdgeClick = true;\n158:    map.on('mousedown', 'midpoint-handles', (e) => {\n163:      lastHandleInsert = Date.now();\n224:      // Wait briefly so a double-click can insert a corner instead of changing the frontage.\n225:      if (frontageTimer) window.clearTimeout(frontageTimer);\n226:      frontageTimer = window.setTimeout(() => {\n227:        frontageTimer = null;\n231:    map.on('dblclick', 'edge-hit', (e) => {\n234:      if (frontageTimer) {\n235:        window.clearTimeout(frontageTimer);\n236:        frontageTimer = null;\n238:      if (Date.now() - lastHandleInsert < 450) return;\n244:    map.on('mousemove', 'midpoint-handles', () => {\n247:    map.on('mouseleave', 'midpoint-handles', () => {\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "grep -n \"dblclick', 'edge-hit'\\|frontageTimer\\|lastHandleInsert\\|midpoint-handles\\|Wait briefly\\|suppressEdgeClick = true\" src/map/MapCanvas.tsx | cut -c1-150",
+            "time": {
+              "start": 1798342213429,
+              "end": 1798342213441
+            }
+          },
+          "id": "prt_2b58c7f2f001O1TjXc6ReKyeUP",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58b8b82002YHIyA1iQnAlwFe"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 699861,
+            "input": 57463,
+            "output": 167,
+            "reasoning": 2871,
+            "cache": {
+              "write": 0,
+              "read": 639360
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b58c7f43001imuemyxx7CXU6I",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58b8b82002YHIyA1iQnAlwFe"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 700125,
+          "input": 3326,
+          "output": 31,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 696768
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342213467,
+          "completed": 1798342219614
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b58c7f5b002e0NkJLDFiO64uz",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b58c97350014VErN1tKOYI1ru",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58c7f5b002e0NkJLDFiO64uz"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_9ac232c1e2d04d26a1abe82c",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/config/workspace/src/map/MapCanvas.tsx",
+              "limit": 125,
+              "offset": 130
+            },
+            "output": "<path>/config/workspace/src/map/MapCanvas.tsx</path>\n<type>file</type>\n<content>\n130:       e.preventDefault();\n131:       propsRef.current.onFinishDraw();\n132:     });\n133:     let frontageTimer: number | null = null;\n134:     let suppressEdgeClick = false;\n135:     let lastHandleInsert = 0;\n136:     const snapLngLat = (lngLat: { lng: number; lat: number }, maxDist: number) => {\n137:       const p = toLocal(siteFrame, lngLat.lng, lngLat.lat);\n138:       const hit = nearestSnap(p, propsRef.current.snapStreets, maxDist);\n139:       if (!hit) return lngLat;\n140:       const [lng, lat] = toLonLat(siteFrame, hit.point[0], hit.point[1]);\n141:       return { lng, lat };\n142:     };\n143:     const beginDrag = (index: number) => {\n144:       vertexDrag.current = index;\n145:       suppressEdgeClick = true;\n146:       window.setTimeout(() => {\n147:         suppressEdgeClick = false;\n148:       }, 350);\n149:       map.dragPan.disable();\n150:     };\n151:     map.on('mousedown', 'plot-vertices', (e) => {\n152:       if (propsRef.current.drawing) return;\n153:       const i = e.features?.[0]?.properties?.i;\n154:       if (typeof i !== 'number') return;\n155:       e.preventDefault();\n156:       beginDrag(i);\n157:     });\n158:     map.on('mousedown', 'midpoint-handles', (e) => {\n159:       if (propsRef.current.drawing) return;\n160:       const i = e.features?.[0]?.properties?.i;\n161:       if (typeof i !== 'number') return;\n162:       e.preventDefault();\n163:       lastHandleInsert = Date.now();\n164:       const ll = snapLngLat(e.lngLat, 4);\n165:       propsRef.current.onInsertVertex(i, ll.lng, ll.lat);\n166:       beginDrag(i + 1);\n167:     });\n168:     map.on('mousemove', (e) => {\n169:       if (vertexDrag.current === null) return;\n170:       const ll = snapLngLat(e.lngLat, 2);\n171:       propsRef.current.onMoveVertex(vertexDrag.current, ll.lng, ll.lat);\n172:     });\n173:     const endDrag = () => {\n174:       if (vertexDrag.current === null) return;\n175:       vertexDrag.current = null;\n176:       map.dragPan.enable();\n177:       propsRef.current.onEndDrag();\n178:     };\n179:     const clearSnap = () => {\n180:       snapPoint.current = null;\n181:       (map.getSource('snap') as GeoJSONSource | undefined)?.setData(EMPTY);\n182:     };\n183:     map.on('mousemove', (e) => {\n184:       if (!propsRef.current.drawing) {\n185:         if (snapPoint.current) clearSnap();\n186:         return;\n187:       }\n188:       const p = toLocal(siteFrame, e.lngLat.lng, e.lngLat.lat);\n189:       const hit = nearestSnap(p, propsRef.current.snapStreets, 4);\n190:       const source = map.getSource('snap') as GeoJSONSource | undefined;\n191:       if (hit) {\n192:         const [lng, lat] = toLonLat(siteFrame, hit.point[0], hit.point[1]);\n193:         snapPoint.current = { lng, lat };\n194:         source?.setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lng, lat] } }] });\n195:       } else {\n196:         snapPoint.current = null;\n197:         source?.setData(EMPTY);\n198:       }\n199:     });\n200:     map.on('mouseout', clearSnap);\n201:     map.on('mouseup', endDrag);\n202:     map.on('mouseout', endDrag);\n203:     map.on('contextmenu', 'plot-vertices', (e) => {\n204:       e.preventDefault();\n205:       const i = e.features?.[0]?.properties?.i;\n206:       if (typeof i === 'number') propsRef.current.onDeleteVertex(i);\n207:     });\n208:     // One click can hit several building layers at once, so toggling is handled in a single place.\n209:     for (const layer of buildingLayers) {\n210:       map.on('mousemove', layer, () => {\n211:         map.getCanvas().style.cursor = 'pointer';\n212:       });\n213:       map.on('mouseleave', layer, () => {\n214:         map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';\n215:       });\n216:     }\n217:     map.on('click', 'edge-hit', (e) => {\n218:       if (propsRef.current.drawing) return;\n219:       if (suppressEdgeClick) return;\n220:       // A click on a building keeps or clears it; it must not also change the frontage.\n221:       if (map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] }).length) return;\n222:       const i = e.features?.[0]?.properties?.i;\n223:       if (typeof i !== 'number') return;\n224:       // Wait briefly so a double-click can insert a corner instead of changing the frontage.\n225:       if (frontageTimer) window.clearTimeout(frontageTimer);\n226:       frontageTimer = window.setTimeout(() => {\n227:         frontageTimer = null;\n228:         propsRef.current.onSetFrontEdge(i);\n229:       }, 260);\n230:     });\n231:     map.on('dblclick', 'edge-hit', (e) => {\n232:       if (propsRef.current.drawing) return;\n233:       e.preventDefault();\n234:       if (frontageTimer) {\n235:         window.clearTimeout(frontageTimer);\n236:         frontageTimer = null;\n237:       }\n238:       if (Date.now() - lastHandleInsert < 450) return;\n239:       const i = e.features?.[0]?.properties?.i;\n240:       if (typeof i !== 'number') return;\n241:       const ll = snapLngLat(e.lngLat, 4);\n242:       propsRef.current.onInsertVertex(i, ll.lng, ll.lat);\n243:     });\n244:     map.on('mousemove', 'midpoint-handles', () => {\n245:       map.getCanvas().style.cursor = 'copy';\n246:     });\n247:     map.on('mouseleave', 'midpoint-handles', () => {\n248:       map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';\n249:     });\n250:     map.on('mousemove', 'edge-hit', (e) => {\n251:       map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : 'pointer';\n252:       if (e.features?.[0]) map.setFeatureState({ source: 'edge-hit', id: e.features[0].properties?.i }, { hover: true });\n253:     });\n254:     map.on('mouseleave', 'edge-hit', () => {\n\n(Showing lines 130-254 of 537. Use offset=255 to continue.)\n</content>",
+            "metadata": {
+              "preview": "      e.preventDefault();\n      propsRef.current.onFinishDraw();\n    });\n    let frontageTimer: number | null = null;\n    let suppressEdgeClick = false;\n    let lastHandleInsert = 0;\n    const snapLngLat = (lngLat: { lng: number; lat: number }, maxDist: number) => {\n      const p = toLocal(siteFrame, lngLat.lng, lngLat.lat);\n      const hit = nearestSnap(p, propsRef.current.snapStreets, maxDist);\n      if (!hit) return lngLat;\n      const [lng, lat] = toLonLat(siteFrame, hit.point[0], hit.point[1]);\n      return { lng, lat };\n    };\n    const beginDrag = (index: number) => {\n      vertexDrag.current = index;\n      suppressEdgeClick = true;\n      window.setTimeout(() => {\n        suppressEdgeClick = false;\n      }, 350);\n      map.dragPan.disable();",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "/config/workspace/src/map/MapCanvas.tsx",
+                "text": "      e.preventDefault();\n      propsRef.current.onFinishDraw();\n    });\n    let frontageTimer: number | null = null;\n    let suppressEdgeClick = false;\n    let lastHandleInsert = 0;\n    const snapLngLat = (lngLat: { lng: number; lat: number }, maxDist: number) => {\n      const p = toLocal(siteFrame, lngLat.lng, lngLat.lat);\n      const hit = nearestSnap(p, propsRef.current.snapStreets, maxDist);\n      if (!hit) return lngLat;\n      const [lng, lat] = toLonLat(siteFrame, hit.point[0], hit.point[1]);\n      return { lng, lat };\n    };\n    const beginDrag = (index: number) => {\n      vertexDrag.current = index;\n      suppressEdgeClick = true;\n      window.setTimeout(() => {\n        suppressEdgeClick = false;\n      }, 350);\n      map.dragPan.disable();\n    };\n    map.on('mousedown', 'plot-vertices', (e) => {\n      if (propsRef.current.drawing) return;\n      const i = e.features?.[0]?.properties?.i;\n      if (typeof i !== 'number') return;\n      e.preventDefault();\n      beginDrag(i);\n    });\n    map.on('mousedown', 'midpoint-handles', (e) => {\n      if (propsRef.current.drawing) return;\n      const i = e.features?.[0]?.properties?.i;\n      if (typeof i !== 'number') return;\n      e.preventDefault();\n      lastHandleInsert = Date.now();\n      const ll = snapLngLat(e.lngLat, 4);\n      propsRef.current.onInsertVertex(i, ll.lng, ll.lat);\n      beginDrag(i + 1);\n    });\n    map.on('mousemove', (e) => {\n      if (vertexDrag.current === null) return;\n      const ll = snapLngLat(e.lngLat, 2);\n      propsRef.current.onMoveVertex(vertexDrag.current, ll.lng, ll.lat);\n    });\n    const endDrag = () => {\n      if (vertexDrag.current === null) return;\n      vertexDrag.current = null;\n      map.dragPan.enable();\n      propsRef.current.onEndDrag();\n    };\n    const clearSnap = () => {\n      snapPoint.current = null;\n      (map.getSource('snap') as GeoJSONSource | undefined)?.setData(EMPTY);\n    };\n    map.on('mousemove', (e) => {\n      if (!propsRef.current.drawing) {\n        if (snapPoint.current) clearSnap();\n        return;\n      }\n      const p = toLocal(siteFrame, e.lngLat.lng, e.lngLat.lat);\n      const hit = nearestSnap(p, propsRef.current.snapStreets, 4);\n      const source = map.getSource('snap') as GeoJSONSource | undefined;\n      if (hit) {\n        const [lng, lat] = toLonLat(siteFrame, hit.point[0], hit.point[1]);\n        snapPoint.current = { lng, lat };\n        source?.setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lng, lat] } }] });\n      } else {\n        snapPoint.current = null;\n        source?.setData(EMPTY);\n      }\n    });\n    map.on('mouseout', clearSnap);\n    map.on('mouseup', endDrag);\n    map.on('mouseout', endDrag);\n    map.on('contextmenu', 'plot-vertices', (e) => {\n      e.preventDefault();\n      const i = e.features?.[0]?.properties?.i;\n      if (typeof i === 'number') propsRef.current.onDeleteVertex(i);\n    });\n    // One click can hit several building layers at once, so toggling is handled in a single place.\n    for (const layer of buildingLayers) {\n      map.on('mousemove', layer, () => {\n        map.getCanvas().style.cursor = 'pointer';\n      });\n      map.on('mouseleave', layer, () => {\n        map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';\n      });\n    }\n    map.on('click', 'edge-hit', (e) => {\n      if (propsRef.current.drawing) return;\n      if (suppressEdgeClick) return;\n      // A click on a building keeps or clears it; it must not also change the frontage.\n      if (map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] }).length) return;\n      const i = e.features?.[0]?.properties?.i;\n      if (typeof i !== 'number') return;\n      // Wait briefly so a double-click can insert a corner instead of changing the frontage.\n      if (frontageTimer) window.clearTimeout(frontageTimer);\n      frontageTimer = window.setTimeout(() => {\n        frontageTimer = null;\n        propsRef.current.onSetFrontEdge(i);\n      }, 260);\n    });\n    map.on('dblclick', 'edge-hit', (e) => {\n      if (propsRef.current.drawing) return;\n      e.preventDefault();\n      if (frontageTimer) {\n        window.clearTimeout(frontageTimer);\n        frontageTimer = null;\n      }\n      if (Date.now() - lastHandleInsert < 450) return;\n      const i = e.features?.[0]?.properties?.i;\n      if (typeof i !== 'number') return;\n      const ll = snapLngLat(e.lngLat, 4);\n      propsRef.current.onInsertVertex(i, ll.lng, ll.lat);\n    });\n    map.on('mousemove', 'midpoint-handles', () => {\n      map.getCanvas().style.cursor = 'copy';\n    });\n    map.on('mouseleave', 'midpoint-handles', () => {\n      map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';\n    });\n    map.on('mousemove', 'edge-hit', (e) => {\n      map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : 'pointer';\n      if (e.features?.[0]) map.setFeatureState({ source: 'edge-hit', id: e.features[0].properties?.i }, { hover: true });\n    });\n    map.on('mouseleave', 'edge-hit', () => {",
+                "lineStart": 130,
+                "lineEnd": 254,
+                "totalLines": 537,
+                "truncated": true
+              }
+            },
+            "title": "config/workspace/src/map/MapCanvas.tsx",
+            "time": {
+              "start": 1798342219578,
+              "end": 1798342219584
+            }
+          },
+          "id": "prt_2b58c9737001vodc2DON4ZfOuH",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58c7f5b002e0NkJLDFiO64uz"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 700125,
+            "input": 3326,
+            "output": 31,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 696768
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b58c975a001u203t82x2wB263",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58c7f5b002e0NkJLDFiO64uz"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 703665,
+          "input": 1736,
+          "output": 1783,
+          "reasoning": 114,
+          "cache": {
+            "write": 0,
+            "read": 700032
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342219635,
+          "completed": 1798342238962
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b58c9773002z2lWfiboWsrz55",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b58cdfca001iVz0A5V58HUeME",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58c9773002z2lWfiboWsrz55"
+        },
+        {
+          "type": "reasoning",
+          "text": "Now make the edits:\n1. Remove `frontageTimer` and `lastHandleInsert` declarations; edge-hit click → immediate frontage; remove dblclick handler; handle mousedown: remove lastHandleInsert line; handle hover: set feature-state hover (grow) and cursor 'copy'... use 'grab'/'crosshair'? Use 'copy' (a \"+\" cursor) — good affordance.\n2. Style: midpoint-handles → symbol layer with icon-image 'plus-handle'; add the image at load.\n3. Text updates.\n\nWrite the edits.",
+          "time": {
+            "start": 1798342238157,
+            "end": 1798342238211
+          },
+          "id": "prt_2b58cdfcd001Hz8MafzW70eDtI",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58c9773002z2lWfiboWsrz55"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_eb64640156034e89a0cda39f",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");\nconst patch=(file,pairs)=>{let s=fs.readFileSync(file,\"utf8\");for(const [a,b] of pairs){if(!s.includes(a))throw new Error(file+\" missing: \"+a.slice(0,70));s=s.replace(a,b)}fs.writeFileSync(file,s)};\npatch(\"src/map/MapCanvas.tsx\",[\n [\"    let frontageTimer: number | null = null;\\n    let suppressEdgeClick = false;\\n    let lastHandleInsert = 0;\",\"    let suppressEdgeClick = false;\"],\n [\"      e.preventDefault();\\n      lastHandleInsert = Date.now();\\n      const ll = snapLngLat(e.lngLat, 4);\",\"      e.preventDefault();\\n      const ll = snapLngLat(e.lngLat, 4);\"],\n [`      const i = e.features?.[0]?.properties?.i;\n      if (typeof i !== \\x27number\\x27) return;\n      // Wait briefly so a double-click can insert a corner instead of changing the frontage.\n      if (frontageTimer) window.clearTimeout(frontageTimer);\n      frontageTimer = window.setTimeout(() => {\n        frontageTimer = null;\n        propsRef.current.onSetFrontEdge(i);\n      }, 260);\n    });\n    map.on(\\x27dblclick\\x27, \\x27edge-hit\\x27, (e) => {\n      if (propsRef.current.drawing) return;\n      e.preventDefault();\n      if (frontageTimer) {\n        window.clearTimeout(frontageTimer);\n        frontageTimer = null;\n      }\n      if (Date.now() - lastHandleInsert < 450) return;\n      const i = e.features?.[0]?.properties?.i;\n      if (typeof i !== \\x27number\\x27) return;\n      const ll = snapLngLat(e.lngLat, 4);\n      propsRef.current.onInsertVertex(i, ll.lng, ll.lat);\n    });\n    map.on(\\x27mousemove\\x27, \\x27midpoint-handles\\x27, () => {\n      map.getCanvas().style.cursor = \\x27copy\\x27;\n    });\n    map.on(\\x27mouseleave\\x27, \\x27midpoint-handles\\x27, () => {\n      map.getCanvas().style.cursor = propsRef.current.drawing ? \\x27crosshair\\x27 : \\x27\\x27;\n    });`,\n `      const i = e.features?.[0]?.properties?.i;\n      if (typeof i !== \\x27number\\x27) return;\n      propsRef.current.onSetFrontEdge(i);\n    });\n    map.on(\\x27mousemove\\x27, \\x27midpoint-handles\\x27, (e) => {\n      map.getCanvas().style.cursor = \\x27copy\\x27;\n      if (e.features?.[0]) map.setFeatureState({ source: \\x27midpoints\\x27, id: e.features[0].properties?.i }, { hover: true });\n    });\n    map.on(\\x27mouseleave\\x27, \\x27midpoint-handles\\x27, () => {\n      map.getCanvas().style.cursor = propsRef.current.drawing ? \\x27crosshair\\x27 : \\x27\\x27;\n      for (let k = 0; k < 64; k++) map.setFeatureState({ source: \\x27midpoints\\x27, id: k }, { hover: false });\n    });`],\n [\"      try {\\n        map.addImage(\\x27hatch-red\\x27,\",\"      // The + handle for adding a corner, drawn here so it does not depend on a font.\\n      const plus = document.createElement(\\x27canvas\\x27);\\n      plus.width = 28;\\n      plus.height = 28;\\n      const pg = plus.getContext(\\x272d\\x27);\\n      if (pg) {\\n        pg.fillStyle = \\x27rgba(255,255,255,0.95)\\x27;\\n        pg.strokeStyle = \\x27#111418\\x27;\\n        pg.lineWidth = 1.5;\\n        pg.beginPath();\\n        pg.arc(14, 14, 9, 0, Math.PI * 2);\\n        pg.fill();\\n        pg.stroke();\\n        pg.strokeStyle = \\x27#111418\\x27;\\n        pg.lineWidth = 2.2;\\n        pg.lineCap = \\x27round\\x27;\\n        pg.beginPath();\\n        pg.moveTo(14, 9.5);\\n        pg.lineTo(14, 18.5);\\n        pg.moveTo(9.5, 14);\\n        pg.lineTo(18.5, 14);\\n        pg.stroke();\\n      }\\n      try {\\n        map.addImage(\\x27plus-handle\\x27, { width: 28, height: 28, data: pg ? pg.getImageData(0, 0, 28, 28).data : new Uint8Array(28 * 28 * 4) }, { pixelRatio: 2 });\\n      } catch {\\n        /* the circle fallback below still renders */\\n      }\\n      try {\\n        map.addImage(\\x27hatch-red\\x27,\"],\n]);\npatch(\"src/map/style.ts\",[\n [\"      { id: \\x27midpoint-handles\\x27, type: \\x27circle\\x27, source: \\x27midpoints\\x27, paint: { \\x27circle-radius\\x27: 4.5, \\x27circle-color\\x27: \\x27#ffffff\\x27, \\x27circle-stroke-color\\x27: \\x27#111418\\x27, \\x27circle-stroke-width\\x27: 1.5, \\x27circle-opacity\\x27: 0.9 } },\",\n  \"      { id: \\x27midpoint-handles\\x27, type: \\x27symbol\\x27, source: \\x27midpoints\\x27, layout: { \\x27icon-image\\x27: \\x27plus-handle\\x27, \\x27icon-allow-overlap\\x27: true, \\x27icon-ignore-placement\\x27: true, \\x27icon-size\\x27: [\\x27case\\x27, [\\x27boolean\\x27, [\\x27feature-state\\x27, \\x27hover\\x27], false], 1.3, 1] } },\\n      { id: \\x27midpoint-fallback\\x27, type: \\x27circle\\x27, source: \\x27midpoints\\x27, layout: { \\x27symbol-z-order\\x27: 0 }, paint: { \\x27circle-radius\\x27: 3, \\x27circle-color\\x27: \\x27#111418\\x27, \\x27circle-opacity\\x27: 0.6 } },\"],\n]);\npatch(\"src/App.tsx\",[\n [\"              : \\x27Drag corners to reshape · double-click an edge or drag a + handle to add a corner · click an edge to set the frontage · right-click a corner to remove it\\x27}\",\"              : \\x27Drag corners to reshape · drag a + on an edge to add a corner · click an edge to set the frontage · right-click a corner to remove it\\x27}\"],\n]);\npatch(\"src/ui/Panels.tsx\",[\n [\"<p className=\\\"help\\\">Double-click an edge, or drag one of the small + handles on an edge, to add a corner. Right-click a corner to remove it.\",\"<p className=\\\"help\\\">Drag one of the small + marks on an edge to add a corner. Right-click a corner to remove it.\"],\n]);\npatch(\"README.md\",[[\"reshaped by dragging corners, right-clicking to remove one, or adding one by double-clicking an edge or dragging the small handle at an edge\\x27s midpoint.\",\"reshaped by dragging corners, right-clicking to remove one, or adding one by dragging the small + mark at an edge\\x27s midpoint (double-clicking is deliberately inert, so the zoom reflex cannot add corners by accident).\"]]);\nconsole.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -6",
+              "timeout": 120000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\nsrc/map/style.ts(175,81): error TS2322: Type 'number' is not assignable to type 'PropertyValueSpecification<\"auto\" | \"source\" | \"viewport-y\"> | undefined'.\n",
+            "metadata": {
+              "output": "ok\nsrc/map/style.ts(175,81): error TS2322: Type 'number' is not assignable to type 'PropertyValueSpecification<\"auto\" | \"source\" | \"viewport-y\"> | undefined'.\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");\nconst patch=(file,pairs)=>{let s=fs.readFileSync(file,\"utf8\");for(const [a,b] of pairs){if(!s.includes(a))throw new Error(file+\" missing: \"+a.slice(0,70));s=s.replace(a,b)}fs.writeFileSync(file,s)};\npatch(\"src/map/MapCanvas.tsx\",[\n [\"    let frontageTimer: number | null = null;\\n    let suppressEdgeClick = false;\\n    let lastHandleInsert = 0;\",\"    let suppressEdgeClick = false;\"],\n [\"      e.preventDefault();\\n      lastHandleInsert = Date.now();\\n      const ll = snapLngLat(e.lngLat, 4);\",\"      e.preventDefault();\\n      const ll = snapLngLat(e.lngLat, 4);\"],\n [`      const i = e.features?.[0]?.properties?.i;\n      if (typeof i !== \\x27number\\x27) return;\n      // Wait briefly so a double-click can insert a corner instead of changing the frontage.\n      if (frontageTimer) window.clearTimeout(frontageTimer);\n      frontageTimer = window.setTimeout(() => {\n        frontageTimer = null;\n        propsRef.current.onSetFrontEdge(i);\n      }, 260);\n    });\n    map.on(\\x27dblclick\\x27, \\x27edge-hit\\x27, (e) => {\n      if (propsRef.current.drawing) return;\n      e.preventDefault();\n      if (frontageTimer) {\n        window.clearTimeout(frontageTimer);\n        frontageTimer = null;\n      }\n      if (Date.now() - lastHandleInsert < 450) return;\n      const i = e.features?.[0]?.properties?.i;\n      if (typeof i !== \\x27number\\x27) return;\n      const ll = snapLngLat(e.lngLat, 4);\n      propsRef.current.onInsertVertex(i, ll.lng, ll.lat);\n    });\n    map.on(\\x27mousemove\\x27, \\x27midpoint-handles\\x27, () => {\n      map.getCanvas().style.cursor = \\x27copy\\x27;\n    });\n    map.on(\\x27mouseleave\\x27, \\x27midpoint-handles\\x27, () => {\n      map.getCanvas().style.cursor = propsRef.current.drawing ? \\x27crosshair\\x27 : \\x27\\x27;\n    });`,\n `      const i = e.features?.[0]?.properties?.i;\n      if (typeof i !== \\x27number\\x27) return;\n      propsRef.current.onSetFrontEdge(i);\n    });\n    map.on(\\x27mousemove\\x27, \\x27midpoint-handles\\x27, (e) => {\n      map.getCanvas().style.cursor = \\x27copy\\x27;\n      if (e.features?.[0]) map.setFeatureState({ source: \\x27midpoints\\x27, id: e.features[0].properties?.i }, { hover: true });\n    });\n    map.on(\\x27mouseleave\\x27, \\x27midpoint-handles\\x27, () => {\n      map.getCanvas().style.cursor = propsRef.current.drawing ? \\x27crosshair\\x27 : \\x27\\x27;\n      for (let k = 0; k < 64; k++) map.setFeatureState({ source: \\x27midpoints\\x27, id: k }, { hover: false });\n    });`],\n [\"      try {\\n        map.addImage(\\x27hatch-red\\x27,\",\"      // The + handle for adding a corner, drawn here so it does not depend on a font.\\n      const plus = document.createElement(\\x27canvas\\x27);\\n      plus.width = 28;\\n      plus.height = 28;\\n      const pg = plus.getContext(\\x272d\\x27);\\n      if (pg) {\\n        pg.fillStyle = \\x27rgba(255,255,255,0.95)\\x27;\\n        pg.strokeStyle = \\x27#111418\\x27;\\n        pg.lineWidth = 1.5;\\n        pg.beginPath();\\n        pg.arc(14, 14, 9, 0, Math.PI * 2);\\n        pg.fill();\\n        pg.stroke();\\n        pg.strokeStyle = \\x27#111418\\x27;\\n        pg.lineWidth = 2.2;\\n        pg.lineCap = \\x27round\\x27;\\n        pg.beginPath();\\n        pg.moveTo(14, 9.5);\\n        pg.lineTo(14, 18.5);\\n        pg.moveTo(9.5, 14);\\n        pg.lineTo(18.5, 14);\\n        pg.stroke();\\n      }\\n      try {\\n        map.addImage(\\x27plus-handle\\x27, { width: 28, height: 28, data: pg ? pg.getImageData(0, 0, 28, 28).data : new Uint8Array(28 * 28 * 4) }, { pixelRatio: 2 });\\n      } catch {\\n        /* the circle fallback below still renders */\\n      }\\n      try {\\n        map.addImage(\\x27hatch-red\\x27,\"],\n]);\npatch(\"src/map/style.ts\",[\n [\"      { id: \\x27midpoint-handles\\x27, type: \\x27circle\\x27, source: \\x27midpoints\\x27, paint: { \\x27circle-radius\\x27: 4.5, \\x27circle-color\\x27: \\x27#ffffff\\x27, \\x27circle-stroke-color\\x27: \\x27#111418\\x27, \\x27circle-stroke-width\\x27: 1.5, \\x27circle-opacity\\x27: 0.9 } },\",\n  \"      { id: \\x27midpoint-handles\\x27, type: \\x27symbol\\x27, source: \\x27midpoints\\x27, layout: { \\x27icon-image\\x27: \\x27plus-handle\\x27, \\x27icon-allow-overlap\\x27: true, \\x27icon-ignore-placement\\x27: true, \\x27icon-size\\x27: [\\x27case\\x27, [\\x27boolean\\x27, [\\x27feature-state\\x27, \\x27hover\\x27], false], 1.3, 1] } },\\n      { id: \\x27midpoint-fallback\\x27, type: \\x27circle\\x27, source: \\x27midpoints\\x27, layout: { \\x27symbol-z-order\\x27: 0 }, paint: { \\x27circle-radius\\x27: 3, \\x27circle-color\\x27: \\x27#111418\\x27, \\x27circle-opacity\\x27: 0.6 } },\"],\n]);\npatch(\"src/App.tsx\",[\n [\"              : \\x27Drag corners to reshape · double-click an edge or drag a + handle to add a corner · click an edge to set the frontage · right-click a corner to remove it\\x27}\",\"              : \\x27Drag corners to reshape · drag a + on an edge to add a corner · click an edge to set the frontage · right-click a corner to remove it\\x27}\"],\n]);\npatch(\"src/ui/Panels.tsx\",[\n [\"<p className=\\\"help\\\">Double-click an edge, or drag one of the small + handles on an edge, to add a corner. Right-click a corner to remove it.\",\"<p className=\\\"help\\\">Drag one of the small + marks on an edge to add a corner. Right-click a corner to remove it.\"],\n]);\npatch(\"README.md\",[[\"reshaped by dragging corners, right-clicking to remove one, or adding one by double-clicking an edge or dragging the small handle at an edge\\x27s midpoint.\",\"reshaped by dragging corners, right-clicking to remove one, or adding one by dragging the small + mark at an edge\\x27s midpoint (double-clicking is deliberately inert, so the zoom reflex cannot add corners by accident).\"]]);\nconsole.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -6",
+            "time": {
+              "start": 1798342238217,
+              "end": 1798342238956
+            }
+          },
+          "id": "prt_2b58ce005001pL3vRgQImDQWrq",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58c9773002z2lWfiboWsrz55"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 703665,
+            "input": 1736,
+            "output": 1783,
+            "reasoning": 114,
+            "cache": {
+              "write": 0,
+              "read": 700032
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b58ce2ef001Ljk1qm8rRoCLIb",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58c9773002z2lWfiboWsrz55"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 704249,
+          "input": 1952,
+          "output": 461,
+          "reasoning": 76,
+          "cache": {
+            "write": 0,
+            "read": 701760
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342238985,
+          "completed": 1798342252462
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b58ce309002WBXUeLTcFo9Vli",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b58d14cc001OF0Y2EE7xyMRny",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58ce309002WBXUeLTcFo9Vli"
+        },
+        {
+          "type": "reasoning",
+          "text": "`symbol-z-order` isn't a number. Remove the `layout` on the fallback circle layer (it's below the symbol anyway since it's declared before? Actually it's declared after → renders above the symbol... I want the circle fallback *below* the symbol; order: put the fallback circle first, then the symbol). Let me swap and drop the layout prop.",
+          "time": {
+            "start": 1798342251728,
+            "end": 1798342251767
+          },
+          "id": "prt_2b58d14d0001BrNqXGVjPRlBe4",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58ce309002WBXUeLTcFo9Vli"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_02f32ce4d7dd4f17904ff682",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");let s=fs.readFileSync(\"src/map/style.ts\",\"utf8\");\nconst sym=\"      { id: \\x27midpoint-handles\\x27, type: \\x27symbol\\x27, source: \\x27midpoints\\x27, layout: { \\x27icon-image\\x27: \\x27plus-handle\\x27, \\x27icon-allow-overlap\\x27: true, \\x27icon-ignore-placement\\x27: true, \\x27icon-size\\x27: [\\x27case\\x27, [\\x27boolean\\x27, [\\x27feature-state\\x27, \\x27hover\\x27], false], 1.3, 1] } },\\n\";\nconst fb=\"      { id: \\x27midpoint-fallback\\x27, type: \\x27circle\\x27, source: \\x27midpoints\\x27, layout: { \\x27symbol-z-order\\x27: 0 }, paint: { \\x27circle-radius\\x27: 3, \\x27circle-color\\x27: \\x27#111418\\x27, \\x27circle-opacity\\x27: 0.6 } },\\n\";\nif(!s.includes(sym+fb))throw new Error(\"layers not found\");\ns=s.replace(sym+fb,\"      { id: \\x27midpoint-fallback\\x27, type: \\x27circle\\x27, source: \\x27midpoints\\x27, paint: { \\x27circle-radius\\x27: 3, \\x27circle-color\\x27: \\x27#111418\\x27, \\x27circle-opacity\\x27: 0.55 } },\\n\"+sym);\nfs.writeFileSync(\"src/map/style.ts\",s);console.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -4; grep -n \"midpoint-handles', 'mousedown'\\|map.on('mousedown', 'midpoint-handles'\" src/map/MapCanvas.tsx | head -2",
+              "timeout": 120000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\n184:    map.on('mousedown', 'midpoint-handles', (e) => {\n",
+            "metadata": {
+              "output": "ok\n184:    map.on('mousedown', 'midpoint-handles', (e) => {\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");let s=fs.readFileSync(\"src/map/style.ts\",\"utf8\");\nconst sym=\"      { id: \\x27midpoint-handles\\x27, type: \\x27symbol\\x27, source: \\x27midpoints\\x27, layout: { \\x27icon-image\\x27: \\x27plus-handle\\x27, \\x27icon-allow-overlap\\x27: true, \\x27icon-ignore-placement\\x27: true, \\x27icon-size\\x27: [\\x27case\\x27, [\\x27boolean\\x27, [\\x27feature-state\\x27, \\x27hover\\x27], false], 1.3, 1] } },\\n\";\nconst fb=\"      { id: \\x27midpoint-fallback\\x27, type: \\x27circle\\x27, source: \\x27midpoints\\x27, layout: { \\x27symbol-z-order\\x27: 0 }, paint: { \\x27circle-radius\\x27: 3, \\x27circle-color\\x27: \\x27#111418\\x27, \\x27circle-opacity\\x27: 0.6 } },\\n\";\nif(!s.includes(sym+fb))throw new Error(\"layers not found\");\ns=s.replace(sym+fb,\"      { id: \\x27midpoint-fallback\\x27, type: \\x27circle\\x27, source: \\x27midpoints\\x27, paint: { \\x27circle-radius\\x27: 3, \\x27circle-color\\x27: \\x27#111418\\x27, \\x27circle-opacity\\x27: 0.55 } },\\n\"+sym);\nfs.writeFileSync(\"src/map/style.ts\",s);console.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -4; grep -n \"midpoint-handles', 'mousedown'\\|map.on('mousedown', 'midpoint-handles'\" src/map/MapCanvas.tsx | head -2",
+            "time": {
+              "start": 1798342251779,
+              "end": 1798342252457
+            }
+          },
+          "id": "prt_2b58d14fa001of6Wgp9goGIp1g",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58ce309002WBXUeLTcFo9Vli"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 704249,
+            "input": 1952,
+            "output": 461,
+            "reasoning": 76,
+            "cache": {
+              "write": 0,
+              "read": 701760
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b58d17ab001admKDL3k8804k9",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58ce309002WBXUeLTcFo9Vli"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 704516,
+          "input": 594,
+          "output": 107,
+          "reasoning": 135,
+          "cache": {
+            "write": 0,
+            "read": 703680
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342252486,
+          "completed": 1798342259745
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b58d17c6001dr2t6kSBiEpNWg",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b58d33dd001Dbv9HvwX3SuxJW",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d17c6001dr2t6kSBiEpNWg"
+        },
+        {
+          "type": "reasoning",
+          "text": "Now, the mousedown on a symbol layer: MapLibre fires layer events for symbol layers based on the icon's rendered geometry ✓ (queryRenderedFeatures works for symbols).\n\nOne consideration: the fallback circle (3 px) sits at the same point; the symbol icon (28×28 @2x → 14 px) covers it ✓.\n\nNow update the smoke test: remove the double-click insert test (which would now fail: \"double-clicking an edge adds a corner\") → replace with a check that double-clicking an edge does NOT add a corner (still 5 corners) and the drag-handle test remains. Let me edit the smoke block.",
+          "time": {
+            "start": 1798342259679,
+            "end": 1798342259722
+          },
+          "id": "prt_2b58d33df001va3XorDZS4SFRl",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d17c6001dr2t6kSBiEpNWg"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_eb727c11e086426692efe777",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "grep -n \"Adding a corner: double-click\\|const onEdge\\|await page.mouse.dblclick(onEdge\\|afterInsert\\|double-clicking an edge adds a corner\\|const outward\\|the new corner drags\\|Demo plot', exact: true }).click();\\|const handle = await screenAt\" scripts/smoke.mjs | cut -c1-140",
+              "timeout": 10000,
+              "workdir": "/config/workspace"
+            },
+            "output": "232:  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();\n236:  // Adding a corner: double-click a point on the east edge, then drag the new corner outward.\n237:  const onEdge = await screenAt(28, 10);\n238:  await page.mouse.dblclick(onEdge[0], onEdge[1]);\n240:  const afterInsert = await text('.section-head');\n241:  console.log('INSERT:', afterInsert.slice(0, 90), '::', (await text('.metric')).slice(0, 70));\n242:  check('double-clicking an edge adds a corner', /6 corners/.test(afterInsert), afterInsert.slice(0, 60));\n243:  const outward = await screenAt(35, 10);\n251:  check('the new corner drags and the plot recalculates', /1,4\\d\\dm²/.test(grown) && !/covers part of/.test(await text('.message')), gr\n252:  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();\n254:  const handle = await screenAt(11, 48);\n264:  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();\n",
+            "metadata": {
+              "output": "232:  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();\n236:  // Adding a corner: double-click a point on the east edge, then drag the new corner outward.\n237:  const onEdge = await screenAt(28, 10);\n238:  await page.mouse.dblclick(onEdge[0], onEdge[1]);\n240:  const afterInsert = await text('.section-head');\n241:  console.log('INSERT:', afterInsert.slice(0, 90), '::', (await text('.metric')).slice(0, 70));\n242:  check('double-clicking an edge adds a corner', /6 corners/.test(afterInsert), afterInsert.slice(0, 60));\n243:  const outward = await screenAt(35, 10);\n251:  check('the new corner drags and the plot recalculates', /1,4\\d\\dm²/.test(grown) && !/covers part of/.test(await text('.message')), gr\n252:  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();\n254:  const handle = await screenAt(11, 48);\n264:  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "grep -n \"Adding a corner: double-click\\|const onEdge\\|await page.mouse.dblclick(onEdge\\|afterInsert\\|double-clicking an edge adds a corner\\|const outward\\|the new corner drags\\|Demo plot', exact: true }).click();\\|const handle = await screenAt\" scripts/smoke.mjs | cut -c1-140",
+            "time": {
+              "start": 1798342259728,
+              "end": 1798342259740
+            }
+          },
+          "id": "prt_2b58d340c001wsD6RQGaZuSFXL",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d17c6001dr2t6kSBiEpNWg"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 704516,
+            "input": 594,
+            "output": 107,
+            "reasoning": 135,
+            "cache": {
+              "write": 0,
+              "read": 703680
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b58d341e00127ixanGbEA8IYm",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d17c6001dr2t6kSBiEpNWg"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 705430,
+          "input": 552,
+          "output": 387,
+          "reasoning": 235,
+          "cache": {
+            "write": 0,
+            "read": 704256
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342259764,
+          "completed": 1798342269703
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b58d3434002PpHvuA85mbISQN",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b58d5aa3001v4pdNEH7B5iqG9",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d3434002PpHvuA85mbISQN"
+        },
+        {
+          "type": "reasoning",
+          "text": "Replace lines 236–252 with the new check: double-click on the east edge → corners stay 5; then the existing handle test continues (line 252 is the \"Demo plot\" click before the handle test — keep one). Let me rewrite lines 236–252:\n\n```js\n  // Double-clicking an edge must not add corners (it would otherwise fire on the zoom reflex).\n  const onEdge = await screenAt(28, 10);\n  await page.mouse.dblclick(onEdge[0], onEdge[1]);\n  await wait(500);\n  await page.mouse.dblclick(onEdge[0], onEdge[1] + 6);\n  await wait(600);\n  const afterDoubleClicks = await text('.section-head');\n  console.log('DOUBLE-CLICK:', afterDoubleClicks.slice(0, 60));\n  check('double-clicking an edge does not add corners', /5 corners/.test(afterDoubleClicks), afterDoubleClicks.slice(0, 60));\n```\nThen line 252: 'Demo plot' click (restores frontage etc.) ✓ keep.",
+          "time": {
+            "start": 1798342269605,
+            "end": 1798342269645
+          },
+          "id": "prt_2b58d5aa5001aDyuM9MnCwtuFE",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d3434002PpHvuA85mbISQN"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_e4a6eef43ca3475eb75d04b8",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");const L=fs.readFileSync(\"scripts/smoke.mjs\",\"utf8\").split(\"\\n\");\nif(!L[235].includes(\"Adding a corner: double-click\")||!L[251].includes(\"the new corner drags\"))throw new Error(\"unexpected: \"+L[235]+\" | \"+L[251]);\nconst repl=[\n\"  // Double-clicking an edge must not add corners: the zoom reflex would otherwise litter the plot.\",\n\"  const onEdge = await screenAt(28, 10);\",\n\"  await page.mouse.dblclick(onEdge[0], onEdge[1]);\",\n\"  await wait(500);\",\n\"  await page.mouse.dblclick(onEdge[0], onEdge[1] + 6);\",\n\"  await wait(600);\",\n\"  const afterDoubleClicks = await text(\\x27.section-head\\x27);\",\n\"  console.log(\\x27DOUBLE-CLICK:\\x27, afterDoubleClicks.slice(0, 60), \\x27::\\x27, (await text(\\x27.message\\x27)).slice(0, 60));\",\n\"  check(\\x27double-clicking an edge does not add corners\\x27, /5 corners/.test(afterDoubleClicks), afterDoubleClicks.slice(0, 60));\",\n];\nL.splice(235, 16, ...repl);\nfs.writeFileSync(\"scripts/smoke.mjs\",L.join(\"\\n\"));console.log(\"ok\");' && node --check scripts/smoke.mjs && grep -n \"Adding a corner with a midpoint handle\\|const handle = await screenAt\\|DOUBLE-CLICK\" scripts/smoke.mjs | cut -c1-100",
+              "timeout": 10000,
+              "workdir": "/config/workspace"
+            },
+            "output": "[eval]:3\nif(!L[235].includes(\"Adding a corner: double-click\")||!L[251].includes(\"the new corner drags\"))throw new Error(\"unexpected: \"+L[235]+\" | \"+L[251]);\n                                                                                               ^\n\nError: unexpected:   // Adding a corner: double-click a point on the east edge, then drag the new corner outward. |   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();\n    at [eval]:3:102\n    at runScriptInThisContext (node:internal/vm:219:10)\n    at node:internal/process/execution:485:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:483:60)\n    at evalFunction (node:internal/process/execution:317:30)\n    at evalTypeScript (node:internal/process/execution:329:3)\n    at node:internal/main/eval_string:71:3\n\nNode.js v26.15.1\n",
+            "metadata": {
+              "output": "[eval]:3\nif(!L[235].includes(\"Adding a corner: double-click\")||!L[251].includes(\"the new corner drags\"))throw new Error(\"unexpected: \"+L[235]+\" | \"+L[251]);\n                                                                                               ^\n\nError: unexpected:   // Adding a corner: double-click a point on the east edge, then drag the new corner outward. |   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();\n    at [eval]:3:102\n    at runScriptInThisContext (node:internal/vm:219:10)\n    at node:internal/process/execution:485:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:483:60)\n    at evalFunction (node:internal/process/execution:317:30)\n    at evalTypeScript (node:internal/process/execution:329:3)\n    at node:internal/main/eval_string:71:3\n\nNode.js v26.15.1\n",
+              "exit": 1,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");const L=fs.readFileSync(\"scripts/smoke.mjs\",\"utf8\").split(\"\\n\");\nif(!L[235].includes(\"Adding a corner: double-click\")||!L[251].includes(\"the new corner drags\"))throw new Error(\"unexpected: \"+L[235]+\" | \"+L[251]);\nconst repl=[\n\"  // Double-clicking an edge must not add corners: the zoom reflex would otherwise litter the plot.\",\n\"  const onEdge = await screenAt(28, 10);\",\n\"  await page.mouse.dblclick(onEdge[0], onEdge[1]);\",\n\"  await wait(500);\",\n\"  await page.mouse.dblclick(onEdge[0], onEdge[1] + 6);\",\n\"  await wait(600);\",\n\"  const afterDoubleClicks = await text(\\x27.section-head\\x27);\",\n\"  console.log(\\x27DOUBLE-CLICK:\\x27, afterDoubleClicks.slice(0, 60), \\x27::\\x27, (await text(\\x27.message\\x27)).slice(0, 60));\",\n\"  check(\\x27double-clicking an edge does not add corners\\x27, /5 corners/.test(afterDoubleClicks), afterDoubleClicks.slice(0, 60));\",\n];\nL.splice(235, 16, ...repl);\nfs.writeFileSync(\"scripts/smoke.mjs\",L.join(\"\\n\"));console.log(\"ok\");' && node --check scripts/smoke.mjs && grep -n \"Adding a corner with a midpoint handle\\|const handle = await screenAt\\|DOUBLE-CLICK\" scripts/smoke.mjs | cut -c1-100",
+            "time": {
+              "start": 1798342269650,
+              "end": 1798342269679
+            }
+          },
+          "id": "prt_2b58d5ace001krbpJJkWk8TI6I",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d3434002PpHvuA85mbISQN"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 705430,
+            "input": 552,
+            "output": 387,
+            "reasoning": 235,
+            "cache": {
+              "write": 0,
+              "read": 704256
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b58d5af0001qDEQzdg5w1NjjV",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d3434002PpHvuA85mbISQN"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 706117,
+          "input": 901,
+          "output": 372,
+          "reasoning": 76,
+          "cache": {
+            "write": 0,
+            "read": 704768
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342269727,
+          "completed": 1798342277917
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b58d5b1f0029OZjliwbV8zT31",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b58d7ac300121XN33bqom8DGo",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d5b1f0029OZjliwbV8zT31"
+        },
+        {
+          "type": "reasoning",
+          "text": "Index off: line 252 (1-based) is the 'Demo plot' click → L[251]; the check at 251 → L[250]. So replace lines 236..251 (1-based) = L[235..250] (16 lines) → keep L[251] ('Demo plot' click). Fix the guard.",
+          "time": {
+            "start": 1798342277828,
+            "end": 1798342277839
+          },
+          "id": "prt_2b58d7ac4001OZXf0TJlG0zWnK",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d5b1f0029OZjliwbV8zT31"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_ca32fd085cdf411e888b02c3",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");const L=fs.readFileSync(\"scripts/smoke.mjs\",\"utf8\").split(\"\\n\");\nif(!L[235].includes(\"Adding a corner: double-click\")||!L[250].includes(\"the new corner drags\")||!L[251].includes(\"Demo plot\"))throw new Error(\"unexpected\");\nconst repl=[\n\"  // Double-clicking an edge must not add corners: the zoom reflex would otherwise litter the plot.\",\n\"  const onEdge = await screenAt(28, 10);\",\n\"  await page.mouse.dblclick(onEdge[0], onEdge[1]);\",\n\"  await wait(500);\",\n\"  await page.mouse.dblclick(onEdge[0], onEdge[1] + 6);\",\n\"  await wait(600);\",\n\"  const afterDoubleClicks = await text(\\x27.section-head\\x27);\",\n\"  console.log(\\x27DOUBLE-CLICK:\\x27, afterDoubleClicks.slice(0, 60), \\x27::\\x27, (await text(\\x27.message\\x27)).slice(0, 60));\",\n\"  check(\\x27double-clicking an edge does not add corners\\x27, /5 corners/.test(afterDoubleClicks), afterDoubleClicks.slice(0, 60));\",\n];\nL.splice(235, 16, ...repl);\nfs.writeFileSync(\"scripts/smoke.mjs\",L.join(\"\\n\"));console.log(\"ok\");' && node --check scripts/smoke.mjs && sed -n '236,248p' scripts/smoke.mjs | cut -c1-110",
+              "timeout": 10000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\n  // Double-clicking an edge must not add corners: the zoom reflex would otherwise litter the plot.\n  const onEdge = await screenAt(28, 10);\n  await page.mouse.dblclick(onEdge[0], onEdge[1]);\n  await wait(500);\n  await page.mouse.dblclick(onEdge[0], onEdge[1] + 6);\n  await wait(600);\n  const afterDoubleClicks = await text('.section-head');\n  console.log('DOUBLE-CLICK:', afterDoubleClicks.slice(0, 60), '::', (await text('.message')).slice(0, 60));\n  check('double-clicking an edge does not add corners', /5 corners/.test(afterDoubleClicks), afterDoubleClicks\n  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();\n  await wait(1000);\n  const handle = await screenAt(11, 48);\n  const back = await screenAt(11, 56);\n",
+            "metadata": {
+              "output": "ok\n  // Double-clicking an edge must not add corners: the zoom reflex would otherwise litter the plot.\n  const onEdge = await screenAt(28, 10);\n  await page.mouse.dblclick(onEdge[0], onEdge[1]);\n  await wait(500);\n  await page.mouse.dblclick(onEdge[0], onEdge[1] + 6);\n  await wait(600);\n  const afterDoubleClicks = await text('.section-head');\n  console.log('DOUBLE-CLICK:', afterDoubleClicks.slice(0, 60), '::', (await text('.message')).slice(0, 60));\n  check('double-clicking an edge does not add corners', /5 corners/.test(afterDoubleClicks), afterDoubleClicks\n  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();\n  await wait(1000);\n  const handle = await screenAt(11, 48);\n  const back = await screenAt(11, 56);\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");const L=fs.readFileSync(\"scripts/smoke.mjs\",\"utf8\").split(\"\\n\");\nif(!L[235].includes(\"Adding a corner: double-click\")||!L[250].includes(\"the new corner drags\")||!L[251].includes(\"Demo plot\"))throw new Error(\"unexpected\");\nconst repl=[\n\"  // Double-clicking an edge must not add corners: the zoom reflex would otherwise litter the plot.\",\n\"  const onEdge = await screenAt(28, 10);\",\n\"  await page.mouse.dblclick(onEdge[0], onEdge[1]);\",\n\"  await wait(500);\",\n\"  await page.mouse.dblclick(onEdge[0], onEdge[1] + 6);\",\n\"  await wait(600);\",\n\"  const afterDoubleClicks = await text(\\x27.section-head\\x27);\",\n\"  console.log(\\x27DOUBLE-CLICK:\\x27, afterDoubleClicks.slice(0, 60), \\x27::\\x27, (await text(\\x27.message\\x27)).slice(0, 60));\",\n\"  check(\\x27double-clicking an edge does not add corners\\x27, /5 corners/.test(afterDoubleClicks), afterDoubleClicks.slice(0, 60));\",\n];\nL.splice(235, 16, ...repl);\nfs.writeFileSync(\"scripts/smoke.mjs\",L.join(\"\\n\"));console.log(\"ok\");' && node --check scripts/smoke.mjs && sed -n '236,248p' scripts/smoke.mjs | cut -c1-110",
+            "time": {
+              "start": 1798342277843,
+              "end": 1798342277912
+            }
+          },
+          "id": "prt_2b58d7ad00010mODzdcf1dXM6o",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d5b1f0029OZjliwbV8zT31"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 706117,
+            "input": 901,
+            "output": 372,
+            "reasoning": 76,
+            "cache": {
+              "write": 0,
+              "read": 704768
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b58d7b1a001Mm8eHnE9m26Gv1",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d5b1f0029OZjliwbV8zT31"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 707208,
+          "input": 669,
+          "output": 713,
+          "reasoning": 162,
+          "cache": {
+            "write": 0,
+            "read": 705664
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342277937,
+          "completed": 1798342295412
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b58d7b31002CT1hdJABKoL050",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b58daaf4001QPZ1NPpp3epMSg",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d7b31002CT1hdJABKoL050"
+        },
+        {
+          "type": "reasoning",
+          "text": "Good. Note: double-clicking the east edge will set the frontage to the east edge (two single clicks → immediate frontage). That's fine; then \"Demo plot\" resets. But is a double-click on an edge changing the frontage acceptable UX? A single click selects the frontage; a double-click = two clicks → same result. Fine.\n\nHmm, one more consideration regarding the \"+\" handles hit area: the icon is 14 CSS px — fine.\n\nAlso the `mouseleave` reset loop `for k < 64` — plots with > 64 edges won't reset hover states for higher indices; minor; but let me do it properly: track the hovered id in a variable and reset only that one. Quick edit.\n\nThen build, test, commit, push, watch.",
+          "time": {
+            "start": 1798342290168,
+            "end": 1798342290230
+          },
+          "id": "prt_2b58daaf8001qNjCkvDXw6yrHw",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d7b31002CT1hdJABKoL050"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_dff46ab2cdeb4616a7a4cb86",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");let s=fs.readFileSync(\"src/map/MapCanvas.tsx\",\"utf8\");\nconst a=\"    map.on(\\x27mousemove\\x27, \\x27midpoint-handles\\x27, (e) => {\\n      map.getCanvas().style.cursor = \\x27copy\\x27;\\n      if (e.features?.[0]) map.setFeatureState({ source: \\x27midpoints\\x27, id: e.features[0].properties?.i }, { hover: true });\\n    });\\n    map.on(\\x27mouseleave\\x27, \\x27midpoint-handles\\x27, () => {\\n      map.getCanvas().style.cursor = propsRef.current.drawing ? \\x27crosshair\\x27 : \\x27\\x27;\\n      for (let k = 0; k < 64; k++) map.setFeatureState({ source: \\x27midpoints\\x27, id: k }, { hover: false });\\n    });\";\nif(!s.includes(a))throw new Error(\"hover block missing\");\ns=s.replace(a,\"    let hoveredHandle: number | null = null;\\n    map.on(\\x27mousemove\\x27, \\x27midpoint-handles\\x27, (e) => {\\n      map.getCanvas().style.cursor = \\x27copy\\x27;\\n      const i = e.features?.[0]?.properties?.i;\\n      if (typeof i === \\x27number\\x27 && i !== hoveredHandle) {\\n        if (hoveredHandle !== null) map.setFeatureState({ source: \\x27midpoints\\x27, id: hoveredHandle }, { hover: false });\\n        hoveredHandle = i;\\n        map.setFeatureState({ source: \\x27midpoints\\x27, id: i }, { hover: true });\\n      }\\n    });\\n    map.on(\\x27mouseleave\\x27, \\x27midpoint-handles\\x27, () => {\\n      map.getCanvas().style.cursor = propsRef.current.drawing ? \\x27crosshair\\x27 : \\x27\\x27;\\n      if (hoveredHandle !== null) map.setFeatureState({ source: \\x27midpoints\\x27, id: hoveredHandle }, { hover: false });\\n      hoveredHandle = null;\\n    });\");\nfs.writeFileSync(\"src/map/MapCanvas.tsx\",s);console.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -4; npx vitest run 2>&1 | grep -E \"Tests|FAIL\" | head -2; npx vite build 2>&1 | grep -E \"built in|rror\" | head -2; git add -A src scripts README.md && git commit -q -m \"Remove double-click corner insertion; show distinct + handles for adding corners; instant frontage selection\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1",
+              "timeout": 300000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\n      Tests  42 passed (42)\n✓ built in 538ms\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   5e0c4bd..0cf4ae5  main -> main\n",
+            "metadata": {
+              "output": "ok\n      Tests  42 passed (42)\n✓ built in 538ms\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   5e0c4bd..0cf4ae5  main -> main\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");let s=fs.readFileSync(\"src/map/MapCanvas.tsx\",\"utf8\");\nconst a=\"    map.on(\\x27mousemove\\x27, \\x27midpoint-handles\\x27, (e) => {\\n      map.getCanvas().style.cursor = \\x27copy\\x27;\\n      if (e.features?.[0]) map.setFeatureState({ source: \\x27midpoints\\x27, id: e.features[0].properties?.i }, { hover: true });\\n    });\\n    map.on(\\x27mouseleave\\x27, \\x27midpoint-handles\\x27, () => {\\n      map.getCanvas().style.cursor = propsRef.current.drawing ? \\x27crosshair\\x27 : \\x27\\x27;\\n      for (let k = 0; k < 64; k++) map.setFeatureState({ source: \\x27midpoints\\x27, id: k }, { hover: false });\\n    });\";\nif(!s.includes(a))throw new Error(\"hover block missing\");\ns=s.replace(a,\"    let hoveredHandle: number | null = null;\\n    map.on(\\x27mousemove\\x27, \\x27midpoint-handles\\x27, (e) => {\\n      map.getCanvas().style.cursor = \\x27copy\\x27;\\n      const i = e.features?.[0]?.properties?.i;\\n      if (typeof i === \\x27number\\x27 && i !== hoveredHandle) {\\n        if (hoveredHandle !== null) map.setFeatureState({ source: \\x27midpoints\\x27, id: hoveredHandle }, { hover: false });\\n        hoveredHandle = i;\\n        map.setFeatureState({ source: \\x27midpoints\\x27, id: i }, { hover: true });\\n      }\\n    });\\n    map.on(\\x27mouseleave\\x27, \\x27midpoint-handles\\x27, () => {\\n      map.getCanvas().style.cursor = propsRef.current.drawing ? \\x27crosshair\\x27 : \\x27\\x27;\\n      if (hoveredHandle !== null) map.setFeatureState({ source: \\x27midpoints\\x27, id: hoveredHandle }, { hover: false });\\n      hoveredHandle = null;\\n    });\");\nfs.writeFileSync(\"src/map/MapCanvas.tsx\",s);console.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -4; npx vitest run 2>&1 | grep -E \"Tests|FAIL\" | head -2; npx vite build 2>&1 | grep -E \"built in|rror\" | head -2; git add -A src scripts README.md && git commit -q -m \"Remove double-click corner insertion; show distinct + handles for adding corners; instant frontage selection\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1",
+            "time": {
+              "start": 1798342290236,
+              "end": 1798342295408
+            }
+          },
+          "id": "prt_2b58dab38001rIdz3K0HRFLC5P",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d7b31002CT1hdJABKoL050"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 707208,
+            "input": 669,
+            "output": 713,
+            "reasoning": 162,
+            "cache": {
+              "write": 0,
+              "read": 705664
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b58dbf72001S17rKlCAirVCjL",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58d7b31002CT1hdJABKoL050"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 707641,
+          "input": 983,
+          "output": 313,
+          "reasoning": 41,
+          "cache": {
+            "write": 0,
+            "read": 706304
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342295433,
+          "completed": 1798342380312
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b58dbf89002hOyG0iqcl0MBdc",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b58dd951001FwJklrZn8Rs24K",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58dbf89002hOyG0iqcl0MBdc"
+        },
+        {
+          "type": "reasoning",
+          "text": "Wait for the pipeline; then check the results + the ASCII of the '3d' screenshot to see the handles don't look like vertices (can't see the + shape at this resolution, fine).",
+          "time": {
+            "start": 1798342302036,
+            "end": 1798342302046
+          },
+          "id": "prt_2b58dd954001a7DOopqmUU6PvY",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58dbf89002hOyG0iqcl0MBdc"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_3605ea3965b541ec9ec65267",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "sleep 25; RUN=$(gh run list --limit 1 --json databaseId,headSha --jq '.[0] | \"\\(.databaseId) \\(.headSha[0:7])\"'); echo \"run $RUN\"; ID=${RUN%% *}; timeout 480 gh run watch \"$ID\" --exit-status --interval 15 2>&1 | grep -E \"X Run\" | tail -2; gh run view \"$ID\" --json conclusion,jobs --jq '\"conclusion: \\(.conclusion) deploy: \\(.jobs[] | select(.name==\"deploy\") | .conclusion)\"'; JOB=$(gh run view \"$ID\" --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | grep -E \"smoke.mjs\" | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' > /tmp/opencode/smoke.log; grep -E \"^FAIL|DOUBLE-CLICK|HANDLE|ERRORS|console|pageerror\" /tmp/opencode/smoke.log | cut -c1-220 | head -8; echo \"PASS $(grep -c '^PASS' /tmp/opencode/smoke.log) FAIL $(grep -c '^FAIL' /tmp/opencode/smoke.log)\"",
+              "timeout": 1200000,
+              "workdir": "/config/workspace"
+            },
+            "output": "run 52051038878 0cf4ae5\n  X Run node scripts/smoke.mjs\nconclusion: failure deploy: skipped\nFAIL map renders building data through the worker :: {\"loaded\":false,\"styleLoaded\":false,\"buildings\":0}\nFAIL buildings to be cleared are marked on the map and counted\nFAIL 3D scene shows the envelope and a scheme :: {\"orange\":0.06,\"teal\":0.03,\"gray\":0.96}\nFAIL clicking a building keeps it and applies the separation rule :: nd | Max footprint921m² · open-space rule | Height limit at front line28.0m · rises 2 m pe\nFAIL the separation rule appears in the checklist as a pass :: –Distance to kept buildingsAll existing buildings on the plot are cleared, so no wall-to-wall distance appliesMinisterial Regulation No. 55 B.E. 2543 (2000\nFAIL clicking it again marks it for clearance\nDOUBLE-CLICK: Plot5 corners | Existing buildingsclick a building on the ma :: The tallest scheme that passes every checked rule has 4 floo\nHANDLE: Plot5 corners | Existing buildingsclick a building on the map to keep it | Frontageedge 1  :: Land area1,316m² | Footprint after setbacks929m² · 71% of land | Max f\nPASS 17 FAIL 8\n",
+            "metadata": {
+              "output": "run 52051038878 0cf4ae5\n  X Run node scripts/smoke.mjs\nconclusion: failure deploy: skipped\nFAIL map renders building data through the worker :: {\"loaded\":false,\"styleLoaded\":false,\"buildings\":0}\nFAIL buildings to be cleared are marked on the map and counted\nFAIL 3D scene shows the envelope and a scheme :: {\"orange\":0.06,\"teal\":0.03,\"gray\":0.96}\nFAIL clicking a building keeps it and applies the separation rule :: nd | Max footprint921m² · open-space rule | Height limit at front line28.0m · rises 2 m pe\nFAIL the separation rule appears in the checklist as a pass :: –Distance to kept buildingsAll existing buildings on the plot are cleared, so no wall-to-wall distance appliesMinisterial Regulation No. 55 B.E. 2543 (2000\nFAIL clicking it again marks it for clearance\nDOUBLE-CLICK: Plot5 corners | Existing buildingsclick a building on the ma :: The tallest scheme that passes every checked rule has 4 floo\nHANDLE: Plot5 corners | Existing buildingsclick a building on the map to keep it | Frontageedge 1  :: Land area1,316m² | Footprint after setbacks929m² · 71% of land | Max f\nPASS 17 FAIL 8\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "sleep 25; RUN=$(gh run list --limit 1 --json databaseId,headSha --jq '.[0] | \"\\(.databaseId) \\(.headSha[0:7])\"'); echo \"run $RUN\"; ID=${RUN%% *}; timeout 480 gh run watch \"$ID\" --exit-status --interval 15 2>&1 | grep -E \"X Run\" | tail -2; gh run view \"$ID\" --json conclusion,jobs --jq '\"conclusion: \\(.conclusion) deploy: \\(.jobs[] | select(.name==\"deploy\") | .conclusion)\"'; JOB=$(gh run view \"$ID\" --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | grep -E \"smoke.mjs\" | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' > /tmp/opencode/smoke.log; grep -E \"^FAIL|DOUBLE-CLICK|HANDLE|ERRORS|console|pageerror\" /tmp/opencode/smoke.log | cut -c1-220 | head -8; echo \"PASS $(grep -c '^PASS' /tmp/opencode/smoke.log) FAIL $(grep -c '^FAIL' /tmp/opencode/smoke.log)\"",
+            "time": {
+              "start": 1798342302051,
+              "end": 1798342380307
+            }
+          },
+          "id": "prt_2b58dd95f001jrk1fvljdYJYFF",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58dbf89002hOyG0iqcl0MBdc"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 707641,
+            "input": 983,
+            "output": 313,
+            "reasoning": 41,
+            "cache": {
+              "write": 0,
+              "read": 706304
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b58f0b15001YmzlNuGHqKrltb",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58dbf89002hOyG0iqcl0MBdc"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 708284,
+          "input": 675,
+          "output": 74,
+          "reasoning": 271,
+          "cache": {
+            "write": 0,
+            "read": 707264
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342380333,
+          "completed": 1798342388019
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b58f0b2d002plSrYbLOkg774H",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b58f26d4001Y92KAY6AvDpjw2",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58f0b2d002plSrYbLOkg774H"
+        },
+        {
+          "type": "reasoning",
+          "text": "The map failed to load now: styleLoaded false, buildings 0 — the style has an error. Likely the `plus-handle` image: the symbol layer references `icon-image: 'plus-handle'` at style load time before `map.addImage` is called (in on 'load') → MapLibre style validation errors: \"Image 'plus-handle' could not be found\" → the layer fails (style error might make the whole style invalid → style not loaded!). Similarly `fill-pattern: 'hatch-red'` was added in the previous commit the same way (image added on load)... and it worked? The previous run passed with 'hatch-red' referenced before being added... Hmm, but maybe MapLibre's style validation treats missing images as errors only when `validate` runs... The hatch worked (buildings showed). The difference now: `icon-image` with `icon-allow-overlap`... or the `icon-size` expression with feature-state is fine...\n\nWait, maybe the issue: the handle test \"HANDLE: Plot5 corners ... Land area 1,316\" → the handle drag didn't insert (since the map didn't load, nothing works).\n\nLet me check the console errors in the log: grep \"ERRORS\" lines. Let me print the smoke log's error lines.",
+          "time": {
+            "start": 1798342387415,
+            "end": 1798342387473
+          },
+          "id": "prt_2b58f26d70012oLls79ZbY5SGX",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58f0b2d002plSrYbLOkg774H"
+        },
+        {
+          "type": "text",
+          "text": "The map didn't load in this run, so the new symbol layer broke the style. Reading the browser errors.",
+          "time": {
+            "start": 1798342387475,
+            "end": 1798342388011
+          },
+          "id": "prt_2b58f27130016fNP9AnCZR0Ocb",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58f0b2d002plSrYbLOkg774H"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_81654e7c87924ee8b1791a62",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "grep -A14 \"^ERRORS\" /tmp/opencode/smoke.log | cut -c1-330 | head -24",
+              "timeout": 10000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ERRORS:\nconsole: Error: layers[37].layout.icon-size: \"feature-state\" data expressions are not supported with layout properties.\n    at fv (http://localhost:4173/assets/index-BUSuwaql.js:10:184745)\n    at dv (http://localhost:4173/assets/index-BUSuwaql.js:10:184561)\n    at r7._load (http://localhost:4173/assets/index\nconsole: Error: The layer 'cleared-buildings' does not exist in the map's style and cannot be queried for features.\n    at r7.queryRenderedFeatures (http://localhost:4173/assets/index-BUSuwaql.js:978:28710)\n    at IO.queryRenderedFeatures (http://localhost:4173/assets/index-BUSuwaql.js:982:151935)\n    at IO.\nconsole: Error: The layer 'cleared-buildings' does not exist in the map's style and cannot be queried for features.\n    at r7.queryRenderedFeatures (http://localhost:4173/assets/index-BUSuwaql.js:978:28710)\n    at IO.queryRenderedFeatures (http://localhost:4173/assets/index-BUSuwaql.js:982:151935)\n    at IO.\nconsole: Error: The layer 'cleared-buildings' does not exist in the map's style and cannot be queried for features.\n    at r7.queryRenderedFeatures (http://localhost:4173/assets/index-BUSuwaql.js:978:28710)\n",
+            "metadata": {
+              "output": "ERRORS:\nconsole: Error: layers[37].layout.icon-size: \"feature-state\" data expressions are not supported with layout properties.\n    at fv (http://localhost:4173/assets/index-BUSuwaql.js:10:184745)\n    at dv (http://localhost:4173/assets/index-BUSuwaql.js:10:184561)\n    at r7._load (http://localhost:4173/assets/index\nconsole: Error: The layer 'cleared-buildings' does not exist in the map's style and cannot be queried for features.\n    at r7.queryRenderedFeatures (http://localhost:4173/assets/index-BUSuwaql.js:978:28710)\n    at IO.queryRenderedFeatures (http://localhost:4173/assets/index-BUSuwaql.js:982:151935)\n    at IO.\nconsole: Error: The layer 'cleared-buildings' does not exist in the map's style and cannot be queried for features.\n    at r7.queryRenderedFeatures (http://localhost:4173/assets/index-BUSuwaql.js:978:28710)\n    at IO.queryRenderedFeatures (http://localhost:4173/assets/index-BUSuwaql.js:982:151935)\n    at IO.\nconsole: Error: The layer 'cleared-buildings' does not exist in the map's style and cannot be queried for features.\n    at r7.queryRenderedFeatures (http://localhost:4173/assets/index-BUSuwaql.js:978:28710)\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "grep -A14 \"^ERRORS\" /tmp/opencode/smoke.log | cut -c1-330 | head -24",
+            "time": {
+              "start": 1798342388005,
+              "end": 1798342388015
+            }
+          },
+          "id": "prt_2b58f291f001nklF1XmBnWPZck",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58f0b2d002plSrYbLOkg774H"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 708284,
+            "input": 675,
+            "output": 74,
+            "reasoning": 271,
+            "cache": {
+              "write": 0,
+              "read": 707264
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b58f293000168u0A1nFZFOd7Q",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58f0b2d002plSrYbLOkg774H"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 710037,
+          "input": 725,
+          "output": 1066,
+          "reasoning": 342,
+          "cache": {
+            "write": 0,
+            "read": 707904
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342388040,
+          "completed": 1798342517534
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b58f29480021ORm1esIuYSdPA",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b58f4a07001ehu3ZYOxw8Enp1",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58f29480021ORm1esIuYSdPA"
+        },
+        {
+          "type": "reasoning",
+          "text": "The error: `icon-size` can't use feature-state (layout properties don't support feature-state). Fix: remove the hover size expression; instead use a constant `icon-size: 1` and maybe change nothing on hover (cursor 'copy' already gives feedback). Or make two icon images and use `icon-image` with a `['case', ['feature-state','hover'], ...]`? `icon-image` is a layout property too → also unsupported. Alternative: use the fallback circle layer's `circle-radius` with feature-state (paint ✓) to grow on hover: e.g., the dark dot grows from 3 to 4.5 and becomes orange on hover — a subtle hover cue. Simplest: drop the hover size change; keep cursor change. I'll make the fallback circle (under the icon) respond to hover: `circle-color: ['case', hover, '#f08a2b', '#111418']` and radius hover 5 : 3 → an orange halo appears behind the + when hovering ✓ paint property supports feature-state ✓.\n\nAlso the second error: \"The layer 'cleared-buildings' does not exist in the map's style\" → queryRenderedFeatures in the generic click handler before the style loaded (because the style failed to load, layers don't exist) → will be fine once the style loads; but to be safe, guard: `if (!map.getLayer('cleared-buildings')) return;` in the click handler. Let me add a guard using `map.getStyle()`? Simpler: wrap in try/catch? I'll guard with `map.getLayer('cleared-buildings')`.",
+          "time": {
+            "start": 1798342396425,
+            "end": 1798342396481
+          },
+          "id": "prt_2b58f4a09001nP416jvLPeiCf0",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58f29480021ORm1esIuYSdPA"
+        },
+        {
+          "type": "text",
+          "text": "Clear cause: MapLibre doesn't allow `feature-state` in a symbol layer's layout (`icon-size`). I'll move the hover cue to the small dot underneath, which is a paint property, and guard the click query for when the style hasn't loaded.",
+          "time": {
+            "start": 1798342396482,
+            "end": 1798342404280
+          },
+          "id": "prt_2b58f4a420014OWnKJ4OKE1uI4",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58f29480021ORm1esIuYSdPA"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_dfb93bf47c3948c29017a90c",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");\nconst patch=(file,pairs)=>{let s=fs.readFileSync(file,\"utf8\");for(const [a,b] of pairs){if(!s.includes(a))throw new Error(file+\" missing: \"+a.slice(0,70));s=s.replace(a,b)}fs.writeFileSync(file,s)};\npatch(\"src/map/style.ts\",[\n [\"\\x27icon-size\\x27: [\\x27case\\x27, [\\x27boolean\\x27, [\\x27feature-state\\x27, \\x27hover\\x27], false], 1.3, 1] } },\",\"\\x27icon-size\\x27: 1 } },\"],\n [\"      { id: \\x27midpoint-fallback\\x27, type: \\x27circle\\x27, source: \\x27midpoints\\x27, paint: { \\x27circle-radius\\x27: 3, \\x27circle-color\\x27: \\x27#111418\\x27, \\x27circle-opacity\\x27: 0.55 } },\",\"      { id: \\x27midpoint-fallback\\x27, type: \\x27circle\\x27, source: \\x27midpoints\\x27, paint: { \\x27circle-radius\\x27: [\\x27case\\x27, [\\x27boolean\\x27, [\\x27feature-state\\x27, \\x27hover\\x27], false], 12, 9], \\x27circle-color\\x27: [\\x27case\\x27, [\\x27boolean\\x27, [\\x27feature-state\\x27, \\x27hover\\x27], false], \\x27#f08a2b\\x27, \\x27#ffffff\\x27], \\x27circle-opacity\\x27: [\\x27case\\x27, [\\x27boolean\\x27, [\\x27feature-state\\x27, \\x27hover\\x27], false], 0.55, 0.75] } },\"],\n]);\npatch(\"src/map/MapCanvas.tsx\",[\n [\"        const hit = map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] })[0];\",\"        if (!map.getLayer(\\x27cleared-buildings\\x27)) return;\\n        const hit = map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] })[0];\"],\n [\"      if (map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] }).length) return;\",\"      if (map.getLayer(\\x27cleared-buildings\\x27) && map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] }).length) return;\"],\n]);\nconsole.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -3; npx vite build 2>&1 | grep -E \"built in|rror\" | head -2; git add -A src && git commit -q -m \"Handle hover uses a paint property; guard feature queries before the style loads\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; sleep 25; RUN=$(gh run list --limit 1 --json databaseId,headSha --jq '.[0] | \"\\(.databaseId) \\(.headSha[0:7])\"'); ID=${RUN%% *}; timeout 480 gh run watch \"$ID\" --exit-status --interval 15 2>&1 | grep -E \"X Run\" | tail -1; gh run view \"$ID\" --json conclusion,jobs --jq '\"conclusion: \\(.conclusion) deploy: \\(.jobs[] | select(.name==\"deploy\") | .conclusion)\"'; JOB=$(gh run view \"$ID\" --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | grep -E \"smoke.mjs\" | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' > /tmp/opencode/smoke.log; grep -E \"^FAIL|DOUBLE-CLICK|HANDLE|ERRORS|console|pageerror\" /tmp/opencode/smoke.log | cut -c1-200 | head -8; echo \"PASS $(grep -c '^PASS' /tmp/opencode/smoke.log) FAIL $(grep -c '^FAIL' /tmp/opencode/smoke.log)\"",
+              "timeout": 1200000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\n✓ built in 453ms\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   0cf4ae5..6ff7770  main -> main\nconclusion: success deploy: success\nDOUBLE-CLICK: Plot5 corners | Existing buildingsclick a building on the ma :: No scheme satisfies every checked rule on this plot. The clo\nHANDLE: Plot6 corners | Existing buildingsclick a building on the map to keep it | Frontageedge 1  :: Land area1,404m² | Footprint after setbacks1,001m² · 71% of land | Max\nPASS 25 FAIL 0\n",
+            "metadata": {
+              "output": "ok\n✓ built in 453ms\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   0cf4ae5..6ff7770  main -> main\nconclusion: success deploy: success\nDOUBLE-CLICK: Plot5 corners | Existing buildingsclick a building on the ma :: No scheme satisfies every checked rule on this plot. The clo\nHANDLE: Plot6 corners | Existing buildingsclick a building on the map to keep it | Frontageedge 1  :: Land area1,404m² | Footprint after setbacks1,001m² · 71% of land | Max\nPASS 25 FAIL 0\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");\nconst patch=(file,pairs)=>{let s=fs.readFileSync(file,\"utf8\");for(const [a,b] of pairs){if(!s.includes(a))throw new Error(file+\" missing: \"+a.slice(0,70));s=s.replace(a,b)}fs.writeFileSync(file,s)};\npatch(\"src/map/style.ts\",[\n [\"\\x27icon-size\\x27: [\\x27case\\x27, [\\x27boolean\\x27, [\\x27feature-state\\x27, \\x27hover\\x27], false], 1.3, 1] } },\",\"\\x27icon-size\\x27: 1 } },\"],\n [\"      { id: \\x27midpoint-fallback\\x27, type: \\x27circle\\x27, source: \\x27midpoints\\x27, paint: { \\x27circle-radius\\x27: 3, \\x27circle-color\\x27: \\x27#111418\\x27, \\x27circle-opacity\\x27: 0.55 } },\",\"      { id: \\x27midpoint-fallback\\x27, type: \\x27circle\\x27, source: \\x27midpoints\\x27, paint: { \\x27circle-radius\\x27: [\\x27case\\x27, [\\x27boolean\\x27, [\\x27feature-state\\x27, \\x27hover\\x27], false], 12, 9], \\x27circle-color\\x27: [\\x27case\\x27, [\\x27boolean\\x27, [\\x27feature-state\\x27, \\x27hover\\x27], false], \\x27#f08a2b\\x27, \\x27#ffffff\\x27], \\x27circle-opacity\\x27: [\\x27case\\x27, [\\x27boolean\\x27, [\\x27feature-state\\x27, \\x27hover\\x27], false], 0.55, 0.75] } },\"],\n]);\npatch(\"src/map/MapCanvas.tsx\",[\n [\"        const hit = map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] })[0];\",\"        if (!map.getLayer(\\x27cleared-buildings\\x27)) return;\\n        const hit = map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] })[0];\"],\n [\"      if (map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] }).length) return;\",\"      if (map.getLayer(\\x27cleared-buildings\\x27) && map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] }).length) return;\"],\n]);\nconsole.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -3; npx vite build 2>&1 | grep -E \"built in|rror\" | head -2; git add -A src && git commit -q -m \"Handle hover uses a paint property; guard feature queries before the style loads\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; sleep 25; RUN=$(gh run list --limit 1 --json databaseId,headSha --jq '.[0] | \"\\(.databaseId) \\(.headSha[0:7])\"'); ID=${RUN%% *}; timeout 480 gh run watch \"$ID\" --exit-status --interval 15 2>&1 | grep -E \"X Run\" | tail -1; gh run view \"$ID\" --json conclusion,jobs --jq '\"conclusion: \\(.conclusion) deploy: \\(.jobs[] | select(.name==\"deploy\") | .conclusion)\"'; JOB=$(gh run view \"$ID\" --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | grep -E \"smoke.mjs\" | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' > /tmp/opencode/smoke.log; grep -E \"^FAIL|DOUBLE-CLICK|HANDLE|ERRORS|console|pageerror\" /tmp/opencode/smoke.log | cut -c1-200 | head -8; echo \"PASS $(grep -c '^PASS' /tmp/opencode/smoke.log) FAIL $(grep -c '^FAIL' /tmp/opencode/smoke.log)\"",
+            "time": {
+              "start": 1798342404277,
+              "end": 1798342517526
+            }
+          },
+          "id": "prt_2b58f68b0001bCf5enK96EBHbY",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58f29480021ORm1esIuYSdPA"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 710037,
+            "input": 725,
+            "output": 1066,
+            "reasoning": 342,
+            "cache": {
+              "write": 0,
+              "read": 707904
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b591231a001ZwK350TKQjNOrw",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b58f29480021ORm1esIuYSdPA"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342517556
+        },
+        "id": "msg_2b59123340022wlVre1Jci30gl",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5914cbd001ggeYhL63LjBOkO",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b59123340022wlVre1Jci30gl"
+        },
+        {
+          "type": "reasoning",
+          "text": "All 25 pass, deployed. Double-clicking leaves 5 corners; handle drag adds a corner (6 corners, 1,404 m²).\n\nHmm, \"DOUBLE-CLICK ... :: No scheme satisfies every checked rule on this plot\" — after double-clicking the east edge, the frontage changed to the east edge (edge 2) → the soi is no longer the frontage → with the frontage on the east (facing the side lane 9 m away?) → \"No scheme satisfies\" — fine, that's the consequence of choosing a different frontage (then Demo plot resets). But is it desirable that a double-click changes the frontage? The user double-clicks near the edge → the frontage switches — a surprising side effect of the zoom reflex. Could suppress frontage change on double-click too: i.e., ignore clicks that are part of a double-click (detail ≥ 2)... but the first click of the double-click (detail 1) already fires. To fully avoid, we'd need the 260 ms delay again (which I removed for responsiveness). Trade-off: a single click on an edge = frontage; if the user double-clicks on an edge (zoom reflex), the frontage changes. Since MapLibre's double-click zoom is disabled, a double-click does nothing else; changing the frontage on the first click is consistent with \"click an edge to set the frontage\". I think it's acceptable; the frontage change is visible (the orange front edge line moves) and reversible by clicking the right edge. I'll mention it.\n\nHmm, but maybe better to make the frontage change visible feedback in the hint: \"Frontage: edge 1 faces the road\" in the panel ✓ exists.\n\nNow push the transcript and report. Keep the report concise: what changed, why, the double-click behaviour now (inert except frontage), the handles look different; ask them to check the look.",
+          "time": {
+            "start": 1798342528191,
+            "end": 1798342530074
+          },
+          "id": "prt_2b5914cbf001LlSR7h6KUU8JVi",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b59123340022wlVre1Jci30gl"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_b4518b0685cc416c984f7b7d",
+          "state": {
+            "metadata": {
+              "output": ""
+            },
+            "status": "running",
+            "input": {
+              "command": "opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/planning-session.json && git add transcripts/planning-session.json && git commit -q -m \"Update planning session transcript: corner insertion rework\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; git log --oneline -1 | cut -c1-70",
+              "timeout": 150000,
+              "workdir": "/config/workspace"
+            },
+            "time": {
+              "start": 1798342530081
+            }
+          },
+          "id": "prt_2b591541c001ZhwdLZHOeXqALq",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b59123340022wlVre1Jci30gl"
         }
       ]
     }
