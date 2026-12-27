@@ -71,6 +71,7 @@ export default function App() {
   const [secondWidth, setSecondWidth] = useState<number | null>(null);
   const [canalOverride, setCanalOverride] = useState<boolean | null>(null);
   const [canalWidth, setCanalWidth] = useState<number | null>(null);
+  const [selectedVertex, setSelectedVertex] = useState<number | null>(null);
   const [view, setView] = useState<ViewState>({
     mode: '3d',
     satellite: false,
@@ -237,6 +238,17 @@ export default function App() {
       if (e.target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
       if (e.key === 'Enter' && drawing) finishDraw();
       if (e.key === 'Escape' && drawing) cancelDraw();
+      if (e.key === 'Escape' && !drawing) setSelectedVertex(null);
+      // Backspace or Delete takes back the last corner while drawing, and the selected one afterwards.
+      if (e.key === 'Delete' || e.key === 'Backspace') {
+        if (drawing) {
+          e.preventDefault();
+          removeLastPoint();
+        } else if (selectedVertex !== null) {
+          e.preventDefault();
+          deleteVertex(selectedVertex);
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -248,6 +260,7 @@ export default function App() {
     setSecondWidth(null);
     setCanalOverride(null);
     setCanalWidth(null);
+    setSelectedVertex(null);
   };
 
   const startDraw = () => {
@@ -323,9 +336,19 @@ export default function App() {
     setDragging(true);
   };
 
+  // Takes back the last corner placed while drawing.
+  const removeLastPoint = () => setPending((p) => (p && p.ring.length > 1 ? { ...p, ring: p.ring.slice(0, -1) } : p));
+
   const deleteVertex = (i: number) => {
+    if (!plot) return;
+    if (plot.ring.length <= 3) {
+      setNotice('A plot needs three corners.');
+      return;
+    }
+    setNotice(null);
+    setSelectedVertex(null);
     setPlot((p) => {
-      if (!p || p.ring.length <= 3) return p;
+      if (!p) return p;
       const n = p.ring.length;
       const ring = p.ring.filter((_, k) => k !== i) as Ring;
       let frontEdge = p.frontEdge;
@@ -390,7 +413,8 @@ export default function App() {
   const repairFront = () =>
     setPlot((p) => (p && report?.frontage ? { ...p, ring: repairFrontEdge(p.ring, p.frontEdge, report.frontage as Street) } : p));
 
-  const insertVertex = (edge: number, lng: number, lat: number) =>
+  const insertVertex = (edge: number, lng: number, lat: number) => {
+    setSelectedVertex(null);
     setPlot((p) => {
       if (!p) return p;
       const pt = toLocal(p.frame, lng, lat);
@@ -408,6 +432,7 @@ export default function App() {
       }
       return { ...p, ring, frontEdge };
     });
+  };
 
   const resetDemo = () => {
     setPlot(demoPlot());
@@ -503,6 +528,9 @@ export default function App() {
             onMoveVertex={moveVertex}
             onEndDrag={() => setDragging(false)}
             onDeleteVertex={deleteVertex}
+            selectedVertex={selectedVertex}
+            onSelectVertex={setSelectedVertex}
+            onRemoveLastPoint={removeLastPoint}
             onSetFrontEdge={(i) => setPlot((p) => (p ? { ...p, frontEdge: i } : p))}
             onInsertVertex={insertVertex}
           />
@@ -554,8 +582,8 @@ export default function App() {
           )}
           <div className={`stage-hint ${drawing ? 'active' : ''}`}>
             {drawing
-              ? `${pending?.ring.length ?? 0} corners. Click to add, double-click or press Enter to finish, Esc to cancel.`
-              : 'Drag corners to reshape · drag a + on an edge to add a corner · click an edge to set the frontage · right-click a corner to remove it'}
+              ? `${pending?.ring.length ?? 0} corner${(pending?.ring.length ?? 0) === 1 ? '' : 's'}. Click to add, right-click to undo, double-click or press Enter to finish, Esc to cancel.`
+              : 'Drag corners to reshape · drag a + on an edge to add a corner · click an edge to set the frontage · right-click a corner to remove it, or click it and press Delete'}
           </div>
         </main>
         <aside className="panel right">

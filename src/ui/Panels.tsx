@@ -121,7 +121,7 @@ export function InputPanel(p: {
           </div>
         )}
         <p className="help">The demo outline is a hypothetical plot over real land.</p>
-        <p className="help">Drag one of the small + marks on an edge to add a corner. Right-click a corner to remove it. While drawing, corners within 4 m of a street snap to its boundary, and the outline turns red if it would cover a street or canal. A plot cannot include a public street.</p>
+        <p className="help">Drag one of the small + marks on an edge to add a corner. Right-click a corner to remove it, or click it and press Delete. While drawing, corners within 4 m of a street snap to its boundary, right-click takes back the last corner, and the outline turns red if it would cover a street or canal. A plot cannot include a public street.</p>
       </Section>
 
       <Section title="Existing buildings" extra={<span className="muted">click a building on the map to keep it</span>}>
