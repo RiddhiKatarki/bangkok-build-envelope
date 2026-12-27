@@ -49,12 +49,26 @@ export function ringsToFC(f: Frame, rings: { ring: Ring; props?: Json }[]) {
   };
 }
 
-export function platesToFC(f: Frame, plates: { poly: MultiPoly; k: number; top: number }[], floorHeight: number) {
+/** Height of the slab band drawn at the top of every floor when the scheme is solid. */
+export const floorBand = (floorHeight: number): number => Math.min(0.6, Math.max(0.3, floorHeight * 0.15));
+
+/** One extrusion per floor; when solid, each floor is a wall plus a dark band up to the next floor. */
+export function platesToFC(f: Frame, plates: { poly: MultiPoly; k: number; top: number }[], floorHeight: number, solid = false) {
+  const band = floorBand(floorHeight);
   return {
     type: 'FeatureCollection',
     features: plates.flatMap((p) => {
-      const feat = multiToFeature(f, p.poly, { base: p.top - floorHeight, height: floorHeight, k: p.k });
-      return feat ? [feat] : [];
+      const base = p.top - floorHeight;
+      const parts: [number, number, string][] = solid
+        ? [
+            [base, floorHeight - band, 'floor'],
+            [p.top - band, band, 'band'],
+          ]
+        : [[base, floorHeight, 'floor']];
+      return parts.flatMap(([from, height, kind]) => {
+        const feat = multiToFeature(f, p.poly, { base: from, height, k: p.k, kind });
+        return feat ? [feat] : [];
+      });
     }),
   };
 }

@@ -609,6 +609,9 @@ export function StageTools(p: { view: ViewState; onView: (v: ViewState) => void 
             {label}
           </button>
         ))}
+        <button className={`chip ${v.solid ? 'on' : ''}`} onClick={() => p.onView({ ...v, solid: !v.solid })} title="Draw the selected scheme opaque, with a band at every floor">
+          Solid scheme
+        </button>
       </div>
     </div>
   );

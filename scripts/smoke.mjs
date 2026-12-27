@@ -175,6 +175,30 @@ try {
   check('buildings to be cleared are marked on the map and counted', /6 to be cleared/.test(clearance) && /about 4[78]\d m²/.test(clearance) && /6to be cleared/.test(await text('.summary-row')), clearance);
   const shot3d = await shot('3d');
   check('3D scene shows the envelope and a scheme', !!shot3d.skipped || (shot3d.orange > 0.25 && shot3d.teal > 0.15 && shot3d.gray > 3), JSON.stringify(shot3d));
+  // Solid scheme: opaque walls and a band at every floor, switched from the map toolbar.
+  const schemeState = () =>
+    page.evaluate(() => {
+      const m = window.__map;
+      const features = m.querySourceFeatures('design-A').map((f) => f.properties.kind);
+      return {
+        opacity: m.getPaintProperty('design-A-floors', 'fill-extrusion-opacity'),
+        bands: m.getLayoutProperty('design-A-bands', 'visibility'),
+        walls: features.filter((k) => k === 'floor').length,
+        bandFeatures: features.filter((k) => k === 'band').length,
+      };
+    });
+  const seeThrough = await schemeState();
+  check('the scheme starts see-through', seeThrough.opacity === 0.96 && seeThrough.bands === 'none' && seeThrough.bandFeatures === 0 && seeThrough.walls >= 2, JSON.stringify(seeThrough));
+  await page.getByRole('button', { name: 'Solid scheme', exact: true }).click();
+  await page.waitForFunction(() => window.__map.getPaintProperty('design-A-floors', 'fill-extrusion-opacity') === 1, null, { timeout: 5000 });
+  const solid = await schemeState();
+  console.log('SOLID SCHEME:', JSON.stringify(solid));
+  check('the solid chip makes the scheme opaque with a band at every floor', solid.opacity === 1 && solid.bands === 'visible' && solid.bandFeatures === solid.walls && solid.walls >= 2, JSON.stringify(solid));
+  await shot('solid');
+  await page.getByRole('button', { name: 'Solid scheme', exact: true }).click();
+  await page.waitForFunction(() => window.__map.getPaintProperty('design-A-floors', 'fill-extrusion-opacity') === 0.96, null, { timeout: 5000 });
+  const backToSeeThrough = await schemeState();
+  check('switching it off restores the see-through scheme', backToSeeThrough.opacity === 0.96 && backToSeeThrough.bands === 'none' && backToSeeThrough.bandFeatures === 0, JSON.stringify(backToSeeThrough));
   await page.locator('.check-row').nth(1).click();
   await wait(300);
 

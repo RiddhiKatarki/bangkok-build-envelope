@@ -78,6 +78,7 @@ export default function App() {
     show: { base: true, context: true, neighbors: true, setbacks: true, envelope: true, designs: true, works: true, clearMarks: true, zone: true },
     selected: 'A',
     compare: false,
+    solid: false,
   });
   const previousPlot = useRef<PlotState | null>(null);
 

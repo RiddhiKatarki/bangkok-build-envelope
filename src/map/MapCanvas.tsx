@@ -20,6 +20,8 @@ export interface ViewState {
   show: Record<LayerGroup, boolean>;
   selected: 'A' | 'B' | 'none';
   compare: boolean;
+  /** Draw the selected scheme opaque, with a band at every floor, instead of see-through. */
+  solid: boolean;
 }
 export interface PlotState {
   ring: Ring;
@@ -358,7 +360,7 @@ export function MapCanvas(props: Props) {
         continue;
       }
       const baseOutline = multiOutline(frame, d.base, { kind: 'base' }).features;
-      source?.setData({ type: 'FeatureCollection', features: [...platesToFC(frame, d.plates, d.floorHeight).features, ...baseOutline] });
+      source?.setData({ type: 'FeatureCollection', features: [...platesToFC(frame, d.plates, d.floorHeight, view.solid).features, ...baseOutline] });
     }
     const sel = result?.designs.find((x) => x.id === view.selected) ?? null;
     const works: unknown[] = [];
@@ -375,7 +377,7 @@ export function MapCanvas(props: Props) {
       if (planting) works.push(planting);
     }
     src('works')?.setData({ type: 'FeatureCollection', features: works });
-  }, [result, view.selected, plot, ready]);
+  }, [result, view.selected, view.solid, plot, ready]);
 
   const clearance = useMemo(() => {
     const inside = plotBuildings.map((b) => b.id);
@@ -398,8 +400,10 @@ export function MapCanvas(props: Props) {
     for (const group of Object.keys(LAYER_GROUPS) as LayerGroup[]) {
       let on = view.show[group];
       if (group === 'designs') on = on && view.selected !== 'none' && !dragging;
-      for (const id of LAYER_GROUPS[group]) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+      for (const id of LAYER_GROUPS[group]) map.setLayoutProperty(id, 'visibility', on && (!id.endsWith('-bands') || view.solid) ? 'visible' : 'none');
     }
+    // See-through keeps the buildings marked for clearance visible through the scheme; solid hides them as a real wall would.
+    map.setPaintProperty('design-A-floors', 'fill-extrusion-opacity', view.solid ? 1 : 0.96);
     envelopeLayer.current.setVisible(view.show.envelope);
     envelopeLayer.current.setOpacity(view.selected === 'none' ? 1 : 0.55);
     // While a corner is being moved the red markings fade, so edges and + handles stay readable.
@@ -408,6 +412,7 @@ export function MapCanvas(props: Props) {
     map.setPaintProperty('cleared-outline', 'line-opacity', dragging ? 0.25 : 1);
     const showB = view.compare && view.selected !== 'none' && !dragging;
     map.setLayoutProperty('design-B-floors', 'visibility', showB ? 'visible' : 'none');
+    map.setLayoutProperty('design-B-bands', 'visibility', showB && view.solid ? 'visible' : 'none');
     map.setLayoutProperty('design-B-line', 'visibility', showB ? 'visible' : 'none');
     map.setLayoutProperty('satellite', 'visibility', view.satellite ? 'visible' : 'none');
     map.setPaintProperty('background', 'background-color', view.satellite ? '#1b1f24' : '#e9ebef');

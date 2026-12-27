@@ -36,6 +36,8 @@ All geometry runs in a local metre grid. The engine is pure TypeScript (`src/eng
 
 A label on the map, under the clearance count, states the selected scheme's floor count and height, and follows the scheme card you pick.
 
+The selected scheme is drawn slightly translucent by default, so the buildings marked for clearance and its neighbours stay visible through it. The "Solid scheme" chip on the map draws it opaque instead, with a dark band at the top of every floor: whatever stands inside its footprint is then hidden, as a real wall would hide it. Scheme B, shown only in compare mode, stays translucent.
+
 Buildings inside a drawn plot are shown marked for clearance (red, hatched, with a count and area on the map). Click one to keep it instead: the new building then has to keep the clause 48 distance from it, its footprint counts against open space, and the checklist gains a "Distance to kept buildings" row. All start as cleared.
 
 A second street touching another edge is detected automatically (with an override in the Frontage panel): each street gets its own setback, the corner is cut, and height comes from the wider street. A canal along another edge is detected the same way and gets its own strip. Canals are mapped as lines without a width, so 10 m is assumed (the 6 m rule) until you set the width in the Canal panel; under 10 m the rule drops to 3 m. The `Canal-side plot` preset shows it between Soi Nawamin 74 and Khlong Khru.
