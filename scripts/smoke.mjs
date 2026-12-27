@@ -179,7 +179,9 @@ try {
   await shot('kept');
   await page.mouse.click(buildingAt[0], buildingAt[1]);
   await wait(900);
-  check('clicking it again marks it for clearance', /6 to be cleared/.test(await text('.clearance-label')) && (await text('.metric')) === beforeKeep, (await text('.clearance-label')).slice(0, 60));
+  const afterRelease = await text('.metric');
+  console.log('RELEASE:', JSON.stringify({ before: beforeKeep.slice(0, 400), after: afterRelease.slice(0, 400), panel: (await text('.summary-row')).slice(0, 80) }));
+  check('clicking it again marks it for clearance', /6 to be cleared/.test(await text('.clearance-label')) && afterRelease === beforeKeep, (await text('.clearance-label')).slice(0, 60));
   await page.getByRole('button', { name: '3D', exact: true }).click();
   await wait(700);
 
