@@ -152,7 +152,7 @@ try {
           }
           out.push({ edge: e, hits: hits.join(''), total: hits.filter((h) => h > 0).length });
         }
-        const layers = ['plot-line', 'plot-fill', 'front-edge', 'second-edge', 'edge-hit', 'plot-vertices', 'midpoint-handles', 'pending-line'].map((id) => {
+        const layers = ['plot-line', 'plot-fill', 'front-edge', 'second-edge', 'edge-hit', 'pending-line'].map((id) => {
           const l = m.getLayer(id);
           return id + ':' + (l ? m.getLayoutProperty(id, 'visibility') ?? 'visible' : 'missing');
         });
@@ -280,6 +280,21 @@ try {
     await clickAt(pts.at(-1)[0], pts.at(-1)[1], true);
     await wait(1100);
   };
+  // While drawing, a right-click or Backspace takes back the last corner.
+  await page.getByRole('button', { name: 'Draw new plot', exact: true }).click();
+  await wait(250);
+  for (const [dx, dy] of [[4, -3.5], [18, -3.5], [18, 20]]) await clickAt(dx, dy);
+  let hint = await seeText('.stage-hint', /^3 corners\./);
+  check('the drawing hint counts the corners', /^3 corners\./.test(hint), hint.slice(0, 70));
+  const onMap = await screenAt(18, 20);
+  await page.mouse.click(onMap[0], onMap[1], { button: 'right' });
+  hint = await seeText('.stage-hint', /^2 corners\./);
+  check('a right-click while drawing takes back the last corner', /^2 corners\./.test(hint), hint.slice(0, 70));
+  await page.keyboard.press('Backspace');
+  hint = await seeText('.stage-hint', /^1 corner\./);
+  check('Backspace while drawing takes back a corner too', /^1 corner\./.test(hint), hint.slice(0, 70));
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await wait(700);
   await drawPlot([[4, -14], [18, -14], [18, 20], [4, 20]]);
   const blocked = await text('.message');
   console.log('BLOCKED:', blocked.slice(0, 220));
@@ -313,6 +328,44 @@ try {
   check('double-clicking an edge does not add corners', /5 corners/.test(afterDoubleClicks), afterDoubleClicks.slice(0, 60));
   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
   await wait(1000);
+
+  // Corner handles are page elements: right-click, drag, select and Delete all go through the browser, in the 3D view.
+  const corners = page.locator('.plot-handle.corner');
+  const centre = async (locator) => {
+    const b = await locator.boundingBox();
+    return [b.x + b.width / 2, b.y + b.height / 2];
+  };
+  const handleCount = `${await corners.count()} corners, ${await page.locator('.plot-handle.plus').count()} plus marks`;
+  check('the demo plot shows a handle on every corner and edge midpoint', (await corners.count()) === 5 && (await page.locator('.plot-handle.plus').count()) === 5, handleCount);
+  const removeAt = await centre(corners.nth(2));
+  await page.mouse.click(removeAt[0], removeAt[1], { button: 'right' });
+  const afterRemove = await seeText('.panel.left', /Plot4 corners/);
+  console.log('RIGHT-CLICK:', afterRemove.slice(0, 70), ':: handles', await corners.count());
+  check('right-clicking a corner removes it', /Plot4 corners/.test(afterRemove) && (await corners.count()) === 4, afterRemove.slice(0, 70));
+  const dragFrom = await centre(corners.nth(1));
+  const beforeDrag = await text('.metric');
+  await page.mouse.move(dragFrom[0], dragFrom[1]);
+  await page.mouse.down();
+  await page.mouse.move(dragFrom[0] + 14, dragFrom[1] + 6, { steps: 6 });
+  await page.mouse.up();
+  await wait(1000);
+  const afterDrag = await text('.metric');
+  console.log('DRAG CORNER:', beforeDrag.slice(0, 60), '->', afterDrag.slice(0, 60), '::', (await text('.message')).slice(0, 80));
+  check('dragging a corner reshapes the plot', afterDrag !== beforeDrag && /Plot4 corners/.test(await text('.panel.left')), afterDrag.slice(0, 70));
+  const selectAt = await centre(corners.nth(0));
+  await page.mouse.click(selectAt[0], selectAt[1]);
+  await page.locator('.plot-handle.corner.selected').waitFor({ timeout: 3000 }).catch(() => {});
+  check('clicking a corner selects it', (await page.locator('.plot-handle.corner.selected').count()) === 1, `${await page.locator('.plot-handle.corner.selected').count()} selected`);
+  await page.keyboard.press('Delete');
+  const afterDelete = await seeText('.panel.left', /Plot3 corners/);
+  check('Delete removes the selected corner', /Plot3 corners/.test(afterDelete), afterDelete.slice(0, 70));
+  const lastCorner = await centre(corners.nth(0));
+  await page.mouse.click(lastCorner[0], lastCorner[1], { button: 'right' });
+  const kept = await seeText('.message', /A plot needs three corners/);
+  check('a plot keeps its three corners', /A plot needs three corners/.test(kept) && /Plot3 corners/.test(await text('.panel.left')), kept.slice(0, 80));
+  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
+  await wait(1000);
+  check('the demo plot comes back with five corners', /Plot5 corners/.test(await text('.panel.left')) && (await corners.count()) === 5, (await text('.panel.left')).slice(0, 40));
   const handle = await screenAt(11, 48);
   const back = await screenAt(11, 56);
   await page.mouse.move(handle[0], handle[1]);

@@ -2,6 +2,7 @@ import * as maplibregl from 'maplibre-gl';
 import type { GeoJSONSource, Map as MLMap } from 'maplibre-gl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { EnvelopeLayer } from './EnvelopeLayer';
+import { Handles } from './Handles';
 import { buildStyle, LAYER_GROUPS } from './style';
 import { DEMO_CENTER } from '../data/site';
 import { multiOutline, multiToFC, multiToFeature, platesToFC, ringToFeature, llOf } from './geojson';
@@ -49,6 +50,9 @@ interface Props {
   onMoveVertex: (i: number, lng: number, lat: number) => void;
   onEndDrag: () => void;
   onDeleteVertex: (i: number) => void;
+  selectedVertex: number | null;
+  onSelectVertex: (i: number | null) => void;
+  onRemoveLastPoint: () => void;
   onSetFrontEdge: (i: number) => void;
   onInsertVertex: (edge: number, lng: number, lat: number) => void;
 }
@@ -61,7 +65,7 @@ export function MapCanvas(props: Props) {
   const envelopeLayer = useRef(new EnvelopeLayer());
   const propsRef = useRef(props);
   propsRef.current = props;
-  const vertexDrag = useRef<number | null>(null);
+  const handles = useRef<Handles | null>(null);
   const snapPoint = useRef<{ lng: number; lat: number } | null>(null);
   const [ready, setReady] = useState(false);
   const { plot, pending, drawing, envelope, result, dragging, plotBuildings, keptIds, keptExclusion, view, fitToken, focus, conflicts, pendingConflict } = props;
@@ -101,34 +105,6 @@ export function MapCanvas(props: Props) {
         g.lineTo(20, 12);
         g.stroke();
       }
-      // The + handle for adding a corner, drawn here so it does not depend on a font.
-      const plus = document.createElement('canvas');
-      plus.width = 28;
-      plus.height = 28;
-      const pg = plus.getContext('2d');
-      if (pg) {
-        pg.fillStyle = 'rgba(255,255,255,0.95)';
-        pg.strokeStyle = '#111418';
-        pg.lineWidth = 1.5;
-        pg.beginPath();
-        pg.arc(14, 14, 9, 0, Math.PI * 2);
-        pg.fill();
-        pg.stroke();
-        pg.strokeStyle = '#111418';
-        pg.lineWidth = 2.2;
-        pg.lineCap = 'round';
-        pg.beginPath();
-        pg.moveTo(14, 9.5);
-        pg.lineTo(14, 18.5);
-        pg.moveTo(9.5, 14);
-        pg.lineTo(18.5, 14);
-        pg.stroke();
-      }
-      try {
-        map.addImage('plus-handle', { width: 28, height: 28, data: pg ? pg.getImageData(0, 0, 28, 28).data : new Uint8Array(28 * 28 * 4) }, { pixelRatio: 2 });
-      } catch {
-        /* the circle fallback below still renders */
-      }
       try {
         map.addImage('hatch-red', { width: 16, height: 16, data: g ? g.getImageData(0, 0, 16, 16).data : new Uint8Array(16 * 16 * 4) }, { pixelRatio: 2 });
       } catch {
@@ -141,9 +117,8 @@ export function MapCanvas(props: Props) {
     // One click can hit several building layers at once, so toggling is handled in a single place.
     const buildingLayers = new Set(['cleared-buildings', 'kept-buildings', 'cleared-footprints']);
     map.on('click', (e) => {
-      if (vertexDrag.current !== null) return;
       if (!propsRef.current.drawing) {
-        if (suppressEdgeClick) return;
+        propsRef.current.onSelectVertex(null);
         if (!map.getLayer('cleared-buildings')) return;
         const hit = map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] })[0];
         const id = hit?.properties?.id;
@@ -159,49 +134,6 @@ export function MapCanvas(props: Props) {
       e.preventDefault();
       propsRef.current.onFinishDraw();
     });
-    let suppressEdgeClick = false;
-    const snapLngLat = (lngLat: { lng: number; lat: number }, maxDist: number) => {
-      const p = toLocal(siteFrame, lngLat.lng, lngLat.lat);
-      const hit = nearestSnap(p, propsRef.current.snapStreets, maxDist);
-      if (!hit) return lngLat;
-      const [lng, lat] = toLonLat(siteFrame, hit.point[0], hit.point[1]);
-      return { lng, lat };
-    };
-    const beginDrag = (index: number) => {
-      vertexDrag.current = index;
-      suppressEdgeClick = true;
-      window.setTimeout(() => {
-        suppressEdgeClick = false;
-      }, 350);
-      map.dragPan.disable();
-    };
-    map.on('mousedown', 'plot-vertices', (e) => {
-      if (propsRef.current.drawing) return;
-      const i = e.features?.[0]?.properties?.i;
-      if (typeof i !== 'number') return;
-      e.preventDefault();
-      beginDrag(i);
-    });
-    map.on('mousedown', 'midpoint-handles', (e) => {
-      if (propsRef.current.drawing) return;
-      const i = e.features?.[0]?.properties?.i;
-      if (typeof i !== 'number') return;
-      e.preventDefault();
-      const ll = snapLngLat(e.lngLat, 4);
-      propsRef.current.onInsertVertex(i, ll.lng, ll.lat);
-      beginDrag(i + 1);
-    });
-    map.on('mousemove', (e) => {
-      if (vertexDrag.current === null) return;
-      const ll = snapLngLat(e.lngLat, 2);
-      propsRef.current.onMoveVertex(vertexDrag.current, ll.lng, ll.lat);
-    });
-    const endDrag = () => {
-      if (vertexDrag.current === null) return;
-      vertexDrag.current = null;
-      map.dragPan.enable();
-      propsRef.current.onEndDrag();
-    };
     const clearSnap = () => {
       snapPoint.current = null;
       (map.getSource('snap') as GeoJSONSource | undefined)?.setData(EMPTY);
@@ -224,12 +156,10 @@ export function MapCanvas(props: Props) {
       }
     });
     map.on('mouseout', clearSnap);
-    map.on('mouseup', endDrag);
-    map.on('mouseout', endDrag);
-    map.on('contextmenu', 'plot-vertices', (e) => {
+    // While drawing, a right-click takes back the last corner.
+    map.on('contextmenu', (e) => {
       e.preventDefault();
-      const i = e.features?.[0]?.properties?.i;
-      if (typeof i === 'number') propsRef.current.onDeleteVertex(i);
+      if (propsRef.current.drawing) propsRef.current.onRemoveLastPoint();
     });
     // One click can hit several building layers at once, so toggling is handled in a single place.
     for (const layer of buildingLayers) {
@@ -242,27 +172,11 @@ export function MapCanvas(props: Props) {
     }
     map.on('click', 'edge-hit', (e) => {
       if (propsRef.current.drawing) return;
-      if (suppressEdgeClick) return;
       // A click on a building keeps or clears it; it must not also change the frontage.
       if (map.getLayer('cleared-buildings') && map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] }).length) return;
       const i = e.features?.[0]?.properties?.i;
       if (typeof i !== 'number') return;
       propsRef.current.onSetFrontEdge(i);
-    });
-    let hoveredHandle: number | null = null;
-    map.on('mousemove', 'midpoint-handles', (e) => {
-      map.getCanvas().style.cursor = 'copy';
-      const i = e.features?.[0]?.properties?.i;
-      if (typeof i === 'number' && i !== hoveredHandle) {
-        if (hoveredHandle !== null) map.setFeatureState({ source: 'midpoints', id: hoveredHandle }, { hover: false });
-        hoveredHandle = i;
-        map.setFeatureState({ source: 'midpoints', id: i }, { hover: true });
-      }
-    });
-    map.on('mouseleave', 'midpoint-handles', () => {
-      map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';
-      if (hoveredHandle !== null) map.setFeatureState({ source: 'midpoints', id: hoveredHandle }, { hover: false });
-      hoveredHandle = null;
     });
     let hoveredEdge: number | null = null;
     map.on('mousemove', 'edge-hit', (e) => {
@@ -279,14 +193,8 @@ export function MapCanvas(props: Props) {
       if (hoveredEdge !== null) map.setFeatureState({ source: 'edge-hit', id: hoveredEdge }, { hover: false });
       hoveredEdge = null;
     });
-    map.on('mousemove', 'plot-vertices', () => {
-      map.getCanvas().style.cursor = 'move';
-    });
-    map.on('mouseleave', 'plot-vertices', () => {
-      map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';
-    });
     map.on('mousemove', () => {
-      if (map.getCanvas().style.cursor !== 'move' && map.getCanvas().style.cursor !== 'pointer') map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';
+      if (map.getCanvas().style.cursor !== 'pointer') map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';
     });
     mapRef.current = map;
     (window as unknown as { __map?: MLMap }).__map = map;
@@ -298,12 +206,42 @@ export function MapCanvas(props: Props) {
 
   const src = (id: string): GeoJSONSource | undefined => (mapRef.current?.getSource(id) as GeoJSONSource | undefined) ?? undefined;
 
+  // Corners and + marks are page elements above the map; the map itself never sees their presses.
+  useEffect(() => {
+    if (!ready) return;
+    const handlesLayer = new Handles(mapRef.current!, {
+      move: (i, lng, lat) => propsRef.current.onMoveVertex(i, lng, lat),
+      endDrag: () => propsRef.current.onEndDrag(),
+      remove: (i) => propsRef.current.onDeleteVertex(i),
+      select: (i) => propsRef.current.onSelectVertex(i),
+      insert: (edge, lng, lat) => propsRef.current.onInsertVertex(edge, lng, lat),
+      snap: (lng, lat, maxDist) => {
+        const hit = nearestSnap(toLocal(siteFrame, lng, lat), propsRef.current.snapStreets, maxDist);
+        return hit ? toLonLat(siteFrame, hit.point[0], hit.point[1]) : [lng, lat];
+      },
+    });
+    handles.current = handlesLayer;
+    return () => {
+      handlesLayer.destroy();
+      handles.current = null;
+    };
+  }, [ready]);
+
+  // Keeps the last finished plot so the handles can be hidden, not dropped, while a new one is drawn.
+  const lastPlot = useRef<PlotState | null>(null);
+  useEffect(() => {
+    if (plot) lastPlot.current = plot;
+  }, [plot]);
+  useEffect(() => {
+    if (!ready || !handles.current || !lastPlot.current) return;
+    handles.current.setPlot(lastPlot.current.frame, lastPlot.current.ring, !!plot && !drawing, propsRef.current.selectedVertex);
+  }, [plot, drawing, ready, props.selectedVertex]);
+
   useEffect(() => {
     if (!ready) return;
     const ll = plot ? llOf(plot.frame) : null;
     if (plot && ll) {
       src('plot')?.setData(multiToFC(plot.frame, [{ outer: plot.ring, holes: [] }]));
-      src('vertices')?.setData({ type: 'FeatureCollection', features: plot.ring.map((p, i) => ({ type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: ll(p) } })) });
       const n = plot.ring.length;
       const b = plot.ring[(plot.frontEdge + 1) % n];
       src('front-edge')?.setData(ringToFeature(plot.frame, [plot.ring[plot.frontEdge], b], {}, false));
@@ -323,20 +261,11 @@ export function MapCanvas(props: Props) {
         hits.push(multiToFeature(plot.frame, [{ outer: q, holes: [] }], { i }));
       }
       src('edge-hit')?.setData({ type: 'FeatureCollection', features: hits.filter(Boolean) });
-      const handles = drawing
-        ? []
-        : plot.ring.map((a, i) => {
-            const b = plot.ring[(i + 1) % n];
-            return { type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: ll([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]) } };
-          });
-      src('midpoints')?.setData({ type: 'FeatureCollection', features: handles });
     } else {
       src('plot')?.setData(EMPTY);
-      src('vertices')?.setData(EMPTY);
       src('front-edge')?.setData(EMPTY);
       src('canal-edge')?.setData(EMPTY);
       src('edge-hit')?.setData(EMPTY);
-      src('midpoints')?.setData(EMPTY);
     }
     if (drawing && pending && pending.ring.length) {
       const r = pending.ring.length >= 3 ? [...pending.ring, pending.ring[0]] : pending.ring;

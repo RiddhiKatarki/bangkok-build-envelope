@@ -1018,6 +1018,74 @@ input[type="range"] {
   font-weight: 450;
 }
 
+/* Corner and + handles: page elements above the map canvas, so they never disappear behind 3D buildings. */
+.plot-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: move;
+  touch-action: none;
+  z-index: 1;
+}
+.plot-handle[hidden] {
+  display: none;
+}
+.plot-handle::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #111418;
+  transition:
+    transform 0.1s,
+    background 0.1s,
+    border-color 0.1s;
+}
+.plot-handle:hover::before,
+.plot-handle:focus-visible::before {
+  transform: scale(1.25);
+}
+.plot-handle:focus-visible {
+  outline: none;
+}
+.plot-handle:focus-visible::before {
+  box-shadow: 0 0 0 3px rgba(240, 138, 43, 0.55);
+}
+.plot-handle.selected::before {
+  background: var(--accent);
+  border-color: #b85f0a;
+  transform: scale(1.25);
+}
+.plot-handle.plus {
+  cursor: copy;
+}
+.plot-handle.plus::before {
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid #111418;
+  background: rgba(255, 255, 255, 0.95);
+}
+.plot-handle.plus::after {
+  content: '+';
+  position: absolute;
+  font: 700 14px/1 system-ui, sans-serif;
+  color: #111418;
+  pointer-events: none;
+}
+.plot-handle.plus:hover::before,
+.plot-handle.plus:focus-visible::before {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
 .sw.second {
   background: #7b4fb0;
   opacity: 0.45;
