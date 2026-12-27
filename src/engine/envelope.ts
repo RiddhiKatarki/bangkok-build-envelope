@@ -1,6 +1,6 @@
-import { capsule, difference, inflate, intersection, union } from './clipper';
+import { capsule, difference, inflate, intersection, signedAreaRing, union } from './clipper';
 import { area, ensureCCW, halfPlane, multiArea, perimeter, unit, leftNormal } from './geometry';
-import { CLASS, HEIGHT, OPEN_SPACE, SETBACK, ZONE } from './rules';
+import { CLASS, CORNER, HEIGHT, OPEN_SPACE, SETBACK, ZONE } from './rules';
 import { keptExclusion, keptFootprintsInside } from './separation';
 import type { EdgeSetback, Envelope, MultiPoly, Pt, Ring, ScenarioInput } from './types';
 
@@ -13,7 +13,23 @@ export function computeSetbacks(input: ScenarioInput, buildingHeight: number): E
   const roadFromEdge = Math.max(0, fromBoundary - input.road.gap);
   const out: EdgeSetback[] = [];
   for (let i = 0; i < n; i++) {
-    if (i === input.plot.frontEdge) {
+    if (input.plot.secondStreet && i === input.plot.secondStreet.edge) {
+      const second = input.plot.secondStreet;
+      const rule = SETBACK.road(second.width);
+      const fromEdge = Math.max(0, (rule.kind === 'centreline' ? rule.d - second.width / 2 : rule.d) - input.road.gap);
+      out.push({
+        index: i,
+        type: 'road',
+        distances: [
+          {
+            rule: rule.kind === 'centreline' ? `Second street under 10 m: 6 m from its centreline (${second.width / 2} m of road)` : `Second street ${second.width} m: ${rule.d} m from its boundary`,
+            value: fromEdge,
+          },
+          { rule: `Surrounding clearance (building ${buildingHeight.toFixed(1)} m)`, value: clearance },
+        ],
+        applied: Math.max(fromEdge, clearance),
+      });
+    } else if (i === input.plot.frontEdge) {
       out.push({
         index: i,
         type: 'road',
@@ -80,6 +96,49 @@ export function allowedHeightAt(distanceInsidePlot: number, roadWidth: number, g
   return HEIGHT.factor * (roadWidth + gap + distanceInsidePlot);
 }
 
+export function cornerBetween(ring: Ring, edgeA: number, edgeB: number): { vertex: number; angle: number } | null {
+  const n = ring.length;
+  let vertex = -1;
+  if (edgeB === (edgeA + 1) % n) vertex = (edgeA + 1) % n;
+  else if (edgeA === (edgeB + 1) % n) vertex = (edgeB + 1) % n;
+  else return null;
+  const v = ring[vertex];
+  const other = (e: number): Pt => (e === vertex ? ring[(e + 1) % n] : ring[e]);
+  const a = other(edgeA);
+  const b = other(edgeB);
+  const ux = a[0] - v[0];
+  const uy = a[1] - v[1];
+  const wx = b[0] - v[0];
+  const wy = b[1] - v[1];
+  const la = Math.hypot(ux, uy);
+  const lb = Math.hypot(wx, wy);
+  if (!la || !lb) return null;
+  const cos = Math.min(1, Math.max(-1, (ux * wx + uy * wy) / (la * lb)));
+  return { vertex, angle: (Math.acos(cos) * 180) / Math.PI };
+}
+
+/** The triangle that must stay free at a street corner: leg metres back along each street edge. */
+export function cornerCut(ring: Ring, vertex: number, edgeA: number, edgeB: number, leg: number): { poly: MultiPoly; legs: [number, number] } {
+  const n = ring.length;
+  const v = ring[vertex];
+  const other = (e: number): Pt => (e === vertex ? ring[(e + 1) % n] : ring[e]);
+  const legOf = (e: number) => {
+    const o = other(e);
+    const len = Math.hypot(o[0] - v[0], o[1] - v[1]);
+    const l = Math.min(leg, len / 2);
+    return { pt: [v[0] + ((o[0] - v[0]) * l) / len, v[1] + ((o[1] - v[1]) * l) / len] as Pt, leg: l };
+  };
+  const a = legOf(edgeA);
+  const b = legOf(edgeB);
+  const tri: Ring = [
+    [v[0], v[1]],
+    [a.pt[0], a.pt[1]],
+    [b.pt[0], b.pt[1]],
+  ];
+  if (signedAreaRing(tri) < 0) tri.reverse();
+  return { poly: [{ outer: tri, holes: [] }], legs: [a.leg, b.leg] };
+}
+
 export function computeEnvelope(input: ScenarioInput): Envelope {
   const ring = ensureCCW(input.plot.ring);
   const plotArea = area(ring);
@@ -87,21 +146,41 @@ export function computeEnvelope(input: ScenarioInput): Envelope {
   const regimeFloors = Math.max(1, Math.floor((CLASS.highRiseHeight - 0.01) / hf));
   const height = regimeFloors * hf;
   const setbacks = computeSetbacks(input, height);
+  const second = input.plot.secondStreet ?? null;
+  const frontEdge = input.plot.frontEdge;
+  const cornerGeo = second ? cornerBetween(ring, frontEdge, second.edge) : null;
+  let corner: Envelope['corner'] = cornerGeo ? { ...cornerGeo, chamfer: [], legs: [0, 0] } : null;
+  if (cornerGeo && cornerGeo.angle < CORNER.maxCornerAngle && second!.width >= CORNER.minStreetWidth && input.road.width >= CORNER.minStreetWidth) {
+    const cut = cornerCut(ring, cornerGeo.vertex, frontEdge, second!.edge, CORNER.chamferLeg);
+    const clipped = intersection(cut.poly, [{ outer: ring, holes: [] }]);
+    corner = { ...cornerGeo, chamfer: clipped.length ? clipped : cut.poly, legs: cut.legs };
+  }
   const kept = input.keptBuildings ?? [];
   const keptFootprints = kept.length ? keptFootprintsInside(kept, ring) : [];
   const keptFootprintArea = multiArea(keptFootprints);
   const exclusion = kept.length ? keptExclusion(kept, height, !!input.solidWalls) : [];
   const setbackRegion = buildableRegion(ring, setbacks);
-  const buildable = exclusion.length ? difference(setbackRegion, exclusion) : setbackRegion;
+  const cutOut = corner?.chamfer.length ? difference(setbackRegion, corner.chamfer) : setbackRegion;
+  const buildable = exclusion.length ? difference(cutOut, exclusion) : cutOut;
   const buildableArea = multiArea(buildable);
   const residential = input.use === 'condo';
   const landRatio = residential ? OPEN_SPACE.residentialLand : OPEN_SPACE.nonResidentialLand;
   const maxFootprint = Math.max(0, Math.min(plotArea * (1 - landRatio) - keptFootprintArea, buildableArea));
-  const sFront = setbacks[input.plot.frontEdge]?.applied ?? 0;
+  // Corner plot of two different widths: clause 46 measures height from the wider street, if the plot is 60 m or less along the narrower one.
+  const edgeLen = (e: number) => {
+    const a = ring[e];
+    const b = ring[(e + 1) % ring.length];
+    return Math.hypot(b[0] - a[0], b[1] - a[1]);
+  };
+  const useWider = !!corner && second!.width !== input.road.width && edgeLen(second!.width < input.road.width ? second!.edge : frontEdge) <= CORNER.maxLengthNarrow;
+  const heightEdge = useWider ? second!.edge : frontEdge;
+  const planeWidth = useWider ? second!.width : input.road.width;
+  const planeGap = useWider ? 0 : input.road.gap;
+  const sFront = setbacks[heightEdge]?.applied ?? 0;
   const floors = [];
   for (let k = 1; k <= regimeFloors; k++) {
-    const minFront = Math.max(sFront, floorMinFront(k, hf, input.road.width, input.road.gap));
-    const poly = clipToFront(buildable, ring, input.plot.frontEdge, minFront);
+    const minFront = Math.max(sFront, floorMinFront(k, hf, planeWidth, planeGap));
+    const poly = clipToFront(buildable, ring, heightEdge, minFront);
     floors.push({ k, top: k * hf, minFront, poly, area: multiArea(poly) });
   }
   const geometricCapacity = floors.reduce((s, f) => s + Math.min(f.area, maxFootprint), 0);
@@ -118,7 +197,10 @@ export function computeEnvelope(input: ScenarioInput): Envelope {
     geometricCapacity,
     farMax,
     budget: Math.min(farMax, osrMax),
-    heightPlane: { width: input.road.width, gap: input.road.gap, frontEdge: input.plot.frontEdge, cap: height },
+    heightPlane: { width: planeWidth, gap: planeGap, frontEdge: heightEdge, cap: height, streetName: useWider ? second!.name : 'the frontage', wider: useWider },
+    second: second ? { ...second, applied: setbacks[second.edge]?.applied ?? 0 } : null,
+    corner,
+    throughLot: !!second && !cornerGeo,
     keptFootprints,
     keptFootprintArea,
     exclusion,

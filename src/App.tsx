@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MapCanvas, type LayerGroup, type PlotState, type ViewState } from './map/MapCanvas';
 import { context, siteFrame } from './map/context';
-import { FRONTAGE_SEARCH, bbox, computeEnvelope, dedupeRing, detectConflicts, detectFrontage, ensureCCW, evaluateScenario, frontageStreetFor, initEngine, intersection, makeFrame, multiArea, repairFrontEdge, roadHalfWidth, toLocal, toLonLat, validateRing } from './engine';
+import { FRONTAGE_SEARCH, ROAD_TOLERANCE, bbox, computeEnvelope, dedupeRing, detectConflicts, detectFrontage, ensureCCW, evaluateScenario, frontageStreetFor, initEngine, intersection, makeFrame, multiArea, repairFrontEdge, roadHalfWidth, toLocal, toLonLat, validateRing } from './engine';
 import { DEMO_PLOT_LONLAT, ROAD, SITE } from './data/site';
 import { Checklist, DesignCards, InputPanel, Metrics, Messages, RulesList, StageTools, type RoadState, type Options } from './ui/Panels';
 import type { Design, Envelope, Frame, KeptBuilding, Pt, Ring, ScenarioInput, ScenarioResult, Street } from './engine/types';
@@ -86,6 +86,8 @@ export default function App() {
   const [focus, setFocus] = useState<{ id: string; n: number } | null>(null);
   const [intro, setIntro] = useState(true);
   const [keptIds, setKeptIds] = useState<Set<number>>(() => new Set());
+  const [secondOverride, setSecondOverride] = useState<boolean | null>(null);
+  const [secondWidth, setSecondWidth] = useState<number | null>(null);
   const [view, setView] = useState<ViewState>({
     mode: '3d',
     satellite: false,
@@ -125,6 +127,23 @@ export default function App() {
     }
     return shape;
   }, [plot, report, engineReady]);
+  const streetEdges = useMemo(() => {
+    if (!plot || !engineReady || !validity.ok) return [] as { edge: number; id: number; name: string; width: number; gap: number; adjacent: boolean }[];
+    const ring = ensureCCW(plot.ring);
+    const n = ring.length;
+    const out: { edge: number; id: number; name: string; width: number; gap: number; adjacent: boolean }[] = [];
+    for (let e = 0; e < n; e++) {
+      if (e === plot.frontEdge) continue;
+      const { street, gap } = frontageStreetFor(ring, e, streets);
+      if (!street || gap > ROAD_TOLERANCE + 0.5) continue;
+      out.push({ edge: e, id: street.id, name: street.name, width: street.halfWidth * 2, gap, adjacent: e === (plot.frontEdge + 1) % n || e === (plot.frontEdge - 1 + n) % n });
+    }
+    // A corner plot is the more useful finding, so it sorts first; then the closest street.
+    return out.sort((a, b) => Number(b.adjacent) - Number(a.adjacent) || a.gap - b.gap);
+  }, [plot, streets, engineReady, validity.ok]);
+  const secondCandidate = streetEdges[0] ?? null;
+  const secondEnabled = secondOverride ?? true;
+  const secondStreet = secondCandidate && secondEnabled ? { edge: secondCandidate.edge, name: secondCandidate.name, width: secondWidth ?? secondCandidate.width, widthSource: secondWidth === null ? ('assumed' as const) : ('user' as const) } : null;
   const pendingConflict = useMemo(() => {
     if (!pending || pending.ring.length < 3 || !engineReady) return false;
     const ring = ensureCCW(dedupeRing(pending.ring));
@@ -184,7 +203,7 @@ export default function App() {
     });
     const cleared = plotBuildings.filter((b) => !keptIds.has(b.id));
     return {
-      plot,
+      plot: { ...plot, secondStreet },
       road: { ...road, gap: 0, junctions },
       ...options,
       solidWalls: options.solidWalls,
@@ -192,7 +211,7 @@ export default function App() {
       clearedCount: cleared.length,
       clearedArea: cleared.reduce((s, b) => s + b.areaInside, 0),
     };
-  }, [plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings]);
+  }, [plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings, secondStreet]);
 
   const envelope: Envelope | null = useMemo(() => (scenario ? computeEnvelope(scenario) : null), [scenario]);
 
@@ -228,6 +247,8 @@ export default function App() {
     previousPlot.current = plot;
     setPlot(null);
     setKeptIds(new Set());
+    setSecondOverride(null);
+    setSecondWidth(null);
     setPending(null);
     setResult(null);
     setDrawing(true);
@@ -258,6 +279,8 @@ export default function App() {
     const frontage = detectFrontage(ring, streetsNear(pending.frame, ring, 'roads'));
     setPlot({ ring, frame: pending.frame, frontEdge: frontage.street ? frontage.index : 0 });
     setKeptIds(new Set());
+    setSecondOverride(null);
+    setSecondWidth(null);
     setPending(null);
     setDrawing(false);
     setNotice(null);
@@ -298,13 +321,15 @@ export default function App() {
     });
   };
 
-  const loadPreset = (kind: 'demo' | 'lshape' | 'narrow' | 'office') => {
+  const loadPreset = (kind: 'demo' | 'lshape' | 'narrow' | 'office' | 'corner') => {
     const demo = demoPlot();
     const shapes: Record<string, Ring> = {
       demo: demo.ring,
       lshape: [[0, 0], [32, 0], [32, 22], [14, 22], [14, 40], [0, 40]],
       narrow: [[0, 0], [12, 0], [12, 50], [0, 50]],
       office: demo.ring,
+      // East of the side lane that meets Soi Ram Inthra 62: frontage on the lane, the soi along the south edge.
+      corner: [[40.5, 0], [64, 0], [64, 38], [40.5, 38]],
     };
     const a = demo.ring[0];
     const b = demo.ring[1];
@@ -313,9 +338,11 @@ export default function App() {
     const n: Pt = [-u[1], u[0]];
     // Presets are written along the street (x along the front edge, y back from it) and rotated into the plot frame.
     const ring = (shapes[kind] ?? demo.ring).map(([x, y]) => [a[0] + x * u[0] + y * n[0], a[1] + x * u[1] + y * n[1]] as Pt);
-    setPlot({ ring, frame: demo.frame, frontEdge: 0 });
+    setPlot({ ring, frame: demo.frame, frontEdge: kind === 'corner' ? 3 : 0 });
     setKeptIds(new Set());
-    setRoad(defaultRoad);
+    setSecondOverride(null);
+    setSecondWidth(null);
+    setRoad(kind === 'corner' ? { width: 5, widthSource: 'user' } : defaultRoad);
     setPending(null);
     setDrawing(false);
     setNotice(null);
@@ -348,6 +375,8 @@ export default function App() {
   const resetDemo = () => {
     setPlot(demoPlot());
     setKeptIds(new Set());
+    setSecondOverride(null);
+    setSecondWidth(null);
     setRoad(defaultRoad);
     setOptions(defaultOptions);
     setPending(null);
@@ -388,6 +417,13 @@ export default function App() {
             drawing={drawing}
             onCancel={cancelDraw}
             onFinish={finishDraw}
+            corner={
+              secondCandidate
+                ? { name: secondCandidate.name, edge: secondCandidate.edge, throughLot: !secondCandidate.adjacent, enabled: secondEnabled, width: secondWidth ?? secondCandidate.width, assumed: secondWidth === null }
+                : null
+            }
+            onCornerToggle={(on) => setSecondOverride(on)}
+            onCornerWidth={(w) => setSecondWidth(w)}
             buildings={{ total: plotBuildings.length, kept: keptBuildings.length, clearedArea: plotBuildings.filter((b) => !keptIds.has(b.id)).reduce((t, b) => t + b.areaInside, 0) }}
           />
         </aside>
@@ -431,6 +467,8 @@ export default function App() {
             <span><i className="sw envelope" />Allowed envelope</span>
             <span><i className="sw front" />Road setback</span>
             <span><i className="sw private" />Private setback</span>
+            <span><i className="sw second" />Second street setback</span>
+            <span><i className="sw chamfer" />Corner cut</span>
             <span><i className="sw scheme" />Scheme</span>
             <span><i className="sw planting" />Planting</span>
             <span><i className="sw parking" />Parking</span>

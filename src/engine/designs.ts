@@ -1,6 +1,6 @@
 import { difference, inflate, intersection, loadClipper, setClipper, union } from './clipper';
 import { allPointsInside, area, ensureCCW, multiArea } from './geometry';
-import { CLASS, EIA, FLOOR_MIN, OPEN_SPACE, PARKING, SETBACK, USE_RULES, ZONE } from './rules';
+import { CLASS, CORNER, EIA, FLOOR_MIN, OPEN_SPACE, PARKING, SETBACK, USE_RULES, ZONE } from './rules';
 import { buildableRegion, clipToFront, computeEnvelope, computeSetbacks, floorMinFront, insetWith, rectInFrame, roadFrame } from './envelope';
 import type { Design, Envelope, FloorPlate, MultiPoly, Ring, RuleResult, ScenarioInput, ScenarioResult } from './types';
 import type { RoadFrame } from './envelope';
@@ -78,9 +78,57 @@ function designChecks(input: ScenarioInput, d: Design, env: Envelope): RuleResul
   });
   const top = d.plates[d.plates.length - 1];
   out.push({
-    id: 'HEIGHT_ROAD', title: 'Road height plane', status: top.top <= 2 * (W + input.road.gap + top.minFront) + 1e-6 ? 'pass' : 'fail', required: top.top, actual: Math.round(2 * (W + input.road.gap + top.minFront) * 10) / 10, unit: 'm', source: SETBACK.heightSource,
-    note: `Top floor at ${top.top.toFixed(1)} m starts ${top.minFront.toFixed(1)} m in; allowed 2 × (${W} + ${input.road.gap} + ${top.minFront.toFixed(1)}) = ${(2 * (W + input.road.gap + top.minFront)).toFixed(1)} m`, group: 'space',
+    id: 'HEIGHT_ROAD',
+    title: d.usedWider ? 'Height plane from the wider street' : 'Road height plane',
+    status: top.top <= 2 * (d.heightWidth + d.heightGap + top.minFront) + 1e-6 ? 'pass' : 'fail',
+    required: top.top,
+    actual: Math.round(2 * (d.heightWidth + d.heightGap + top.minFront) * 10) / 10,
+    unit: 'm',
+    source: d.usedWider ? CORNER.heightSource : SETBACK.heightSource,
+    note: `Top floor at ${top.top.toFixed(1)} m starts ${top.minFront.toFixed(1)} m in from a ${d.heightWidth} m street; allowed 2 × (${d.heightWidth} + ${d.heightGap} + ${top.minFront.toFixed(1)}) = ${(2 * (d.heightWidth + d.heightGap + top.minFront)).toFixed(1)} m`, group: 'space',
   });
+  const second = input.plot.secondStreet ?? null;
+  if (second && env.corner) {
+    const wider = Math.max(second.width, W);
+    const narrower = Math.min(second.width, W);
+    const widerName = second.width > W ? second.name : 'the frontage';
+    const narrowerName = second.width > W ? 'the frontage' : second.name;
+    out.push({
+      id: 'CORNER_HEIGHT',
+      title: 'Corner plot: height measured from the wider street',
+      status: 'pass',
+      required: CORNER.maxLengthNarrow,
+      actual: d.narrowLength === null ? undefined : Math.round(d.narrowLength),
+      unit: 'm along the narrower street',
+      source: CORNER.heightSource,
+      note: d.usedWider
+        ? `Building is ${d.narrowLength?.toFixed(0)} m along ${narrowerName} (${narrower} m), within the 60 m limit, so height is measured from ${widerName} (${wider} m).`
+        : `Building is ${d.narrowLength?.toFixed(0)} m along ${narrowerName} (${narrower} m), over the 60 m limit, so height is measured from the nearest street instead.`,
+      group: 'space',
+    });
+    if (env.corner.chamfer.length) {
+      out.push({
+        id: 'CORNER_CUT',
+        title: 'Corner cut kept clear',
+        status: 'pass',
+        required: CORNER.chamferLeg,
+        actual: Math.min(...env.corner.legs),
+        unit: 'm',
+        source: CORNER.cutSource,
+        note: `${env.corner.legs[0].toFixed(1)} m and ${env.corner.legs[1].toFixed(1)} m cut back along the two streets at the ${env.corner.angle.toFixed(0)}° corner; nothing is built in the cut`,
+        group: 'space',
+      });
+    }
+  } else if (second && env.throughLot) {
+    out.push({
+      id: 'THROUGH_LOT',
+      title: 'Through lot: streets on opposite sides',
+      status: 'review',
+      source: CORNER.heightSource,
+      note: 'Clause 45 may allow height from the wider street when the two streets are 60 m apart or less. Not evaluated here; height is measured from the frontage.',
+      group: 'space',
+    });
+  }
   const kept = input.keptBuildings ?? [];
   if (kept.length) {
     const ok = (d.separationActual ?? 0) >= (d.separationRequired ?? 0) - 0.01;
@@ -192,6 +240,11 @@ function buildCandidate(input: ScenarioInput, env: Envelope, n: number, yard: nu
     if (exclusion.length) region = difference(region, exclusion);
     if (!region.length) return null;
   }
+  if (env.corner?.chamfer.length) {
+    // Bangkok ordinance clause 51: nothing may be built in the cut at a street corner.
+    region = difference(region, env.corner.chamfer);
+    if (!region.length) return null;
+  }
   const sFront = setbacks[frontEdge].applied;
   const sBase = Math.max(sFront, yard);
   const base = clipToFront(region, ring, frontEdge, sBase);
@@ -199,10 +252,31 @@ function buildCandidate(input: ScenarioInput, env: Envelope, n: number, yard: nu
   if (footprint < 40) return null;
   if (multiArea(clipToFront(base, ring, frontEdge, sBase + 6)) < footprint * 0.5) return null;
 
+  // Corner plot of two different widths: clause 46 measures height from the wider street only while the
+  // building is 60 m or less along the narrower one; otherwise the nearest street governs (clause 44).
+  const second = input.plot.secondStreet ?? null;
+  let heightEdge = frontEdge;
+  let heightWidth = W;
+  let heightGap = input.road.gap;
+  let usedWider = false;
+  let narrowLength: number | null = null;
+  if (second && env.corner && second.width !== W) {
+    const widerIsSecond = second.width > W;
+    const narrowEdge = widerIsSecond ? frontEdge : second.edge;
+    const ext = extentAlong(roadFrame(ring, narrowEdge), base);
+    narrowLength = ext.uMax - ext.uMin;
+    const ok = narrowLength <= CORNER.maxLengthNarrow;
+    usedWider = ok;
+    heightEdge = ok ? (widerIsSecond ? second.edge : frontEdge) : widerIsSecond ? frontEdge : second.edge;
+    heightWidth = ok ? Math.max(W, second.width) : Math.min(W, second.width);
+    heightGap = heightEdge === frontEdge ? input.road.gap : 0;
+  }
+  const sHeight = heightEdge === frontEdge ? sBase : setbacks[heightEdge].applied;
+
   const plates: FloorPlate[] = [];
   for (let k = 1; k <= n; k++) {
-    const minFront = Math.max(sBase, floorMinFront(k, hf, W, input.road.gap));
-    const poly = clipToFront(base, ring, frontEdge, minFront);
+    const minFront = Math.max(sHeight, floorMinFront(k, hf, heightWidth, heightGap));
+    const poly = clipToFront(base, ring, heightEdge, minFront);
     const a = multiArea(poly);
     if (a < 40) break;
     plates.push({ k, top: k * hf, minFront, poly, area: a });
@@ -321,6 +395,11 @@ function buildCandidate(input: ScenarioInput, env: Envelope, n: number, yard: nu
     separationRequired: kept.length ? Math.max(...kept.map((k) => requiredSeparation(n * hf, k.height, !!input.solidWalls))) : null,
     separationActual: kept.length ? minDistance(base, kept.map((k) => k.ring)) : null,
     regimeHeight: n * hf,
+    heightEdge,
+    heightWidth,
+    heightGap,
+    usedWider,
+    narrowLength,
     checks: [],
     feasible: false,
     limiting: [],

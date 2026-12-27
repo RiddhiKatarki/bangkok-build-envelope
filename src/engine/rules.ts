@@ -92,4 +92,16 @@ export const EIA = {
 
 export const FLOOR_MIN = { condo: 2.6, office: 3.0 };
 
+export const CORNER = {
+  /** Ministerial Regulation No. 55, clauses 45-46: height from the wider of two streets. */
+  maxLengthNarrow: 60,
+  throughMaxDistance: 60,
+  heightSource: withClause(SOURCES.mr55, 'Clauses 45-46'),
+  /** Bangkok ordinance clause 51: the corner must be cut; nothing may be built in the cut. */
+  chamferLeg: 4,
+  maxCornerAngle: 135,
+  minStreetWidth: 3,
+  cutSource: withClause(SOURCES.bma, 'Clause 51'),
+};
+
 export const HEIGHT = { factor: 2 };

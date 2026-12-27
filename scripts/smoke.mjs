@@ -265,6 +265,16 @@ try {
   await wait(1200);
   console.log('LSHAPE:', (await text('.metric')).slice(0, 160), '::', (await text('.card')).slice(0, 160));
   check('L-shaped plot evaluates', (await page.locator('.card').count()) >= 1 && /of land/.test(await text('.metric')));
+  await page.getByRole('button', { name: 'Corner plot', exact: true }).click();
+  await wait(1400);
+  const cornerPanel = await text('.panel.left');
+  const cornerChecks = await text('.check-row');
+  console.log('CORNER:', cornerPanel.slice(cornerPanel.indexOf('Corner plot'), cornerPanel.indexOf('Corner plot') + 120), '::', (await text('.metric')).slice(0, 170));
+  check('corner plot preset detects the second street', /Corner plot/.test(cornerPanel) && /Soi Ram Inthra 62 runs along edge 1/.test(cornerPanel), cornerPanel.slice(cornerPanel.indexOf('Corner plot'), cornerPanel.indexOf('Corner plot') + 80));
+  check('corner plot applies the corner rules', /Corner cut kept clear/.test(cornerChecks) && /Corner plot: height measured from the wider street/.test(cornerChecks) && /Height plane from the wider street/.test(cornerChecks) && !/covers part of/.test(await text('.message')), cornerChecks.slice(0, 120));
+  await shot('corner');
+  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
+  await wait(1000);
   await shot('lshape');
   check('satellite toggle causes no errors', errors.length === 0, errors.slice(0, 2).join(' ~ '));
 } catch (e) {

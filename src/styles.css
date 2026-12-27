@@ -976,3 +976,12 @@ input[type="range"] {
   color: var(--ink-3);
   font-weight: 450;
 }
+
+.sw.second {
+  background: #7b4fb0;
+  opacity: 0.45;
+}
+.sw.chamfer {
+  background: #c2185b;
+  opacity: 0.8;
+}

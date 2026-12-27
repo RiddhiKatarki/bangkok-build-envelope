@@ -53,7 +53,10 @@ export function InputPanel(p: {
   onOptions: (o: Options) => void;
   onDraw: () => void;
   onReset: () => void;
-  onPreset: (kind: 'demo' | 'lshape' | 'narrow' | 'office') => void;
+  onPreset: (kind: 'demo' | 'lshape' | 'narrow' | 'office' | 'corner') => void;
+  corner: { name: string; edge: number; throughLot: boolean; enabled: boolean; width: number; assumed: boolean } | null;
+  onCornerToggle: (on: boolean) => void;
+  onCornerWidth: (w: number) => void;
   buildings: { total: number; kept: number; clearedArea: number };
   drawing: boolean;
   onCancel: () => void;
@@ -101,6 +104,7 @@ export function InputPanel(p: {
             <span>Try</span>
             <button className="chip on" onClick={() => p.onPreset('lshape')}>L-shaped plot</button>
             <button className="chip on" onClick={() => p.onPreset('narrow')}>Narrow plot</button>
+            <button className="chip on" onClick={() => p.onPreset('corner')}>Corner plot</button>
             <button className="chip on" onClick={() => p.onPreset('office')}>Office on demo plot</button>
           </div>
         )}
@@ -137,6 +141,36 @@ export function InputPanel(p: {
           {p.road.width < 10 ? `Under 10 m: setback is 6 m from the centreline, so ${fmt(Math.max(0, 6 - p.road.width / 2), 1)} m inside the plot.` : p.road.width <= 20 ? `10–20 m: setback is 10% of the width (${fmt(0.1 * p.road.width, 1)} m) from the road boundary.` : 'Over 20 m: setback is 2 m from the road boundary.'}
         </p>
       </Section>
+
+      {p.corner && (
+        <Section title={p.corner.throughLot ? 'Through lot' : 'Corner plot'} extra={<span className="muted">detected, override below</span>}>
+          <label className="check">
+            <input type="checkbox" checked={p.corner.enabled} onChange={(e) => p.onCornerToggle(e.target.checked)} />
+            {p.corner.name} runs along edge {p.corner.edge + 1}
+          </label>
+          {p.corner.enabled && (
+            <>
+              <label className="field">
+                <span>Its width</span>
+                <input
+                  type="number"
+                  min={3}
+                  max={30}
+                  step={0.5}
+                  value={p.corner.width}
+                  onChange={(e) => p.onCornerWidth(Math.min(30, Math.max(3, Number(e.target.value) || 3)))}
+                />
+              </label>
+              <p className="help">
+                {p.corner.throughLot
+                  ? 'Two streets on opposite sides. Each gets its own setback. The clause 45 wider-street height rule for through lots is not evaluated, so height is measured from the frontage.'
+                  : 'Each street gets its own setback, the corner is cut 4 m along both streets, and height is measured from the wider street while the building stays within 60 m along the narrower one (clause 46).'}
+                {p.corner.assumed ? ' Width assumed from the street type.' : ''}
+              </p>
+            </>
+          )}
+        </Section>
+      )}
 
       <Section title="Building type">
         <Segmented value={o.use} options={[{ v: 'condo', label: 'Condominium' }, { v: 'office', label: 'Office' }]} onChange={(use) => set(use === 'office' ? { use, floorHeight: Math.max(o.floorHeight, 3.2) } : { use })} />
@@ -203,7 +237,8 @@ export function Metrics(p: { envelope: Envelope | null; design: Design | null; r
   const d = p.design;
   const coverage = e ? (e.buildableArea / e.plotArea) * 100 : 0;
   const cap = e ? e.heightPlane.cap : 0;
-  const frontAllowed = e ? 2 * (e.heightPlane.width + e.heightPlane.gap + (e.setbacks.find((s) => s.type === 'road')?.applied ?? 0)) : 0;
+  const heightSetback = e ? (e.setbacks.find((s) => s.index === e.heightPlane.frontEdge)?.applied ?? 0) : 0;
+  const frontAllowed = e ? 2 * (e.heightPlane.width + e.heightPlane.gap + heightSetback) : 0;
   return (
     <div className="metrics">
       <div className="metric-grid">
@@ -225,7 +260,7 @@ export function Metrics(p: { envelope: Envelope | null; design: Design | null; r
           <i>m² · open-space rule</i>
         </div>
         <div className="metric">
-          <span>Height limit at front line</span>
+          <span>{e?.heightPlane.wider ? 'Height limit at the wider street' : 'Height limit at front line'}</span>
           <b>{e ? fmt(frontAllowed, 1) : '–'}</b>
           <i>m · rises 2 m per metre back</i>
         </div>

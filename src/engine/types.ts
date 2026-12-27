@@ -16,10 +16,18 @@ export interface Frame {
   ky: number;
 }
 
+export interface SecondStreet {
+  edge: number;
+  name: string;
+  width: number;
+  widthSource: RoadWidthSource;
+}
+
 export interface PlotInput {
   ring: Ring;
   frontEdge: number;
   frame: Frame;
+  secondStreet?: SecondStreet | null;
 }
 
 export interface Street {
@@ -119,7 +127,10 @@ export interface Envelope {
   geometricCapacity: number;
   farMax: number;
   budget: number;
-  heightPlane: { width: number; gap: number; frontEdge: number; cap: number };
+  heightPlane: { width: number; gap: number; frontEdge: number; cap: number; streetName: string; wider: boolean };
+  second: { edge: number; name: string; width: number; applied: number } | null;
+  corner: { vertex: number; angle: number; chamfer: MultiPoly; legs: [number, number] } | null;
+  throughLot: boolean;
   keptFootprints: MultiPoly;
   keptFootprintArea: number;
   exclusion: MultiPoly;
@@ -167,6 +178,11 @@ export interface Design {
   separationRequired: number | null;
   separationActual: number | null;
   regimeHeight: number;
+  heightEdge: number;
+  heightWidth: number;
+  heightGap: number;
+  usedWider: boolean;
+  narrowLength: number | null;
   checks: RuleResult[];
   feasible: boolean;
   limiting: string[];

@@ -8,7 +8,7 @@ import { multiOutline, multiToFC, multiToFeature, platesToFC, ringToFeature, llO
 import { leftNormal, toLocal, toLonLat, unit } from '../engine/geometry';
 import { nearestSnap } from '../engine/conflicts';
 import { siteFrame } from './context';
-import { difference } from '../engine/clipper';
+import { difference, union } from '../engine/clipper';
 import { clipToFront, frontHalf } from '../engine/envelope';
 import type { Conflict, Envelope, Frame, MultiPoly, Pt, Ring, ScenarioResult, Street } from '../engine/types';
 
@@ -360,12 +360,23 @@ export function MapCanvas(props: Props) {
       const sFront = envelope.setbacks[fe]?.applied ?? 0;
       const plotPoly: MultiPoly = [{ outer: plot.ring, holes: [] }];
       const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, fe, sFront)) : [];
-      const privateStrips = difference(difference(difference(plotPoly, envelope.buildable), frontStrip), keptExclusion);
+      const second = envelope.second;
+      const secondStrip = second ? difference(difference(plotPoly, frontHalf(plot.ring, second.edge, second.applied)), frontStrip) : [];
+      const chamfer = envelope.corner?.chamfer.length ? difference(difference(envelope.corner.chamfer, frontStrip), secondStrip) : [];
+      const privateStrips = difference(difference(difference(difference(plotPoly, envelope.buildable), frontStrip), union(secondStrip, chamfer)), keptExclusion);
       const keptPoly = multiToFeature(plot.frame, keptExclusion, { kind: 'kept' });
       src('kept-exclusion')?.setData({ type: 'FeatureCollection', features: keptPoly ? [keptPoly] : [] });
       const f = multiToFeature(plot.frame, frontStrip, { kind: 'front' });
+      const s = multiToFeature(plot.frame, secondStrip, { kind: 'second' });
+      const c = multiToFeature(plot.frame, chamfer, { kind: 'chamfer' });
       const p = multiToFeature(plot.frame, privateStrips, { kind: 'private' });
-      src('setbacks')?.setData({ type: 'FeatureCollection', features: [f, p].filter(Boolean) });
+      src('setbacks')?.setData({ type: 'FeatureCollection', features: [f, s, c, p].filter(Boolean) });
+      if (second) {
+        const n = plot.ring.length;
+        src('second-edge')?.setData(ringToFeature(plot.frame, [plot.ring[second.edge], plot.ring[(second.edge + 1) % n]], {}, false));
+      } else {
+        src('second-edge')?.setData(EMPTY);
+      }
       src('buildable')?.setData(multiToFC(plot.frame, envelope.buildable));
       const { width, gap, cap } = envelope.heightPlane;
       const sCap = cap / 2 - width - gap;
@@ -382,6 +393,7 @@ export function MapCanvas(props: Props) {
       });
     } else {
       src('setbacks')?.setData(EMPTY);
+      src('second-edge')?.setData(EMPTY);
       src('buildable')?.setData(EMPTY);
       envelopeLayer.current.setGeometry(null);
     }
