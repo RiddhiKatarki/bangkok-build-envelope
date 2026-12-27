@@ -5,10 +5,12 @@ import { EnvelopeLayer } from './EnvelopeLayer';
 import { buildStyle, LAYER_GROUPS } from './style';
 import { DEMO_CENTER } from '../data/site';
 import { multiOutline, multiToFC, multiToFeature, platesToFC, ringToFeature, llOf } from './geojson';
-import { leftNormal, unit } from '../engine/geometry';
+import { leftNormal, toLocal, toLonLat, unit } from '../engine/geometry';
+import { nearestSnap } from '../engine/conflicts';
+import { siteFrame } from './context';
 import { difference } from '../engine/clipper';
 import { clipToFront, frontHalf } from '../engine/envelope';
-import type { Envelope, Frame, MultiPoly, Pt, Ring, ScenarioResult } from '../engine/types';
+import type { Conflict, Envelope, Frame, MultiPoly, Pt, Ring, ScenarioResult, Street } from '../engine/types';
 
 export type LayerGroup = 'base' | 'context' | 'neighbors' | 'setbacks' | 'envelope' | 'designs' | 'works';
 export interface ViewState {
@@ -34,6 +36,9 @@ interface Props {
   hiddenBuildings: number[];
   view: ViewState;
   fitToken: number;
+  conflicts: Conflict[];
+  pendingConflict: boolean;
+  snapStreets: Street[];
   focus: { id: string; n: number } | null;
   onAddPoint: (lng: number, lat: number) => void;
   onFinishDraw: () => void;
@@ -53,8 +58,9 @@ export function MapCanvas(props: Props) {
   const propsRef = useRef(props);
   propsRef.current = props;
   const vertexDrag = useRef<number | null>(null);
+  const snapPoint = useRef<{ lng: number; lat: number } | null>(null);
   const [ready, setReady] = useState(false);
-  const { plot, pending, drawing, envelope, result, dragging, hiddenBuildings, view, fitToken, focus } = props;
+  const { plot, pending, drawing, envelope, result, dragging, hiddenBuildings, view, fitToken, focus, conflicts, pendingConflict } = props;
 
   useEffect(() => {
     const map = new maplibregl.Map({
@@ -83,7 +89,8 @@ export function MapCanvas(props: Props) {
       if (vertexDrag.current !== null) return;
       if (!propsRef.current.drawing) return;
       if ((e.originalEvent as MouseEvent).detail > 1) return;
-      propsRef.current.onAddPoint(e.lngLat.lng, e.lngLat.lat);
+      const ll = snapPoint.current ?? e.lngLat;
+      propsRef.current.onAddPoint(ll.lng, ll.lat);
     });
     map.on('dblclick', (e) => {
       if (!propsRef.current.drawing) return;
@@ -108,6 +115,28 @@ export function MapCanvas(props: Props) {
       map.dragPan.enable();
       propsRef.current.onEndDrag();
     };
+    const clearSnap = () => {
+      snapPoint.current = null;
+      (map.getSource('snap') as GeoJSONSource | undefined)?.setData(EMPTY);
+    };
+    map.on('mousemove', (e) => {
+      if (!propsRef.current.drawing) {
+        if (snapPoint.current) clearSnap();
+        return;
+      }
+      const p = toLocal(siteFrame, e.lngLat.lng, e.lngLat.lat);
+      const hit = nearestSnap(p, propsRef.current.snapStreets, 4);
+      const source = map.getSource('snap') as GeoJSONSource | undefined;
+      if (hit) {
+        const [lng, lat] = toLonLat(siteFrame, hit.point[0], hit.point[1]);
+        snapPoint.current = { lng, lat };
+        source?.setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lng, lat] } }] });
+      } else {
+        snapPoint.current = null;
+        source?.setData(EMPTY);
+      }
+    });
+    map.on('mouseout', clearSnap);
     map.on('mouseup', endDrag);
     map.on('mouseout', endDrag);
     map.on('contextmenu', 'plot-vertices', (e) => {
@@ -179,13 +208,23 @@ export function MapCanvas(props: Props) {
     }
     if (drawing && pending && pending.ring.length) {
       const r = pending.ring.length >= 3 ? [...pending.ring, pending.ring[0]] : pending.ring;
-      const line = ringToFeature(pending.frame, r, {}, false);
+      const line = ringToFeature(pending.frame, r, { conflict: pendingConflict ? 1 : 0 }, false);
       const pts = pending.ring.map((p) => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: llOf(pending.frame)(p) } }));
       src('pending')?.setData({ type: 'FeatureCollection', features: [line, ...pts] });
     } else {
       src('pending')?.setData(EMPTY);
     }
-  }, [plot, pending, drawing, ready]);
+  }, [plot, pending, drawing, pendingConflict, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const frame = plot?.frame;
+    const features = frame ? conflicts.flatMap((c) => {
+      const f = multiToFeature(frame, c.poly, { kind: 'conflict' });
+      return f ? [f] : [];
+    }) : [];
+    src('conflict')?.setData({ type: 'FeatureCollection', features });
+  }, [conflicts, plot, ready]);
 
   useEffect(() => {
     if (!ready) return;

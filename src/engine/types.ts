@@ -22,6 +22,25 @@ export interface PlotInput {
   frame: Frame;
 }
 
+export interface Street {
+  id: number;
+  name: string;
+  cls: string;
+  halfWidth: number;
+  g: Ring;
+}
+
+export interface Conflict {
+  kind: 'road' | 'canal';
+  id: number;
+  name: string;
+  cls: string;
+  depth: number;
+  area: number;
+  poly: MultiPoly;
+  centerlineInside: boolean;
+}
+
 export type RoadWidthSource = 'assumed' | 'imagery' | 'user';
 
 export interface RoadInput {

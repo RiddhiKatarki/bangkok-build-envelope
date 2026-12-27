@@ -33,6 +33,8 @@ All geometry runs in a local metre grid. The engine is pure TypeScript (`src/eng
 7. **Slice into floors.** Floor *k* with top at *z* may only sit where the limit reaches *z*, so upper floors step back from the road.
 8. **Floor-area budget.** FAR 4.5:1, and open space ≥ 6.5% of floor area. The envelope is capped below 23 m (the high-rise threshold).
 
+When a plot is drawn, corners within 4 m of a street boundary snap to it. Each street and canal is buffered to its carriageway width (the frontage street uses the width you set) and intersected with the plot; anything beyond a 1.5 m tolerance blocks the calculation, paints the overlap red, and offers a one-click repair that projects the front corners onto the street boundary. The frontage is chosen automatically as the edge closest to and parallel with a street.
+
 Scheme generation then searches floor counts, front-yard depths and side margins. Each candidate gets a surface parking layout (2.5 × 5 m bays, 6 m aisle) and is checked independently by the rule evaluator. Two distinct passing schemes are shown; if none pass, the closest are shown with their failing checks.
 
 ## Rules applied (demo site: Y.6-7, Soi Ram Inthra 62, Khan Na Yao)

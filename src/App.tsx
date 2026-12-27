@@ -1,16 +1,45 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MapCanvas, type LayerGroup, type PlotState, type ViewState } from './map/MapCanvas';
 import { context, siteFrame } from './map/context';
-import { computeEnvelope, dedupeRing, ensureCCW, evaluateScenario, initEngine, makeFrame, toLocal, toLonLat, validateRing } from './engine';
+import { FRONTAGE_SEARCH, bbox, computeEnvelope, dedupeRing, detectConflicts, detectFrontage, ensureCCW, evaluateScenario, frontageStreetFor, initEngine, makeFrame, repairFrontEdge, roadHalfWidth, toLocal, toLonLat, validateRing } from './engine';
 import { DEMO_PLOT_LONLAT, ROAD, SITE } from './data/site';
 import { Checklist, DesignCards, InputPanel, Metrics, Messages, RulesList, StageTools, type RoadState, type Options } from './ui/Panels';
-import type { Design, Envelope, Frame, Pt, Ring, ScenarioInput, ScenarioResult } from './engine/types';
+import type { Design, Envelope, Frame, Pt, Ring, ScenarioInput, ScenarioResult, Street } from './engine/types';
 
 const buildingBoxes = context.buildings.map((b) => {
   const xs = b.r.map((p) => p[0]);
   const ys = b.r.map((p) => p[1]);
   return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] as [number, number, number, number];
 });
+
+const roadBoxes = context.roads.map((r) => bbox(r.g));
+const canalBoxes = context.canals.map((c) => bbox(c.g));
+
+const toFrame = (frame: Frame, x: number, y: number): Pt => {
+  const [lon, lat] = toLonLat(siteFrame, x, y);
+  return toLocal(frame, lon, lat);
+};
+
+function streetsNear(frame: Frame, ring: Ring, kind: 'roads' | 'canals'): Street[] {
+  const ringSite = ring.map((p) => toFrame(siteFrame, p[0], p[1]));
+  const [x0, y0, x1, y1] = bbox(ringSite);
+  const R = 220;
+  const out: Street[] = [];
+  const source = kind === 'roads' ? context.roads : context.canals;
+  const boxes = kind === 'roads' ? roadBoxes : canalBoxes;
+  source.forEach((r, i) => {
+    const b = boxes[i];
+    if (b[2] < x0 - R || b[0] > x1 + R || b[3] < y0 - R || b[1] > y1 + R) return;
+    out.push({
+      id: i,
+      name: kind === 'roads' ? (context.roads[i].n || context.roads[i].c) : context.canals[i].n || 'canal',
+      cls: kind === 'roads' ? context.roads[i].c : 'canal',
+      halfWidth: kind === 'roads' ? roadHalfWidth(context.roads[i].c) : 5,
+      g: r.g.map(([x, y]) => toFrame(frame, x, y)),
+    });
+  });
+  return out;
+}
 
 const pip = (p: Pt, r: Ring) => {
   let c = false;
@@ -61,7 +90,39 @@ export default function App() {
     });
   }, []);
 
-  const validity = useMemo(() => (plot && engineReady ? validateRing(plot.ring) : { ok: true as boolean, reason: undefined }), [plot, engineReady]);
+  const streets = useMemo(() => (plot ? streetsNear(plot.frame, plot.ring, 'roads') : []), [plot]);
+  const canals = useMemo(() => (plot ? streetsNear(plot.frame, plot.ring, 'canals') : []), [plot]);
+  const report = useMemo(() => {
+    if (!plot || !engineReady) return null;
+    const ring = ensureCCW(plot.ring);
+    const front = frontageStreetFor(ring, plot.frontEdge, streets);
+    const widths = streets.map((s) => (s.id === front.street?.id ? { ...s, halfWidth: road.width / 2 } : s));
+    const conflicts = detectConflicts(ring, widths, canals);
+    const fixable = conflicts.length > 0 && conflicts.every((c) => c.kind === 'road' && c.id === front.street?.id);
+    return { conflicts, frontage: front.street, gap: front.gap, fixable };
+  }, [plot, streets, canals, road.width, engineReady]);
+  const validity = useMemo(() => {
+    const shape = plot && engineReady ? validateRing(plot.ring) : { ok: true as boolean, reason: undefined };
+    const c = report?.conflicts[0];
+    if (c) return { ok: false, reason: `Plot covers part of ${c.name} by up to ${c.depth.toFixed(1)} m. A plot cannot include a public street.` };
+    return shape;
+  }, [plot, report, engineReady]);
+  const pendingConflict = useMemo(() => {
+    if (!pending || pending.ring.length < 3 || !engineReady) return false;
+    const ring = ensureCCW(dedupeRing(pending.ring));
+    if (ring.length < 3 || !validateRing(ring).ok) return false;
+    return detectConflicts(ring, streetsNear(pending.frame, ring, 'roads'), streetsNear(pending.frame, ring, 'canals')).length > 0;
+  }, [pending, engineReady]);
+  const snapStreets = useMemo<Street[]>(() => {
+    const frame = plot?.frame ?? pending?.frame;
+    if (!frame) return [];
+    const o = toFrame(siteFrame, 0, 0);
+    const R = 450;
+    return context.roads
+      .map((r, i) => ({ r, i, b: roadBoxes[i] }))
+      .filter(({ b }) => b[2] >= o[0] - R && b[0] <= o[0] + R && b[3] >= o[1] - R && b[1] <= o[1] + R)
+      .map(({ r, i }) => ({ id: i, name: r.n || r.c, cls: r.c, halfWidth: report?.frontage?.id === i && plot ? road.width / 2 : roadHalfWidth(r.c), g: r.g }));
+  }, [plot, pending, report, road.width]);
 
   const scenario: ScenarioInput | null = useMemo(() => {
     if (!plot || !engineReady || !validity.ok) return null;
@@ -149,7 +210,8 @@ export default function App() {
       setNotice(v.reason ?? 'This outline cannot be used.');
       return;
     }
-    setPlot({ ring, frame: pending.frame, frontEdge: 0 });
+    const frontage = detectFrontage(ring, streetsNear(pending.frame, ring, 'roads'));
+    setPlot({ ring, frame: pending.frame, frontEdge: frontage.street ? frontage.index : 0 });
     setPending(null);
     setDrawing(false);
     setNotice(null);
@@ -206,6 +268,9 @@ export default function App() {
     setOptions(kind === 'office' ? { ...defaultOptions, use: 'office', floorHeight: 3.6 } : defaultOptions);
     setFitToken((t) => t + 1);
   };
+
+  const repairFront = () =>
+    setPlot((p) => (p && report?.frontage ? { ...p, ring: repairFrontEdge(p.ring, p.frontEdge, report.frontage as Street) } : p));
 
   const resetDemo = () => {
     setPlot(demoPlot());
@@ -265,6 +330,9 @@ export default function App() {
             view={view}
             fitToken={fitToken}
             focus={focus}
+            conflicts={report?.conflicts ?? []}
+            pendingConflict={pendingConflict}
+            snapStreets={snapStreets}
             onAddPoint={addPoint}
             onFinishDraw={finishDraw}
             onCancelDraw={cancelDraw}
@@ -304,7 +372,13 @@ export default function App() {
         </main>
         <aside className="panel right">
           <Metrics envelope={envelope} design={selected} result={result} plot={plot} />
-          <Messages result={result} notice={notice} validity={validity} />
+          <Messages
+            result={result}
+            notice={notice}
+            validity={validity}
+            action={report?.fixable ? { label: 'Move front edge to the street boundary', run: repairFront } : null}
+            noFrontage={!!report && report.conflicts.length === 0 && report.gap > FRONTAGE_SEARCH}
+          />
           <DesignCards designs={result?.designs ?? []} selected={view.selected} compare={view.compare} onSelect={(id) => setView((v) => ({ ...v, selected: id }))} onCompare={(c) => setView((v) => ({ ...v, compare: c }))} dragging={dragging} />
           <Checklist design={selected} scenario={result?.checks ?? []} onFocus={(id) => setFocus((f) => ({ id, n: (f?.n ?? 0) + 1 }))} />
           <RulesList />

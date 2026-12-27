@@ -177,6 +177,38 @@ export function toLonLat(f: Frame, x: number, y: number): [number, number] {
   return [f.lon0 + x / f.kx, f.lat0 + y / f.ky];
 }
 
+export function nearestOnPolyline(p: Pt, line: Ring): { point: Pt; dist: number; ux: number; uy: number } {
+  let best = { point: (line[0] ?? p) as Pt, dist: Infinity, ux: 1, uy: 0 };
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1];
+    const b = line[i];
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const l2 = dx * dx + dy * dy;
+    const t = l2 === 0 ? 0 : Math.min(1, Math.max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2));
+    const q: Pt = [a[0] + t * dx, a[1] + t * dy];
+    const d = Math.hypot(p[0] - q[0], p[1] - q[1]);
+    if (d < best.dist) {
+      const l = Math.sqrt(l2) || 1;
+      best = { point: q, dist: d, ux: dx / l, uy: dy / l };
+    }
+  }
+  return best;
+}
+
+export function distToRing(p: Pt, r: Ring): number {
+  let d = Infinity;
+  for (let i = 0; i < r.length; i++) d = Math.min(d, distToSegment(p, r[i], r[(i + 1) % r.length]));
+  return d;
+}
+
+export function pointInMulti(p: Pt, m: MultiPoly): boolean {
+  for (const poly of m) {
+    if (pointInRing(p, poly.outer) && !poly.holes.some((h) => pointInRing(p, h))) return true;
+  }
+  return false;
+}
+
 export function allPointsInside(ring: Ring, container: Ring): boolean {
   return ring.every((p) => pointInRing(p, container));
 }

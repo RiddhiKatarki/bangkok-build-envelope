@@ -103,7 +103,10 @@ export function InputPanel(p: {
             <button className="chip on" onClick={() => p.onPreset('office')}>Office on demo plot</button>
           </div>
         )}
-        <p className="help">The demo outline is a hypothetical plot over real land. {p.hiddenCount > 0 ? `${p.hiddenCount} existing building${p.hiddenCount === 1 ? '' : 's'} inside it are treated as cleared.` : ''}</p>
+        <p className="help">
+          The demo outline is a hypothetical plot over real land. {p.hiddenCount > 0 ? `About ${p.hiddenCount} existing building${p.hiddenCount === 1 ? "" : "s"} inside it are treated as cleared.` : ""}
+        </p>
+        <p className="help">While drawing, corners within 4 m of a street snap to its boundary, and the outline turns red if it would cover a street or canal. A plot cannot include a public street.</p>
       </Section>
 
       <Section title="Frontage" extra={<span className="muted">edge {p.plot ? p.plot.frontEdge + 1 : '–'} faces the road</span>}>
@@ -233,14 +236,19 @@ function Bar({ label, value, text, max }: { label: string; value: number; text: 
   );
 }
 
-export function Messages(p: { result: ScenarioResult | null; notice: string | null; validity: { ok: boolean; reason?: string } }) {
-  const items = [...(p.validity.ok ? [] : [p.validity.reason ?? 'Plot invalid']), ...(p.notice ? [p.notice] : []), ...(p.result?.messages ?? [])];
+export function Messages(p: { result: ScenarioResult | null; notice: string | null; validity: { ok: boolean; reason?: string }; action?: { label: string; run: () => void } | null; noFrontage?: boolean }) {
+  const items = [...(p.validity.ok ? [] : [p.validity.reason ?? 'Plot invalid']), ...(p.notice ? [p.notice] : []), ...(p.noFrontage ? ['No street within 30 m of the front edge. Setback and height rules need a road beside the plot.'] : []), ...(p.result?.messages ?? [])];
   if (!items.length) return null;
   return (
     <div className="messages">
       {items.map((m, i) => (
-        <div key={i} className="message">
-          {m}
+        <div key={i} className={`message ${!p.validity.ok && i === 0 ? 'error' : ''}`}>
+          <span>{m}</span>
+          {i === 0 && !p.validity.ok && p.action && (
+            <button className="btn small" onClick={p.action.run}>
+              {p.action.label}
+            </button>
+          )}
         </div>
       ))}
     </div>

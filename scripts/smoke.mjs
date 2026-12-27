@@ -155,20 +155,42 @@ try {
   check('selecting scheme B updates the checklist', /Scheme B checklist/.test(await text('.section-head h3')));
   await page.locator('.card').nth(0).click();
 
-  await page.getByRole('button', { name: 'Draw new plot', exact: true }).click();
-  const box = await page.locator('.map-canvas').boundingBox();
-  const cx = box.x + box.width / 2;
-  const cy = box.y + box.height / 2;
-  for (const [dx, dy] of [[-90, -120], [110, -110], [95, 130], [-70, 95]]) await page.mouse.click(cx + dx, cy + dy);
-  await wait(300);
-  console.log('DRAW HINT:', await text('.stage-hint'), 'PENDING:', await page.evaluate(() => JSON.stringify(window.__map?.getSource('pending')?._data?.features?.map((f) => f.geometry.type))));
-  await page.mouse.dblclick(cx - 70, cy + 95);
+  // Drawing: coordinates are metres east/north of the demo plot's first corner, projected to the screen.
+  const clickAt = async (dx, dy, double = false) => {
+    const c = await page.evaluate(([dx, dy]) => {
+      const lng = 100.66590869 + dx / 108090;
+      const lat = 13.823024 + dy / 110574;
+      const p = window.__map.project([lng, lat]);
+      const b = document.querySelector('.map-canvas').getBoundingClientRect();
+      return [b.x + p.x, b.y + p.y];
+    }, [dx, dy]);
+    if (double) await page.mouse.dblclick(c[0], c[1]);
+    else await page.mouse.click(c[0], c[1]);
+    await wait(150);
+  };
+  const drawPlot = async (pts) => {
+    await page.getByRole('button', { name: 'Draw new plot', exact: true }).click();
+    await wait(250);
+    for (const [dx, dy] of pts.slice(0, -1)) await clickAt(dx, dy);
+    await clickAt(pts.at(-1)[0], pts.at(-1)[1], true);
+    await wait(1100);
+  };
+  await drawPlot([[-12, -14], [12, -14], [12, 20], [-12, 20]]);
+  const blocked = await text('.message');
+  console.log('BLOCKED:', blocked.slice(0, 220));
+  check('a plot covering the street is blocked', /covers part of .* by up to /.test(blocked) && (await page.locator('.card').count()) === 0, blocked.slice(0, 140));
+  const repairBtn = page.getByRole('button', { name: 'Move front edge to the street boundary', exact: true });
+  check('offers a one-click repair', (await repairBtn.count()) === 1);
+  await repairBtn.click();
   await wait(1200);
-  const drawn = await text('.metric');
-  console.log('DRAWN:', drawn.slice(0, 120), 'NOTICE:', await text('.message'));
-  check('drawing a new plot recomputes everything', (await page.locator('.card').count()) >= 1 && !drawn.includes('1,317'), drawn.slice(0, 70));
-
-  if (await page.getByRole('button', { name: 'Cancel', exact: true }).count()) await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  const repaired = await text('.metric');
+  console.log('REPAIRED:', repaired.slice(0, 140), '::', (await text('.message')).slice(0, 100));
+  check('repair moves the front edge onto the street boundary', (await page.locator('.card').count()) >= 1 && !/covers part of/.test(await text('.message')), repaired.slice(0, 110));
+  await shot('repaired');
+  await drawPlot([[-12, -3.5], [12, -3.5], [12, 20], [-12, 20]]);
+  const snapped = await text('.metric');
+  console.log('SNAPPED:', snapped.slice(0, 140), '::', (await text('.message')).slice(0, 100));
+  check('corners near the street snap to its boundary', (await page.locator('.card').count()) >= 1 && !/covers part of/.test(await text('.message')) && /4[7-9]\dm²|50\dm²/.test(snapped), snapped.slice(0, 110));
   await wait(600);
   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
   await wait(1200);

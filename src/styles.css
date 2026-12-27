@@ -899,3 +899,20 @@ input[type="range"] {
   width: auto;
   padding: 8px 18px;
 }
+.message.error {
+  background: #fbe9e9;
+  border-color: #f1c4c4;
+  color: #7a1f1f;
+}
+.message .btn.small {
+  width: auto;
+  flex: none;
+  padding: 6px 10px;
+  font-size: 12px;
+  margin-top: 6px;
+}
+.message.error .btn.small {
+  background: #7a1f1f;
+  border-color: #7a1f1f;
+  color: #fff;
+}

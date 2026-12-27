@@ -145,6 +145,18 @@ export function capsule(a: Pt, b: Pt, d: number): MultiPoly {
   return fromPaths(r);
 }
 
+export function bufferLine(line: Ring, d: number): MultiPoly {
+  if (line.length < 2 || d <= 0) return [];
+  const L = lib();
+  const p = L.MakePath64(line.flatMap(([x, y]) => [Math.round(x * SCALE), Math.round(y * SCALE)]));
+  const ps = new L.Paths64();
+  ps.push_back(p);
+  p.delete();
+  const r = L.InflatePaths64(ps, d * SCALE, L.JoinType.Round, L.EndType.Joined, 2, 0.25);
+  ps.delete();
+  return fromPaths(r);
+}
+
 function boolOp(op: 'Union64' | 'Difference64' | 'Intersect64', a: MultiPoly, b: MultiPoly): MultiPoly {
   const L = lib();
   const pa = toPaths(a);

@@ -7,7 +7,8 @@ export async function initEngine(): Promise<void> {
 
 export { evaluateScenario } from './designs';
 export { computeEnvelope, computeSetbacks, allowedHeightAt, floorMinFront, roadFrame } from './envelope';
-export { area, multiArea, ensureCCW, makeFrame, toLocal, toLonLat, validateRing, dedupeRing, signedAreaRing } from './geometry';
+export { area, bbox, multiArea, ensureCCW, makeFrame, toLocal, toLonLat, validateRing, dedupeRing, signedAreaRing } from './geometry';
 export { ZONE, SOURCES, PARKING, CLASS } from './rules';
 export { loadClipper, setClipper } from './clipper';
+export { ROAD_TOLERANCE, FRONTAGE_SEARCH, detectConflicts, detectFrontage, nearestSnap, repairFrontEdge, roadHalfWidth, frontageStreetFor } from './conflicts';
 export * from './types';
