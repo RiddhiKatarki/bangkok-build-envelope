@@ -532,6 +532,11 @@ export default function App() {
               ) : null}
             </div>
           )}
+          {selected && (
+            <div className="floors-label" role="status">
+              <b>{selected.floors}</b> floor{selected.floors === 1 ? '' : 's'} <span>· Scheme {selected.id} · {selected.height.toFixed(1)} m{selected.feasible ? '' : ' · closest fit'}</span>
+            </div>
+          )}
           </div>
           {intro && (
             <div className="intro" onClick={() => setIntro(false)} role="dialog" aria-label="How to use">

@@ -119,6 +119,9 @@ try {
   console.log('CARDS:', await text('.card'));
   console.log('MESSAGES:', await text('.message'));
   console.log('CHECKLIST:', await text('.check-row'));
+  const floorsShown = await text('.floors-label');
+  console.log('FLOORS LABEL:', floorsShown);
+  check('the map labels the floor count of the selected scheme', /3 floors · Scheme A · 9\.0 m/.test(floorsShown), floorsShown);
   check('renders the map canvas', (await page.locator('.maplibregl-canvas').count()) === 1);
   check('renders neighbour buildings layer', (await page.locator('.metric').count()) === 6, `${await page.locator('.metric').count()} metrics`);
   check('shows two concept schemes', (await page.locator('.card').count()) === 2);
@@ -194,7 +197,8 @@ try {
   const limitedMsg = await seeText('.message', /Limited to 4 floors/);
   const limited = await text('.card');
   console.log('FLOOR LIMIT 4:', limited.slice(0, 200), '::', limitedMsg.slice(0, 200));
-  check('a floor limit of 4 holds both schemes to 4 floors', /4 fl/.test(limited) && !/[5-7] fl/.test(limited) && /Limited to 4 floors by your setting\. The rules alone would allow up to 7 floors\./.test(limitedMsg), `${limited.slice(0, 120)} :: ${limitedMsg.slice(0, 120)}`);
+  const limitedFloors = await text('.floors-label');
+  check('a floor limit of 4 holds both schemes to 4 floors', /4 fl/.test(limited) && !/[5-7] fl/.test(limited) && /Limited to 4 floors by your setting\. The rules alone would allow up to 7 floors\./.test(limitedMsg) && /^4 floors · Scheme A/.test(limitedFloors), `${limited.slice(0, 120)} :: ${limitedMsg.slice(0, 120)}`);
   await floors.selectOption('');
   const restored = await seeText('.card', /7 fl/);
   check('back to Auto restores the 7-floor scheme', /7 fl/.test(restored) && !/Limited to/.test(await text('.message')), restored.slice(0, 120));
@@ -217,6 +221,8 @@ try {
   await page.locator('.card').nth(1).click();
   await wait(500);
   check('selecting scheme B updates the checklist', /Scheme B checklist/.test(await text('.section-head h3')));
+  const schemeBFloors = await seeText('.floors-label', /2 floors · Scheme B/);
+  check('the floor label follows the selected scheme', /2 floors · Scheme B · 6\.0 m/.test(schemeBFloors), schemeBFloors);
   await page.locator('.card').nth(0).click();
 
   // Keeping an existing building: in the top view, click a building marked for clearance.

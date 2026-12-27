@@ -997,6 +997,26 @@ input[type="range"] {
   color: var(--ink-3);
   font-weight: 450;
 }
+.floors-label {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid var(--accent);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+.floors-label b {
+  color: #b85f0a;
+  font-weight: 700;
+}
+.floors-label span {
+  color: var(--ink-3);
+  font-weight: 450;
+}
 
 .sw.second {
   background: #7b4fb0;
