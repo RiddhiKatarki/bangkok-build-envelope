@@ -95,6 +95,15 @@ const setRange = (index, value) =>
     el.dispatchEvent(new Event('change', { bubbles: true }));
   }, value);
 const wait = (ms) => page.waitForTimeout(ms);
+// Reads an element's text until it matches: a check must not depend on how fast the runner evaluates a scheme.
+const seeText = async (sel, re, timeout = 8000) => {
+  const t0 = Date.now();
+  for (;;) {
+    const t = await text(sel);
+    if (re.test(t) || Date.now() - t0 > timeout) return t;
+    await wait(100);
+  }
+};
 const check = (name, ok, detail = '') => {
   console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' :: ' + detail : ''}`);
   if (!ok) process.exitCode = 1;
@@ -170,33 +179,29 @@ try {
 
   const condoMetrics = await text('.metric');
   await page.getByRole('button', { name: 'Office', exact: true }).click();
-  await wait(900);
-  const office = await text('.check-row');
+  const office = await seeText('.check-row', /Office permitted in Y\.6/);
   const officeMetrics = await text('.metric');
   check('building type change updates the checklist', /Office permitted in Y\.6/.test(office) && officeMetrics !== condoMetrics, officeMetrics.split('|')[2]?.slice(0, 80));
   await page.getByRole('button', { name: 'Condominium', exact: true }).click();
   await wait(700);
 
   await page.getByRole('button', { name: 'Capacity study', exact: true }).click();
-  await wait(900);
-  const capacity = await text('.card');
+  const capacity = await seeText('.card', /5,9\d\dm² floor area/);
   check('capacity study fills the envelope', /5,9\d\dm² floor area/.test(capacity), capacity.slice(0, 140));
   // A floor limit caps both schemes and says what the rules would have allowed.
   const floors = page.locator('.panel.left select');
   await floors.selectOption('4');
-  await wait(900);
+  const limitedMsg = await seeText('.message', /Limited to 4 floors/);
   const limited = await text('.card');
-  const limitedMsg = await text('.message');
   console.log('FLOOR LIMIT 4:', limited.slice(0, 200), '::', limitedMsg.slice(0, 200));
   check('a floor limit of 4 holds both schemes to 4 floors', /4 fl/.test(limited) && !/[5-7] fl/.test(limited) && /Limited to 4 floors by your setting\. The rules alone would allow up to 7 floors\./.test(limitedMsg), `${limited.slice(0, 120)} :: ${limitedMsg.slice(0, 120)}`);
   await floors.selectOption('');
-  await wait(900);
-  check('back to Auto restores the 7-floor scheme', /7 fl/.test(await text('.card')) && !/Limited to/.test(await text('.message')), (await text('.card')).slice(0, 120));
+  const restored = await seeText('.card', /7 fl/);
+  check('back to Auto restores the 7-floor scheme', /7 fl/.test(restored) && !/Limited to/.test(await text('.message')), restored.slice(0, 120));
   await page.getByRole('button', { name: 'Surface', exact: true }).click();
   await wait(900);
   await floors.selectOption('5');
-  await wait(900);
-  const unmet = await text('.message');
+  const unmet = await seeText('.message', /No scheme with 5 floors passes/);
   const unmetCards = await text('.card');
   console.log('FLOOR LIMIT 5:', unmetCards.slice(0, 200), '::', unmet.slice(0, 240));
   check('a floor limit that cannot be met says what stops it', /No scheme with 5 floors passes every checked rule; the tallest that does has 4 floors\. The closest scheme with 5 floors fails on Parking spaces\./.test(unmet) && /4 fl/.test(unmetCards) && !/[5-7] fl/.test(unmetCards), `${unmetCards.slice(0, 100)} :: ${unmet.slice(0, 160)}`);
