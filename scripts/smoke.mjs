@@ -132,6 +132,8 @@ try {
   check('checklist lists rules', (await page.locator('.check-row').count()) >= 12, `${await page.locator('.check-row').count()} checks`);
   // Diagnostic: is the plot outline actually rendered along every edge?
   const edgeProbe = async (label) => {
+    // The outline can only be found once the map has loaded and finished moving the plot into place.
+    await page.waitForFunction(() => { const m = window.__map; return m.loaded() && m.isStyleLoaded() && !m.isMoving(); }, null, { timeout: 20000 }).catch(() => {});
     const res = await page.evaluate(() => {
       const m = window.__map;
       return m.getSource('plot').getData().then((d) => {
