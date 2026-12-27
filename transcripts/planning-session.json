@@ -20,17 +20,17 @@
     },
     "cost": 0,
     "tokens": {
-      "input": 7648332,
-      "output": 252338,
-      "reasoning": 249303,
+      "input": 7726093,
+      "output": 269486,
+      "reasoning": 269829,
       "cache": {
-        "read": 127602227,
+        "read": 143446387,
         "write": 0
       }
     },
     "time": {
       "created": 1798301355058,
-      "updated": 1798345337312
+      "updated": 1798345948296
     }
   },
   "messages": [
@@ -36286,19 +36286,22 @@
         },
         "cost": 0,
         "tokens": {
-          "input": 0,
-          "output": 0,
-          "reasoning": 0,
+          "total": 743807,
+          "input": 36302,
+          "output": 172,
+          "reasoning": 10565,
           "cache": {
-            "read": 0,
-            "write": 0
+            "write": 0,
+            "read": 696768
           }
         },
         "modelID": "glm-5.4",
         "providerID": "surplus",
         "time": {
-          "created": 1798345337308
+          "created": 1798345337308,
+          "completed": 1798345458843
         },
+        "finish": "tool-calls",
         "id": "msg_2b5bc29dc002iAAc4xWFkCsEOh",
         "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
       },
@@ -36336,22 +36339,2154 @@
           "tool": "bash",
           "callID": "call_bed4e67b98b24fc3a6bcc5d1",
           "state": {
-            "metadata": {
-              "output": "## main...origin/main\n?? brief.pdf\n?? session-export.json\n"
-            },
-            "status": "running",
+            "status": "completed",
             "input": {
               "command": "git status --short --branch | head -3 && opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/planning-session.json && git add transcripts/planning-session.json && git commit -q -m \"Update planning session transcript: corner-plot clause verification\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1",
               "timeout": 150000,
               "workdir": "/config/workspace"
             },
+            "output": "## main...origin/main\n?? brief.pdf\n?? session-export.json\nExporting session: ses_d4ce2f3cdffeWvoSFF2Q6e5C3q\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   311809c..6b56020  main -> main\n",
+            "metadata": {
+              "output": "## main...origin/main\n?? brief.pdf\n?? session-export.json\nExporting session: ses_d4ce2f3cdffeWvoSFF2Q6e5C3q\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   311809c..6b56020  main -> main\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "git status --short --branch | head -3 && opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/planning-session.json && git add transcripts/planning-session.json && git commit -q -m \"Update planning session transcript: corner-plot clause verification\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1",
             "time": {
-              "start": 1798345455974
+              "start": 1798345455974,
+              "end": 1798345458837
             }
           },
           "id": "prt_2b5bdf95f001Uz8VQWOkK7EegR",
           "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
           "messageID": "msg_2b5bc29dc002iAAc4xWFkCsEOh"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 743807,
+            "input": 36302,
+            "output": 172,
+            "reasoning": 10565,
+            "cache": {
+              "write": 0,
+              "read": 696768
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5be04980017v2e3kyhwjofBq",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bc29dc002iAAc4xWFkCsEOh"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 746521,
+          "input": 10850,
+          "output": 2593,
+          "reasoning": 22,
+          "cache": {
+            "write": 0,
+            "read": 733056
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345458866,
+          "completed": 1798345487695
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5be04b2002IpQeP1351bSuQA",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5be25d4001aDuXyGay02MC8e",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be04b2002IpQeP1351bSuQA"
+        },
+        {
+          "type": "reasoning",
+          "text": "Now the engine. Write a patch script file for the engine changes (types, rules, envelope, designs).",
+          "time": {
+            "start": 1798345467356,
+            "end": 1798345467360
+          },
+          "id": "prt_2b5be25dc001Dd03TtBaRpYAKC",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be04b2002IpQeP1351bSuQA"
+        },
+        {
+          "type": "text",
+          "text": "Transcript pushed (`6b56020`). Now the engine: a second street on another edge, the corner cut, and the wider-street height plane.",
+          "time": {
+            "start": 1798345467361,
+            "end": 1798345487001
+          },
+          "id": "prt_2b5be25e1001gUNs31WfnOxLdf",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be04b2002IpQeP1351bSuQA"
+        },
+        {
+          "type": "tool",
+          "tool": "write",
+          "callID": "call_694850bbd1c249e9b8508e8e",
+          "state": {
+            "status": "completed",
+            "input": {
+              "content": "const fs = require('fs');\nconst patch = (file, pairs) => {\n  let s = fs.readFileSync(file, 'utf8');\n  for (const [a, b] of pairs) {\n    if (!s.includes(a)) throw new Error(file + ' missing: ' + a.slice(0, 80));\n    s = s.replace(a, b);\n  }\n  fs.writeFileSync(file, s);\n};\n\npatch('src/engine/types.ts', [\n  [\n    \"export interface PlotInput {\\n  ring: Ring;\\n  frontEdge: number;\\n  frame: Frame;\\n}\",\n    \"export interface SecondStreet {\\n  edge: number;\\n  name: string;\\n  width: number;\\n  widthSource: RoadWidthSource;\\n}\\n\\nexport interface PlotInput {\\n  ring: Ring;\\n  frontEdge: number;\\n  frame: Frame;\\n  secondStreet?: SecondStreet | null;\\n}\",\n  ],\n  [\n    \"  heightPlane: { width: number; gap: number; frontEdge: number; cap: number };\",\n    \"  heightPlane: { width: number; gap: number; frontEdge: number; cap: number; streetName: string; wider: boolean };\\n  second: { edge: number; name: string; width: number; applied: number } | null;\\n  corner: { vertex: number; angle: number; chamfer: MultiPoly; legs: [number, number] } | null;\\n  throughLot: boolean;\",\n  ],\n  [\n    \"  separationRequired: number | null;\\n  separationActual: number | null;\\n  regimeHeight: number;\",\n    \"  separationRequired: number | null;\\n  separationActual: number | null;\\n  regimeHeight: number;\\n  heightEdge: number;\\n  heightWidth: number;\\n  heightGap: number;\\n  usedWider: boolean;\\n  narrowLength: number | null;\",\n  ],\n]);\n\npatch('src/engine/rules.ts', [\n  [\n    \"export const HEIGHT = { factor: 2 };\",\n    \"export const CORNER = {\\n  /** Ministerial Regulation No. 55, clauses 45-46: height from the wider of two streets. */\\n  maxLengthNarrow: 60,\\n  throughMaxDistance: 60,\\n  heightSource: withClause(SOURCES.mr55, 'Clauses 45-46'),\\n  /** Bangkok ordinance clause 51: the corner must be cut; nothing may be built in the cut. */\\n  chamferLeg: 4,\\n  maxCornerAngle: 135,\\n  minStreetWidth: 3,\\n  cutSource: withClause(SOURCES.bma, 'Clause 51'),\\n};\\n\\nexport const HEIGHT = { factor: 2 };\",\n  ],\n]);\n\npatch('src/engine/envelope.ts', [\n  [\n    \"import { CLASS, HEIGHT, OPEN_SPACE, SETBACK, ZONE } from './rules';\",\n    \"import { CLASS, CORNER, HEIGHT, OPEN_SPACE, SETBACK, ZONE } from './rules';\",\n  ],\n  [\n    \"    if (i === input.plot.frontEdge) {\\n      out.push({\",\n    \"    if (input.plot.secondStreet && i === input.plot.secondStreet.edge) {\\n      const second = input.plot.secondStreet;\\n      const rule = SETBACK.road(second.width);\\n      const fromEdge = Math.max(0, (rule.kind === 'centreline' ? rule.d - second.width / 2 : rule.d) - input.road.gap);\\n      out.push({\\n        index: i,\\n        type: 'road',\\n        distances: [\\n          {\\n            rule: rule.kind === 'centreline' ? `Second street under 10 m: 6 m from its centreline (${second.width / 2} m of road)` : `Second street ${second.width} m: ${rule.d} m from its boundary`,\\n            value: fromEdge,\\n          },\\n          { rule: `Surrounding clearance (building ${buildingHeight.toFixed(1)} m)`, value: clearance },\\n        ],\\n        applied: Math.max(fromEdge, clearance),\\n      });\\n    } else if (i === input.plot.frontEdge) {\\n      out.push({\",\n  ],\n  [\n    \"export function computeEnvelope(input: ScenarioInput): Envelope {\",\n    `export function cornerBetween(ring: Ring, edgeA: number, edgeB: number): { vertex: number; angle: number } | null {\n  const n = ring.length;\n  let vertex = -1;\n  if (edgeB === (edgeA + 1) % n) vertex = (edgeA + 1) % n;\n  else if (edgeA === (edgeB + 1) % n) vertex = (edgeB + 1) % n;\n  else return null;\n  const v = ring[vertex];\n  const other = (e: number): Pt => (e === vertex ? ring[(e + 1) % n] : ring[e]);\n  const a = other(edgeA);\n  const b = other(edgeB);\n  const ux = a[0] - v[0];\n  const uy = a[1] - v[1];\n  const wx = b[0] - v[0];\n  const wy = b[1] - v[1];\n  const la = Math.hypot(ux, uy);\n  const lb = Math.hypot(wx, wy);\n  if (!la || !lb) return null;\n  const cos = Math.min(1, Math.max(-1, (ux * wx + uy * wy) / (la * lb)));\n  return { vertex, angle: (Math.acos(cos) * 180) / Math.PI };\n}\n\n/** The triangle that must stay free at a street corner: leg metres back along each street edge. */\nexport function cornerCut(ring: Ring, vertex: number, edgeA: number, edgeB: number, leg: number): { poly: MultiPoly; legs: [number, number] } {\n  const n = ring.length;\n  const v = ring[vertex];\n  const other = (e: number): Pt => (e === vertex ? ring[(e + 1) % n] : ring[e]);\n  const legOf = (e: number) => {\n    const o = other(e);\n    const len = Math.hypot(o[0] - v[0], o[1] - v[1]);\n    const l = Math.min(leg, len / 2);\n    return { pt: [v[0] + ((o[0] - v[0]) * l) / len, v[1] + ((o[1] - v[1]) * l) / len] as Pt, leg: l };\n  };\n  const a = legOf(edgeA);\n  const b = legOf(edgeB);\n  const tri: Ring = [\n    [v[0], v[1]],\n    [a.pt[0], a.pt[1]],\n    [b.pt[0], b.pt[1]],\n  ];\n  if (signedAreaRing(tri) < 0) tri.reverse();\n  return { poly: [{ outer: tri, holes: [] }], legs: [a.leg, b.leg] };\n}\n\nexport function computeEnvelope(input: ScenarioInput): Envelope {`,\n  ],\n  [\n    \"  const setbacks = computeSetbacks(input, height);\\n  const kept = input.keptBuildings ?? [];\",\n    \"  const setbacks = computeSetbacks(input, height);\\n  const second = input.plot.secondStreet ?? null;\\n  const frontEdge = input.plot.frontEdge;\\n  const cornerGeo = second ? cornerBetween(ring, frontEdge, second.edge) : null;\\n  let corner: Envelope['corner'] = cornerGeo ? { ...cornerGeo, chamfer: [], legs: [0, 0] } : null;\\n  if (cornerGeo && cornerGeo.angle < CORNER.maxCornerAngle && second!.width >= CORNER.minStreetWidth && input.road.width >= CORNER.minStreetWidth) {\\n    const cut = cornerCut(ring, cornerGeo.vertex, frontEdge, second!.edge, CORNER.chamferLeg);\\n    const clipped = intersection(cut.poly, [{ outer: ring, holes: [] }]);\\n    corner = { ...cornerGeo, chamfer: clipped.length ? clipped : cut.poly, legs: cut.legs };\\n  }\\n  const kept = input.keptBuildings ?? [];\",\n  ],\n  [\n    \"  const buildable = exclusion.length ? difference(setbackRegion, exclusion) : setbackRegion;\\n  const buildableArea = multiArea(buildable);\",\n    \"  const cutOut = corner?.chamfer.length ? difference(setbackRegion, corner.chamfer) : setbackRegion;\\n  const buildable = exclusion.length ? difference(cutOut, exclusion) : cutOut;\\n  const buildableArea = multiArea(buildable);\",\n  ],\n  [\n    \"  const sFront = setbacks[input.plot.frontEdge]?.applied ?? 0;\\n  const floors = [];\\n  for (let k = 1; k <= regimeFloors; k++) {\\n    const minFront = Math.max(sFront, floorMinFront(k, hf, input.road.width, input.road.gap));\\n    const poly = clipToFront(buildable, ring, input.plot.frontEdge, minFront);\",\n    \"  // Corner plot of two different widths: clause 46 measures height from the wider street, if the plot is 60 m or less along the narrower one.\\n  const edgeLen = (e: number) => {\\n    const a = ring[e];\\n    const b = ring[(e + 1) % ring.length];\\n    return Math.hypot(b[0] - a[0], b[1] - a[1]);\\n  };\\n  const useWider = !!corner && second!.width !== input.road.width && edgeLen(second!.width < input.road.width ? second!.edge : frontEdge) <= CORNER.maxLengthNarrow;\\n  const heightEdge = useWider ? second!.edge : frontEdge;\\n  const planeWidth = useWider ? second!.width : input.road.width;\\n  const planeGap = useWider ? 0 : input.road.gap;\\n  const sFront = setbacks[heightEdge]?.applied ?? 0;\\n  const floors = [];\\n  for (let k = 1; k <= regimeFloors; k++) {\\n    const minFront = Math.max(sFront, floorMinFront(k, hf, planeWidth, planeGap));\\n    const poly = clipToFront(buildable, ring, heightEdge, minFront);\",\n  ],\n  [\n    \"    heightPlane: { width: input.road.width, gap: input.road.gap, frontEdge: input.plot.frontEdge, cap: height },\",\n    \"    heightPlane: { width: planeWidth, gap: planeGap, frontEdge: heightEdge, cap: height, streetName: useWider ? second!.name : 'the frontage', wider: useWider },\\n    second: second ? { ...second, applied: setbacks[second.edge]?.applied ?? 0 } : null,\\n    corner,\\n    throughLot: !!second && !cornerGeo,\",\n  ],\n]);\nconsole.log('engine types/rules/envelope patched');\n",
+              "filePath": "/tmp/opencode/patch_corner1.cjs"
+            },
+            "output": "Wrote file successfully.",
+            "metadata": {
+              "diagnostics": {},
+              "filepath": "/tmp/opencode/patch_corner1.cjs",
+              "exists": false,
+              "truncated": false
+            },
+            "title": "tmp/opencode/patch_corner1.cjs",
+            "time": {
+              "start": 1798345486592,
+              "end": 1798345486597
+            }
+          },
+          "id": "prt_2b5be70fb0017Pego2PBWOH1Zt",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be04b2002IpQeP1351bSuQA"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_ef5e18e0d42c4fd88e05fc2c",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node /tmp/opencode/patch_corner1.cjs && npx tsc --noEmit -p tsconfig.json 2>&1 | head -12",
+              "timeout": 120000,
+              "workdir": "/config/workspace"
+            },
+            "output": "engine types/rules/envelope patched\nsrc/engine/designs.ts(292,9): error TS2739: Type '{ id: string; label: string; summary: string; floors: number; height: number; floorHeight: number; base: MultiPoly; plates: FloorPlate[]; gfa: number; footprint: number; open: number; openRatio: number; ... 21 more ...; limiting: ...; }' is missing the following properties from type 'Design': heightEdge, heightWidth, heightGap, usedWider, narrowLength\nsrc/engine/envelope.ts(138,7): error TS2304: Cannot find name 'signedAreaRing'.\n",
+            "metadata": {
+              "output": "engine types/rules/envelope patched\nsrc/engine/designs.ts(292,9): error TS2739: Type '{ id: string; label: string; summary: string; floors: number; height: number; floorHeight: number; base: MultiPoly; plates: FloorPlate[]; gfa: number; footprint: number; open: number; openRatio: number; ... 21 more ...; limiting: ...; }' is missing the following properties from type 'Design': heightEdge, heightWidth, heightGap, usedWider, narrowLength\nsrc/engine/envelope.ts(138,7): error TS2304: Cannot find name 'signedAreaRing'.\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node /tmp/opencode/patch_corner1.cjs && npx tsc --noEmit -p tsconfig.json 2>&1 | head -12",
+            "time": {
+              "start": 1798345486993,
+              "end": 1798345487688
+            }
+          },
+          "id": "prt_2b5be7288001ZUJF79E6Y3472F",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be04b2002IpQeP1351bSuQA"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 746521,
+            "input": 10850,
+            "output": 2593,
+            "reasoning": 22,
+            "cache": {
+              "write": 0,
+              "read": 733056
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5be754b001FHkCga1m0kaLzu",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be04b2002IpQeP1351bSuQA"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 746953,
+          "input": 2801,
+          "output": 253,
+          "reasoning": 27,
+          "cache": {
+            "write": 0,
+            "read": 743872
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345487718,
+          "completed": 1798345495895
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5be7566002w4vPnaFag3LMPd",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5be9513001vYLSNDLtuBoSYC",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be7566002w4vPnaFag3LMPd"
+        },
+        {
+          "type": "reasoning",
+          "text": "Fix: envelope.ts import signedAreaRing from './clipper' (it's exported from clipper.ts). Then patch designs.ts.",
+          "time": {
+            "start": 1798345495829,
+            "end": 1798345495842
+          },
+          "id": "prt_2b5be9515001XfJ7EFtZ7OXUTq",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be7566002w4vPnaFag3LMPd"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_f8f8d19f7b6142fcba21c81b",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "sed -i \"s#^import { capsule, difference, inflate, intersection, union } from './clipper';#import { capsule, difference, inflate, intersection, signedAreaRing, union } from './clipper';#\" src/engine/envelope.ts && grep -n \"signedAreaRing, union\" src/engine/envelope.ts | head -2 && grep -n \"const exclusion = keptExclusion(kept, n \\* hf\\|    if (!region.length) return null;\\|  const height = floors \\* hf;\\|    const minFront = Math.max(sBase, floorMinFront(k, hf, W, input.road.gap));\\|    const poly = clipToFront(base, ring, frontEdge, minFront);\\|  const top = d.plates\\[d.plates.length - 1\\];\\|    id: 'HEIGHT_ROAD'\\|    regimeHeight: n \\* hf,\\|  const kept = input.keptBuildings ?? \\[\\];\\n  if (kept.length) {\" src/engine/designs.ts | cut -c1-120",
+              "timeout": 10000,
+              "workdir": "/config/workspace"
+            },
+            "output": "1:import { capsule, difference, inflate, intersection, signedAreaRing, union } from './clipper';\n79:  const top = d.plates[d.plates.length - 1];\n81:    id: 'HEIGHT_ROAD', title: 'Road height plane', status: top.top <= 2 * (W + input.road.gap + top.minFront) + 1e-6 \n191:    const exclusion = keptExclusion(kept, n * hf, !!input.solidWalls);\n193:    if (!region.length) return null;\n204:    const minFront = Math.max(sBase, floorMinFront(k, hf, W, input.road.gap));\n205:    const poly = clipToFront(base, ring, frontEdge, minFront);\n241:  const height = floors * hf;\n323:    regimeHeight: n * hf,\n",
+            "metadata": {
+              "output": "1:import { capsule, difference, inflate, intersection, signedAreaRing, union } from './clipper';\n79:  const top = d.plates[d.plates.length - 1];\n81:    id: 'HEIGHT_ROAD', title: 'Road height plane', status: top.top <= 2 * (W + input.road.gap + top.minFront) + 1e-6 \n191:    const exclusion = keptExclusion(kept, n * hf, !!input.solidWalls);\n193:    if (!region.length) return null;\n204:    const minFront = Math.max(sBase, floorMinFront(k, hf, W, input.road.gap));\n205:    const poly = clipToFront(base, ring, frontEdge, minFront);\n241:  const height = floors * hf;\n323:    regimeHeight: n * hf,\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "sed -i \"s#^import { capsule, difference, inflate, intersection, union } from './clipper';#import { capsule, difference, inflate, intersection, signedAreaRing, union } from './clipper';#\" src/engine/envelope.ts && grep -n \"signedAreaRing, union\" src/engine/envelope.ts | head -2 && grep -n \"const exclusion = keptExclusion(kept, n \\* hf\\|    if (!region.length) return null;\\|  const height = floors \\* hf;\\|    const minFront = Math.max(sBase, floorMinFront(k, hf, W, input.road.gap));\\|    const poly = clipToFront(base, ring, frontEdge, minFront);\\|  const top = d.plates\\[d.plates.length - 1\\];\\|    id: 'HEIGHT_ROAD'\\|    regimeHeight: n \\* hf,\\|  const kept = input.keptBuildings ?? \\[\\];\\n  if (kept.length) {\" src/engine/designs.ts | cut -c1-120",
+            "time": {
+              "start": 1798345495847,
+              "end": 1798345495861
+            }
+          },
+          "id": "prt_2b5be9523001YLAo95W6OUHdcY",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be7566002w4vPnaFag3LMPd"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 746953,
+            "input": 2801,
+            "output": 253,
+            "reasoning": 27,
+            "cache": {
+              "write": 0,
+              "read": 743872
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5be95530010mM2MAeXBsW24J",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be7566002w4vPnaFag3LMPd"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 747216,
+          "input": 521,
+          "output": 71,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 746624
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345495924,
+          "completed": 1798345500502
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5be9574002OJVro2qelh4onY",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5bea741001UFPqbcZ5AOnAMD",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be9574002OJVro2qelh4onY"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_310ab8235a934c14a3ea21e8",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "sed -n '186,210p' src/engine/designs.ts | cut -c1-170; echo ----; sed -n '78,84p' src/engine/designs.ts | cut -c1-120",
+              "timeout": 10000,
+              "workdir": "/config/workspace"
+            },
+            "output": "  const hf = input.floorHeight;\n  const W = input.road.width;\n  const kept = input.keptBuildings ?? [];\n  if (kept.length) {\n    // Ministerial Regulation No. 55, clause 48: keep the required distance from buildings that stay.\n    const exclusion = keptExclusion(kept, n * hf, !!input.solidWalls);\n    if (exclusion.length) region = difference(region, exclusion);\n    if (!region.length) return null;\n  }\n  const sFront = setbacks[frontEdge].applied;\n  const sBase = Math.max(sFront, yard);\n  const base = clipToFront(region, ring, frontEdge, sBase);\n  const footprint = multiArea(base);\n  if (footprint < 40) return null;\n  if (multiArea(clipToFront(base, ring, frontEdge, sBase + 6)) < footprint * 0.5) return null;\n\n  const plates: FloorPlate[] = [];\n  for (let k = 1; k <= n; k++) {\n    const minFront = Math.max(sBase, floorMinFront(k, hf, W, input.road.gap));\n    const poly = clipToFront(base, ring, frontEdge, minFront);\n    const a = multiArea(poly);\n    if (a < 40) break;\n    plates.push({ k, top: k * hf, minFront, poly, area: a });\n  }\n  if (!plates.length) return null;\n----\n  });\n  const top = d.plates[d.plates.length - 1];\n  out.push({\n    id: 'HEIGHT_ROAD', title: 'Road height plane', status: top.top <= 2 * (W + input.road.gap + top.minFront) + 1e-6 ? '\n    note: `Top floor at ${top.top.toFixed(1)} m starts ${top.minFront.toFixed(1)} m in; allowed 2 × (${W} + ${input.roa\n  });\n  const kept = input.keptBuildings ?? [];\n",
+            "metadata": {
+              "output": "  const hf = input.floorHeight;\n  const W = input.road.width;\n  const kept = input.keptBuildings ?? [];\n  if (kept.length) {\n    // Ministerial Regulation No. 55, clause 48: keep the required distance from buildings that stay.\n    const exclusion = keptExclusion(kept, n * hf, !!input.solidWalls);\n    if (exclusion.length) region = difference(region, exclusion);\n    if (!region.length) return null;\n  }\n  const sFront = setbacks[frontEdge].applied;\n  const sBase = Math.max(sFront, yard);\n  const base = clipToFront(region, ring, frontEdge, sBase);\n  const footprint = multiArea(base);\n  if (footprint < 40) return null;\n  if (multiArea(clipToFront(base, ring, frontEdge, sBase + 6)) < footprint * 0.5) return null;\n\n  const plates: FloorPlate[] = [];\n  for (let k = 1; k <= n; k++) {\n    const minFront = Math.max(sBase, floorMinFront(k, hf, W, input.road.gap));\n    const poly = clipToFront(base, ring, frontEdge, minFront);\n    const a = multiArea(poly);\n    if (a < 40) break;\n    plates.push({ k, top: k * hf, minFront, poly, area: a });\n  }\n  if (!plates.length) return null;\n----\n  });\n  const top = d.plates[d.plates.length - 1];\n  out.push({\n    id: 'HEIGHT_ROAD', title: 'Road height plane', status: top.top <= 2 * (W + input.road.gap + top.minFront) + 1e-6 ? '\n    note: `Top floor at ${top.top.toFixed(1)} m starts ${top.minFront.toFixed(1)} m in; allowed 2 × (${W} + ${input.roa\n  });\n  const kept = input.keptBuildings ?? [];\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "sed -n '186,210p' src/engine/designs.ts | cut -c1-170; echo ----; sed -n '78,84p' src/engine/designs.ts | cut -c1-120",
+            "time": {
+              "start": 1798345500488,
+              "end": 1798345500498
+            }
+          },
+          "id": "prt_2b5bea743001YbjyNWLp8zajwh",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be9574002OJVro2qelh4onY"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 747216,
+            "input": 521,
+            "output": 71,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 746624
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5bea753001jC4xYwAoDCpRJp",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5be9574002OJVro2qelh4onY"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 749780,
+          "input": 516,
+          "output": 2128,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 747136
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345500521,
+          "completed": 1798345522308
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5bea7690020Dmw1bped8H3yY",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5bef871001CzTQihXRmmmLu7",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bea7690020Dmw1bped8H3yY"
+        },
+        {
+          "type": "tool",
+          "tool": "write",
+          "callID": "call_01b5edf2095f49d7b0b3278a",
+          "state": {
+            "status": "completed",
+            "input": {
+              "content": "const fs = require('fs');\nlet s = fs.readFileSync('src/engine/designs.ts', 'utf8');\nconst rep = (a, b) => {\n  if (!s.includes(a)) throw new Error('missing: ' + a.slice(0, 80));\n  s = s.replace(a, b);\n};\n\nrep(\"import { CLASS, EIA, FLOOR_MIN, OPEN_SPACE, PARKING, SETBACK, USE_RULES, ZONE } from './rules';\", \"import { CLASS, CORNER, EIA, FLOOR_MIN, OPEN_SPACE, PARKING, SETBACK, USE_RULES, ZONE } from './rules';\");\n\n// corner cut is removed from every candidate's region\nrep(\n  \"  if (kept.length) {\\n    // Ministerial Regulation No. 55, clause 48: keep the required distance from buildings that stay.\\n    const exclusion = keptExclusion(kept, n * hf, !!input.solidWalls);\\n    if (exclusion.length) region = difference(region, exclusion);\\n    if (!region.length) return null;\\n  }\",\n  \"  if (kept.length) {\\n    // Ministerial Regulation No. 55, clause 48: keep the required distance from buildings that stay.\\n    const exclusion = keptExclusion(kept, n * hf, !!input.solidWalls);\\n    if (exclusion.length) region = difference(region, exclusion);\\n    if (!region.length) return null;\\n  }\\n  if (env.corner?.chamfer.length) {\\n    // Bangkok ordinance clause 51: nothing may be built in the cut at a street corner.\\n    region = difference(region, env.corner.chamfer);\\n    if (!region.length) return null;\\n  }\"\n);\n\n// height street per candidate\nrep(\n  \"  if (multiArea(clipToFront(base, ring, frontEdge, sBase + 6)) < footprint * 0.5) return null;\\n\\n  const plates: FloorPlate[] = [];\\n  for (let k = 1; k <= n; k++) {\\n    const minFront = Math.max(sBase, floorMinFront(k, hf, W, input.road.gap));\\n    const poly = clipToFront(base, ring, frontEdge, minFront);\",\n  \"  if (multiArea(clipToFront(base, ring, frontEdge, sBase + 6)) < footprint * 0.5) return null;\\n\\n  // Corner plot of two different widths: clause 46 measures height from the wider street only while the\\n  // building is 60 m or less along the narrower one; otherwise the nearest street governs (clause 44).\\n  const second = input.plot.secondStreet ?? null;\\n  let heightEdge = frontEdge;\\n  let heightWidth = W;\\n  let heightGap = input.road.gap;\\n  let usedWider = false;\\n  let narrowLength: number | null = null;\\n  if (second && env.corner && second.width !== W) {\\n    const widerIsSecond = second.width > W;\\n    const narrowEdge = widerIsSecond ? frontEdge : second.edge;\\n    const ext = extentAlong(roadFrame(ring, narrowEdge), base);\\n    narrowLength = ext.uMax - ext.uMin;\\n    const ok = narrowLength <= CORNER.maxLengthNarrow;\\n    usedWider = ok;\\n    heightEdge = ok ? (widerIsSecond ? second.edge : frontEdge) : widerIsSecond ? frontEdge : second.edge;\\n    heightWidth = ok ? Math.max(W, second.width) : Math.min(W, second.width);\\n    heightGap = heightEdge === frontEdge ? input.road.gap : 0;\\n  }\\n  const sHeight = heightEdge === frontEdge ? sBase : setbacks[heightEdge].applied;\\n\\n  const plates: FloorPlate[] = [];\\n  for (let k = 1; k <= n; k++) {\\n    const minFront = Math.max(sHeight, floorMinFront(k, hf, heightWidth, heightGap));\\n    const poly = clipToFront(base, ring, heightEdge, minFront);\"\n);\n\nrep(\"    regimeHeight: n * hf,\", \"    regimeHeight: n * hf,\\n    heightEdge,\\n    heightWidth,\\n    heightGap,\\n    usedWider,\\n    narrowLength,\");\n\n// height plane check uses the street actually used\nrep(\n  \"    id: 'HEIGHT_ROAD', title: 'Road height plane', status: top.top <= 2 * (W + input.road.gap + top.minFront) + 1e-6 ? 'pass' : 'fail', required: top.top, actual: Math.round(2 * (W + input.road.gap + top.minFront) * 10) / 10, unit: 'm', source: SETBACK.heightSource,\\n    note: `Top floor at ${top.top.toFixed(1)} m starts ${top.minFront.toFixed(1)} m in; allowed 2 × (${W} + ${input.road.gap} + ${top.minFront.toFixed(1)}) = ${(2 * (W + input.road.gap + top.minFront)).toFixed(1)} m`,\",\n  \"    id: 'HEIGHT_ROAD',\\n    title: d.usedWider ? 'Height plane from the wider street' : 'Road height plane',\\n    status: top.top <= 2 * (d.heightWidth + d.heightGap + top.minFront) + 1e-6 ? 'pass' : 'fail',\\n    required: top.top,\\n    actual: Math.round(2 * (d.heightWidth + d.heightGap + top.minFront) * 10) / 10,\\n    unit: 'm',\\n    source: d.usedWider ? CORNER.heightSource : SETBACK.heightSource,\\n    note: `Top floor at ${top.top.toFixed(1)} m starts ${top.minFront.toFixed(1)} m in from a ${d.heightWidth} m street; allowed 2 × (${d.heightWidth} + ${d.heightGap} + ${top.minFront.toFixed(1)}) = ${(2 * (d.heightWidth + d.heightGap + top.minFront)).toFixed(1)} m`,\"\n);\n\n// corner rows\nrep(\n  \"  const kept = input.keptBuildings ?? [];\\n  if (kept.length) {\\n    const ok = (d.separationActual ?? 0)\",\n  \"  const second = input.plot.secondStreet ?? null;\\n  if (second && env.corner) {\\n    const wider = Math.max(second.width, W);\\n    const narrower = Math.min(second.width, W);\\n    const widerName = second.width > W ? second.name : 'the frontage';\\n    const narrowerName = second.width > W ? 'the frontage' : second.name;\\n    out.push({\\n      id: 'CORNER_HEIGHT',\\n      title: 'Corner plot: height measured from the wider street',\\n      status: 'pass',\\n      required: CORNER.maxLengthNarrow,\\n      actual: d.narrowLength === null ? undefined : Math.round(d.narrowLength),\\n      unit: 'm along the narrower street',\\n      source: CORNER.heightSource,\\n      note: d.usedWider\\n        ? `Building is ${d.narrowLength?.toFixed(0)} m along ${narrowerName} (${narrower} m), within the 60 m limit, so height is measured from ${widerName} (${wider} m).`\\n        : `Building is ${d.narrowLength?.toFixed(0)} m along ${narrowerName} (${narrower} m), over the 60 m limit, so height is measured from the nearest street instead.`,\\n      group: 'space',\\n    });\\n    if (env.corner.chamfer.length) {\\n      out.push({\\n        id: 'CORNER_CUT',\\n        title: 'Corner cut kept clear',\\n        status: 'pass',\\n        required: CORNER.chamferLeg,\\n        actual: Math.min(...env.corner.legs),\\n        unit: 'm',\\n        source: CORNER.cutSource,\\n        note: `${env.corner.legs[0].toFixed(1)} m and ${env.corner.legs[1].toFixed(1)} m cut back along the two streets at the ${env.corner.angle.toFixed(0)}° corner; nothing is built in the cut`,\\n        group: 'space',\\n      });\\n    }\\n  } else if (second && env.throughLot) {\\n    out.push({\\n      id: 'THROUGH_LOT',\\n      title: 'Through lot: streets on opposite sides',\\n      status: 'review',\\n      source: CORNER.heightSource,\\n      note: 'Clause 45 may allow height from the wider street when the two streets are 60 m apart or less. Not evaluated here; height is measured from the frontage.',\\n      group: 'space',\\n    });\\n  }\\n  const kept = input.keptBuildings ?? [];\\n  if (kept.length) {\\n    const ok = (d.separationActual ?? 0)\"\n);\nfs.writeFileSync('src/engine/designs.ts', s);\nconsole.log('designs patched');\n",
+              "filePath": "/tmp/opencode/patch_corner2.cjs"
+            },
+            "output": "Wrote file successfully.",
+            "metadata": {
+              "diagnostics": {},
+              "filepath": "/tmp/opencode/patch_corner2.cjs",
+              "exists": false,
+              "truncated": false
+            },
+            "title": "tmp/opencode/patch_corner2.cjs",
+            "time": {
+              "start": 1798345521271,
+              "end": 1798345521274
+            }
+          },
+          "id": "prt_2b5bef873001YA8LuZArPR3WMP",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bea7690020Dmw1bped8H3yY"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_7e97074c23694aa2ae991be1",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node /tmp/opencode/patch_corner2.cjs && npx tsc --noEmit -p tsconfig.json 2>&1 | head -12",
+              "timeout": 120000,
+              "workdir": "/config/workspace"
+            },
+            "output": "designs patched\n",
+            "metadata": {
+              "output": "designs patched\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node /tmp/opencode/patch_corner2.cjs && npx tsc --noEmit -p tsconfig.json 2>&1 | head -12",
+            "time": {
+              "start": 1798345521642,
+              "end": 1798345522300
+            }
+          },
+          "id": "prt_2b5bef9e6001Q7ZbJ4CLTRxxDw",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bea7690020Dmw1bped8H3yY"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 749780,
+            "input": 516,
+            "output": 2128,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 747136
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5befc7f0016RI3Q6C7SS5PrH",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bea7690020Dmw1bped8H3yY"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 752993,
+          "input": 2147,
+          "output": 1683,
+          "reasoning": 1515,
+          "cache": {
+            "write": 0,
+            "read": 747648
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345522333,
+          "completed": 1798345557064
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5befc9d002hlE3YtMi1uBZzw",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5bf1b5d001vEku0X6j5LurEX",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5befc9d002hlE3YtMi1uBZzw"
+        },
+        {
+          "type": "reasoning",
+          "text": "Typecheck clean (no output). Now engine tests for corner plots (write a test file), run all tests.\n\nTests:\n```ts\nconst frame = ...; road(w) helper.\nconst square = (w, d) => [[0,0],[w,0],[w,d],[0,d]];\n// Corner plot 30 × 40: frontage (south, 8 m) and second street on the east edge (edge 1: (30,0)->(30,40)), width 6.\nconst cornerInput = (frontW: number, secondW: number, over = {}) => ({ plot: { ring: square(30,40), frontEdge: 0, frame, secondStreet: { edge: 1, name: 'Soi Side', width: secondW, widthSource: 'assumed' } }, road: road(frontW), use: 'condo', floorHeight: 3, parking: 'surface', unitSize: 70, efficiency: 0.75, officeRatio: 0.8, keptBuildings: [], solidWalls: false, ...over });\n```\nTests:\n1. Corner geometry: `cornerBetween(square, 0, 1)` → vertex 1, angle 90. `cornerBetween(square, 0, 2)` → null (through lot). `cornerBetween(square, 0, 3)` → vertex 0 (edge 3 ends where edge 0 starts).\n2. Setbacks: front 8 m → 2 m (6−4; clearance 2); second 6 m → 3 m (6−3=3 vs clearance 2 → 3). With second 12 m → 10% = 1.2 → clearance 2 → 2.\n3. Chamfer: 4 m along each street; the buildable area = (30 − 2 − 3) × (40 − 2 − 3) − 8 (triangle 4×4/2 = 8) = 25 × 35 − 8 = 867 → check envelope.buildableArea ≈ 867 (front setback 2, second 3: with front 8 → 2; second 6 → 3; private (north & west): 3) → wait the west edge (edge 3) is private 3 m; north (edge 2) private 3. So the inset: x from 3 to 30 − 3 = 27 (24 wide), y from 2 to 37 (35 deep) → 24 × 35 = 840 − 8 = 832. Let me recompute: x: west edge x=0 private → 3 m → x ≥ 3; east edge x=30 (second street) → 3 m → x ≤ 27 → width 24. y: front y=0 → 2 → y ≥ 2; back y=40 → 3 → y ≤ 37 → 35. Area 840 − chamfer 8 = 832 ✓.\n   With a 135°+ corner: a plot with an obtuse corner at the street corner: e.g., ring [[0,0],[30,0],[30,40],[0,40]] is 90°; an obtuse example: [[0,0],[30,0],[38,40],[0,40]] hmm the corner at (30,0) between edge 0 and edge 1 ((30,0)→(38,40)): vectors from (30,0): to (0,0) = (−30,0); to (38,40) = (8,40) → angle = acos((−240)/(30×40.79)) = acos(−0.196) = 101° → still < 135. Make it more obtuse: [[0,0],[30,0],[60,12],[60,40],[0,40]]? The corner between edge 0 ((0,0)→(30,0)) and edge 1 ((30,0)→(60,12)): vectors (−30,0) and (30,12) → cos = (−900)/(30×32.3) = −0.928 → 158° → ≥ 135 → no chamfer ✓.\n4. Height from the wider street: frontage 5 m (user), second 12 m → wider = second (edge 1, east) → envelope.heightPlane.frontEdge === 1, width 12, wider true; floors[0].minFront = max(setback_second (10% of 12 = 1.2 → clearance 2 → 2), 1.5 − 12 → negative) = 2; floor 7 (21 m): 21/2 − 12 = −1.5 → 2 → no step-back → all floors the same area (buildable) → geometricCapacity = 7 × buildable. Compare with the single-frontage case (secondStreet null, road 5): floor 7: 10.5 − 5 = 5.5 m from the front → smaller plate.\n5. Fallback: the plot 30 × 70 (narrow street = frontage 5 m, along the bottom, 30 m — wait \"length along the narrower street\": the narrower street is the frontage (5 m) along the bottom edge (30 m long); the building's length along it = its x-extent ≤ 30 ✓ always ≤ 60. For the fallback test I need the narrow street to be the long one: make the second street (12 m) the bottom edge? Let me construct: ring [[0,0],[70,0],[70,30],[0,30]] with frontEdge 0 (bottom, 70 m long, width 5 → narrow, long) and second edge 1 (east, 30 m, width 12 → wider). The building's length along the narrower street (bottom) = x-extent up to ~64 > 60 → envelope-level: edgeLen(narrow edge) = 70 > 60 → useWider false → heightPlane.frontEdge = 0 (front), wider false ✓. And a candidate-level case: plot 70 wide but... the envelope uses the plot edge length; candidates with base x-extent ≤ 60 could use the wider per candidate (buildCandidate checks narrowLength ≤ 60) but the envelope said no (plot-level) — in buildCandidate: `if (second && env.corner && second.width !== W)` → computes narrowLength from the base; `ok = narrowLength <= 60` → per-candidate decision independent of env.heightPlane.wider ✓ fine.\n6. Equal widths → wider false, heightPlane.frontEdge = front.\n7. Through lot: square with secondStreet edge 2 (back) → throughLot true; setbacks: back edge gets the road setback (6 − w/2); design checks include 'THROUGH_LOT' review.\n8. Checks exist: for the corner input: design checks include CORNER_HEIGHT (pass), CORNER_CUT (pass).\n\nWrite the test file.",
+          "time": {
+            "start": 1798345530207,
+            "end": 1798345553439
+          },
+          "id": "prt_2b5bf1b5e001n6cSGyGoG6ft3J",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5befc9d002hlE3YtMi1uBZzw"
+        },
+        {
+          "type": "tool",
+          "tool": "write",
+          "callID": "call_542049118d8f4106b366b201",
+          "state": {
+            "status": "completed",
+            "input": {
+              "content": "import { beforeAll, describe, expect, it } from 'vitest';\nimport { cornerBetween, cornerCut, evaluateScenario, initEngine } from '../index';\nimport type { Pt, ScenarioInput, SecondStreet } from '../types';\n\nconst frame = { lon0: 100.66590869, lat0: 13.823024, kx: 108090, ky: 110574 };\nconst road = (width: number) => ({ width, gap: 0, widthSource: 'assumed' as const, junctions: [] as Pt[] });\nconst rect = (w: number, d: number): Pt[] => [\n  [0, 0],\n  [w, 0],\n  [w, d],\n  [0, d],\n];\nconst input = (ring: Pt[], frontEdge: number, secondStreet: SecondStreet | null, width: number): ScenarioInput => ({\n  plot: { ring, frontEdge, frame, secondStreet },\n  road: road(width),\n  use: 'condo',\n  floorHeight: 3,\n  parking: 'surface',\n  unitSize: 70,\n  efficiency: 0.75,\n  officeRatio: 0.8,\n  keptBuildings: [],\n  solidWalls: false,\n});\nconst side: SecondStreet = { edge: 1, name: 'Soi Side', width: 6, widthSource: 'assumed' };\n\nbeforeAll(async () => {\n  await initEngine();\n});\n\ndescribe('corner geometry', () => {\n  const sq = rect(30, 40);\n  it('finds the shared corner of two adjacent street edges', () => {\n    expect(cornerBetween(sq, 0, 1)).toEqual({ vertex: 1, angle: 90 });\n    expect(cornerBetween(sq, 0, 3)).toEqual({ vertex: 0, angle: 90 });\n    expect(cornerBetween(sq, 0, 2)).toBeNull();\n  });\n  it('measures the corner angle and skips the cut on obtuse corners', () => {\n    const obtuse: Pt[] = [\n      [0, 0],\n      [30, 0],\n      [60, 12],\n      [60, 40],\n      [0, 40],\n    ];\n    expect(cornerBetween(obtuse, 0, 1)?.angle).toBeGreaterThan(135);\n    const r = evaluateScenario(input(obtuse, 0, { ...side, edge: 1 }, 8));\n    expect(r.envelope.corner?.chamfer).toHaveLength(0);\n  });\n  it('cuts 4 m back along each street, never more than half an edge', () => {\n    const cut = cornerCut(rect(30, 40), 1, 0, 1, 4);\n    expect(cut.legs).toEqual([4, 4]);\n    expect(cut.poly[0].outer).toEqual([\n      [30, 0],\n      [26, 0],\n      [30, 4],\n    ]);\n    expect(cornerCut(rect(30, 6), 1, 0, 1, 4).legs).toEqual([4, 3]);\n  });\n});\n\ndescribe('two streets', () => {\n  const sq = rect(30, 40);\n  it('applies each street its own setback', () => {\n    const e = evaluateScenario(input(sq, 0, side, 8)).envelope;\n    expect(e.setbacks.map((s) => s.applied)).toEqual([2, 3, 3, 3]);\n    const wide = evaluateScenario(input(sq, 0, { ...side, width: 12 }, 8)).envelope;\n    expect(wide.setbacks.map((s) => s.applied)).toEqual([2, 2, 3, 3]);\n  });\n  it('removes the corner cut from the allowed space', () => {\n    const e = evaluateScenario(input(sq, 0, side, 8)).envelope;\n    expect(e.corner?.vertex).toBe(1);\n    expect(e.buildableArea).toBeCloseTo(24 * 35 - 8, 1);\n    const plain = evaluateScenario(input(sq, 0, null, 8)).envelope;\n    expect(plain.corner).toBeNull();\n    expect(plain.buildableArea).toBeCloseTo(27 * 35, 1);\n  });\n  it('measures height from the wider street when the frontage is the narrow one', () => {\n    const r = evaluateScenario(input(sq, 0, { ...side, edge: 1, width: 12 }, 5));\n    const e = r.envelope;\n    expect(e.heightPlane).toMatchObject({ frontEdge: 1, width: 12, wider: true, streetName: 'Soi Side' });\n    expect(e.floors.every((f) => f.area === e.floors[0].area)).toBe(true);\n    const single = evaluateScenario(input(sq, 0, null, 5)).envelope;\n    expect(single.floors.at(-1)!.area).toBeLessThan(single.floors[0].area);\n    expect(single.heightPlane.wider).toBe(false);\n  });\n  it('falls back to the nearest street when the plot is over 60 m along the narrow one', () => {\n    const long = rect(70, 30);\n    const e = evaluateScenario(input(long, 0, { ...side, edge: 1, width: 12 }, 5)).envelope;\n    expect(e.heightPlane.wider).toBe(false);\n    expect(e.heightPlane.frontEdge).toBe(0);\n  });\n  it('ignores the wider-street rule when both streets are the same width', () => {\n    const e = evaluateScenario(input(sq, 0, side, 6)).envelope;\n    expect(e.heightPlane.wider).toBe(false);\n    expect(e.heightPlane.frontEdge).toBe(0);\n  });\n  it('adds the corner rows to every scheme', () => {\n    for (const d of evaluateScenario(input(sq, 0, { ...side, width: 12 }, 5)).designs) {\n      const h = d.checks.find((c) => c.id === 'CORNER_HEIGHT');\n      expect(h?.status).toBe('pass');\n      expect(h?.source?.clause).toBe('Clauses 45-46');\n      const cut = d.checks.find((c) => c.id === 'CORNER_CUT');\n      expect(cut?.status).toBe('pass');\n      expect(cut?.required).toBe(4);\n      const plane = d.checks.find((c) => c.id === 'HEIGHT_ROAD');\n      expect(plane?.title).toBe('Height plane from the wider street');\n    }\n  });\n  it('treats two opposite streets as a through lot and flags it', () => {\n    const r = evaluateScenario(input(sq, 0, { ...side, edge: 2 }, 8));\n    expect(r.envelope.throughLot).toBe(true);\n    expect(r.envelope.corner).toBeNull();\n    expect(r.envelope.setbacks.map((s) => s.applied)).toEqual([2, 3, 3, 3]);\n    expect(r.designs[0].checks.find((c) => c.id === 'THROUGH_LOT')?.status).toBe('review');\n  });\n});\n",
+              "filePath": "/config/workspace/src/engine/__tests__/corner.test.ts"
+            },
+            "output": "Wrote file successfully.",
+            "metadata": {
+              "diagnostics": {},
+              "filepath": "/config/workspace/src/engine/__tests__/corner.test.ts",
+              "exists": false,
+              "truncated": false
+            },
+            "title": "config/workspace/src/engine/__tests__/corner.test.ts",
+            "time": {
+              "start": 1798345553445,
+              "end": 1798345553449
+            }
+          },
+          "id": "prt_2b5bf76210011EJ9VGSO4RFh0G",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5befc9d002hlE3YtMi1uBZzw"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_6ed410dcef944672b583bc50",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "npx tsc --noEmit -p tsconfig.json 2>&1 | head -6; npx vitest run 2>&1 | grep -E \"Tests|FAIL|AssertionError|expected|Error:\" | head -14",
+              "timeout": 180000,
+              "workdir": "/config/workspace"
+            },
+            "output": "src/engine/__tests__/corner.test.ts(2,10): error TS2305: Module '\"../index\"' has no exported member 'cornerBetween'.\nsrc/engine/__tests__/corner.test.ts(2,25): error TS2305: Module '\"../index\"' has no exported member 'cornerCut'.\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯\n FAIL  src/engine/__tests__/corner.test.ts > corner geometry > finds the shared corner of two adjacent street edges\nTypeError: cornerBetween is not a function\n FAIL  src/engine/__tests__/corner.test.ts > corner geometry > measures the corner angle and skips the cut on obtuse corners\nTypeError: cornerBetween is not a function\n FAIL  src/engine/__tests__/corner.test.ts > corner geometry > cuts 4 m back along each street, never more than half an edge\nTypeError: cornerCut is not a function\n FAIL  src/engine/__tests__/corner.test.ts > two streets > removes the corner cut from the allowed space\nAssertionError: expected 840 to be close to 832, received difference is 8, but expected 0.05\n      Tests  4 failed | 48 passed (52)\n",
+            "metadata": {
+              "output": "src/engine/__tests__/corner.test.ts(2,10): error TS2305: Module '\"../index\"' has no exported member 'cornerBetween'.\nsrc/engine/__tests__/corner.test.ts(2,25): error TS2305: Module '\"../index\"' has no exported member 'cornerCut'.\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯\n FAIL  src/engine/__tests__/corner.test.ts > corner geometry > finds the shared corner of two adjacent street edges\nTypeError: cornerBetween is not a function\n FAIL  src/engine/__tests__/corner.test.ts > corner geometry > measures the corner angle and skips the cut on obtuse corners\nTypeError: cornerBetween is not a function\n FAIL  src/engine/__tests__/corner.test.ts > corner geometry > cuts 4 m back along each street, never more than half an edge\nTypeError: cornerCut is not a function\n FAIL  src/engine/__tests__/corner.test.ts > two streets > removes the corner cut from the allowed space\nAssertionError: expected 840 to be close to 832, received difference is 8, but expected 0.05\n      Tests  4 failed | 48 passed (52)\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "npx tsc --noEmit -p tsconfig.json 2>&1 | head -6; npx vitest run 2>&1 | grep -E \"Tests|FAIL|AssertionError|expected|Error:\" | head -14",
+            "time": {
+              "start": 1798345553987,
+              "end": 1798345557059
+            }
+          },
+          "id": "prt_2b5bf783f001JbSd4ky5QbW7yi",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5befc9d002hlE3YtMi1uBZzw"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 752993,
+            "input": 2147,
+            "output": 1683,
+            "reasoning": 1515,
+            "cache": {
+              "write": 0,
+              "read": 747648
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5bf8445001PMMUqmY930Veyf",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5befc9d002hlE3YtMi1uBZzw"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 754674,
+          "input": 3525,
+          "output": 736,
+          "reasoning": 653,
+          "cache": {
+            "write": 0,
+            "read": 749760
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345557087,
+          "completed": 1798345577577
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5bf845f002vWe1oaPegv47kJ",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5bfa545001ZQ9ll64tzautAB",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bf845f002vWe1oaPegv47kJ"
+        },
+        {
+          "type": "reasoning",
+          "text": "1. Export cornerBetween/cornerCut from index.\n2. \"removes the corner cut\": buildable = 840 (not 832) → the chamfer wasn't removed. Why? In computeEnvelope: `cutOut = corner?.chamfer.length ? difference(setbackRegion, corner.chamfer) : setbackRegion` → the chamfer triangle at the corner vertex (30,0) with legs 4 m: (30,0),(26,0),(30,4) — this lies within the setback strips (front strip y<2 and second strip x>27), which are already excluded from the setback region → the difference removes nothing → 840. Right: the 4 m legs are inside the 3 m/2 m strips? The triangle spans x∈[26,30], y∈[0,4]: points with x ≤ 27 and y ≥ 2 are inside the setback region: the triangle region near (27,2)... the line from (26,0) to (30,4): y = x − 26; at x=27, y=1 (<2 → in the front strip); at x=28, y=2 → the point (28,2) is on the triangle boundary; the region of the triangle with x ≤ 27 has y ≤ 1 → inside the front strip (y<2) → excluded already. So the chamfer adds nothing beyond the setbacks here (since setbacks 2+3 = 5 m > the 4 m legs' reach). The test expectation was wrong: the buildable area stays 840. The chamfer matters only when the setbacks are smaller than the legs (e.g., wide streets: setback 2 m each → the triangle (4,4) extends beyond 2 m → removes area beyond the strips: the triangle points with x > 2 and y > 2: area = (4−2)²/2 = 2 m²). Let me adjust the test: use front 12 m (setback 2) and second 12 m (setback 2): then buildable = (30 − 2 − 3) × (40 − 2 − 3) = 25 × 35 = 875 minus the chamfer part beyond the strips: triangle legs 4: region x>2 & y>2 within the triangle → a triangle with legs 2 → area 2 → 873. Check: with chamfer 873 vs without (obtuse) 875... simpler: assert `e.buildableArea ≈ 873` for the 12/12 case and `840` for the 8/6 case, and that `corner.chamfer` has 1 polygon in both.\n\nAlso the 'CORNER_HEIGHT' test used width 12 second vs front 5 ✓.\n\nAlso check \"measures the corner angle and skips the cut on obtuse corners\": `r.envelope.corner?.chamfer` has length 0 ✓ (passed? It failed only due to the import; fine).\n\nUpdate the test and exports.",
+          "time": {
+            "start": 1798345565511,
+            "end": 1798345568658
+          },
+          "id": "prt_2b5bfa547001GoEi1DX2Xk73wi",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bf845f002vWe1oaPegv47kJ"
+        },
+        {
+          "type": "text",
+          "text": "The one logic failure is my test expectation, not the code: with 8 m and 6 m streets the two road setbacks (2 m and 3 m) already cover the 4 m corner cut, so the cut removes nothing extra. It only bites where the setbacks are smaller than the cut, which is the case worth asserting.",
+          "time": {
+            "start": 1798345568661,
+            "end": 1798345574428
+          },
+          "id": "prt_2b5bfb1950018krpC4Qz2qMQqC",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bf845f002vWe1oaPegv47kJ"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_c6a8de82da6b46a78d99eb8f",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");\nlet i=fs.readFileSync(\"src/engine/index.ts\",\"utf8\");\nconst a=\"export { computeEnvelope, computeSetbacks, allowedHeightAt, floorMinFront, roadFrame } from \\x27./envelope\\x27;\";\nif(!i.includes(a))throw new Error(\"index missing\");\nfs.writeFileSync(\"src/engine/index.ts\",i.replace(a,\"export { computeEnvelope, computeSetbacks, allowedHeightAt, cornerBetween, cornerCut, floorMinFront, roadFrame } from \\x27./envelope\\x27;\"));\nlet t=fs.readFileSync(\"src/engine/__tests__/corner.test.ts\",\"utf8\");\nconst b=\"  it(\\x27removes the corner cut from the allowed space\\x27, () => {\\n    const e = evaluateScenario(input(sq, 0, side, 8)).envelope;\\n    expect(e.corner?.vertex).toBe(1);\\n    expect(e.buildableArea).toBeCloseTo(24 * 35 - 8, 1);\\n    const plain = evaluateScenario(input(sq, 0, null, 8)).envelope;\\n    expect(plain.corner).toBeNull();\\n    expect(plain.buildableArea).toBeCloseTo(27 * 35, 1);\\n  });\";\nif(!t.includes(b))throw new Error(\"test missing\");\nt=t.replace(b,\"  it(\\x27keeps the corner cut, to the extent the road setbacks do not already cover it\\x27, () => {\\n    // 8 m and 6 m streets: the 2 m and 3 m setbacks already cover a 4 m cut, so no extra area is lost.\\n    const narrow = evaluateScenario(input(sq, 0, side, 8)).envelope;\\n    expect(narrow.corner?.vertex).toBe(1);\\n    expect(narrow.corner?.chamfer).toHaveLength(1);\\n    expect(narrow.buildableArea).toBeCloseTo(24 * 35, 1);\\n    // 12 m and 12 m streets: 2 m setbacks, so the cut removes the 2 m x 2 m tip beyond them.\\n    const wide = evaluateScenario(input(sq, 0, { ...side, width: 12 }, 12)).envelope;\\n    expect(wide.buildableArea).toBeCloseTo(25 * 35 - 2, 1);\\n    const plain = evaluateScenario(input(sq, 0, null, 8)).envelope;\\n    expect(plain.corner).toBeNull();\\n    expect(plain.buildableArea).toBeCloseTo(27 * 35, 1);\\n  });\");\nfs.writeFileSync(\"src/engine/__tests__/corner.test.ts\",t);console.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -4; npx vitest run 2>&1 | grep -E \"Tests|FAIL|AssertionError|expected\" | head -8",
+              "timeout": 180000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯\n FAIL  src/engine/__tests__/corner.test.ts > corner geometry > cuts 4 m back along each street, never more than half an edge\nAssertionError: expected [ [ 30, 4 ], [ 26, +0 ], [ 30, +0 ] ] to deeply equal [ [ 30, +0 ], [ 26, +0 ], [ 30, 4 ] ]\n FAIL  src/engine/__tests__/corner.test.ts > two streets > keeps the corner cut, to the extent the road setbacks do not already cover it\nAssertionError: expected 875 to be close to 873, received difference is 2, but expected 0.05\n      Tests  2 failed | 50 passed (52)\n",
+            "metadata": {
+              "output": "ok\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯\n FAIL  src/engine/__tests__/corner.test.ts > corner geometry > cuts 4 m back along each street, never more than half an edge\nAssertionError: expected [ [ 30, 4 ], [ 26, +0 ], [ 30, +0 ] ] to deeply equal [ [ 30, +0 ], [ 26, +0 ], [ 30, 4 ] ]\n FAIL  src/engine/__tests__/corner.test.ts > two streets > keeps the corner cut, to the extent the road setbacks do not already cover it\nAssertionError: expected 875 to be close to 873, received difference is 2, but expected 0.05\n      Tests  2 failed | 50 passed (52)\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");\nlet i=fs.readFileSync(\"src/engine/index.ts\",\"utf8\");\nconst a=\"export { computeEnvelope, computeSetbacks, allowedHeightAt, floorMinFront, roadFrame } from \\x27./envelope\\x27;\";\nif(!i.includes(a))throw new Error(\"index missing\");\nfs.writeFileSync(\"src/engine/index.ts\",i.replace(a,\"export { computeEnvelope, computeSetbacks, allowedHeightAt, cornerBetween, cornerCut, floorMinFront, roadFrame } from \\x27./envelope\\x27;\"));\nlet t=fs.readFileSync(\"src/engine/__tests__/corner.test.ts\",\"utf8\");\nconst b=\"  it(\\x27removes the corner cut from the allowed space\\x27, () => {\\n    const e = evaluateScenario(input(sq, 0, side, 8)).envelope;\\n    expect(e.corner?.vertex).toBe(1);\\n    expect(e.buildableArea).toBeCloseTo(24 * 35 - 8, 1);\\n    const plain = evaluateScenario(input(sq, 0, null, 8)).envelope;\\n    expect(plain.corner).toBeNull();\\n    expect(plain.buildableArea).toBeCloseTo(27 * 35, 1);\\n  });\";\nif(!t.includes(b))throw new Error(\"test missing\");\nt=t.replace(b,\"  it(\\x27keeps the corner cut, to the extent the road setbacks do not already cover it\\x27, () => {\\n    // 8 m and 6 m streets: the 2 m and 3 m setbacks already cover a 4 m cut, so no extra area is lost.\\n    const narrow = evaluateScenario(input(sq, 0, side, 8)).envelope;\\n    expect(narrow.corner?.vertex).toBe(1);\\n    expect(narrow.corner?.chamfer).toHaveLength(1);\\n    expect(narrow.buildableArea).toBeCloseTo(24 * 35, 1);\\n    // 12 m and 12 m streets: 2 m setbacks, so the cut removes the 2 m x 2 m tip beyond them.\\n    const wide = evaluateScenario(input(sq, 0, { ...side, width: 12 }, 12)).envelope;\\n    expect(wide.buildableArea).toBeCloseTo(25 * 35 - 2, 1);\\n    const plain = evaluateScenario(input(sq, 0, null, 8)).envelope;\\n    expect(plain.corner).toBeNull();\\n    expect(plain.buildableArea).toBeCloseTo(27 * 35, 1);\\n  });\");\nfs.writeFileSync(\"src/engine/__tests__/corner.test.ts\",t);console.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -4; npx vitest run 2>&1 | grep -E \"Tests|FAIL|AssertionError|expected\" | head -8",
+            "time": {
+              "start": 1798345574417,
+              "end": 1798345577566
+            }
+          },
+          "id": "prt_2b5bfc809001g6d2BhDlp8xfpP",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bf845f002vWe1oaPegv47kJ"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 754674,
+            "input": 3525,
+            "output": 736,
+            "reasoning": 653,
+            "cache": {
+              "write": 0,
+              "read": 749760
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5bfd464001hlu4ZIOxUBZbNU",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bf845f002vWe1oaPegv47kJ"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 757149,
+          "input": 1602,
+          "output": 478,
+          "reasoning": 1789,
+          "cache": {
+            "write": 0,
+            "read": 753280
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345577601,
+          "completed": 1798345607558
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5bfd481002vgtJbsW9Pkbl7G",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5bff9aa001ysAAiWL3QpG1vi",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bfd481002vgtJbsW9Pkbl7G"
+        },
+        {
+          "type": "reasoning",
+          "text": "1. Triangle vertex order: my `cornerCut` reverses for CCW → [[30,4],[26,0],[30,0]] — same triangle, different order → fix the test to compare as a set (sort).\n2. Wide case: buildable 875 = 25 × 35 → the chamfer removed nothing: with 12/12 streets: setbacks: front 12 → 10% = 1.2 → clearance 2 → applied 2 ✓; second 12 → 2 ✓; so region x ∈ [3, 28], y ∈ [2, 38] → 25 × 36 = 900?? I computed 25 × 35 wrongly: y from 2 to 40 − 3 = 37 → 35 ✓ (back edge private 3) → x: 3 to 28 → 25 ✓ → 875. The chamfer triangle: (30,0),(26,0),(30,4): within the region (x ≤ 28, y ≥ 2): the part with x ≤ 28 and y ≥ 2: the triangle's line y = x − 26: at x=28 → y=2 → the single point (28,2) → area 0! Because the triangle only reaches y=4 at x=30 (outside the region x ≤ 28) and x=26 at y=0 (outside y ≥ 2). So the cut is entirely within the strips again (the strips are 2 m each, and the cut's line passes exactly through the corner of the buildable region (28,2)). To have an effect, the setbacks must be < the legs in a way the hypotenuse crosses the region: with legs 4 and setbacks 2 and 2, the hypotenuse passes through (28, 2) exactly (since legs equal and setbacks equal: the line x + y = 30 → at x=28, y=2 ✓ on the boundary). For setbacks 2 and 1 (e.g., front 12 m → 2 (clearance), second 20 m → 10% = 2 → 2...). To get a setback of 1: a building ≤ 15 m → clearance 1 → road 12 → 1.2 → 1.2; or a 20 m road: 2.0. Hmm: floorHeight 3, regime height 21 → clearance 2 → every road setback ≥ 2. So with the 4 m legs and setbacks ≥ 2 each, the cut never exceeds the strips except when one setback is < 2... e.g., front setback 2 and second 3 (8/6 case): the line x + y = 30... at the region corner (27, 2): 27 + 2 = 29 < 30 → inside the triangle → the cut would remove a sliver? Wait: the triangle is {x + y ≥ 30 (within the corner)}: points near the corner (30,0) with x + y ≥ 30... (28,2): 30 → on the line; (27,2): 29 → outside the triangle → in the region ✓ no removal. Since the region corner is at (27,2) → 29 < 30 → no overlap ✓ consistent with the 840 result.\n\nSo in practice the chamfer matters when the sum of the two setbacks < 4 (e.g., 2 + 1) or when the setbacks are asymmetric: e.g., front 2, second 2 → corner (28,2) → 30 → touching (zero area). With front setback 1 and second 2 (building ≤ 15 m: clearance 1): region corner (28, 1) → 29 < 30 → no overlap either! Hmm: with legs 4/4, the triangle is x + y ≥ 30 within [26,30]×[0,4]. The region corner (30 − s2, s1): 30 − s2 + s1 ≥ 30 ⟺ s1 ≥ s2. So overlap only if the front setback ≥ the second setback: e.g., front 3 (narrow 6 m street: 6 − 3 = 3), second 2 (12 m): corner (28, 3) → 31 ≥ 30 → overlap: the region of the triangle with x ≤ 28, y ≥ 3: the triangle {x+y ≥ 30, x ≤ 28, y ≥ 3, y ≤ 4} → a small triangle with vertices (28,2)→ but y ≥ 3: (28,3),(27,3)... the line x + y = 30 from (27,3) to (28,2); with y ≥ 3 → x ≥ 27 → points (27,3),(28,3),(28,2)→ clipped → triangle (27,3),(28,3),(28,2)? y ≥ 3 excludes (28,2) → so the overlap is the segment region: x ∈ [27,28], y ∈ [3, x+... let me compute: the triangle T: x ∈ [26,30], y ∈ [0,4], x + y ≥ 30. Region R: x ≤ 28, y ≥ 3. T ∩ R: x ≤ 28, y ≥ 3, x + y ≥ 30 → for x ∈ [27,28]: y ∈ [3, 30 − x] → nonempty when 30 − x ≥ 3 → x ≤ 27 → only x = 27 → zero area. Hmm! So (28,3): 31 ≥ 30 ✓ inside T and R → is (28,3) in T? T requires y ≤ 4 ✓, x ≤ 30 ✓, x + y = 31 ≥ 30 ✓ → yes. And x = 28, y = 3..4 → x + y ≥ 31 ✓ → in T. So T ∩ R = {x ∈ [27,28], y ∈ [max(3, 30 − x), 4]} → for x = 28: y ∈ [3,4] → a strip of width 1 (x from 27 to 28) and heights from 0 (at x=27: y from 3 to 3) to 1 (at x=28) → a triangle with area 0.5 → the overlap is a triangle (27,3),(28,3),(28,4) → area 0.5 ✓. So yes, with front setback 3 and second setback 2 the cut removes 0.5 m². OK.\n\nSo the practical effect of the 4 m conservative cut is small in most cases because the road setbacks (≥ 2 m each, 2×2 = 4 ≥ the cut's extent) cover it. That's fine — the rule is satisfied \"by construction\" via the setbacks mostly; the tool reports the row honestly (\"kept clear\").\n\nFor the test: use the 6 m front (setback 3) and 12 m second (setback 2) → buildable = (30 − 3 − 3) × (40 − 3 − 3) = 24 × 34 = 816 − 0.5 = 815.5. Let me set the test accordingly: `wide = input(sq, 0, {...side, width: 12}, 6)` → expect 815.5. And the vertex-order test: compare sorted points.\n\nActually, let me reconsider the conservative chamfer semantics to make sure the cut isn't redundant by design: The rule says the corner must be cut by ≥ 4 m (the cut length) at equal angles; buildings can't be in the cut. With legs 4 m each (cut 5.66 m) — for a 90° corner, the triangle is x + y ≥ 30 (legs 4). Our setbacks typically remove 2–3 m strips; the cut's triangle extends up to 4 m from the corner along both streets, so the cut adds a constraint only in the area beyond both strips — a small sliver near the inner corner of the buildable region. That's geometrically right: a 4 m × 4 m cut is only slightly bigger than a 2–3 m setback \"corner\". Fine.\n\nUpdate tests.",
+          "time": {
+            "start": 1798345587116,
+            "end": 1798345601610
+          },
+          "id": "prt_2b5bff9ac001cXF16nAzsXeAy4",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bfd481002vgtJbsW9Pkbl7G"
+        },
+        {
+          "type": "text",
+          "text": "Both are test mistakes again: the triangle's vertex order (same triangle), and the cut only bites where the two road setbacks together don't already reach it (e.g. 3 m and 2 m). Correcting the expectations to those cases.",
+          "time": {
+            "start": 1798345601612,
+            "end": 1798345605271
+          },
+          "id": "prt_2b5c0324c001Mt8WUpTYWtkkcj",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bfd481002vgtJbsW9Pkbl7G"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_20011ba5775748c8985b4695",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");let t=fs.readFileSync(\"src/engine/__tests__/corner.test.ts\",\"utf8\");\nconst rep=(a,b)=>{if(!t.includes(a))throw new Error(\"missing: \"+a.slice(0,60));t=t.replace(a,b)};\nrep(\"    expect(cut.poly[0].outer).toEqual([\\n      [30, 0],\\n      [26, 0],\\n      [30, 4],\\n    ]);\",\"    expect([...cut.poly[0].outer].sort((a, b) => a[0] - b[0] || a[1] - b[1])).toEqual([\\n      [26, 0],\\n      [30, 0],\\n      [30, 4],\\n    ]);\");\nrep(\"    // 12 m and 12 m streets: 2 m setbacks, so the cut removes the 2 m x 2 m tip beyond them.\\n    const wide = evaluateScenario(input(sq, 0, { ...side, width: 12 }, 12)).envelope;\\n    expect(wide.buildableArea).toBeCloseTo(25 * 35 - 2, 1);\",\"    // 6 m frontage (3 m setback) and a 12 m side street (2 m setback): the cut clips a 1 m x 1 m tip.\\n    const mixed = evaluateScenario(input(sq, 0, { ...side, width: 12 }, 6)).envelope;\\n    expect(mixed.buildableArea).toBeCloseTo(24 * 34 - 0.5, 1);\");\nfs.writeFileSync(\"src/engine/__tests__/corner.test.ts\",t);console.log(\"ok\");' && npx vitest run 2>&1 | grep -E \"Tests|FAIL|AssertionError|expected\" | head -6",
+              "timeout": 180000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n FAIL  src/engine/__tests__/corner.test.ts > two streets > keeps the corner cut, to the extent the road setbacks do not already cover it\nAssertionError: expected 850 to be close to 815.5, received difference is 34.5, but expected 0.05\n      Tests  1 failed | 51 passed (52)\n",
+            "metadata": {
+              "output": "ok\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n FAIL  src/engine/__tests__/corner.test.ts > two streets > keeps the corner cut, to the extent the road setbacks do not already cover it\nAssertionError: expected 850 to be close to 815.5, received difference is 34.5, but expected 0.05\n      Tests  1 failed | 51 passed (52)\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");let t=fs.readFileSync(\"src/engine/__tests__/corner.test.ts\",\"utf8\");\nconst rep=(a,b)=>{if(!t.includes(a))throw new Error(\"missing: \"+a.slice(0,60));t=t.replace(a,b)};\nrep(\"    expect(cut.poly[0].outer).toEqual([\\n      [30, 0],\\n      [26, 0],\\n      [30, 4],\\n    ]);\",\"    expect([...cut.poly[0].outer].sort((a, b) => a[0] - b[0] || a[1] - b[1])).toEqual([\\n      [26, 0],\\n      [30, 0],\\n      [30, 4],\\n    ]);\");\nrep(\"    // 12 m and 12 m streets: 2 m setbacks, so the cut removes the 2 m x 2 m tip beyond them.\\n    const wide = evaluateScenario(input(sq, 0, { ...side, width: 12 }, 12)).envelope;\\n    expect(wide.buildableArea).toBeCloseTo(25 * 35 - 2, 1);\",\"    // 6 m frontage (3 m setback) and a 12 m side street (2 m setback): the cut clips a 1 m x 1 m tip.\\n    const mixed = evaluateScenario(input(sq, 0, { ...side, width: 12 }, 6)).envelope;\\n    expect(mixed.buildableArea).toBeCloseTo(24 * 34 - 0.5, 1);\");\nfs.writeFileSync(\"src/engine/__tests__/corner.test.ts\",t);console.log(\"ok\");' && npx vitest run 2>&1 | grep -E \"Tests|FAIL|AssertionError|expected\" | head -6",
+            "time": {
+              "start": 1798345605268,
+              "end": 1798345607552
+            }
+          },
+          "id": "prt_2b5c0408e0017W19w1RXywTruZ",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bfd481002vgtJbsW9Pkbl7G"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 757149,
+            "input": 1602,
+            "output": 478,
+            "reasoning": 1789,
+            "cache": {
+              "write": 0,
+              "read": 753280
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c04983001UQ93KmVBxp0050",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bfd481002vgtJbsW9Pkbl7G"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 757508,
+          "input": 2397,
+          "output": 120,
+          "reasoning": 111,
+          "cache": {
+            "write": 0,
+            "read": 754880
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345607588,
+          "completed": 1798345617131
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c049a4002D0bVNB2fOmgLW7",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c065c2001fSF0W94wGmLsB3",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c049a4002D0bVNB2fOmgLW7"
+        },
+        {
+          "type": "reasoning",
+          "text": "850 = 25 × 34: x from 3 to 28 → the second street setback is 2 (12 m → 10% = 1.2, clearance 2 → 2) ✓ → width 25 (not 24: I wrote 30 − 3 − 2 = 25). y: 3 to 37 → 34. → 25 × 34 = 850 − 0.5 = 849.5. My arithmetic again. Expected: 849.5.",
+          "time": {
+            "start": 1798345614787,
+            "end": 1798345614803
+          },
+          "id": "prt_2b5c065c30014SLjA5OsrJsOPv",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c049a4002D0bVNB2fOmgLW7"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_39c746c420b2411db18950eb",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "sed -i 's#    expect(mixed.buildableArea).toBeCloseTo(24 \\* 34 - 0.5, 1);#    expect(mixed.buildableArea).toBeCloseTo(25 * 34 - 0.5, 1);#' src/engine/__tests__/corner.test.ts && npx vitest run 2>&1 | grep -E \"Tests|FAIL|AssertionError|expected\" | head -4",
+              "timeout": 180000,
+              "workdir": "/config/workspace"
+            },
+            "output": "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n FAIL  src/engine/__tests__/corner.test.ts > two streets > keeps the corner cut, to the extent the road setbacks do not already cover it\nAssertionError: expected 850 to be close to 849.5, received difference is 0.5, but expected 0.05\n      Tests  1 failed | 51 passed (52)\n",
+            "metadata": {
+              "output": "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n FAIL  src/engine/__tests__/corner.test.ts > two streets > keeps the corner cut, to the extent the road setbacks do not already cover it\nAssertionError: expected 850 to be close to 849.5, received difference is 0.5, but expected 0.05\n      Tests  1 failed | 51 passed (52)\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "sed -i 's#    expect(mixed.buildableArea).toBeCloseTo(24 \\* 34 - 0.5, 1);#    expect(mixed.buildableArea).toBeCloseTo(25 * 34 - 0.5, 1);#' src/engine/__tests__/corner.test.ts && npx vitest run 2>&1 | grep -E \"Tests|FAIL|AssertionError|expected\" | head -4",
+            "time": {
+              "start": 1798345614807,
+              "end": 1798345617126
+            }
+          },
+          "id": "prt_2b5c065d4001lW4WzfPyiDr3j2",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c049a4002D0bVNB2fOmgLW7"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 757508,
+            "input": 2397,
+            "output": 120,
+            "reasoning": 111,
+            "cache": {
+              "write": 0,
+              "read": 754880
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c06ee9001tOkVWRklwPcLWT",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c049a4002D0bVNB2fOmgLW7"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 758668,
+          "input": 386,
+          "output": 388,
+          "reasoning": 646,
+          "cache": {
+            "write": 0,
+            "read": 757248
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345617154,
+          "completed": 1798345633198
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c06f020026rc6p4FbVrf92L",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c09534001kDqqu0RmEjUeVA",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c06f020026rc6p4FbVrf92L"
+        },
+        {
+          "type": "reasoning",
+          "text": "Still 850 → the cut removed nothing: the triangle (30,0),(26,0),(30,4) → in the region (x ≤ 28, y ≥ 3): the points with x ∈ [27,28], y ∈ [3,4] with x + y ≥ 30: (28,3) → 31 ✓ in T? T = {x ∈ [26,30], y ∈ [0,4], x + y ≥ 30} ✓ (28,3) ∈ T ✓ and in R (x ≤ 28 ✓, y ≥ 3 ✓) → overlap should exist (area 0.5). But the result shows no removal... because `cutOut = difference(setbackRegion, corner.chamfer)` — `corner.chamfer = clipped.length ? clipped : cut.poly` where clipped = intersection(cut.poly, plotPoly) ✓ fine. Then `buildable = exclusion.length ? difference(cutOut, exclusion) : cutOut` ✓. Hmm, so why no removal?\n\nWait — maybe the corner vertex: edges 0 (front: (0,0)→(30,0)) and 1 (second: (30,0)→(30,40)) → `cornerBetween(sq, 0, 1)` → vertex = (edgeA + 1) % n = 1 → ring[1] = (30,0) ✓. cornerCut(ring, 1, 0, 1, 4): `other(e) = e === vertex ? ring[(e+1)%n] : ring[e]` → for edgeA=0: 0 === 1? no → other = ring[0] = (0,0) → leg along edge 0 toward (0,0): pt = (30,0) + (−30,0)·4/30 = (26,0) ✓; edgeB=1: 1 === vertex → other = ring[2] = (30,40) → pt (30,4) ✓ → triangle ✓ (the unit test passed for cornerCut).\n\nIn computeEnvelope: `if (cornerGeo && cornerGeo.angle < CORNER.maxCornerAngle && second!.width >= CORNER.minStreetWidth && input.road.width >= CORNER.minStreetWidth)` → angle = 90 < 135 ✓, second width 12 ≥ 3 ✓, road width 6 ≥ 3 ✓ → cut computed → `clipped = intersection(cut.poly, [plot])` → should be the triangle.\n\nThen `cutOut = corner?.chamfer.length ? difference(setbackRegion, corner.chamfer) : setbackRegion`. Hmm, `corner` is typed `Envelope['corner']` and assigned... `corner = { ...cornerGeo, chamfer: clipped.length ? clipped : cut.poly, legs: cut.legs }` ✓.\n\nUnless the `cornerCut` call happens but `signedAreaRing(tri) < 0` → reverse → fine.\n\nLet me debug quickly with a vitest probe printing the envelope's corner for this input.",
+          "time": {
+            "start": 1798345626935,
+            "end": 1798345632585
+          },
+          "id": "prt_2b5c09536001TJyaNB1Ux6lN2S",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c06f020026rc6p4FbVrf92L"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_102802382a7b4538a6a26059",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "cat > src/engine/__tests__/zz_probe.test.ts <<'EOF'\nimport { beforeAll, it } from 'vitest';\nimport { initEngine, evaluateScenario, computeEnvelope, multiArea } from '../index';\nbeforeAll(async () => { await initEngine(); });\nit('probe', () => {\n  const sq = [[0, 0], [30, 0], [30, 40], [0, 40]] as [number, number][];\n  const e = computeEnvelope({ plot: { ring: sq, frontEdge: 0, frame: { lon0: 1, lat0: 1, kx: 1, ky: 1 }, secondStreet: { edge: 1, name: 'Soi Side', width: 12, widthSource: 'assumed' } }, road: { width: 6, gap: 0, widthSource: 'assumed', junctions: [] }, use: 'condo', floorHeight: 3, parking: 'surface', unitSize: 70, efficiency: 0.75, officeRatio: 0.8, keptBuildings: [], solidWalls: false });\n  throw new Error('\\n' + JSON.stringify({ corner: e.corner, setbacks: e.setbacks.map((s) => s.applied), buildable: e.buildable.map((p) => p.outer), area: e.buildableArea }, null, 0).slice(0, 900));\n});\nEOF\nnpx vitest run src/engine/__tests__/zz_probe.test.ts 2>&1 | grep -A3 \"Error:\" | head -8 | cut -c1-700; rm src/engine/__tests__/zz_probe.test.ts",
+              "timeout": 120000,
+              "workdir": "/config/workspace"
+            },
+            "output": "Error: \n{\"corner\":{\"vertex\":1,\"angle\":90,\"chamfer\":[{\"outer\":[[30,4],[26,0],[30,0]],\"holes\":[]}],\"legs\":[4,4]},\"setbacks\":[3,2,3,3],\"buildable\":[[[28,37],[3,37],[3,3],[28,3]]],\"area\":850}\n ❯ src/engine/__tests__/zz_probe.test.ts:7:9\n\n",
+            "metadata": {
+              "output": "Error: \n{\"corner\":{\"vertex\":1,\"angle\":90,\"chamfer\":[{\"outer\":[[30,4],[26,0],[30,0]],\"holes\":[]}],\"legs\":[4,4]},\"setbacks\":[3,2,3,3],\"buildable\":[[[28,37],[3,37],[3,3],[28,3]]],\"area\":850}\n ❯ src/engine/__tests__/zz_probe.test.ts:7:9\n\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "cat > src/engine/__tests__/zz_probe.test.ts <<'EOF'\nimport { beforeAll, it } from 'vitest';\nimport { initEngine, evaluateScenario, computeEnvelope, multiArea } from '../index';\nbeforeAll(async () => { await initEngine(); });\nit('probe', () => {\n  const sq = [[0, 0], [30, 0], [30, 40], [0, 40]] as [number, number][];\n  const e = computeEnvelope({ plot: { ring: sq, frontEdge: 0, frame: { lon0: 1, lat0: 1, kx: 1, ky: 1 }, secondStreet: { edge: 1, name: 'Soi Side', width: 12, widthSource: 'assumed' } }, road: { width: 6, gap: 0, widthSource: 'assumed', junctions: [] }, use: 'condo', floorHeight: 3, parking: 'surface', unitSize: 70, efficiency: 0.75, officeRatio: 0.8, keptBuildings: [], solidWalls: false });\n  throw new Error('\\n' + JSON.stringify({ corner: e.corner, setbacks: e.setbacks.map((s) => s.applied), buildable: e.buildable.map((p) => p.outer), area: e.buildableArea }, null, 0).slice(0, 900));\n});\nEOF\nnpx vitest run src/engine/__tests__/zz_probe.test.ts 2>&1 | grep -A3 \"Error:\" | head -8 | cut -c1-700; rm src/engine/__tests__/zz_probe.test.ts",
+            "time": {
+              "start": 1798345632592,
+              "end": 1798345633192
+            }
+          },
+          "id": "prt_2b5c0ab4c001w4Pc83ssfvSOML",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c06f020026rc6p4FbVrf92L"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 758668,
+            "input": 386,
+            "output": 388,
+            "reasoning": 646,
+            "cache": {
+              "write": 0,
+              "read": 757248
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c0adab001CCXDl7ssg3l5eu",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c06f020026rc6p4FbVrf92L"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 760438,
+          "input": 1137,
+          "output": 410,
+          "reasoning": 1259,
+          "cache": {
+            "write": 0,
+            "read": 757632
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345633220,
+          "completed": 1798345656222
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c0adc4002M74MZPeGRiJT2j",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c0d836001t9DbQkhLnV9n25",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c0adc4002M74MZPeGRiJT2j"
+        },
+        {
+          "type": "reasoning",
+          "text": "The chamfer polygon is right: (30,4),(26,0),(30,0); setbacks [3,2,3,3]; buildable [[28,37],[3,37],[3,3],[28,3]] — the corner of the buildable region at (28,3) is NOT clipped. Is (28,3) inside the triangle? Triangle vertices (30,4), (26,0), (30,0): the hypotenuse from (26,0) to (30,4): line y = x − 26. The triangle is the region between the hypotenuse and the corner (30,0), i.e., BELOW the line y = x − 26 (toward (30,0)): at x=28, the hypotenuse is at y=2; the triangle at x=28 spans y from 0 to 2 (between the x-axis edge and the hypotenuse). So (28,3) is above the hypotenuse → outside the triangle. I had the inequality backwards: the cut triangle is {y ≤ x − 26} (toward the street corner), not x + y ≥ 30. Right: the corner (30,0) is the right angle; the cut removes the corner region near (30,0) bounded by the hypotenuse from (26,0) to (30,4) — points with x + y ≤ 30?? At the corner (30,0): 30 ✓; (29,0.5): 29.5 ≤ 30 ✓ inside (near the corner); (27,3): 30 → on the line. So the triangle is {x + y ≤ 30 within the box}. I confused myself earlier. So the cut region near the corner is covered by the strips (x ≥ 28 or y ≤ 3): points in the triangle with x ≤ 28 and y ≥ 3: (28, y): 28 + y ≤ 30 → y ≤ 2 → conflicts with y ≥ 3 → none. So with setbacks 3 and 2 the cut is fully covered. The cut adds area only when s_front + s_second < 4 (the corner point of the buildable region (30 − s2, s1) has x + y = 30 − s2 + s1 ≤ 30 iff s1 ≤ s2 → then the region's corner is inside/on the cut. E.g., s1 = 2 (front), s2 = 3 (second): corner (27, 2) → 29 ≤ 30 → inside the cut → the cut removes the part of the buildable region inside the triangle: x + y ≤ 30, x ≤ 27, y ≥ 2 → at x = 27: y ≤ 3 → y ∈ [2,3]; at x = 26: y ≤ 4 → [2,4]; x=25: y ≤ 5 → [2,5]... → a triangle-ish region: x from 23 (y ≤ 7...) wait the triangle box is x ∈ [26,30] → x ≥ 26 → at x=26: y ∈ [2,4]; x=27: y ∈ [2,3] → a small triangle (26,2),(27,2),(26,4)?? Let me param: for x ∈ [26,27], y ∈ [2, 30 − x] → at x=26: y ∈ [2,4]; at x=27: y ∈ [2,3] → region is a trapezoid/triangle: vertices (26,2),(27,2),(27,3),(26,4) → area = ½ × (2 + 1) × 1 = 1.5. So with front 8 m (s=2) and second 6 m (s=3): buildable = 24 × 35 = 840 − 1.5 = 838.5. So in the common case (front setback 2 < second setback 3), the cut DOES remove 1.5 m². And in the 8/6 test I asserted 840 → the probe for 8/6 earlier showed 840?... In the first test (\"narrow\": front 8 → 2, second 6 → 3) I expected 832 then changed to 840 and it passed → so no removal there either?! By my analysis it should remove 1.5. Unless... the ring in the test is the same sq → corner vertex 1 → chamfer [[30,4],[26,0],[30,0]] ✓ → region x ∈ [3,27], y ∈ [2,37] → difference should clip (26,2)-(27,2)-(27,3)-(26,4). The test passed with 840 (toBeCloseTo(840, 1) → tolerance 0.05) → so no clipping happened. Hmm, so `difference(setbackRegion, corner.chamfer)` isn't subtracting... Let me check `cutOut`: `corner?.chamfer.length ? difference(setbackRegion, corner.chamfer) : setbackRegion` — `setbackRegion` is the inset region (MultiPoly) ✓; chamfer is MultiPoly [{outer: tri...}] ✓. The triangle ring orientation: [[30,4],[26,0],[30,0]] → signed area: (30·0 − 26·4) + (26·0 − 30·0) + (30·4 − 30·0) = −104 + 0 + 120 = 16 → /2 = 8 → positive ✓ CCW.\n\nIn the probe (6 m front → s=3; 12 m second → s=2) → no overlap expected ✓ consistent. For the 8/6 case, let me run the probe to see the actual buildable polygon.",
+          "time": {
+            "start": 1798345644088,
+            "end": 1798345655616
+          },
+          "id": "prt_2b5c0d8380016p0JPl8sr8lvS1",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c0adc4002M74MZPeGRiJT2j"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_b9f15c193eef4670af5f7653",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "cat > src/engine/__tests__/zz_probe.test.ts <<'EOF'\nimport { beforeAll, it } from 'vitest';\nimport { initEngine, computeEnvelope, difference, intersection } from '../index';\nbeforeAll(async () => { await initEngine(); });\nit('probe', () => {\n  const sq = [[0, 0], [30, 0], [30, 40], [0, 40]] as [number, number][];\n  const e = computeEnvelope({ plot: { ring: sq, frontEdge: 0, frame: { lon0: 1, lat0: 1, kx: 1, ky: 1 }, secondStreet: { edge: 1, name: 'Soi Side', width: 6, widthSource: 'assumed' } }, road: { width: 8, gap: 0, widthSource: 'assumed', junctions: [] }, use: 'condo', floorHeight: 3, parking: 'surface', unitSize: 70, efficiency: 0.75, officeRatio: 0.8, keptBuildings: [], solidWalls: false });\n  const tri = e.corner?.chamfer ?? [];\n  const inter = intersection(tri, e.buildable);\n  throw new Error('\\n' + JSON.stringify({ corner: e.corner, buildable: e.buildable.map((p) => p.outer), area: e.buildableArea, overlapArea: inter.length, inter: inter.map((p) => p.outer) }).slice(0, 900));\n});\nEOF\nnpx vitest run src/engine/__tests__/zz_probe.test.ts 2>&1 | grep -A2 \"Error:\" | head -5 | cut -c1-600; rm src/engine/__tests__/zz_probe.test.ts",
+              "timeout": 120000,
+              "workdir": "/config/workspace"
+            },
+            "output": "Error: \n{\"corner\":{\"vertex\":1,\"angle\":90,\"chamfer\":[{\"outer\":[[30,4],[26,0],[30,0]],\"holes\":[]}],\"legs\":[4,4]},\"buildable\":[[[27,37],[3,37],[3,2],[27,2]]],\"area\":840,\"overlapArea\":0,\"inter\":[]}\n ❯ src/engine/__tests__/zz_probe.test.ts:9:9\n",
+            "metadata": {
+              "output": "Error: \n{\"corner\":{\"vertex\":1,\"angle\":90,\"chamfer\":[{\"outer\":[[30,4],[26,0],[30,0]],\"holes\":[]}],\"legs\":[4,4]},\"buildable\":[[[27,37],[3,37],[3,2],[27,2]]],\"area\":840,\"overlapArea\":0,\"inter\":[]}\n ❯ src/engine/__tests__/zz_probe.test.ts:9:9\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "cat > src/engine/__tests__/zz_probe.test.ts <<'EOF'\nimport { beforeAll, it } from 'vitest';\nimport { initEngine, computeEnvelope, difference, intersection } from '../index';\nbeforeAll(async () => { await initEngine(); });\nit('probe', () => {\n  const sq = [[0, 0], [30, 0], [30, 40], [0, 40]] as [number, number][];\n  const e = computeEnvelope({ plot: { ring: sq, frontEdge: 0, frame: { lon0: 1, lat0: 1, kx: 1, ky: 1 }, secondStreet: { edge: 1, name: 'Soi Side', width: 6, widthSource: 'assumed' } }, road: { width: 8, gap: 0, widthSource: 'assumed', junctions: [] }, use: 'condo', floorHeight: 3, parking: 'surface', unitSize: 70, efficiency: 0.75, officeRatio: 0.8, keptBuildings: [], solidWalls: false });\n  const tri = e.corner?.chamfer ?? [];\n  const inter = intersection(tri, e.buildable);\n  throw new Error('\\n' + JSON.stringify({ corner: e.corner, buildable: e.buildable.map((p) => p.outer), area: e.buildableArea, overlapArea: inter.length, inter: inter.map((p) => p.outer) }).slice(0, 900));\n});\nEOF\nnpx vitest run src/engine/__tests__/zz_probe.test.ts 2>&1 | grep -A2 \"Error:\" | head -5 | cut -c1-600; rm src/engine/__tests__/zz_probe.test.ts",
+            "time": {
+              "start": 1798345655624,
+              "end": 1798345656217
+            }
+          },
+          "id": "prt_2b5c10544001RZLmM9T1tNEhOg",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c0adc4002M74MZPeGRiJT2j"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 760438,
+            "input": 1137,
+            "output": 410,
+            "reasoning": 1259,
+            "cache": {
+              "write": 0,
+              "read": 757632
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c1079c001KnejXO7CYMFV35",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c0adc4002M74MZPeGRiJT2j"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 762566,
+          "input": 1818,
+          "output": 815,
+          "reasoning": 1213,
+          "cache": {
+            "write": 0,
+            "read": 758720
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345656244,
+          "completed": 1798345682798
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c107b4002j43wE6hs7fMHD4",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c127c7001GXNXm0SxAFgrQ3",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c107b4002j43wE6hs7fMHD4"
+        },
+        {
+          "type": "reasoning",
+          "text": "The buildable polygon is the rectangle (3..27, 2..37) and the intersection with the triangle is empty. Check my geometry: triangle (30,4),(26,0),(30,0): is the point (26.5, 2.5) inside? x + y = 29 ≤ 30 → inside the cut region by my inequality... but the triangle's edges: from (26,0) to (30,4) is the hypotenuse y = x − 26; the point (26.5,2.5): y=2.5 vs x − 26 = 0.5 → the point is ABOVE the hypotenuse → outside the triangle (the triangle lies between the hypotenuse and the corner (30,0), i.e., y ≤ x − 26). So the cut triangle is {y ≤ x − 26}, i.e., points closer to the x-axis... In x+y terms: the hypotenuse is y = x − 26 ⟺ not x + y = const. The corner (30,0): y=0 ≤ 4 ✓ inside. So the triangle = {x ∈ [26,30], 0 ≤ y ≤ x − 26}. The buildable region near (27,2): y=2 > 27 − 26 = 1 → outside. So the cut never reaches into the buildable region when s_front=2, s_second=3: the region's corner (27,2): 2 > 1 → outside ✓. The cut reaches the region iff the region's corner (30 − s2, s1) satisfies s1 ≤ (30 − s2) − 26 ⟺ s1 + s2 ≤ 4. With 2 + 3 = 5 → no. With 2 + 2 = 4 → the corner (28,2) lies exactly on the hypotenuse → zero area. With s1=2, s2=1 → 3 ≤ 4 → overlap. Since all our setbacks are ≥ 2, s1 + s2 ≥ 4 → the cut never adds anything for right-angle corners! Because for a right angle the legs-4 cut line passes through (4,4)-ish... the hypotenuse is x + y = 4 (from the corner): (26,0)→(30,4) is x + y = 26?? (26,0): 26; (30,4): 34 → not constant. Hmm, the hypotenuse connects (26,0) and (30,4): slope = 4/4 = 1 → y = x − 26 → x − y = 26. The corner (30,0): x − y = 30 ≥ 26 → inside (x − y ≥ 26). The buildable corner (30 − s2, s1): x − y = 30 − s2 − s1 ≥ 26 ⟺ s1 + s2 ≤ 4 ✓ (as derived). So for right angles the 4 m legs cut equals a line at distance 4/√2 = 2.83 m from the corner along each axis' diagonal; the region corner at (s2, s1) from the corner is inside the cut iff s1 + s2 ≤ 4. With typical setbacks (2+3, 2+2, 3+3) → no effect. OK so that's the geometry; the rule is satisfied by the setbacks in those cases. The effect exists when s1 + s2 < 4: e.g., both 1 (building ≤ 15 m tall → clearance 1; roads ≥ 10 m with 10% ≤ 1 → 10 m road → 1.0): a 4-storey (12 m) building at the corner of two 10 m streets: setbacks 1 and 1 → the cut removes a triangle with legs (4 − 1) = 3 → 4.5 m². Fine — real but small.\n\nFor the test: use floorHeight 3 with 3 floors? The envelope uses the regime height (max non-high-rise) for setbacks: height 21 → clearance 2 → setbacks ≥ 2 always. To get the cut's effect in a test I'd need a different path (unit test `cornerCut` geometry + `difference` directly): `difference([rect 3..27 × 2..37], chamfer)` with a chamfer of legs 6 → removes... Simplest: unit-test the cut geometry (done) and that the envelope subtracts it by checking a case with s1 + s2 < 4: not reachable at regime height. Alternative: test via `computeEnvelope` with `road.width` 10 and second 10 and... clearance is 2 for 21 m → no.\n\nOK: keep the envelope test asserting the cut is present (`chamfer` length 1) and the buildable area unchanged when covered by setbacks (document why), and add a direct geometric test that subtracting a 6 m-leg cut from the setback region removes the expected area: region corner (27,2) vs cut legs 6: hypotenuse from (24,0) to (30,6): x − y = 24 → corner (27,2): 25 ≥ 24 → inside → removes the region of R inside the cut: x ∈ [24,27], y ∈ [2, x − 24] → at x=27: y ∈ [2,3] → triangle (26,2),(27,2),(27,3) → area 0.5. Use cornerCut with leg 6 and difference → expect 839.5. Fine.\n\nUpdate the test.",
+          "time": {
+            "start": 1798345664457,
+            "end": 1798345673147
+          },
+          "id": "prt_2b5c127c9001sYB4gjtcU4xTWH",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c107b4002j43wE6hs7fMHD4"
+        },
+        {
+          "type": "text",
+          "text": "The geometry is now clear to me: for a right-angle corner the 4 m cut line runs diagonally 2.83 m from the corner, so whenever the two road setbacks sum to 4 m or more (always the case for buildings over 15 m, where each is at least 2 m) the setbacks already cover the cut. The rule is then satisfied by the setbacks, and the tool reports it as kept clear. I'll assert exactly that, plus a direct geometric case where the cut does bite.",
+          "time": {
+            "start": 1798345673148,
+            "end": 1798345679788
+          },
+          "id": "prt_2b5c149bc001iboxK5egIFvHIk",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c107b4002j43wE6hs7fMHD4"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_e50db74f09ea4117aedbe752",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");let t=fs.readFileSync(\"src/engine/__tests__/corner.test.ts\",\"utf8\");\nconst rep=(a,b)=>{if(!t.includes(a))throw new Error(\"missing: \"+a.slice(0,60));t=t.replace(a,b)};\nrep(\"import { cornerBetween, cornerCut, evaluateScenario, initEngine } from \\x27../index\\x27;\",\"import { cornerBetween, cornerCut, difference, evaluateScenario, initEngine } from \\x27../index\\x27;\");\nconst a=t.slice(t.indexOf(\"  it(\\x27keeps the corner cut, to the extent the road setbacks do not already cover it\\x27, () => {\"), t.indexOf(\"  it(\\x27measures height from the wider street\"));\nif(!a)throw new Error(\"block missing\");\nt=t.replace(a,`  it(\\x27records the corner cut, which the road setbacks already cover on a right angle\\x27, () => {\n    // A 4 m cut on a right angle runs 2.83 m from the corner. Buildings over 15 m need 2 m from each street,\n    // so their setbacks already cover it: the rule is met, and no further area is lost.\n    const e = evaluateScenario(input(sq, 0, side, 8)).envelope;\n    expect(e.corner?.vertex).toBe(1);\n    expect(e.corner?.chamfer).toHaveLength(1);\n    expect(e.setbacks.map((s) => s.applied)).toEqual([2, 3, 3, 3]);\n    expect(e.buildableArea).toBeCloseTo(24 * 35, 1);\n    const plain = evaluateScenario(input(sq, 0, null, 8)).envelope;\n    expect(plain.corner).toBeNull();\n    expect(plain.buildableArea).toBeCloseTo(27 * 35, 1);\n  });\n  it(\\x27subtracts a corner cut that reaches past the setbacks\\x27, () => {\n    const region = [{ outer: [[3, 2], [27, 2], [27, 37], [3, 37]], holes: [] }];\n    const deep = cornerCut(sq, 1, 0, 1, 6).poly;\n    expect(multiArea(difference(region, deep))).toBeCloseTo(24 * 35 - 0.5, 5);\n    expect(multiArea(difference(region, cornerCut(sq, 1, 0, 1, 4).poly))).toBeCloseTo(24 * 35, 5);\n  });\n`);\nt=t.replace(\"import type { Pt, ScenarioInput, SecondStreet } from \\x27../types\\x27;\",\"import type { Pt, ScenarioInput, SecondStreet } from \\x27../types\\x27;\\nimport { multiArea } from \\x27../geometry\\x27;\");\nfs.writeFileSync(\"src/engine/__tests__/corner.test.ts\",t);console.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -3; npx vitest run 2>&1 | grep -E \"Tests|FAIL|AssertionError|expected\" | head -4",
+              "timeout": 180000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\nsrc/engine/__tests__/corner.test.ts(86,33): error TS2345: Argument of type '{ outer: number[][]; holes: never[]; }[]' is not assignable to parameter of type 'MultiPoly'.\n  Type '{ outer: number[][]; holes: never[]; }' is not assignable to type 'Poly'.\n    Types of property 'outer' are incompatible.\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n FAIL  src/engine/__tests__/corner.test.ts > two streets > records the corner cut, which the road setbacks already cover on a right angle\nAssertionError: expected 840 to be close to 945, received difference is 105, but expected 0.05\n      Tests  1 failed | 52 passed (53)\n",
+            "metadata": {
+              "output": "ok\nsrc/engine/__tests__/corner.test.ts(86,33): error TS2345: Argument of type '{ outer: number[][]; holes: never[]; }[]' is not assignable to parameter of type 'MultiPoly'.\n  Type '{ outer: number[][]; holes: never[]; }' is not assignable to type 'Poly'.\n    Types of property 'outer' are incompatible.\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n FAIL  src/engine/__tests__/corner.test.ts > two streets > records the corner cut, which the road setbacks already cover on a right angle\nAssertionError: expected 840 to be close to 945, received difference is 105, but expected 0.05\n      Tests  1 failed | 52 passed (53)\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");let t=fs.readFileSync(\"src/engine/__tests__/corner.test.ts\",\"utf8\");\nconst rep=(a,b)=>{if(!t.includes(a))throw new Error(\"missing: \"+a.slice(0,60));t=t.replace(a,b)};\nrep(\"import { cornerBetween, cornerCut, evaluateScenario, initEngine } from \\x27../index\\x27;\",\"import { cornerBetween, cornerCut, difference, evaluateScenario, initEngine } from \\x27../index\\x27;\");\nconst a=t.slice(t.indexOf(\"  it(\\x27keeps the corner cut, to the extent the road setbacks do not already cover it\\x27, () => {\"), t.indexOf(\"  it(\\x27measures height from the wider street\"));\nif(!a)throw new Error(\"block missing\");\nt=t.replace(a,`  it(\\x27records the corner cut, which the road setbacks already cover on a right angle\\x27, () => {\n    // A 4 m cut on a right angle runs 2.83 m from the corner. Buildings over 15 m need 2 m from each street,\n    // so their setbacks already cover it: the rule is met, and no further area is lost.\n    const e = evaluateScenario(input(sq, 0, side, 8)).envelope;\n    expect(e.corner?.vertex).toBe(1);\n    expect(e.corner?.chamfer).toHaveLength(1);\n    expect(e.setbacks.map((s) => s.applied)).toEqual([2, 3, 3, 3]);\n    expect(e.buildableArea).toBeCloseTo(24 * 35, 1);\n    const plain = evaluateScenario(input(sq, 0, null, 8)).envelope;\n    expect(plain.corner).toBeNull();\n    expect(plain.buildableArea).toBeCloseTo(27 * 35, 1);\n  });\n  it(\\x27subtracts a corner cut that reaches past the setbacks\\x27, () => {\n    const region = [{ outer: [[3, 2], [27, 2], [27, 37], [3, 37]], holes: [] }];\n    const deep = cornerCut(sq, 1, 0, 1, 6).poly;\n    expect(multiArea(difference(region, deep))).toBeCloseTo(24 * 35 - 0.5, 5);\n    expect(multiArea(difference(region, cornerCut(sq, 1, 0, 1, 4).poly))).toBeCloseTo(24 * 35, 5);\n  });\n`);\nt=t.replace(\"import type { Pt, ScenarioInput, SecondStreet } from \\x27../types\\x27;\",\"import type { Pt, ScenarioInput, SecondStreet } from \\x27../types\\x27;\\nimport { multiArea } from \\x27../geometry\\x27;\");\nfs.writeFileSync(\"src/engine/__tests__/corner.test.ts\",t);console.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -3; npx vitest run 2>&1 | grep -E \"Tests|FAIL|AssertionError|expected\" | head -4",
+            "time": {
+              "start": 1798345679778,
+              "end": 1798345682789
+            }
+          },
+          "id": "prt_2b5c1639d001l6Bz5DFaCMLO7R",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c107b4002j43wE6hs7fMHD4"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 762566,
+            "input": 1818,
+            "output": 815,
+            "reasoning": 1213,
+            "cache": {
+              "write": 0,
+              "read": 758720
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c16f68001f929RUDvtkwLtY",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c107b4002j43wE6hs7fMHD4"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 763280,
+          "input": 2258,
+          "output": 325,
+          "reasoning": 185,
+          "cache": {
+            "write": 0,
+            "read": 760512
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345682819,
+          "completed": 1798345695456
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c16f83002r6D3ZqJ6obi5jF",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c19480001bA9xX8oMQFi2hT",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c16f83002r6D3ZqJ6obi5jF"
+        },
+        {
+          "type": "reasoning",
+          "text": "1. The plain case: `plain.buildableArea` = 840 (27 × 35 = 945 expected by me): x from 3 to 30 − 3 = 27 → 24 wide (the east edge is private 3 m) → 24 × 35 = 840. My expectation 27×35 was wrong (I previously wrote 27*35 and it... earlier that assertion was in the test that failed for other reasons? It passed before? In the earlier version `expect(plain.buildableArea).toBeCloseTo(27 * 35, 1)` → hmm, it must have failed... whatever). Fix: 24 × 35.\n2. Type: `sq` typed as Pt[] → `[[3,2],...]` literal typed number[][]; annotate `const region: MultiPoly = [...]`. Import MultiPoly type.",
+          "time": {
+            "start": 1798345692290,
+            "end": 1798345692385
+          },
+          "id": "prt_2b5c19482001V6Jlhz3ul9VXFR",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c16f83002r6D3ZqJ6obi5jF"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_7e58aab0c307493abf3d3d04",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");let t=fs.readFileSync(\"src/engine/__tests__/corner.test.ts\",\"utf8\");\nconst rep=(a,b)=>{if(!t.includes(a))throw new Error(\"missing: \"+a.slice(0,60));t=t.replace(a,b)};\nrep(\"    expect(plain.buildableArea).toBeCloseTo(27 * 35, 1);\",\"    expect(plain.buildableArea).toBeCloseTo(24 * 35, 1);\");\nrep(\"    const region = [{ outer: [[3, 2], [27, 2], [27, 37], [3, 37]], holes: [] }];\",\"    const region: MultiPoly = [{ outer: [[3, 2], [27, 2], [27, 37], [3, 37]], holes: [] }];\");\nrep(\"import type { Pt, ScenarioInput, SecondStreet } from \\x27../types\\x27;\",\"import type { MultiPoly, Pt, ScenarioInput, SecondStreet } from \\x27../types\\x27;\");\nfs.writeFileSync(\"src/engine/__tests__/corner.test.ts\",t);console.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -3; npx vitest run 2>&1 | grep -E \"Tests|FAIL|AssertionError|expected\" | head -4",
+              "timeout": 180000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\n      Tests  53 passed (53)\n",
+            "metadata": {
+              "output": "ok\n      Tests  53 passed (53)\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");let t=fs.readFileSync(\"src/engine/__tests__/corner.test.ts\",\"utf8\");\nconst rep=(a,b)=>{if(!t.includes(a))throw new Error(\"missing: \"+a.slice(0,60));t=t.replace(a,b)};\nrep(\"    expect(plain.buildableArea).toBeCloseTo(27 * 35, 1);\",\"    expect(plain.buildableArea).toBeCloseTo(24 * 35, 1);\");\nrep(\"    const region = [{ outer: [[3, 2], [27, 2], [27, 37], [3, 37]], holes: [] }];\",\"    const region: MultiPoly = [{ outer: [[3, 2], [27, 2], [27, 37], [3, 37]], holes: [] }];\");\nrep(\"import type { Pt, ScenarioInput, SecondStreet } from \\x27../types\\x27;\",\"import type { MultiPoly, Pt, ScenarioInput, SecondStreet } from \\x27../types\\x27;\");\nfs.writeFileSync(\"src/engine/__tests__/corner.test.ts\",t);console.log(\"ok\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -3; npx vitest run 2>&1 | grep -E \"Tests|FAIL|AssertionError|expected\" | head -4",
+            "time": {
+              "start": 1798345692390,
+              "end": 1798345695451
+            }
+          },
+          "id": "prt_2b5c194e2001dRiVHwPYOxAFzL",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c16f83002r6D3ZqJ6obi5jF"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 763280,
+            "input": 2258,
+            "output": 325,
+            "reasoning": 185,
+            "cache": {
+              "write": 0,
+              "read": 760512
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c1a0dd001vZkaVy7onvzZwy",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c16f83002r6D3ZqJ6obi5jF"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 764149,
+          "input": 543,
+          "output": 360,
+          "reasoning": 494,
+          "cache": {
+            "write": 0,
+            "read": 762752
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345695476,
+          "completed": 1798345709572
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c1a0f4002LL62Q9nUHsriws",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c1c766001UVjqWcM1Y77cLa",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1a0f4002LL62Q9nUHsriws"
+        },
+        {
+          "type": "reasoning",
+          "text": "Engine done: 53 tests pass. Now the App + UI + Map:\n\n**App.tsx**:\n1. State: `secondOverride: { enabled: boolean } | null` (null = auto), `secondWidth: number | null`.\n2. Detection memo `streetEdges`: edges (≠ frontEdge) with a street within tolerance (gap ≤ 2.0 m): `{ edge, id, name, width (class ×2), gap, adjacent: boolean }`.\n   Use `streetsNear` streets (class half widths) — `frontageStreetFor(ring, e, streets)` returns { street, gap }.\n3. `secondCandidate = streetEdges.find(adjacent) ?? streetEdges[0] ?? null`; `throughLot = secondCandidate && !secondCandidate.adjacent`.\n4. effective `secondStreet` for the scenario: `enabled && secondCandidate ? { edge, name, width: secondWidth ?? candidate.width, widthSource: secondWidth ? 'user' : 'assumed' } : null`.\n5. Reset overrides when the plot is replaced.\n6. Pass `secondStreet` inside `plot` for the scenario: `plot: { ...plot, secondStreet }`.\n7. Presets: add 'corner' preset with its own frontEdge (3) and road width (5, user).\n8. InputPanel: props `corner: { candidate, enabled, onToggle, width, onWidth, throughLot }`.\n\n**Panels.tsx**: Frontage section: after the road width: \n```tsx\n{p.corner.candidate && (\n  <div className=\"corner-box\">\n    <label className=\"check\"><input type=\"checkbox\" checked={p.corner.enabled} onChange=.../> {p.corner.throughLot ? 'Through lot' : 'Corner plot'}: {name} on edge {edge+1}</label>\n    {enabled && <label className=\"field\"><span>Its width</span><input type=\"number\" .../></label>}\n    <p className=\"help\">...</p>\n  </div>\n)}\n```\nPresets: add \"Corner plot\" chip.\n\n**MapCanvas**: envelope effect: compute secondStrip, chamfer features; 'second-edge' line source. Style: 'setback-second', 'setback-chamfer' layers; 'second-edge' line.\n\nLet me write the patch script.",
+          "time": {
+            "start": 1798345705319,
+            "end": 1798345706666
+          },
+          "id": "prt_2b5c1c767001N49s0v172lPtLs",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1a0f4002LL62Q9nUHsriws"
+        },
+        {
+          "type": "text",
+          "text": "Engine done (53 tests pass). Now the app: detect the second street, let the user override it, show it on the map, and add a corner-plot preset at the real junction.",
+          "time": {
+            "start": 1798345706668,
+            "end": 1798345709541
+          },
+          "id": "prt_2b5c1ccac001Zp8NwV4YgI8Gr1",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1a0f4002LL62Q9nUHsriws"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_200df622b07b4eed80d8a89b",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "grep -n \"const canals = useMemo\\|  }, \\[plot, streets, canals, road.width, engineReady\\]);\\|    return { plot, road: { ...road, gap: 0, junctions }, ...options,\\|  }, \\[plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings\\]);\\|      lshape: \\[\\[0, 0\\], \\[32, 0\\]\\|      office: demo.ring,\\|    setPlot({ ring, frame: demo.frame, frontEdge: 0 });\\|    setOptions(kind === \\x27office\\x27\\|onPreset={(kind) => p.onPreset(\\x27office\\x27)}>Office on demo plot</button>\\|onPreset: (kind: \\x27demo\\x27 | \\x27lshape\\x27 | \\x27narrow\\x27 | \\x27office\\x27) => void;\\|const loadPreset = (kind: \\x27demo\\x27 | \\x27lshape\\x27 | \\x27narrow\\x27 | \\x27office\\x27) => {\\|  const \\[keptIds, setKeptIds\\]\\|hiddenCount\\|buildings={{ total\" src/App.tsx src/ui/Panels.tsx | cut -c1-160",
+              "timeout": 10000,
+              "workdir": "/config/workspace"
+            },
+            "output": "src/App.tsx:88:  const [keptIds, setKeptIds] = useState<Set<number>>(() => new Set());\nsrc/App.tsx:106:  const canals = useMemo(() => (plot ? streetsNear(plot.frame, plot.ring, 'canals') : []), [plot]);\nsrc/App.tsx:117:  }, [plot, streets, canals, road.width, engineReady]);\nsrc/App.tsx:195:  }, [plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings]);\nsrc/App.tsx:305:      lshape: [[0, 0], [32, 0], [32, 22], [14, 22], [14, 40], [0, 40]],\nsrc/App.tsx:307:      office: demo.ring,\nsrc/App.tsx:316:    setPlot({ ring, frame: demo.frame, frontEdge: 0 });\nsrc/App.tsx:391:            buildings={{ total: plotBuildings.length, kept: keptBuildings.length, clearedArea: plotBuildings.filter((b) => !keptIds.has(b.id)).r\n",
+            "metadata": {
+              "output": "src/App.tsx:88:  const [keptIds, setKeptIds] = useState<Set<number>>(() => new Set());\nsrc/App.tsx:106:  const canals = useMemo(() => (plot ? streetsNear(plot.frame, plot.ring, 'canals') : []), [plot]);\nsrc/App.tsx:117:  }, [plot, streets, canals, road.width, engineReady]);\nsrc/App.tsx:195:  }, [plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings]);\nsrc/App.tsx:305:      lshape: [[0, 0], [32, 0], [32, 22], [14, 22], [14, 40], [0, 40]],\nsrc/App.tsx:307:      office: demo.ring,\nsrc/App.tsx:316:    setPlot({ ring, frame: demo.frame, frontEdge: 0 });\nsrc/App.tsx:391:            buildings={{ total: plotBuildings.length, kept: keptBuildings.length, clearedArea: plotBuildings.filter((b) => !keptIds.has(b.id)).r\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "grep -n \"const canals = useMemo\\|  }, \\[plot, streets, canals, road.width, engineReady\\]);\\|    return { plot, road: { ...road, gap: 0, junctions }, ...options,\\|  }, \\[plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings\\]);\\|      lshape: \\[\\[0, 0\\], \\[32, 0\\]\\|      office: demo.ring,\\|    setPlot({ ring, frame: demo.frame, frontEdge: 0 });\\|    setOptions(kind === \\x27office\\x27\\|onPreset={(kind) => p.onPreset(\\x27office\\x27)}>Office on demo plot</button>\\|onPreset: (kind: \\x27demo\\x27 | \\x27lshape\\x27 | \\x27narrow\\x27 | \\x27office\\x27) => void;\\|const loadPreset = (kind: \\x27demo\\x27 | \\x27lshape\\x27 | \\x27narrow\\x27 | \\x27office\\x27) => {\\|  const \\[keptIds, setKeptIds\\]\\|hiddenCount\\|buildings={{ total\" src/App.tsx src/ui/Panels.tsx | cut -c1-160",
+            "time": {
+              "start": 1798345709539,
+              "end": 1798345709549
+            }
+          },
+          "id": "prt_2b5c1d7df001nu1HAEUa1gm43k",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1a0f4002LL62Q9nUHsriws"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 764149,
+            "input": 543,
+            "output": 360,
+            "reasoning": 494,
+            "cache": {
+              "write": 0,
+              "read": 762752
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c1d7ee001LW3d5wdi5I1MV6",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1a0f4002LL62Q9nUHsriws"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 764515,
+          "input": 1143,
+          "output": 108,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 763264
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345709593,
+          "completed": 1798345715961
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c1d819002jQ4B5dT5XBcD7Y",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c1f0da001Q6szLdNGVgp4wC",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1d819002jQ4B5dT5XBcD7Y"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_1681e46f2e51473ab5a2a696",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "sed -n '296,325p' src/App.tsx | cut -c1-190; echo ----; sed -n '186,196p' src/App.tsx | cut -c1-170; echo ----; grep -n \"onPreset\\|Office on demo plot\\|Narrow plot\" src/ui/Panels.tsx | cut -c1-200",
+              "timeout": 10000,
+              "workdir": "/config/workspace"
+            },
+            "output": "      else if (frontEdge > i) frontEdge -= 1;\n      return { ...p, ring, frontEdge };\n    });\n  };\n\n  const loadPreset = (kind: 'demo' | 'lshape' | 'narrow' | 'office') => {\n    const demo = demoPlot();\n    const shapes: Record<string, Ring> = {\n      demo: demo.ring,\n      lshape: [[0, 0], [32, 0], [32, 22], [14, 22], [14, 40], [0, 40]],\n      narrow: [[0, 0], [12, 0], [12, 50], [0, 50]],\n      office: demo.ring,\n    };\n    const a = demo.ring[0];\n    const b = demo.ring[1];\n    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);\n    const u: Pt = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];\n    const n: Pt = [-u[1], u[0]];\n    // Presets are written along the street (x along the front edge, y back from it) and rotated into the plot frame.\n    const ring = (shapes[kind] ?? demo.ring).map(([x, y]) => [a[0] + x * u[0] + y * n[0], a[1] + x * u[1] + y * n[1]] as Pt);\n    setPlot({ ring, frame: demo.frame, frontEdge: 0 });\n    setKeptIds(new Set());\n    setRoad(defaultRoad);\n    setPending(null);\n    setDrawing(false);\n    setNotice(null);\n    setOptions(kind === 'office' ? { ...defaultOptions, use: 'office', floorHeight: 3.6 } : defaultOptions);\n    setFitToken((t) => t + 1);\n  };\n\n----\n    return {\n      plot,\n      road: { ...road, gap: 0, junctions },\n      ...options,\n      solidWalls: options.solidWalls,\n      keptBuildings,\n      clearedCount: cleared.length,\n      clearedArea: cleared.reduce((s, b) => s + b.areaInside, 0),\n    };\n  }, [plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings]);\n\n----\n56:  onPreset: (kind: 'demo' | 'lshape' | 'narrow' | 'office') => void;\n102:            <button className=\"chip on\" onClick={() => p.onPreset('lshape')}>L-shaped plot</button>\n103:            <button className=\"chip on\" onClick={() => p.onPreset('narrow')}>Narrow plot</button>\n104:            <button className=\"chip on\" onClick={() => p.onPreset('office')}>Office on demo plot</button>\n",
+            "metadata": {
+              "output": "      else if (frontEdge > i) frontEdge -= 1;\n      return { ...p, ring, frontEdge };\n    });\n  };\n\n  const loadPreset = (kind: 'demo' | 'lshape' | 'narrow' | 'office') => {\n    const demo = demoPlot();\n    const shapes: Record<string, Ring> = {\n      demo: demo.ring,\n      lshape: [[0, 0], [32, 0], [32, 22], [14, 22], [14, 40], [0, 40]],\n      narrow: [[0, 0], [12, 0], [12, 50], [0, 50]],\n      office: demo.ring,\n    };\n    const a = demo.ring[0];\n    const b = demo.ring[1];\n    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);\n    const u: Pt = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];\n    const n: Pt = [-u[1], u[0]];\n    // Presets are written along the street (x along the front edge, y back from it) and rotated into the plot frame.\n    const ring = (shapes[kind] ?? demo.ring).map(([x, y]) => [a[0] + x * u[0] + y * n[0], a[1] + x * u[1] + y * n[1]] as Pt);\n    setPlot({ ring, frame: demo.frame, frontEdge: 0 });\n    setKeptIds(new Set());\n    setRoad(defaultRoad);\n    setPending(null);\n    setDrawing(false);\n    setNotice(null);\n    setOptions(kind === 'office' ? { ...defaultOptions, use: 'office', floorHeight: 3.6 } : defaultOptions);\n    setFitToken((t) => t + 1);\n  };\n\n----\n    return {\n      plot,\n      road: { ...road, gap: 0, junctions },\n      ...options,\n      solidWalls: options.solidWalls,\n      keptBuildings,\n      clearedCount: cleared.length,\n      clearedArea: cleared.reduce((s, b) => s + b.areaInside, 0),\n    };\n  }, [plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings]);\n\n----\n56:  onPreset: (kind: 'demo' | 'lshape' | 'narrow' | 'office') => void;\n102:            <button className=\"chip on\" onClick={() => p.onPreset('lshape')}>L-shaped plot</button>\n103:            <button className=\"chip on\" onClick={() => p.onPreset('narrow')}>Narrow plot</button>\n104:            <button className=\"chip on\" onClick={() => p.onPreset('office')}>Office on demo plot</button>\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "sed -n '296,325p' src/App.tsx | cut -c1-190; echo ----; sed -n '186,196p' src/App.tsx | cut -c1-170; echo ----; grep -n \"onPreset\\|Office on demo plot\\|Narrow plot\" src/ui/Panels.tsx | cut -c1-200",
+            "time": {
+              "start": 1798345715938,
+              "end": 1798345715953
+            }
+          },
+          "id": "prt_2b5c1f0dd0010sUMTU3nUQzNuo",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1d819002jQ4B5dT5XBcD7Y"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 764515,
+            "input": 1143,
+            "output": 108,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 763264
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c1f0f4001b1mmiH40Ra5M7d",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1d819002jQ4B5dT5XBcD7Y"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 769313,
+          "input": 813,
+          "output": 3266,
+          "reasoning": 882,
+          "cache": {
+            "write": 0,
+            "read": 764352
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345715980,
+          "completed": 1798345753890
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c1f10c002np25ryeffwKm2U",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c21251001T0Pt6AAYsrUs7C",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1f10c002np25ryeffwKm2U"
+        },
+        {
+          "type": "reasoning",
+          "text": "Write the App/Panels/MapCanvas/style patch script.\n\nApp changes:\n- import `ROAD_TOLERANCE` from './engine' (exported ✓) and type `SecondStreet`.\n- state: `const [secondOverride, setSecondOverride] = useState<boolean | null>(null); const [secondWidth, setSecondWidth] = useState<number | null>(null);`\n- after `report` memo: detection memo:\n```ts\nconst streetEdges = useMemo(() => {\n  if (!plot || !engineReady || !validity.ok) return [] as { edge: number; id: number; name: string; width: number; gap: number; adjacent: boolean }[];\n  const ring = ensureCCW(plot.ring);\n  const n = ring.length;\n  const out = [];\n  for (let e = 0; e < n; e++) {\n    if (e === plot.frontEdge) continue;\n    const { street, gap } = frontageStreetFor(ring, e, streets);\n    if (!street || gap > ROAD_TOLERANCE + 0.5) continue;\n    out.push({ edge: e, id: street.id, name: street.name, width: street.halfWidth * 2, gap, adjacent: e === (plot.frontEdge + 1) % n || e === (plot.frontEdge - 1 + n) % n });\n  }\n  return out.sort((a, b) => Number(b.adjacent) - Number(a.adjacent) || a.gap - b.gap);\n}, [plot, streets, engineReady, validity.ok]);\nconst secondCandidate = streetEdges[0] ?? null;\nconst secondEnabled = secondOverride ?? true;\nconst secondStreet = secondCandidate && secondEnabled ? { edge: secondCandidate.edge, name: secondCandidate.name, width: secondWidth ?? secondCandidate.width, widthSource: secondWidth === null ? 'assumed' : 'user' } : null;\n```\n`validity` is defined after `report` and before... `streetEdges` must come after `validity` (depends on validity.ok) — `validity` is defined right after `report` ✓ place the memo after validity.\n- scenario: `plot: { ...plot, secondStreet }` and deps add secondStreet.\n- resets: in startDraw/finishDraw/loadPreset/resetDemo: `setSecondOverride(null); setSecondWidth(null);`.\n- loadPreset: support `corner`: shapes.corner = [[40.5,0],[64,0],[64,38],[40.5,38]]; frontEdge per preset: `const frontEdges = { corner: 3 }`; road per preset: corner → { width: 5, widthSource: 'user' }. After rotation the vertex order is preserved (rotation keeps CCW orientation ✓ since u,n is a rotation (det = +1)). Edges: 0: (40.5,0)→(64,0) [soi], 1: east, 2: north, 3: (40.5,38)→(40.5,0) [lane, west] ✓ frontEdge 3.\n  Hmm wait, is the soi the second street then? The soi is adjacent to edge 0 ✓ and the lane is the frontage (edge 3) ✓. The detection: edge 0's nearest street = the soi (gap 0.5) ✓ adjacent ✓ → corner ✓. Height: wider = soi (class 7) vs lane 5 (user) → wider = soi ✓ → height from edge 0.\n  Also the preset sets `setRoad(corner ? { width: 5, widthSource: 'user' } : defaultRoad)`.\n- InputPanel props: `corner={secondCandidate ? { name, edge, throughLot: !adjacent, enabled: secondEnabled, width: secondWidth ?? candidate.width, assumed: secondWidth === null } : null}` + `onCornerToggle`, `onCornerWidth`.\n- Preset type includes 'corner'.\n\nPanels: Frontage section addition + chip \"Corner plot\" + type.\n\nMapCanvas: envelope effect additions + style layers + 'second-edge' source.\n\nWrite it.",
+          "time": {
+            "start": 1798345724499,
+            "end": 1798345753457
+          },
+          "id": "prt_2b5c212530011HcW5ecVLE2OJk",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1f10c002np25ryeffwKm2U"
+        },
+        {
+          "type": "tool",
+          "tool": "write",
+          "callID": "call_3aa3d4e340724dc8831df541",
+          "state": {
+            "status": "completed",
+            "input": {
+              "content": "const fs = require('fs');\nconst patch = (file, pairs) => {\n  let s = fs.readFileSync(file, 'utf8');\n  for (const [a, b] of pairs) {\n    if (!s.includes(a)) throw new Error(file + ' missing: ' + a.slice(0, 80));\n    s = s.replace(a, b);\n  }\n  fs.writeFileSync(file, s);\n};\n\npatch('src/App.tsx', [\n  [\n    \"import { FRONTAGE_SEARCH, bbox, computeEnvelope,\",\n    \"import { FRONTAGE_SEARCH, ROAD_TOLERANCE, bbox, computeEnvelope,\",\n  ],\n  [\n    \"  const [keptIds, setKeptIds] = useState<Set<number>>(() => new Set());\",\n    \"  const [keptIds, setKeptIds] = useState<Set<number>>(() => new Set());\\n  const [secondOverride, setSecondOverride] = useState<boolean | null>(null);\\n  const [secondWidth, setSecondWidth] = useState<number | null>(null);\",\n  ],\n  [\n    \"  const pendingConflict = useMemo(() => {\",\n    \"  const streetEdges = useMemo(() => {\\n    if (!plot || !engineReady || !validity.ok) return [] as { edge: number; id: number; name: string; width: number; gap: number; adjacent: boolean }[];\\n    const ring = ensureCCW(plot.ring);\\n    const n = ring.length;\\n    const out: { edge: number; id: number; name: string; width: number; gap: number; adjacent: boolean }[] = [];\\n    for (let e = 0; e < n; e++) {\\n      if (e === plot.frontEdge) continue;\\n      const { street, gap } = frontageStreetFor(ring, e, streets);\\n      if (!street || gap > ROAD_TOLERANCE + 0.5) continue;\\n      out.push({ edge: e, id: street.id, name: street.name, width: street.halfWidth * 2, gap, adjacent: e === (plot.frontEdge + 1) % n || e === (plot.frontEdge - 1 + n) % n });\\n    }\\n    // A corner plot is the more useful finding, so it sorts first; then the closest street.\\n    return out.sort((a, b) => Number(b.adjacent) - Number(a.adjacent) || a.gap - b.gap);\\n  }, [plot, streets, engineReady, validity.ok]);\\n  const secondCandidate = streetEdges[0] ?? null;\\n  const secondEnabled = secondOverride ?? true;\\n  const secondStreet = secondCandidate && secondEnabled ? { edge: secondCandidate.edge, name: secondCandidate.name, width: secondWidth ?? secondCandidate.width, widthSource: secondWidth === null ? ('assumed' as const) : ('user' as const) } : null;\\n  const pendingConflict = useMemo(() => {\",\n  ],\n  [\n    \"    return {\\n      plot,\\n      road: { ...road, gap: 0, junctions },\",\n    \"    return {\\n      plot: { ...plot, secondStreet },\\n      road: { ...road, gap: 0, junctions },\",\n  ],\n  [\n    \"  }, [plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings]);\",\n    \"  }, [plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings, secondStreet]);\",\n  ],\n  [\n    \"    previousPlot.current = plot;\\n    setPlot(null);\\n    setKeptIds(new Set());\",\n    \"    previousPlot.current = plot;\\n    setPlot(null);\\n    setKeptIds(new Set());\\n    setSecondOverride(null);\\n    setSecondWidth(null);\",\n  ],\n  [\n    \"    setPlot({ ring, frame: pending.frame, frontEdge: frontage.street ? frontage.index : 0 });\\n    setKeptIds(new Set());\",\n    \"    setPlot({ ring, frame: pending.frame, frontEdge: frontage.street ? frontage.index : 0 });\\n    setKeptIds(new Set());\\n    setSecondOverride(null);\\n    setSecondWidth(null);\",\n  ],\n  [\n    \"  const loadPreset = (kind: 'demo' | 'lshape' | 'narrow' | 'office') => {\",\n    \"  const loadPreset = (kind: 'demo' | 'lshape' | 'narrow' | 'office' | 'corner') => {\",\n  ],\n  [\n    \"      office: demo.ring,\\n    };\",\n    \"      office: demo.ring,\\n      // East of the side lane that meets Soi Ram Inthra 62: frontage on the lane, the soi along the south edge.\\n      corner: [[40.5, 0], [64, 0], [64, 38], [40.5, 38]],\\n    };\",\n  ],\n  [\n    \"    setPlot({ ring, frame: demo.frame, frontEdge: 0 });\\n    setKeptIds(new Set());\\n    setRoad(defaultRoad);\",\n    \"    setPlot({ ring, frame: demo.frame, frontEdge: kind === 'corner' ? 3 : 0 });\\n    setKeptIds(new Set());\\n    setSecondOverride(null);\\n    setSecondWidth(null);\\n    setRoad(kind === 'corner' ? { width: 5, widthSource: 'user' } : defaultRoad);\",\n  ],\n  [\n    \"  const resetDemo = () => {\\n    setPlot(demoPlot());\\n    setKeptIds(new Set());\",\n    \"  const resetDemo = () => {\\n    setPlot(demoPlot());\\n    setKeptIds(new Set());\\n    setSecondOverride(null);\\n    setSecondWidth(null);\",\n  ],\n  [\n    \"            buildings={{ total: plotBuildings.length,\",\n    \"            corner={\\n              secondCandidate\\n                ? { name: secondCandidate.name, edge: secondCandidate.edge, throughLot: !secondCandidate.adjacent, enabled: secondEnabled, width: secondWidth ?? secondCandidate.width, assumed: secondWidth === null }\\n                : null\\n            }\\n            onCornerToggle={(on) => setSecondOverride(on)}\\n            onCornerWidth={(w) => setSecondWidth(w)}\\n            buildings={{ total: plotBuildings.length,\",\n  ],\n]);\n\npatch('src/ui/Panels.tsx', [\n  [\n    \"  onPreset: (kind: 'demo' | 'lshape' | 'narrow' | 'office') => void;\",\n    \"  onPreset: (kind: 'demo' | 'lshape' | 'narrow' | 'office' | 'corner') => void;\\n  corner: { name: string; edge: number; throughLot: boolean; enabled: boolean; width: number; assumed: boolean } | null;\\n  onCornerToggle: (on: boolean) => void;\\n  onCornerWidth: (w: number) => void;\",\n  ],\n  [\n    \"            <button className=\\\"chip on\\\" onClick={() => p.onPreset('office')}>Office on demo plot</button>\",\n    \"            <button className=\\\"chip on\\\" onClick={() => p.onPreset('corner')}>Corner plot</button>\\n            <button className=\\\"chip on\\\" onClick={() => p.onPreset('office')}>Office on demo plot</button>\",\n  ],\n  [\n    \"      <Section title=\\\"Building type\\\">\",\n    \"      {p.corner && (\\n        <Section title={p.corner.throughLot ? 'Through lot' : 'Corner plot'} extra={<span className=\\\"muted\\\">detected, override below</span>}>\\n          <label className=\\\"check\\\">\\n            <input type=\\\"checkbox\\\" checked={p.corner.enabled} onChange={(e) => p.onCornerToggle(e.target.checked)} />\\n            {p.corner.name} runs along edge {p.corner.edge + 1}\\n          </label>\\n          {p.corner.enabled && (\\n            <>\\n              <label className=\\\"field\\\">\\n                <span>Its width</span>\\n                <input\\n                  type=\\\"number\\\"\\n                  min={3}\\n                  max={30}\\n                  step={0.5}\\n                  value={p.corner.width}\\n                  onChange={(e) => p.onCornerWidth(Math.min(30, Math.max(3, Number(e.target.value) || 3)))}\\n                />\\n              </label>\\n              <p className=\\\"help\\\">\\n                {p.corner.throughLot\\n                  ? 'Two streets on opposite sides. Each gets its own setback. The clause 45 wider-street height rule for through lots is not evaluated, so height is measured from the frontage.'\\n                  : 'Each street gets its own setback, the corner is cut 4 m along both streets, and height is measured from the wider street while the building stays within 60 m along the narrower one (clause 46).'}\\n                {p.corner.assumed ? ' Width assumed from the street type.' : ''}\\n              </p>\\n            </>\\n          )}\\n        </Section>\\n      )}\\n\\n      <Section title=\\\"Building type\\\">\",\n  ],\n]);\n\npatch('src/map/MapCanvas.tsx', [\n  [\n    \"      const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, fe, sFront)) : [];\\n      const privateStrips = difference(difference(difference(plotPoly, envelope.buildable), frontStrip), keptExclusion);\\n      const f = multiToFeature(plot.frame, frontStrip, { kind: 'front' });\\n      const p = multiToFeature(plot.frame, privateStrips, { kind: 'private' });\\n      src('setbacks')?.setData({ type: 'FeatureCollection', features: [f, p].filter(Boolean) });\",\n    \"      const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, fe, sFront)) : [];\\n      const second = envelope.second;\\n      const secondStrip = second ? difference(difference(plotPoly, frontHalf(plot.ring, second.edge, second.applied)), frontStrip) : [];\\n      const chamfer = envelope.corner?.chamfer.length ? difference(difference(envelope.corner.chamfer, frontStrip), secondStrip) : [];\\n      const privateStrips = difference(difference(difference(difference(plotPoly, envelope.buildable), frontStrip), union(secondStrip, chamfer)), keptExclusion);\\n      const f = multiToFeature(plot.frame, frontStrip, { kind: 'front' });\\n      const s = multiToFeature(plot.frame, secondStrip, { kind: 'second' });\\n      const c = multiToFeature(plot.frame, chamfer, { kind: 'chamfer' });\\n      const p = multiToFeature(plot.frame, privateStrips, { kind: 'private' });\\n      src('setbacks')?.setData({ type: 'FeatureCollection', features: [f, s, c, p].filter(Boolean) });\\n      if (second) {\\n        const n = plot.ring.length;\\n        src('second-edge')?.setData(ringToFeature(plot.frame, [plot.ring[second.edge], plot.ring[(second.edge + 1) % n]], {}, false));\\n      } else {\\n        src('second-edge')?.setData(EMPTY);\\n      }\",\n  ],\n  [\n    \"import { difference } from '../engine/clipper';\",\n    \"import { difference, union } from '../engine/clipper';\",\n  ],\n]);\n\npatch('src/map/style.ts\", [\n  [\n    \"      plot: { type: 'geojson', data: EMPTY_FC as never },\",\n    \"      plot: { type: 'geojson', data: EMPTY_FC as never },\\n      'second-edge': { type: 'geojson', data: EMPTY_FC as never },\",\n  ],\n  [\n    \"      { id: 'setback-private', type: 'fill',\",\n    \"      { id: 'setback-second', type: 'fill', source: 'setbacks', filter: ['==', ['get', 'kind'], 'second'], paint: { 'fill-color': '#7b4fb0', 'fill-opacity': 0.3 } },\\n      { id: 'setback-chamfer', type: 'fill', source: 'setbacks', filter: ['==', ['get', 'kind'], 'chamfer'], paint: { 'fill-color': '#c2185b', 'fill-opacity': 0.6 } },\\n      { id: 'setback-private', type: 'fill',\",\n  ],\n  [\n    \"      { id: 'front-edge', type: 'line', source: 'front-edge', paint: { 'line-color': '#f08a2b', 'line-width': 6, 'line-opacity': 0.95 } },\",\n    \"      { id: 'front-edge', type: 'line', source: 'front-edge', paint: { 'line-color': '#f08a2b', 'line-width': 6, 'line-opacity': 0.95 } },\\n      { id: 'second-edge', type: 'line', source: 'second-edge', paint: { 'line-color': '#7b4fb0', 'line-width': 6, 'line-opacity': 0.95 } },\",\n  ],\n  [\n    \"  setbacks: ['setback-front', 'setback-private'],\",\n    \"  setbacks: ['setback-front', 'setback-second', 'setback-chamfer', 'setback-private', 'second-edge'],\",\n  ],\n]);\n\npatch('src/map/MapCanvas.tsx', [\n  [\n    \"      src('setbacks')?.setData(EMPTY);\\n      src('buildable')?.setData(EMPTY);\",\n    \"      src('setbacks')?.setData(EMPTY);\\n      src('second-edge')?.setData(EMPTY);\\n      src('buildable')?.setData(EMPTY);\",\n  ],\n]);\n\nlet css = fs.readFileSync('src/styles.css', 'utf8');\ncss += `\n.sw.second {\n  background: #7b4fb0;\n  opacity: 0.45;\n}\n.sw.chamfer {\n  background: #c2185b;\n  opacity: 0.8;\n}\n`;\nfs.writeFileSync('src/styles.css', css);\nconsole.log('app, panels, map patched');\n",
+              "filePath": "/tmp/opencode/patch_corner3.cjs"
+            },
+            "output": "Wrote file successfully.",
+            "metadata": {
+              "diagnostics": {},
+              "filepath": "/tmp/opencode/patch_corner3.cjs",
+              "exists": false,
+              "truncated": false
+            },
+            "title": "tmp/opencode/patch_corner3.cjs",
+            "time": {
+              "start": 1798345753462,
+              "end": 1798345753466
+            }
+          },
+          "id": "prt_2b5c28373001H4cQNhFI81I0w4",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1f10c002np25ryeffwKm2U"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_ac5df217c423466d99377197",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node /tmp/opencode/patch_corner3.cjs && npx tsc --noEmit -p tsconfig.json 2>&1 | head -12",
+              "timeout": 120000,
+              "workdir": "/config/workspace"
+            },
+            "output": "/tmp/opencode/patch_corner3.cjs:88\npatch('src/map/style.ts\", [\n      ^^^^^^^^^^^^^^^^^^^^^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1900:18)\n    at Module._compile (node:internal/modules/cjs/loader:1942:20)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v26.15.1\n",
+            "metadata": {
+              "output": "/tmp/opencode/patch_corner3.cjs:88\npatch('src/map/style.ts\", [\n      ^^^^^^^^^^^^^^^^^^^^^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1900:18)\n    at Module._compile (node:internal/modules/cjs/loader:1942:20)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v26.15.1\n",
+              "exit": 1,
+              "truncated": false
+            },
+            "title": "node /tmp/opencode/patch_corner3.cjs && npx tsc --noEmit -p tsconfig.json 2>&1 | head -12",
+            "time": {
+              "start": 1798345753826,
+              "end": 1798345753854
+            }
+          },
+          "id": "prt_2b5c284de001pWi8GXUPGAmfrK",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1f10c002np25ryeffwKm2U"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 769313,
+            "input": 813,
+            "output": 3266,
+            "reasoning": 882,
+            "cache": {
+              "write": 0,
+              "read": 764352
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c2851f001qPHf9RPpmIGgx1",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c1f10c002np25ryeffwKm2U"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 769669,
+          "input": 4399,
+          "output": 116,
+          "reasoning": 34,
+          "cache": {
+            "write": 0,
+            "read": 765120
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345753909,
+          "completed": 1798345761030
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c285350021LG0U2QAakGQnt",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c2a0cb001mSnLrYr98guNle",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c285350021LG0U2QAakGQnt"
+        },
+        {
+          "type": "reasoning",
+          "text": "Typo: `patch('src/map/style.ts\", [` → fix the quote. Since the script failed at parse time, nothing was applied. Fix and rerun.",
+          "time": {
+            "start": 1798345760974,
+            "end": 1798345760981
+          },
+          "id": "prt_2b5c2a0ce001fvbGGrn2u3NO3I",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c285350021LG0U2QAakGQnt"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_1fd2dfd57e90492482b9d7c5",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "sed -i \"s#^patch('src/map/style.ts\\\", \\[#patch('src/map/style.ts', [#\" /tmp/opencode/patch_corner3.cjs && grep -n \"^patch('src/map/style.ts\" /tmp/opencode/patch_corner3.cjs && node /tmp/opencode/patch_corner3.cjs && npx tsc --noEmit -p tsconfig.json 2>&1 | head -12",
+              "timeout": 120000,
+              "workdir": "/config/workspace"
+            },
+            "output": "88:patch('src/map/style.ts', [\n/tmp/opencode/patch_corner3.cjs:5\n    if (!s.includes(a)) throw new Error(file + ' missing: ' + a.slice(0, 80));\n                        ^\n\nError: src/map/MapCanvas.tsx missing:       const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, \n    at patch (/tmp/opencode/patch_corner3.cjs:5:31)\n    at Object.<anonymous> (/tmp/opencode/patch_corner3.cjs:77:1)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v26.15.1\n",
+            "metadata": {
+              "output": "88:patch('src/map/style.ts', [\n/tmp/opencode/patch_corner3.cjs:5\n    if (!s.includes(a)) throw new Error(file + ' missing: ' + a.slice(0, 80));\n                        ^\n\nError: src/map/MapCanvas.tsx missing:       const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, \n    at patch (/tmp/opencode/patch_corner3.cjs:5:31)\n    at Object.<anonymous> (/tmp/opencode/patch_corner3.cjs:77:1)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v26.15.1\n",
+              "exit": 1,
+              "truncated": false
+            },
+            "title": "sed -i \"s#^patch('src/map/style.ts\\\", \\[#patch('src/map/style.ts', [#\" /tmp/opencode/patch_corner3.cjs && grep -n \"^patch('src/map/style.ts\" /tmp/opencode/patch_corner3.cjs && node /tmp/opencode/patch_corner3.cjs && npx tsc --noEmit -p tsconfig.json 2>&1 | head -12",
+            "time": {
+              "start": 1798345760985,
+              "end": 1798345761025
+            }
+          },
+          "id": "prt_2b5c2a0d6001ywcZZ6LD9PFGN3",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c285350021LG0U2QAakGQnt"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 769669,
+            "input": 4399,
+            "output": 116,
+            "reasoning": 34,
+            "cache": {
+              "write": 0,
+              "read": 765120
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c2a103001AtW3v1k2rXimiH",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c285350021LG0U2QAakGQnt"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 770071,
+          "input": 463,
+          "output": 67,
+          "reasoning": 69,
+          "cache": {
+            "write": 0,
+            "read": 769472
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345761049,
+          "completed": 1798345767556
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c2a119002ok2FhdtNEVWoxK",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c2ba5f001GRbf599czPVcnS",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c2a119002ok2FhdtNEVWoxK"
+        },
+        {
+          "type": "reasoning",
+          "text": "App.tsx and Panels.tsx patches applied (the first two patch calls succeeded since they're separate calls... wait, the `patch` function writes per call; App and Panels were written ✓; MapCanvas's first pair failed → MapCanvas/style/css not applied). Let me look at the current MapCanvas envelope-effect text to match exactly.",
+          "time": {
+            "start": 1798345767520,
+            "end": 1798345767539
+          },
+          "id": "prt_2b5c2ba60001udrBZzVo1sTpGP",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c2a119002ok2FhdtNEVWoxK"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_3839e7db8f51494d80af557c",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "grep -n \"frontStrip\\|privateStrips\\|keptPoly\\|setbacks')?.setData\\|^import { difference\" src/map/MapCanvas.tsx | cut -c1-230",
+              "timeout": 10000,
+              "workdir": "/config/workspace"
+            },
+            "output": "11:import { difference } from '../engine/clipper';\n362:      const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, fe, sFront)) : [];\n363:      const privateStrips = difference(difference(difference(plotPoly, envelope.buildable), frontStrip), keptExclusion);\n364:      const keptPoly = multiToFeature(plot.frame, keptExclusion, { kind: 'kept' });\n365:      src('kept-exclusion')?.setData({ type: 'FeatureCollection', features: keptPoly ? [keptPoly] : [] });\n366:      const f = multiToFeature(plot.frame, frontStrip, { kind: 'front' });\n367:      const p = multiToFeature(plot.frame, privateStrips, { kind: 'private' });\n368:      src('setbacks')?.setData({ type: 'FeatureCollection', features: [f, p].filter(Boolean) });\n384:      src('setbacks')?.setData(EMPTY);\n",
+            "metadata": {
+              "output": "11:import { difference } from '../engine/clipper';\n362:      const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, fe, sFront)) : [];\n363:      const privateStrips = difference(difference(difference(plotPoly, envelope.buildable), frontStrip), keptExclusion);\n364:      const keptPoly = multiToFeature(plot.frame, keptExclusion, { kind: 'kept' });\n365:      src('kept-exclusion')?.setData({ type: 'FeatureCollection', features: keptPoly ? [keptPoly] : [] });\n366:      const f = multiToFeature(plot.frame, frontStrip, { kind: 'front' });\n367:      const p = multiToFeature(plot.frame, privateStrips, { kind: 'private' });\n368:      src('setbacks')?.setData({ type: 'FeatureCollection', features: [f, p].filter(Boolean) });\n384:      src('setbacks')?.setData(EMPTY);\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "grep -n \"frontStrip\\|privateStrips\\|keptPoly\\|setbacks')?.setData\\|^import { difference\" src/map/MapCanvas.tsx | cut -c1-230",
+            "time": {
+              "start": 1798345767543,
+              "end": 1798345767552
+            }
+          },
+          "id": "prt_2b5c2ba74001A3XtCeXBWNPnyN",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c2a119002ok2FhdtNEVWoxK"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 770071,
+            "input": 463,
+            "output": 67,
+            "reasoning": 69,
+            "cache": {
+              "write": 0,
+              "read": 769472
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c2ba81001ABmzJ2cXzJ1gAY",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c2a119002ok2FhdtNEVWoxK"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 771902,
+          "input": 372,
+          "output": 1610,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 769920
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345767576,
+          "completed": 1798345787417
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c2ba98002QAnzZ95x02eOYa",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c3057f001rFl1ot7S1Nf9qu",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c2ba98002QAnzZ95x02eOYa"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_e750eeea8c3d465897c2b355",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");\nconst patch=(file,pairs)=>{let s=fs.readFileSync(file,\"utf8\");for(const [a,b] of pairs){if(!s.includes(a))throw new Error(file+\" missing: \"+a.slice(0,80));s=s.replace(a,b)}fs.writeFileSync(file,s)};\npatch(\"src/map/MapCanvas.tsx\",[\n [\"      const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, fe, sFront)) : [];\\n      const privateStrips = difference(difference(difference(plotPoly, envelope.buildable), frontStrip), keptExclusion);\",\n  \"      const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, fe, sFront)) : [];\\n      const second = envelope.second;\\n      const secondStrip = second ? difference(difference(plotPoly, frontHalf(plot.ring, second.edge, second.applied)), frontStrip) : [];\\n      const chamfer = envelope.corner?.chamfer.length ? difference(difference(envelope.corner.chamfer, frontStrip), secondStrip) : [];\\n      const privateStrips = difference(difference(difference(difference(plotPoly, envelope.buildable), frontStrip), union(secondStrip, chamfer)), keptExclusion);\"],\n [\"      const f = multiToFeature(plot.frame, frontStrip, { kind: \\x27front\\x27 });\\n      const p = multiToFeature(plot.frame, privateStrips, { kind: \\x27private\\x27 });\\n      src(\\x27setbacks\\x27)?.setData({ type: \\x27FeatureCollection\\x27, features: [f, p].filter(Boolean) });\",\n  \"      const f = multiToFeature(plot.frame, frontStrip, { kind: \\x27front\\x27 });\\n      const s = multiToFeature(plot.frame, secondStrip, { kind: \\x27second\\x27 });\\n      const c = multiToFeature(plot.frame, chamfer, { kind: \\x27chamfer\\x27 });\\n      const p = multiToFeature(plot.frame, privateStrips, { kind: \\x27private\\x27 });\\n      src(\\x27setbacks\\x27)?.setData({ type: \\x27FeatureCollection\\x27, features: [f, s, c, p].filter(Boolean) });\\n      if (second) {\\n        const n = plot.ring.length;\\n        src(\\x27second-edge\\x27)?.setData(ringToFeature(plot.frame, [plot.ring[second.edge], plot.ring[(second.edge + 1) % n]], {}, false));\\n      } else {\\n        src(\\x27second-edge\\x27)?.setData(EMPTY);\\n      }\"],\n [\"import { difference } from \\x27../engine/clipper\\x27;\",\"import { difference, union } from \\x27../engine/clipper\\x27;\"],\n [\"      src(\\x27setbacks\\x27)?.setData(EMPTY);\\n      src(\\x27buildable\\x27)?.setData(EMPTY);\",\"      src(\\x27setbacks\\x27)?.setData(EMPTY);\\n      src(\\x27second-edge\\x27)?.setData(EMPTY);\\n      src(\\x27buildable\\x27)?.setData(EMPTY);\"],\n]);\npatch(\"src/map/style.ts\",[\n [\"      plot: { type: \\x27geojson\\x27, data: EMPTY_FC as never },\",\"      plot: { type: \\x27geojson\\x27, data: EMPTY_FC as never },\\n      \\x27second-edge\\x27: { type: \\x27geojson\\x27, data: EMPTY_FC as never },\"],\n [\"      { id: \\x27setback-private\\x27, type: \\x27fill\\x27,\",\"      { id: \\x27setback-second\\x27, type: \\x27fill\\x27, source: \\x27setbacks\\x27, filter: [\\x27==\\x27, [\\x27get\\x27, \\x27kind\\x27], \\x27second\\x27], paint: { \\x27fill-color\\x27: \\x27#7b4fb0\\x27, \\x27fill-opacity\\x27: 0.3 } },\\n      { id: \\x27setback-chamfer\\x27, type: \\x27fill\\x27, source: \\x27setbacks\\x27, filter: [\\x27==\\x27, [\\x27get\\x27, \\x27kind\\x27], \\x27chamfer\\x27], paint: { \\x27fill-color\\x27: \\x27#c2185b\\x27, \\x27fill-opacity\\x27: 0.6 } },\\n      { id: \\x27setback-private\\x27, type: \\x27fill\\x27,\"],\n [\"      { id: \\x27front-edge\\x27, type: \\x27line\\x27, source: \\x27front-edge\\x27, paint: { \\x27line-color\\x27: \\x27#f08a2b\\x27, \\x27line-width\\x27: 6, \\x27line-opacity\\x27: 0.95 } },\",\"      { id: \\x27front-edge\\x27, type: \\x27line\\x27, source: \\x27front-edge\\x27, paint: { \\x27line-color\\x27: \\x27#f08a2b\\x27, \\x27line-width\\x27: 6, \\x27line-opacity\\x27: 0.95 } },\\n      { id: \\x27second-edge\\x27, type: \\x27line\\x27, source: \\x27second-edge\\x27, paint: { \\x27line-color\\x27: \\x27#7b4fb0\\x27, \\x27line-width\\x27: 6, \\x27line-opacity\\x27: 0.95 } },\"],\n [\"  setbacks: [\\x27setback-front\\x27, \\x27setback-private\\x27],\",\"  setbacks: [\\x27setback-front\\x27, \\x27setback-second\\x27, \\x27setback-chamfer\\x27, \\x27setback-private\\x27, \\x27second-edge\\x27],\"],\n]);\nlet css=fs.readFileSync(\"src/styles.css\",\"utf8\");\ncss+=\"\\n.sw.second {\\n  background: #7b4fb0;\\n  opacity: 0.45;\\n}\\n.sw.chamfer {\\n  background: #c2185b;\\n  opacity: 0.8;\\n}\\n\";\nfs.writeFileSync(\"src/styles.css\",css);\nlet a=fs.readFileSync(\"src/App.tsx\",\"utf8\");\nconst leg=\"            <span><i className=\\\"sw private\\\" />Private setback</span>\";\nif(!a.includes(leg))throw new Error(\"legend missing\");\na=a.replace(leg,\"            <span><i className=\\\"sw private\\\" />Private setback</span>\\n            <span><i className=\\\"sw second\\\" />Second street setback</span>\\n            <span><i className=\\\"sw chamfer\\\" />Corner cut</span>\");\nfs.writeFileSync(\"src/App.tsx\",a);\nconsole.log(\"map patched\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -8",
+              "timeout": 120000,
+              "workdir": "/config/workspace"
+            },
+            "output": "map patched\n",
+            "metadata": {
+              "output": "map patched\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");\nconst patch=(file,pairs)=>{let s=fs.readFileSync(file,\"utf8\");for(const [a,b] of pairs){if(!s.includes(a))throw new Error(file+\" missing: \"+a.slice(0,80));s=s.replace(a,b)}fs.writeFileSync(file,s)};\npatch(\"src/map/MapCanvas.tsx\",[\n [\"      const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, fe, sFront)) : [];\\n      const privateStrips = difference(difference(difference(plotPoly, envelope.buildable), frontStrip), keptExclusion);\",\n  \"      const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, fe, sFront)) : [];\\n      const second = envelope.second;\\n      const secondStrip = second ? difference(difference(plotPoly, frontHalf(plot.ring, second.edge, second.applied)), frontStrip) : [];\\n      const chamfer = envelope.corner?.chamfer.length ? difference(difference(envelope.corner.chamfer, frontStrip), secondStrip) : [];\\n      const privateStrips = difference(difference(difference(difference(plotPoly, envelope.buildable), frontStrip), union(secondStrip, chamfer)), keptExclusion);\"],\n [\"      const f = multiToFeature(plot.frame, frontStrip, { kind: \\x27front\\x27 });\\n      const p = multiToFeature(plot.frame, privateStrips, { kind: \\x27private\\x27 });\\n      src(\\x27setbacks\\x27)?.setData({ type: \\x27FeatureCollection\\x27, features: [f, p].filter(Boolean) });\",\n  \"      const f = multiToFeature(plot.frame, frontStrip, { kind: \\x27front\\x27 });\\n      const s = multiToFeature(plot.frame, secondStrip, { kind: \\x27second\\x27 });\\n      const c = multiToFeature(plot.frame, chamfer, { kind: \\x27chamfer\\x27 });\\n      const p = multiToFeature(plot.frame, privateStrips, { kind: \\x27private\\x27 });\\n      src(\\x27setbacks\\x27)?.setData({ type: \\x27FeatureCollection\\x27, features: [f, s, c, p].filter(Boolean) });\\n      if (second) {\\n        const n = plot.ring.length;\\n        src(\\x27second-edge\\x27)?.setData(ringToFeature(plot.frame, [plot.ring[second.edge], plot.ring[(second.edge + 1) % n]], {}, false));\\n      } else {\\n        src(\\x27second-edge\\x27)?.setData(EMPTY);\\n      }\"],\n [\"import { difference } from \\x27../engine/clipper\\x27;\",\"import { difference, union } from \\x27../engine/clipper\\x27;\"],\n [\"      src(\\x27setbacks\\x27)?.setData(EMPTY);\\n      src(\\x27buildable\\x27)?.setData(EMPTY);\",\"      src(\\x27setbacks\\x27)?.setData(EMPTY);\\n      src(\\x27second-edge\\x27)?.setData(EMPTY);\\n      src(\\x27buildable\\x27)?.setData(EMPTY);\"],\n]);\npatch(\"src/map/style.ts\",[\n [\"      plot: { type: \\x27geojson\\x27, data: EMPTY_FC as never },\",\"      plot: { type: \\x27geojson\\x27, data: EMPTY_FC as never },\\n      \\x27second-edge\\x27: { type: \\x27geojson\\x27, data: EMPTY_FC as never },\"],\n [\"      { id: \\x27setback-private\\x27, type: \\x27fill\\x27,\",\"      { id: \\x27setback-second\\x27, type: \\x27fill\\x27, source: \\x27setbacks\\x27, filter: [\\x27==\\x27, [\\x27get\\x27, \\x27kind\\x27], \\x27second\\x27], paint: { \\x27fill-color\\x27: \\x27#7b4fb0\\x27, \\x27fill-opacity\\x27: 0.3 } },\\n      { id: \\x27setback-chamfer\\x27, type: \\x27fill\\x27, source: \\x27setbacks\\x27, filter: [\\x27==\\x27, [\\x27get\\x27, \\x27kind\\x27], \\x27chamfer\\x27], paint: { \\x27fill-color\\x27: \\x27#c2185b\\x27, \\x27fill-opacity\\x27: 0.6 } },\\n      { id: \\x27setback-private\\x27, type: \\x27fill\\x27,\"],\n [\"      { id: \\x27front-edge\\x27, type: \\x27line\\x27, source: \\x27front-edge\\x27, paint: { \\x27line-color\\x27: \\x27#f08a2b\\x27, \\x27line-width\\x27: 6, \\x27line-opacity\\x27: 0.95 } },\",\"      { id: \\x27front-edge\\x27, type: \\x27line\\x27, source: \\x27front-edge\\x27, paint: { \\x27line-color\\x27: \\x27#f08a2b\\x27, \\x27line-width\\x27: 6, \\x27line-opacity\\x27: 0.95 } },\\n      { id: \\x27second-edge\\x27, type: \\x27line\\x27, source: \\x27second-edge\\x27, paint: { \\x27line-color\\x27: \\x27#7b4fb0\\x27, \\x27line-width\\x27: 6, \\x27line-opacity\\x27: 0.95 } },\"],\n [\"  setbacks: [\\x27setback-front\\x27, \\x27setback-private\\x27],\",\"  setbacks: [\\x27setback-front\\x27, \\x27setback-second\\x27, \\x27setback-chamfer\\x27, \\x27setback-private\\x27, \\x27second-edge\\x27],\"],\n]);\nlet css=fs.readFileSync(\"src/styles.css\",\"utf8\");\ncss+=\"\\n.sw.second {\\n  background: #7b4fb0;\\n  opacity: 0.45;\\n}\\n.sw.chamfer {\\n  background: #c2185b;\\n  opacity: 0.8;\\n}\\n\";\nfs.writeFileSync(\"src/styles.css\",css);\nlet a=fs.readFileSync(\"src/App.tsx\",\"utf8\");\nconst leg=\"            <span><i className=\\\"sw private\\\" />Private setback</span>\";\nif(!a.includes(leg))throw new Error(\"legend missing\");\na=a.replace(leg,\"            <span><i className=\\\"sw private\\\" />Private setback</span>\\n            <span><i className=\\\"sw second\\\" />Second street setback</span>\\n            <span><i className=\\\"sw chamfer\\\" />Corner cut</span>\");\nfs.writeFileSync(\"src/App.tsx\",a);\nconsole.log(\"map patched\");' && npx tsc --noEmit -p tsconfig.json 2>&1 | head -8",
+            "time": {
+              "start": 1798345786757,
+              "end": 1798345787412
+            }
+          },
+          "id": "prt_2b5c30581001tbwVaxDz7KYIPJ",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c2ba98002QAnzZ95x02eOYa"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 771902,
+            "input": 372,
+            "output": 1610,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 769920
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c30816001uEBYYufGzwHqLh",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c2ba98002QAnzZ95x02eOYa"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 773979,
+          "input": 1669,
+          "output": 1020,
+          "reasoning": 1050,
+          "cache": {
+            "write": 0,
+            "read": 770240
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345787440,
+          "completed": 1798345812529
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c30830002VKC9vmYBktRO9l",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c3233a0017d0ouYbvgj5vUA",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c30830002VKC9vmYBktRO9l"
+        },
+        {
+          "type": "reasoning",
+          "text": "Typecheck clean. Now:\n1. The smoke test: add a corner-plot preset test: click \"Corner plot\" → wait → check: panel text includes \"Corner plot\" and \"Soi Ram Inthra 62 runs along edge 1\"; checklist includes \"Corner cut kept clear\" and \"Corner plot: height measured from the wider street\"; the metric \"Height limit at front line\" hmm — the metric uses `e.setbacks.find(s => s.type === 'road')?.applied` → first road edge (front) and `e.heightPlane.width` → OK: \"Height limit at front line\" uses the height plane width with the front setback... With the height from the second street the metric mixes; let me fix Metrics: compute `frontAllowed = 2 × (width + gap + setback of the height edge (heightPlane.frontEdge))`. I'll update Metrics to use `e.setbacks.find(s => s.index === e.heightPlane.frontEdge)?.applied`. And the label \"Height limit at front line\" → if wider: \"Height limit at the wider street\".\n2. README update.\n3. Build, smoke, push.\n\nSmoke test addition (after the L-shape test):\n```js\n  await page.getByRole('button', { name: 'Corner plot', exact: true }).click();\n  await wait(1300);\n  const cornerPanel = await text('.panel.left');\n  const cornerChecks = await text('.check-row');\n  console.log('CORNER:', cornerPanel.slice(cornerPanel.indexOf('Corner plot') , cornerPanel.indexOf('Corner plot') + 160), '::', (await text('.metric')).slice(0, 150));\n  check('corner plot preset detects the second street', /Corner plot/.test(cornerPanel) && /Soi Ram Inthra 62 runs along edge 1/.test(cornerPanel), ...);\n  check('corner plot applies the corner rules', /Corner cut kept clear/.test(cornerChecks) && /Corner plot: height measured from the wider street/.test(cornerChecks) && !/covers part of/.test(await text('.message')), ...);\n  await shot('corner');\n  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();\n  await wait(1000);\n```\nThe preset: frontEdge 3 (lane), soi along edge 0 → \"runs along edge 1\" ✓ (edge index 0 → displayed +1 = 1).\n\nWait, there's an issue with the preset's rotation: the ring is rotated by (u, n) from the demo plot's A→B. Since (u, n) = (u, (−u_y, u_x)) is a proper rotation (det = u_x·u_x − (−u_y·u_y) = 1) ✓ orientation preserved → CCW stays CCW ✓ → ensureCCW no change ✓. Vertex order: [[40.5,0],[64,0],[64,38],[40.5,38]] → CCW ✓ (positive area). Edge 3: (40.5,38)→(40.5,0) ✓ west edge.\n\nThe frontage detection for the preset isn't used (frontEdge set explicitly) ✓. The second street detection: edge 0 (south): nearest street = soi (gap 0.5) → adjacent to edge 3 (edge 3's end vertex = ring[0] = edge 0's start) ✓ adjacent → corner ✓.\n\nNow — the conflict check for this preset: the plot x∈[40.5,64], y∈[0,38] vs the lane corridor (x ≤ 40.3 at y=0... the lane centerline from (36.6,−4) to (37.2,70.3): at y=38: x ≈ 36.9 → corridor to 40.4 → the plot's west edge at 40.5 → clear by 0.1 ✓ (tolerance 1.5 anyway). The soi corridor to y = −4 + 3.5 = −0.5 → the plot's south edge at y=0 → clear ✓. Other roads? None in x∈[40,64] per the earlier scan (roads with points within x<60 only... the scan covered x up to 60; between 60 and 64 unknown; buildings fine). OK.\n\nAlso the smoke's \"demo plot restores\" after.\n\nMetrics fix: in Panels `Metrics`: \n```ts\nconst heightSetback = e ? (e.setbacks.find((s) => s.index === e.heightPlane.frontEdge)?.applied ?? 0) : 0;\nconst frontAllowed = e ? 2 * (e.heightPlane.width + e.heightPlane.gap + heightSetback) : 0;\nlabel: e?.heightPlane.wider ? 'Height limit at the wider street' : 'Height limit at front line'\n```\nLet me apply these and run.",
+          "time": {
+            "start": 1798345794363,
+            "end": 1798345808784
+          },
+          "id": "prt_2b5c3233b001YG8CN9LeMHTO5k",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c30830002VKC9vmYBktRO9l"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_8c8a2c248eb241fda09232b0",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\nconst fs=require(\"fs\");\nconst patch=(file,pairs)=>{let s=fs.readFileSync(file,\"utf8\");for(const [a,b] of pairs){if(!s.includes(a))throw new Error(file+\" missing: \"+a.slice(0,80));s=s.replace(a,b)}fs.writeFileSync(file,s)};\npatch(\"src/ui/Panels.tsx\",[\n [\"  const frontAllowed = e ? 2 * (e.heightPlane.width + e.heightPlane.gap + (e.setbacks.find((s) => s.type === \\x27road\\x27)?.applied ?? 0)) : 0;\",\n  \"  const heightSetback = e ? (e.setbacks.find((s) => s.index === e.heightPlane.frontEdge)?.applied ?? 0) : 0;\\n  const frontAllowed = e ? 2 * (e.heightPlane.width + e.heightPlane.gap + heightSetback) : 0;\"],\n [\"          <span>Height limit at front line</span>\",\"          <span>{e?.heightPlane.wider ? \\x27Height limit at the wider street\\x27 : \\x27Height limit at front line\\x27}</span>\"],\n]);\npatch(\"scripts/smoke.mjs\",[\n [\"  check(\\x27L-shaped plot evaluates\\x27, (await page.locator(\\x27.card\\x27).count()) >= 1 && /of land/.test(await text(\\x27.metric\\x27)));\",\n  \"  check(\\x27L-shaped plot evaluates\\x27, (await page.locator(\\x27.card\\x27).count()) >= 1 && /of land/.test(await text(\\x27.metric\\x27)));\\n  await page.getByRole(\\x27button\\x27, { name: \\x27Corner plot\\x27, exact: true }).click();\\n  await wait(1400);\\n  const cornerPanel = await text(\\x27.panel.left\\x27);\\n  const cornerChecks = await text(\\x27.check-row\\x27);\\n  console.log(\\x27CORNER:\\x27, cornerPanel.slice(cornerPanel.indexOf(\\x27Corner plot\\x27), cornerPanel.indexOf(\\x27Corner plot\\x27) + 120), \\x27::\\x27, (await text(\\x27.metric\\x27)).slice(0, 170));\\n  check(\\x27corner plot preset detects the second street\\x27, /Corner plot/.test(cornerPanel) && /Soi Ram Inthra 62 runs along edge 1/.test(cornerPanel), cornerPanel.slice(cornerPanel.indexOf(\\x27Corner plot\\x27), cornerPanel.indexOf(\\x27Corner plot\\x27) + 80));\\n  check(\\x27corner plot applies the corner rules\\x27, /Corner cut kept clear/.test(cornerChecks) && /Corner plot: height measured from the wider street/.test(cornerChecks) && /Height plane from the wider street/.test(cornerChecks) && !/covers part of/.test(await text(\\x27.message\\x27)), cornerChecks.slice(0, 120));\\n  await shot(\\x27corner\\x27);\\n  await page.getByRole(\\x27button\\x27, { name: \\x27Demo plot\\x27, exact: true }).click();\\n  await wait(1000);\"],\n]);\nlet r=fs.readFileSync(\"README.md\",\"utf8\");\nconst a=\"| Buildings on one plot |\";\nif(!r.includes(a))throw new Error(\"readme\");\nr=r.replace(a,\"| Corner plot, height | Streets of different widths: height measured from the wider street while the building is 60 m or less along the narrower one (through lots, clause 45, are detected and flagged but not evaluated) | MR55 clauses 45-46 |\\n| Corner plot, cut | Corner under 135°: cut back 4 m along each street, nothing built in the cut | BMA clause 51 |\\n\"+a);\nr=r.replace(\"Plots are drawn by clicking corners,\",\"A second street touching another edge is detected automatically (with an override in the Frontage panel): each street gets its own setback, the corner is cut, and height comes from the wider street.\\n\\nPlots are drawn by clicking corners,\");\nfs.writeFileSync(\"README.md\",r);console.log(\"ok\");' && node --check scripts/smoke.mjs && npx tsc --noEmit -p tsconfig.json 2>&1 | head -4; npx vitest run 2>&1 | grep -E \"Tests|FAIL\" | head -2; npx vite build 2>&1 | grep -E \"built in|rror\" | head -2",
+              "timeout": 300000,
+              "workdir": "/config/workspace"
+            },
+            "output": "ok\n      Tests  53 passed (53)\n✓ built in 555ms\n",
+            "metadata": {
+              "output": "ok\n      Tests  53 passed (53)\n✓ built in 555ms\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\nconst fs=require(\"fs\");\nconst patch=(file,pairs)=>{let s=fs.readFileSync(file,\"utf8\");for(const [a,b] of pairs){if(!s.includes(a))throw new Error(file+\" missing: \"+a.slice(0,80));s=s.replace(a,b)}fs.writeFileSync(file,s)};\npatch(\"src/ui/Panels.tsx\",[\n [\"  const frontAllowed = e ? 2 * (e.heightPlane.width + e.heightPlane.gap + (e.setbacks.find((s) => s.type === \\x27road\\x27)?.applied ?? 0)) : 0;\",\n  \"  const heightSetback = e ? (e.setbacks.find((s) => s.index === e.heightPlane.frontEdge)?.applied ?? 0) : 0;\\n  const frontAllowed = e ? 2 * (e.heightPlane.width + e.heightPlane.gap + heightSetback) : 0;\"],\n [\"          <span>Height limit at front line</span>\",\"          <span>{e?.heightPlane.wider ? \\x27Height limit at the wider street\\x27 : \\x27Height limit at front line\\x27}</span>\"],\n]);\npatch(\"scripts/smoke.mjs\",[\n [\"  check(\\x27L-shaped plot evaluates\\x27, (await page.locator(\\x27.card\\x27).count()) >= 1 && /of land/.test(await text(\\x27.metric\\x27)));\",\n  \"  check(\\x27L-shaped plot evaluates\\x27, (await page.locator(\\x27.card\\x27).count()) >= 1 && /of land/.test(await text(\\x27.metric\\x27)));\\n  await page.getByRole(\\x27button\\x27, { name: \\x27Corner plot\\x27, exact: true }).click();\\n  await wait(1400);\\n  const cornerPanel = await text(\\x27.panel.left\\x27);\\n  const cornerChecks = await text(\\x27.check-row\\x27);\\n  console.log(\\x27CORNER:\\x27, cornerPanel.slice(cornerPanel.indexOf(\\x27Corner plot\\x27), cornerPanel.indexOf(\\x27Corner plot\\x27) + 120), \\x27::\\x27, (await text(\\x27.metric\\x27)).slice(0, 170));\\n  check(\\x27corner plot preset detects the second street\\x27, /Corner plot/.test(cornerPanel) && /Soi Ram Inthra 62 runs along edge 1/.test(cornerPanel), cornerPanel.slice(cornerPanel.indexOf(\\x27Corner plot\\x27), cornerPanel.indexOf(\\x27Corner plot\\x27) + 80));\\n  check(\\x27corner plot applies the corner rules\\x27, /Corner cut kept clear/.test(cornerChecks) && /Corner plot: height measured from the wider street/.test(cornerChecks) && /Height plane from the wider street/.test(cornerChecks) && !/covers part of/.test(await text(\\x27.message\\x27)), cornerChecks.slice(0, 120));\\n  await shot(\\x27corner\\x27);\\n  await page.getByRole(\\x27button\\x27, { name: \\x27Demo plot\\x27, exact: true }).click();\\n  await wait(1000);\"],\n]);\nlet r=fs.readFileSync(\"README.md\",\"utf8\");\nconst a=\"| Buildings on one plot |\";\nif(!r.includes(a))throw new Error(\"readme\");\nr=r.replace(a,\"| Corner plot, height | Streets of different widths: height measured from the wider street while the building is 60 m or less along the narrower one (through lots, clause 45, are detected and flagged but not evaluated) | MR55 clauses 45-46 |\\n| Corner plot, cut | Corner under 135°: cut back 4 m along each street, nothing built in the cut | BMA clause 51 |\\n\"+a);\nr=r.replace(\"Plots are drawn by clicking corners,\",\"A second street touching another edge is detected automatically (with an override in the Frontage panel): each street gets its own setback, the corner is cut, and height comes from the wider street.\\n\\nPlots are drawn by clicking corners,\");\nfs.writeFileSync(\"README.md\",r);console.log(\"ok\");' && node --check scripts/smoke.mjs && npx tsc --noEmit -p tsconfig.json 2>&1 | head -4; npx vitest run 2>&1 | grep -E \"Tests|FAIL\" | head -2; npx vite build 2>&1 | grep -E \"built in|rror\" | head -2",
+            "time": {
+              "start": 1798345808789,
+              "end": 1798345812519
+            }
+          },
+          "id": "prt_2b5c35b920010UwdVckFHpzHL2",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c30830002VKC9vmYBktRO9l"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 773979,
+            "input": 1669,
+            "output": 1020,
+            "reasoning": 1050,
+            "cache": {
+              "write": 0,
+              "read": 770240
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c36a2c001VHn64nLT1flP4a",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c30830002VKC9vmYBktRO9l"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 774444,
+          "input": 2099,
+          "output": 429,
+          "reasoning": 12,
+          "cache": {
+            "write": 0,
+            "read": 771904
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345812555,
+          "completed": 1798345948241
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5c36a4b002Nw6zte6IaD88K5",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c389b8001S9iRv2vQhvqUr5",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c36a4b002Nw6zte6IaD88K5"
+        },
+        {
+          "type": "reasoning",
+          "text": "All green locally. Commit, push, watch the pipeline.",
+          "time": {
+            "start": 1798345820602,
+            "end": 1798345820607
+          },
+          "id": "prt_2b5c389ba001JeVlgyhu3oywq8",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c36a4b002Nw6zte6IaD88K5"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_caf4cb783ce641ed9b338570",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "git add -A src scripts README.md && git commit -q -m \"Corner plots: second street detection with override, per-street setbacks, 4 m corner cut, height from the wider street (clause 46), through lots flagged\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; sleep 25; RUN=$(gh run list --limit 1 --json databaseId,headSha --jq '.[0] | \"\\(.databaseId) \\(.headSha[0:7])\"'); echo \"run $RUN\"; ID=${RUN%% *}; timeout 480 gh run watch \"$ID\" --exit-status --interval 15 2>&1 | grep -E \"X Run\" | tail -2; gh run view \"$ID\" --json conclusion,jobs --jq '\"conclusion: \\(.conclusion) deploy: \\(.jobs[] | select(.name==\"deploy\") | .conclusion)\"'; JOB=$(gh run view \"$ID\" --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | grep -E \"smoke.mjs\" | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' > /tmp/opencode/smoke.log; grep -E \"^FAIL|CORNER|ERRORS|console|pageerror|AssertionError\" /tmp/opencode/smoke.log | cut -c1-520 | head -10; echo \"PASS $(grep -c '^PASS' /tmp/opencode/smoke.log) FAIL $(grep -c '^FAIL' /tmp/opencode/smoke.log)\"",
+              "timeout": 1200000,
+              "workdir": "/config/workspace"
+            },
+            "output": "! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   6b56020..c1dd656  main -> main\nrun 52057027045 c1dd656\nconclusion: success deploy: success\nCORNER: Corner plotOffice on demo plotThe demo outline is a hypothetical plot over real land.Drag one of the small + marks on an :: Land area893m² | Footprint after setbacks553m² · 62% of land | Max footprint553m² · open-space rule | Height limit at the wider street19.0m · rises 2 m per metre back | F\nPASS 27 FAIL 0\n",
+            "metadata": {
+              "output": "! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   6b56020..c1dd656  main -> main\nrun 52057027045 c1dd656\nconclusion: success deploy: success\nCORNER: Corner plotOffice on demo plotThe demo outline is a hypothetical plot over real land.Drag one of the small + marks on an :: Land area893m² | Footprint after setbacks553m² · 62% of land | Max footprint553m² · open-space rule | Height limit at the wider street19.0m · rises 2 m per metre back | F\nPASS 27 FAIL 0\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "git add -A src scripts README.md && git commit -q -m \"Corner plots: second street detection with override, per-street setbacks, 4 m corner cut, height from the wider street (clause 46), through lots flagged\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; sleep 25; RUN=$(gh run list --limit 1 --json databaseId,headSha --jq '.[0] | \"\\(.databaseId) \\(.headSha[0:7])\"'); echo \"run $RUN\"; ID=${RUN%% *}; timeout 480 gh run watch \"$ID\" --exit-status --interval 15 2>&1 | grep -E \"X Run\" | tail -2; gh run view \"$ID\" --json conclusion,jobs --jq '\"conclusion: \\(.conclusion) deploy: \\(.jobs[] | select(.name==\"deploy\") | .conclusion)\"'; JOB=$(gh run view \"$ID\" --json jobs --jq '.jobs[] | select(.name==\"build\") | .databaseId'); gh run view --job \"$JOB\" --log 2>/dev/null | grep -E \"smoke.mjs\" | sed 's/^[^Z]*Z //' | sed 's/^.*smoke.mjs\\t//' > /tmp/opencode/smoke.log; grep -E \"^FAIL|CORNER|ERRORS|console|pageerror|AssertionError\" /tmp/opencode/smoke.log | cut -c1-520 | head -10; echo \"PASS $(grep -c '^PASS' /tmp/opencode/smoke.log) FAIL $(grep -c '^FAIL' /tmp/opencode/smoke.log)\"",
+            "time": {
+              "start": 1798345820611,
+              "end": 1798345948226
+            }
+          },
+          "id": "prt_2b5c389c00017iQgRSgjucHKZk",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c36a4b002Nw6zte6IaD88K5"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 774444,
+            "input": 2099,
+            "output": 429,
+            "reasoning": 12,
+            "cache": {
+              "write": 0,
+              "read": 771904
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5c57c480019tnjQYScBasKw3",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c36a4b002Nw6zte6IaD88K5"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345948286
+        },
+        "id": "msg_2b5c57c7e002EOWrPRQf0pIp2T",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5c59c09001tBdvYOVQQkftvk",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c57c7e002EOWrPRQf0pIp2T"
+        },
+        {
+          "type": "reasoning",
+          "text": "All 27 pass, deployed. Let me look at the corner ASCII screenshot to sanity check the visuals (purple second setback, pink chamfer — can't distinguish colors at this class resolution, but check composition). Then push the transcript and report.\n\nAlso note: \"Footprint after setbacks 553 m² · 62% of land\" for the corner plot: plot 23.5 × 38 = 893 m²; setbacks: lane (5 m) → 6 − 2.5 = 3.5 m (west), soi (7 m) → 2.5 (south, as the plot edge is at the soi boundary), east/north private 3 → (23.5 − 3.5 − 3) × (38 − 2.5 − 3) = 17 × 32.5 = 552.5 ✓ ≈ 553 (the chamfer covered). Height limit at the wider street: 2 × (7 + 2.5) = 19 ✓.\n\nNow push the transcript and write the report. Let me view the ASCII quickly for the composition (optional). I'll skip detailed ASCII; just verify the smoke 'corner' shot has the purple? My classifier doesn't detect purple. Skip.",
+          "time": {
+            "start": 1798345956362,
+            "end": 1798345956421
+          },
+          "id": "prt_2b5c59c0a001l4F4qycrsqiwkN",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c57c7e002EOWrPRQf0pIp2T"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_340c324ad16647c6b135cd83",
+          "state": {
+            "metadata": {
+              "output": ""
+            },
+            "status": "running",
+            "input": {
+              "command": "opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/planning-session.json && git add transcripts/planning-session.json && git commit -q -m \"Update planning session transcript: corner plots implemented\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; git log --oneline -1 | cut -c1-70; date -u",
+              "timeout": 150000,
+              "workdir": "/config/workspace"
+            },
+            "time": {
+              "start": 1798345956427
+            }
+          },
+          "id": "prt_2b5c59c46001qCgWwi9lu4rmCX",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5c57c7e002EOWrPRQf0pIp2T"
         }
       ]
     }
