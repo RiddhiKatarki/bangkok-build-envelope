@@ -350,6 +350,9 @@ export default function App() {
     setFitToken((t) => t + 1);
   };
 
+  const showClearance = !!plot && plotBuildings.length > 0 && view.show.clearMarks && !drawing && !dragging;
+  const clearedBuildings = plotBuildings.filter((b) => !keptIds.has(b.id));
+
   const repairFront = () =>
     setPlot((p) => (p && report?.frontage ? { ...p, ring: repairFrontEdge(p.ring, p.frontEdge, report.frontage as Street) } : p));
 
@@ -463,6 +466,7 @@ export default function App() {
             onInsertVertex={insertVertex}
           />
           <StageTools view={view} onView={setView} />
+          <div className="map-notes">
           <div className="legend">
             <span><i className="sw envelope" />Allowed envelope</span>
             <span><i className="sw front" />Road setback</span>
@@ -472,6 +476,18 @@ export default function App() {
             <span><i className="sw scheme" />Scheme</span>
             <span><i className="sw planting" />Planting</span>
             <span><i className="sw parking" />Parking</span>
+          </div>
+          {showClearance && (
+            <div className="clearance-label" role="status">
+              <b>{clearedBuildings.length}</b> to be cleared <span>· about {Math.round(clearedBuildings.reduce((t, b) => t + b.areaInside, 0))} m²</span>
+              {keptBuildings.length ? (
+                <>
+                  {' · '}
+                  <b className="kept">{keptBuildings.length}</b> kept
+                </>
+              ) : null}
+            </div>
+          )}
           </div>
           {intro && (
             <div className="intro" onClick={() => setIntro(false)} role="dialog" aria-label="How to use">

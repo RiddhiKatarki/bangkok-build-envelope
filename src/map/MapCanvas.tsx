@@ -442,8 +442,6 @@ export function MapCanvas(props: Props) {
     for (const layer of ['cleared-buildings', 'cleared-footprints', 'cleared-outline']) map.setFilter(layer, ['in', ['id'], ['literal', clearance.cleared.map((b) => b.id)]]);
     for (const layer of ['kept-buildings', 'kept-outline']) map.setFilter(layer, ['in', ['id'], ['literal', clearance.kept]]);
   }, [clearance, ready]);
-  // The clearance note sits at the top edge of the map, never over the plot, and steps aside while a corner is being moved.
-  const showClearance = !!plot && !!clearance.inside.length && view.show.clearMarks && !drawing && !dragging;
 
 
   useEffect(() => {
@@ -554,19 +552,5 @@ export function MapCanvas(props: Props) {
     }
   }, [fitToken, ready]);
 
-  return (
-    <div ref={container} className="map-canvas">
-      {showClearance && (
-        <div className="clearance-label" role="status">
-          <b>{clearance.cleared.length}</b> to be cleared <span>· about {Math.round(clearance.area)} m²</span>
-          {clearance.kept.length ? (
-            <>
-              {' · '}
-              <b className="kept">{clearance.kept.length}</b> kept
-            </>
-          ) : null}
-        </div>
-      )}
-    </div>
-  );
+  return <div ref={container} className="map-canvas" />;
 }
