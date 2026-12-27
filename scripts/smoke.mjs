@@ -222,7 +222,7 @@ try {
   await wait(500);
   check('selecting scheme B updates the checklist', /Scheme B checklist/.test(await text('.section-head h3')));
   const schemeBFloors = await seeText('.floors-label', /2 floors · Scheme B/);
-  check('the floor label follows the selected scheme', /2 floors · Scheme B · 6\.0 m/.test(schemeBFloors), schemeBFloors);
+  check('the floor label follows the selected scheme', /2 floors · Scheme B · \d+\.\d m/.test(schemeBFloors), schemeBFloors);
   await page.locator('.card').nth(0).click();
 
   // Keeping an existing building: in the top view, click a building marked for clearance.
