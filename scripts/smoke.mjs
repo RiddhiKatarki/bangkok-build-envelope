@@ -181,15 +181,17 @@ try {
       const m = window.__map;
       const features = m.querySourceFeatures('design-A').map((f) => f.properties.kind);
       const envelope = m.getLayer('envelope-3d');
+      const layer = envelope && envelope.lineCount === undefined ? envelope.implementation : envelope;
       return {
         opacity: m.getPaintProperty('design-A-floors', 'fill-extrusion-opacity'),
-        bands: m.getLayoutProperty('design-A-bands', 'visibility'),
         walls: features.filter((k) => k === 'floor').length,
         bandFeatures: features.filter((k) => k === 'band').length,
         wallColor: m.getPaintProperty('design-A-floors', 'fill-extrusion-color'),
-        bandColor: m.getPaintProperty('design-A-bands', 'fill-extrusion-color'),
-        gradient: m.getPaintProperty('design-A-floors', 'fill-extrusion-vertical-gradient'),
-        envelopeVolume: envelope ? (envelope.visible ?? envelope.implementation?.visible) : null,
+        floorLines: layer ? layer.lineCount : null,
+        envelopeVolume: layer ? layer.volume.visible : null,
+        buildingDrawn: layer ? layer.buildingCount > 0 : null,
+        extrusion: m.getLayoutProperty('design-A-floors', 'visibility'),
+        layerOrder: (() => { const o = m.style.getLayersOrder(); return o.lastIndexOf('envelope-3d') === o.length - 1; })(),
         outlineLayer: m.getLayoutProperty('buildable-line', 'visibility') ?? 'visible',
         zoneLine: m.getPaintProperty('zone-outline', 'line-opacity'),
         zoneHalo: !!m.getLayer('zone-halo'),
@@ -202,26 +204,29 @@ try {
         const m = window.__map;
         const kinds = m.querySourceFeatures('design-A').map((f) => f.properties.kind);
         const walls = kinds.filter((k) => k === 'floor').length;
-        const bands = kinds.filter((k) => k === 'band').length;
-        return m.getPaintProperty('design-A-floors', 'fill-extrusion-opacity') === (solid ? 1 : 0.96) && walls > 0 && (solid ? bands === walls : bands === 0);
+        const envelope = m.getLayer('envelope-3d');
+        const layer = envelope && envelope.lineCount === undefined ? envelope.implementation : envelope;
+        const lines = layer ? layer.lineCount : 0;
+        return m.getPaintProperty('design-A-floors', 'fill-extrusion-opacity') === (solid ? 1 : 0.96) && walls > 0 && (solid ? lines >= 2 : lines === 0);
       },
       solid,
       { timeout: 8000 },
     );
   const seeThrough = await schemeState();
-  check('the scheme starts see-through', seeThrough.opacity === 0.96 && seeThrough.bands === 'none' && seeThrough.bandFeatures === 0 && seeThrough.walls >= 2 && seeThrough.envelopeVolume === true, JSON.stringify(seeThrough));
+  check('the scheme starts see-through', seeThrough.opacity === 0.96 && seeThrough.bandFeatures === 0 && seeThrough.walls >= 2 && seeThrough.envelopeVolume === true && seeThrough.floorLines === 0 && seeThrough.buildingDrawn === false && seeThrough.extrusion === 'visible' && seeThrough.layerOrder === false, JSON.stringify(seeThrough));
   check('the zone boundary is drawn at full opacity over a halo', seeThrough.zoneLine === 1 && seeThrough.zoneHalo === true, JSON.stringify({ zoneLine: seeThrough.zoneLine, zoneHalo: seeThrough.zoneHalo }));
   await page.getByRole('button', { name: 'Solid scheme', exact: true }).click();
   await waitScheme(true);
   const solid = await schemeState();
   console.log('SOLID SCHEME:', JSON.stringify(solid));
-  check('the solid chip makes the scheme opaque with a band at every floor', solid.opacity === 1 && solid.bands === 'visible' && solid.bandFeatures === solid.walls && solid.walls >= 2, JSON.stringify(solid));
-  check('solid mode reads as a building: lighter walls, off-white bands, no orange volume over it', solid.wallColor === '#2aa586' && solid.bandColor === '#f3eee2' && solid.gradient === false && solid.envelopeVolume === false && solid.outlineLayer === 'visible', JSON.stringify(solid));
+  check('the solid chip makes the scheme opaque with a line at every floor', solid.opacity === 1 && solid.bandFeatures === 0 && solid.walls >= 2 && solid.floorLines >= 2, JSON.stringify(solid));
+  check('solid mode reads as a massing model: light walls, no orange volume over it, outline kept', solid.wallColor === '#d8d2c4' && solid.envelopeVolume === false && solid.outlineLayer === 'visible', JSON.stringify(solid));
+  check('the solid scheme is drawn by the 3D layer above the ground markings, not by MapLibre under them', solid.buildingDrawn === true && solid.extrusion === 'none' && solid.layerOrder === true, JSON.stringify({ buildingDrawn: solid.buildingDrawn, extrusion: solid.extrusion, layerOrder: solid.layerOrder }));
   await shot('solid');
   await page.getByRole('button', { name: 'Solid scheme', exact: true }).click();
   await waitScheme(false);
   const backToSeeThrough = await schemeState();
-  check('switching it off restores the see-through scheme and the orange volume', backToSeeThrough.opacity === 0.96 && backToSeeThrough.bands === 'none' && backToSeeThrough.bandFeatures === 0 && backToSeeThrough.envelopeVolume === true && backToSeeThrough.wallColor === '#1d8a70', JSON.stringify(backToSeeThrough));
+  check('switching it off restores the see-through scheme and the orange volume', backToSeeThrough.opacity === 0.96 && backToSeeThrough.bandFeatures === 0 && backToSeeThrough.envelopeVolume === true && backToSeeThrough.wallColor === '#1d8a70' && backToSeeThrough.floorLines === 0 && backToSeeThrough.buildingDrawn === false && backToSeeThrough.extrusion === 'visible' && backToSeeThrough.layerOrder === false, JSON.stringify(backToSeeThrough));
   await page.locator('.check-row').nth(1).click();
   await wait(300);
 

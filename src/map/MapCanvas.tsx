@@ -3,6 +3,7 @@ import type { GeoJSONSource, Map as MLMap } from 'maplibre-gl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { EnvelopeLayer } from './EnvelopeLayer';
 import { Handles } from './Handles';
+import type { SchemePart } from './EnvelopeLayer';
 import { buildStyle, LAYER_GROUPS } from './style';
 import { DEMO_CENTER } from '../data/site';
 import { multiOutline, multiToFC, multiToFeature, platesToFC, ringToFeature, llOf } from './geojson';
@@ -68,6 +69,7 @@ export function MapCanvas(props: Props) {
   const propsRef = useRef(props);
   propsRef.current = props;
   const handles = useRef<Handles | null>(null);
+  const layerOnTop = useRef(false);
   const snapPoint = useRef<{ lng: number; lat: number } | null>(null);
   const [ready, setReady] = useState(false);
   const { plot, pending, drawing, envelope, result, dragging, plotBuildings, keptIds, keptExclusion, view, fitToken, focus, conflicts, pendingConflict } = props;
@@ -360,8 +362,14 @@ export function MapCanvas(props: Props) {
         continue;
       }
       const baseOutline = multiOutline(frame, d.base, { kind: 'base' }).features;
-      source?.setData({ type: 'FeatureCollection', features: [...platesToFC(frame, d.plates, d.floorHeight, view.solid).features, ...baseOutline] });
+      source?.setData({ type: 'FeatureCollection', features: [...platesToFC(frame, d.plates, d.floorHeight).features, ...baseOutline] });
     }
+    // In solid mode the 3D layer draws the scheme itself, floor by floor, with a line at the top of every floor.
+    const floors = (id: 'A' | 'B'): SchemePart[] => {
+      const d = result?.designs.find((x) => x.id === id);
+      return d ? d.plates.map((p) => ({ poly: p.poly, base: p.top - d.floorHeight, top: p.top })) : [];
+    };
+    envelopeLayer.current.setScheme(view.solid && frame ? { frame, a: floors('A'), b: view.compare ? floors('B') : [] } : null);
     const sel = result?.designs.find((x) => x.id === view.selected) ?? null;
     const works: unknown[] = [];
     if (sel && frame) {
@@ -377,7 +385,7 @@ export function MapCanvas(props: Props) {
       if (planting) works.push(planting);
     }
     src('works')?.setData({ type: 'FeatureCollection', features: works });
-  }, [result, view.selected, view.solid, plot, ready]);
+  }, [result, view.selected, view.solid, view.compare, dragging, plot, ready]);
 
   const clearance = useMemo(() => {
     const inside = plotBuildings.map((b) => b.id);
@@ -397,26 +405,33 @@ export function MapCanvas(props: Props) {
   useEffect(() => {
     if (!ready) return;
     const map = mapRef.current!;
+    const designsOn = view.show.designs && view.selected !== 'none' && !dragging;
+    const showB = view.compare && designsOn;
     for (const group of Object.keys(LAYER_GROUPS) as LayerGroup[]) {
       let on = view.show[group];
-      if (group === 'designs') on = on && view.selected !== 'none' && !dragging;
-      for (const id of LAYER_GROUPS[group]) map.setLayoutProperty(id, 'visibility', on && (!id.endsWith('-bands') || view.solid) ? 'visible' : 'none');
+      if (group === 'designs') on = designsOn;
+      for (const id of LAYER_GROUPS[group]) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
     }
-    // See-through keeps the buildings marked for clearance visible through the scheme; solid hides them as a real wall would.
+    // Solid reads as an architect's massing model: light opaque walls with a dark line at every floor, and no orange volume over it.
+    map.setLayoutProperty('design-A-floors', 'visibility', designsOn && !view.solid ? 'visible' : 'none');
+    map.setLayoutProperty('design-B-floors', 'visibility', showB && !view.solid ? 'visible' : 'none');
     map.setPaintProperty('design-A-floors', 'fill-extrusion-opacity', view.solid ? 1 : 0.96);
-    // Solid reads as a building: uniform shading, lighter walls under off-white slab bands, and no orange volume over it.
-    map.setPaintProperty('design-A-floors', 'fill-extrusion-color', view.solid ? '#2aa586' : '#1d8a70');
-    map.setPaintProperty('design-A-floors', 'fill-extrusion-vertical-gradient', !view.solid);
-    map.setPaintProperty('design-B-floors', 'fill-extrusion-color', view.solid ? '#6c7ee8' : '#5b6ee1');
+    map.setPaintProperty('design-A-floors', 'fill-extrusion-color', view.solid ? '#d8d2c4' : '#1d8a70');
+    map.setPaintProperty('design-B-floors', 'fill-extrusion-color', view.solid ? '#c9d2dd' : '#5b6ee1');
     envelopeLayer.current.setVisible(view.show.envelope && !view.solid);
+    envelopeLayer.current.setSchemeVisible(designsOn && view.solid);
+    // The 3D layer sits under the plot markings normally, and on top while the scheme is solid so ground lines drawn
+    // after MapLibre's own extrusions no longer run across its roof.
+    if (layerOnTop.current !== view.solid) {
+      layerOnTop.current = view.solid;
+      map.moveLayer('envelope-3d', view.solid ? undefined : 'plot-fill');
+    }
     envelopeLayer.current.setOpacity(view.selected === 'none' ? 1 : 0.55);
     // While a corner is being moved the red markings fade, so edges and + handles stay readable.
     map.setPaintProperty('cleared-buildings', 'fill-extrusion-opacity', dragging ? 0.12 : 0.5);
     map.setPaintProperty('cleared-footprints', 'fill-opacity', dragging ? 0.1 : 0.45);
     map.setPaintProperty('cleared-outline', 'line-opacity', dragging ? 0.25 : 1);
-    const showB = view.compare && view.selected !== 'none' && !dragging;
-    map.setLayoutProperty('design-B-floors', 'visibility', showB ? 'visible' : 'none');
-    map.setLayoutProperty('design-B-bands', 'visibility', showB && view.solid ? 'visible' : 'none');
+
     map.setLayoutProperty('design-B-line', 'visibility', showB ? 'visible' : 'none');
     map.setLayoutProperty('satellite', 'visibility', view.satellite ? 'visible' : 'none');
     map.setPaintProperty('background', 'background-color', view.satellite ? '#1b1f24' : '#e9ebef');

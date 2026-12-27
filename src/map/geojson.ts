@@ -49,26 +49,13 @@ export function ringsToFC(f: Frame, rings: { ring: Ring; props?: Json }[]) {
   };
 }
 
-/** Height of the slab band drawn at the top of every floor when the scheme is solid. */
-export const floorBand = (floorHeight: number): number => Math.min(0.7, Math.max(0.4, floorHeight * 0.2));
-
-/** One extrusion per floor; when solid, each floor is a wall plus a dark band up to the next floor. */
-export function platesToFC(f: Frame, plates: { poly: MultiPoly; k: number; top: number }[], floorHeight: number, solid = false) {
-  const band = floorBand(floorHeight);
+/** One extrusion per floor, full height. MapLibre takes the top as an absolute height, so it is the floor's top level, not its thickness. Floor lines are drawn by the 3D layer, which keeps them one pixel wide at any zoom. */
+export function platesToFC(f: Frame, plates: { poly: MultiPoly; k: number; top: number }[], floorHeight: number) {
   return {
     type: 'FeatureCollection',
     features: plates.flatMap((p) => {
-      const base = p.top - floorHeight;
-      const parts: [number, number, string][] = solid
-        ? [
-            [base, floorHeight - band, 'floor'],
-            [p.top - band, band, 'band'],
-          ]
-        : [[base, floorHeight, 'floor']];
-      return parts.flatMap(([from, height, kind]) => {
-        const feat = multiToFeature(f, p.poly, { base: from, height, k: p.k, kind });
-        return feat ? [feat] : [];
-      });
+      const feat = multiToFeature(f, p.poly, { base: p.top - floorHeight, height: p.top, k: p.k, kind: 'floor' });
+      return feat ? [feat] : [];
     }),
   };
 }

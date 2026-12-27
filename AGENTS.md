@@ -12,7 +12,8 @@ Bangkok build-envelope tool (Zone Y.6-7): what can be built on a plot, in 3D, wi
 
 ## Working with this repo
 - Verify before pushing: `npm run typecheck`, `npm test` (engine and data tests), `npm run build`. CI runs all three plus a headless-browser smoke test (`scripts/smoke.mjs`) and blocks the deploy if any fails.
-- The browser smoke test needs a browser; there is none in the sandbox, so use it through CI rather than locally. `gh workflow run pages.yml --ref <branch>` runs the same pipeline on a feature branch (its deploy step is refused off `main`).
+- The sandbox has no system browser, but a headless Chromium with WebGL can be run in it: in a scratch directory `npm i @sparticuz/chromium playwright-core pngjs`, decompress `node_modules/@sparticuz/chromium/bin/al2023.tar.br` (brotli) into a directory and set `LD_LIBRARY_PATH` to its `lib`, launch with `chromium.executablePath()` and `chromium.args` plus `--ignore-certificate-errors`, and pass `FONTCONFIG_PATH=/tmp/fonts` after the first launch has inflated the fonts. Shim `playwright` to that launcher and `scripts/smoke.mjs` runs against `npx vite preview`. The model cannot view images: judge renders from pixel scans of screenshots, not by looking.
+- CI is the authority: `gh workflow run pages.yml --ref <branch>` runs the same pipeline on a feature branch (its deploy step is refused off `main`). Only one run at a time: a new dispatch cancels the one in progress.
 - `git push` can hang on the IDE's credential prompt. Push with the `gh` credential helper instead:
   `GH_TOKEN=$(gh auth token) GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 git -c 'credential.helper=!gh auth git-credential' push origin main`
   The `gh` token lacks the `workflow` scope, so changes to `.github/workflows/` cannot be pushed from here.

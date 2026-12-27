@@ -35,7 +35,7 @@ export const LAYER_GROUPS = {
   neighbors: ['ctx-buildings'],
   setbacks: ['setback-front', 'setback-second', 'setback-canal', 'setback-chamfer', 'setback-private', 'second-edge', 'canal-edge'],
   envelope: ['buildable-fill', 'buildable-line'],
-  designs: ['design-B-floors', 'design-B-bands', 'design-A-floors', 'design-A-bands', 'design-B-line', 'design-A-line'],
+  designs: ['design-B-floors', 'design-A-floors', 'design-B-line', 'design-A-line'],
   works: ['paved', 'planting', 'bays-fill', 'bays-line'],
   clearMarks: ['cleared-buildings', 'cleared-footprints', 'cleared-outline'],
 };
@@ -192,8 +192,7 @@ export function buildStyle(satellite: boolean): StyleSpecification {
         filter: expr(['==', ['get', 'kind'], 'floor']),
         paint: { 'fill-extrusion-color': '#1d8a70', 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'height'], 'fill-extrusion-opacity': 0.96, 'fill-extrusion-vertical-gradient': true },
       },
-      { id: 'design-B-bands', type: 'fill-extrusion', source: 'design-B', filter: expr(['==', ['get', 'kind'], 'band']), paint: { 'fill-extrusion-color': '#f3eee2', 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'height'], 'fill-extrusion-opacity': 0.42, 'fill-extrusion-vertical-gradient': false } },
-      { id: 'design-A-bands', type: 'fill-extrusion', source: 'design-A', filter: expr(['==', ['get', 'kind'], 'band']), paint: { 'fill-extrusion-color': '#f3eee2', 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'height'], 'fill-extrusion-opacity': 1, 'fill-extrusion-vertical-gradient': false } },
+
       { id: 'design-B-line', type: 'line', source: 'design-B', filter: expr(['==', ['get', 'kind'], 'base']), paint: { 'line-color': '#2d3aa3', 'line-width': 1.2 } },
       { id: 'design-A-line', type: 'line', source: 'design-A', filter: expr(['==', ['get', 'kind'], 'base']), paint: { 'line-color': '#0d5c49', 'line-width': 1.4 } },
       { id: 'conflict-fill', type: 'fill', source: 'conflict', paint: { 'fill-color': '#d64545', 'fill-opacity': 0.5 } },
