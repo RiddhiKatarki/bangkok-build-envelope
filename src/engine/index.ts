@@ -8,7 +8,7 @@ export async function initEngine(): Promise<void> {
 export { evaluateScenario } from './designs';
 export { computeEnvelope, computeSetbacks, allowedHeightAt, cornerBetween, cornerCut, floorMinFront, roadFrame } from './envelope';
 export { area, bbox, multiArea, ensureCCW, makeFrame, toLocal, toLonLat, validateRing, dedupeRing, signedAreaRing, distToRing } from './geometry';
-export { ZONE, SOURCES, PARKING, CLASS, CANAL, USE_RULES } from './rules';
+export { ZONE, SOURCES, PARKING, CLASS, CANAL, USE_RULES, HEIGHT } from './rules';
 export { loadClipper, setClipper, intersection, union, difference } from './clipper';
 export { requiredSeparation, keptExclusion, keptFootprintsInside, minDistance, SEPARATION_SOURCE } from './separation';
 export { checkZone } from './zone';

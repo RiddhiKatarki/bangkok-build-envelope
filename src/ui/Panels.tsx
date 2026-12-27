@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Design, Envelope, RuleResult, RuleStatus, ScenarioResult, TransitAccess, Use, ParkingStrategy, RoadWidthSource } from '../engine/types';
 import type { LayerGroup, PlotState, ViewState } from '../map/MapCanvas';
-import { CANAL, CLASS, OPEN_SPACE, PARKING, SETBACK, SOURCES, USE_RULES, ZONE } from '../engine/rules';
+import { CANAL, CLASS, HEIGHT, OPEN_SPACE, PARKING, SETBACK, SOURCES, USE_RULES, ZONE } from '../engine/rules';
 import type { PresetKind } from '../data/site';
 
 export interface RoadState {
@@ -11,6 +11,8 @@ export interface RoadState {
 export interface Options {
   use: Use;
   floorHeight: number;
+  /** A ceiling on floors, or null for the most the rules allow. */
+  maxFloors: number | null;
   parking: ParkingStrategy;
   unitSize: number;
   efficiency: number;
@@ -69,6 +71,9 @@ export function InputPanel(p: {
 }) {
   const o = p.options;
   const set = (patch: Partial<Options>) => p.onOptions({ ...o, ...patch });
+  const mostFloors = HEIGHT.maxFloors(o.floorHeight);
+  // A limit at or above what the rules allow is the automatic setting, so that is how it is shown.
+  const floorLimit = o.maxFloors !== null && o.maxFloors < mostFloors ? o.maxFloors : null;
   return (
     <div className="panel-inner">
       <div className="site-card">
@@ -217,7 +222,30 @@ export function InputPanel(p: {
           <span>Floor-to-floor height</span>
           <em>{o.floorHeight.toFixed(1)} m</em>
         </label>
-        <input type="range" min={o.use === 'office' ? 3 : 2.6} max={o.use === 'office' ? 4.6 : 3.6} step={0.1} value={o.floorHeight} onChange={(e) => set({ floorHeight: Number(e.target.value) })} />
+        <input
+          type="range"
+          min={o.use === 'office' ? 3 : 2.6}
+          max={o.use === 'office' ? 4.6 : 3.6}
+          step={0.1}
+          value={o.floorHeight}
+          onChange={(e) => {
+            const floorHeight = Number(e.target.value);
+            // A limit the taller floors have used up is no longer a limit.
+            set({ floorHeight, maxFloors: o.maxFloors !== null && o.maxFloors >= HEIGHT.maxFloors(floorHeight) ? null : o.maxFloors });
+          }}
+        />
+        <label className="field">
+          <span>Floors</span>
+          <select value={floorLimit ?? ''} onChange={(e) => set({ maxFloors: e.target.value ? Number(e.target.value) : null })}>
+            <option value="">Auto · up to {mostFloors}</option>
+            {Array.from({ length: mostFloors - 1 }, (_, i) => i + 1).map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+        {floorLimit !== null && <p className="help">Schemes stay within {floorLimit} floor{floorLimit === 1 ? '' : 's'}; the envelope still shows what the rules allow.</p>}
         <label className="field">
           <span>Parking</span>
         </label>

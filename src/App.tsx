@@ -50,7 +50,7 @@ export interface PlotBuilding {
   center: [number, number];
 }
 
-const defaultOptions: Options = { use: 'condo', floorHeight: 3, parking: 'surface', unitSize: 70, efficiency: 0.75, officeRatio: 0.8, solidWalls: false };
+const defaultOptions: Options = { use: 'condo', floorHeight: 3, maxFloors: null, parking: 'surface', unitSize: 70, efficiency: 0.75, officeRatio: 0.8, solidWalls: false };
 const defaultRoad: RoadState = { width: ROAD.width, widthSource: ROAD.widthSource };
 
 export default function App() {
@@ -539,7 +539,7 @@ export default function App() {
                 <h2>What can be built on this plot?</h2>
                 <ol>
                   <li><b>Shape the plot.</b> Drag its corners, or draw a new one. Click an edge to choose which side faces the road.</li>
-                  <li><b>Set the inputs.</b> Road width, building type and parking. Rules, envelope and schemes update as you change them.</li>
+                  <li><b>Set the inputs.</b> Road width, building type, parking and, if you want one, a floor limit. Rules, envelope and schemes update as you change them.</li>
                   <li><b>Read the result.</b> Compare Scheme A and B. Click any checklist row to see the rule, the numbers and the Thai source.</li>
                 </ol>
                 <p>The orange volume is where a building may go. Neighbour heights are estimates; this is a concept-stage check, not a permit review.</p>

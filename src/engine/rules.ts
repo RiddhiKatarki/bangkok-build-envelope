@@ -115,4 +115,8 @@ export const CORNER = {
   cutSource: withClause(SOURCES.bma, 'Clause 51'),
 };
 
-export const HEIGHT = { factor: 2 };
+export const HEIGHT = {
+  factor: 2,
+  /** The most floors that stay below the high-rise threshold at a given floor-to-floor height. */
+  maxFloors: (floorHeight: number): number => Math.max(1, Math.floor((CLASS.highRiseHeight - 0.01) / floorHeight)),
+};

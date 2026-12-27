@@ -44,6 +44,8 @@ Plots are drawn by clicking corners, and reshaped by dragging corners, right-cli
 
 Scheme generation then searches floor counts, front-yard depths and side margins. Each candidate gets a surface parking layout (2.5 × 5 m bays, 6 m aisle) and is checked independently by the rule evaluator. Two distinct passing schemes are shown; if none pass, the closest are shown with their failing checks.
 
+The number of floors is an output, not an input: the search tries every count up to the highest under 23 m and shows what fits. Scheme A is the passing scheme with the most floor area, which can be shorter than the tallest one that passes (on the demo plot with surface parking a 3-floor scheme holds more than a 4-floor one, because the fourth floor needs a bigger yard to park). If you have a height in mind, the Floors option caps the schemes: Scheme A is then the most floor area at that height, Scheme B a more open layout at the same height when one passes, and a message says whether that height passes and, if not, which check stops it. The envelope is not cut; it always shows what the rules allow.
+
 ## Rules applied (demo site: Y.6-7, Soi Ram Inthra 62, Khan Na Yao)
 
 | Rule | Value | Source |

@@ -92,6 +92,8 @@ export interface ScenarioInput {
   plot: PlotInput;
   road: RoadInput;
   transit?: TransitAccess | null;
+  /** A ceiling on floors set by the user; absent, null or at/above the rule cap means automatic. */
+  maxFloors?: number | null;
   use: Use;
   floorHeight: number;
   parking: ParkingStrategy;

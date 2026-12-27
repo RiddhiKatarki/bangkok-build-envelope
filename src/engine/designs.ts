@@ -547,33 +547,70 @@ export function evaluateScenario(rawInput: ScenarioInput): ScenarioResult {
     c.design.limiting = c.design.checks.filter((ch) => ch.status === 'fail').map((ch) => ch.title);
   }
   const feasible = unique.filter((c) => c.design.feasible).sort((x, y) => y.design.gfa - x.design.gfa || x.yard - y.yard || x.extra - y.extra);
+  const passingMax = feasible.length ? Math.max(...feasible.map((c) => c.design.floors)) : 0;
+  // The user's ceiling on floors, if any. The search itself runs to the rule cap, so the messages can say what the rules allow.
+  const limit = input.maxFloors && input.maxFloors >= 1 ? Math.min(Math.floor(input.maxFloors), envelope.regime.floors) : envelope.regime.floors;
+  const limited = limit < envelope.regime.floors;
+  const floorsWord = (n: number) => `${n} floor${n === 1 ? '' : 's'}`;
+  const list = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : (items[0] ?? 'nothing'));
+  const atHeight = (n: number) => feasible.filter((c) => c.design.floors === n);
+  // Scheme B: a second layout at the same height or a lower one, never with less than half of Scheme A's floor area.
+  const second = (a: Candidate, pool: Candidate[], preferSameHeight: boolean): Candidate | undefined => {
+    const enough = (c: Candidate) => c !== a && c.design.gfa >= 0.5 * a.design.gfa;
+    const same = pool.filter((c) => enough(c) && c.design.floors === a.design.floors && distinct(c.design, a.design)).sort((x, y) => y.design.openRatio - x.design.openRatio || (y.design.parking?.provided ?? 0) - (x.design.parking?.provided ?? 0) || y.design.gfa - x.design.gfa);
+    if (preferSameHeight && same.length) return same[0];
+    const half = pool.filter(enough);
+    const multiStorey = half.filter((c) => c.design.floors >= 2);
+    const lower = [...(multiStorey.length ? multiStorey : half)].sort((x, y) => x.design.floors - y.design.floors || y.design.gfa - x.design.gfa);
+    return lower.find((c) => distinct(c.design, a.design)) ?? pool.find((c) => c !== a);
+  };
   let pickA: Candidate | undefined;
   let pickB: Candidate | undefined;
-  if (feasible.length) {
-    pickA = feasible[0];
-    const half = feasible.filter((c) => c.design.gfa >= 0.5 * pickA!.design.gfa);
-    const multiStorey = half.filter((c) => c.design.floors >= 2);
-    const lower = [...(multiStorey.length ? multiStorey : half)].sort((a, b) => a.design.floors - b.design.floors || b.design.gfa - a.design.gfa);
-    pickB = lower.find((c) => distinct(c.design, pickA!.design)) ?? feasible.find((c) => c !== pickA);
-    const maxFloors = Math.max(...feasible.map((c) => c.design.floors));
-    if (maxFloors < envelope.regime.floors) {
-      messages.push(`The tallest scheme that passes every checked rule has ${maxFloors} floor${maxFloors === 1 ? '' : 's'}; the geometric envelope allows ${envelope.regime.floors}.`);
+  if (limited) {
+    // With a ceiling the user has a height in mind: lead with the most floor area at that height, or at the tallest one that passes.
+    let target = Math.min(limit, passingMax);
+    let pool = atHeight(target);
+    while (!pool.length && target > 1) pool = atHeight(--target);
+    if (pool.length) {
+      pickA = pool[0];
+      pickB = second(pickA, feasible.filter((c) => c.design.floors <= target), true);
+      if (target < limit) {
+        const closest = unique.filter((c) => c.design.floors === limit).sort((a, b) => fails(a.design) - fails(b.design) || b.design.gfa - a.design.gfa)[0];
+        messages.push(`No scheme with ${floorsWord(limit)} passes every checked rule; the tallest that does has ${floorsWord(target)}.${closest ? ` The closest scheme with ${floorsWord(limit)} fails on ${list(closest.design.limiting)}.` : ''}`);
+      } else if (passingMax > limit) {
+        messages.push(`Limited to ${floorsWord(limit)} by your setting. The rules alone would allow up to ${floorsWord(passingMax)}.`);
+      }
     }
-  } else {
-    const ranked = [...unique].sort((a, b) => fails(a.design) - fails(b.design) || b.design.gfa - a.design.gfa);
+  }
+  if (!pickA && !limited && feasible.length) {
+    pickA = feasible[0];
+    pickB = second(pickA, feasible, false);
+    if (passingMax < envelope.regime.floors) messages.push(`The tallest scheme that passes every checked rule has ${floorsWord(passingMax)}; the geometric envelope allows ${envelope.regime.floors}.`);
+  }
+  if (!pickA) {
+    const pool = unique.filter((c) => c.design.floors <= limit);
+    const ranked = [...(pool.length ? pool : unique)].sort((a, b) => fails(a.design) - fails(b.design) || b.design.gfa - a.design.gfa);
     pickA = ranked[0];
     pickB = ranked.find((c) => distinct(c.design, pickA!.design)) ?? ranked[1];
-    messages.push(unique.length ? 'No scheme satisfies every checked rule on this plot. The closest options are shown with their failing checks.' : 'After the setbacks less than 6 m of depth is left behind the front line, too little for a building and its parking.');
+    messages.push(unique.length ? (limited ? `No scheme with ${floorsWord(limit)} or fewer satisfies every checked rule on this plot. The closest options are shown with their failing checks.` : 'No scheme satisfies every checked rule on this plot. The closest options are shown with their failing checks.') : 'After the setbacks less than 6 m of depth is left behind the front line, too little for a building and its parking.');
   }
   const designs: Design[] = [];
   if (pickA) {
     pickA.design.id = 'A';
-    pickA.design.label = pickA.design.feasible ? 'Scheme A · most floor area' : 'Scheme A · closest fit';
+    pickA.design.label = pickA.design.feasible ? (limited ? `Scheme A · most floor area at ${floorsWord(pickA.design.floors)}` : 'Scheme A · most floor area') : 'Scheme A · closest fit';
     designs.push(pickA.design);
   }
   if (pickB && pickB !== pickA) {
     pickB.design.id = 'B';
-    pickB.design.label = pickB.design.feasible ? (pickB.design.floors < (pickA?.design.floors ?? 0) ? 'Scheme B · lower, more open' : 'Scheme B · alternative massing') : 'Scheme B · closest fit';
+    pickB.design.label = pickB.design.feasible
+      ? pickB.design.floors < (pickA?.design.floors ?? 0)
+        ? pickB.design.openRatio > (pickA?.design.openRatio ?? 0)
+          ? 'Scheme B · lower, more open'
+          : 'Scheme B · lower, larger footprint'
+        : pickB.design.openRatio > (pickA?.design.openRatio ?? 0)
+          ? 'Scheme B · same height, more open'
+          : 'Scheme B · alternative massing'
+      : 'Scheme B · closest fit';
     designs.push(pickB.design);
   }
   for (const d of designs) finalizeLayout(input, d, envelope);

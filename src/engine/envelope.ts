@@ -155,7 +155,7 @@ export function computeEnvelope(input: ScenarioInput): Envelope {
   const ring = ensureCCW(input.plot.ring);
   const plotArea = area(ring);
   const hf = input.floorHeight;
-  const regimeFloors = Math.max(1, Math.floor((CLASS.highRiseHeight - 0.01) / hf));
+  const regimeFloors = HEIGHT.maxFloors(hf);
   const height = regimeFloors * hf;
   const setbacks = computeSetbacks(input, height);
   const second = input.plot.secondStreet ?? null;
