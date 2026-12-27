@@ -27,7 +27,8 @@ export const ll = (p: Pt): [number, number] => {
   return [r7(lon), r7(lat)];
 };
 const line = (r: Ring) => r.map(ll);
-const poly = (r: Ring) => [line(r)];
+const closeRing = (ring: [number, number][]) => (ring.length > 1 && (ring[0][0] !== ring.at(-1)![0] || ring[0][1] !== ring.at(-1)![1]) ? [...ring, ring[0]] : ring);
+const poly = (r: Ring) => [closeRing(line(r))];
 const fc = (features: unknown[]) => ({ type: 'FeatureCollection', features });
 
 export const contextGeo = {

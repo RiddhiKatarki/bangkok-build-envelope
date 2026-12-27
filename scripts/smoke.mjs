@@ -146,6 +146,8 @@ try {
       });
     });
     console.log('EDGE PROBE', label, JSON.stringify(res));
+    const closed = res.ring.length === 6 && res.ring[0][0] === res.ring[5][0] && res.ring[0][1] === res.ring[5][1];
+    check(`the plot outline is closed and drawn along all ${res.edges.length} edges (${label})`, closed && res.edges.every((e) => e.total === 9), JSON.stringify(res.edges.map((e) => e.hits)));
   };
   await edgeProbe('3d');
   await page.getByRole('button', { name: 'Top', exact: true }).click();

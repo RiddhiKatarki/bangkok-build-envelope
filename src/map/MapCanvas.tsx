@@ -264,12 +264,20 @@ export function MapCanvas(props: Props) {
       if (hoveredHandle !== null) map.setFeatureState({ source: 'midpoints', id: hoveredHandle }, { hover: false });
       hoveredHandle = null;
     });
+    let hoveredEdge: number | null = null;
     map.on('mousemove', 'edge-hit', (e) => {
       map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : 'pointer';
-      if (e.features?.[0]) map.setFeatureState({ source: 'edge-hit', id: e.features[0].properties?.i }, { hover: true });
+      const i = e.features?.[0]?.properties?.i;
+      if (typeof i === 'number' && i !== hoveredEdge) {
+        if (hoveredEdge !== null) map.setFeatureState({ source: 'edge-hit', id: hoveredEdge }, { hover: false });
+        hoveredEdge = i;
+        map.setFeatureState({ source: 'edge-hit', id: i }, { hover: true });
+      }
     });
     map.on('mouseleave', 'edge-hit', () => {
       map.getCanvas().style.cursor = '';
+      if (hoveredEdge !== null) map.setFeatureState({ source: 'edge-hit', id: hoveredEdge }, { hover: false });
+      hoveredEdge = null;
     });
     map.on('mousemove', 'plot-vertices', () => {
       map.getCanvas().style.cursor = 'move';

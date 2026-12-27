@@ -11,10 +11,18 @@ export const llOf = (f: Frame) => {
   };
 };
 
+type LngLat = [number, number];
+// GeoJSON rings must end where they start; an unclosed ring loses its closing edge when drawn as a line.
+const closeRing = (ring: LngLat[]): LngLat[] => {
+  const first = ring[0];
+  const last = ring[ring.length - 1];
+  return first && last && (first[0] !== last[0] || first[1] !== last[1]) ? [...ring, first] : ring;
+};
+
 export function multiToFeature(f: Frame, mp: MultiPoly, props: Json = {}) {
   const ll = llOf(f);
   if (!mp.length) return null;
-  const coordinates = mp.map((p) => [p.outer.map(ll), ...p.holes.map((h) => h.map(ll))]);
+  const coordinates = mp.map((p) => [closeRing(p.outer.map(ll)), ...p.holes.map((h) => closeRing(h.map(ll)))]);
   return {
     type: 'Feature',
     properties: props,
