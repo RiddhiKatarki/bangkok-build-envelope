@@ -4,6 +4,8 @@ import { CLASS, EIA, FLOOR_MIN, OPEN_SPACE, PARKING, SETBACK, USE_RULES, ZONE } 
 import { buildableRegion, clipToFront, computeEnvelope, computeSetbacks, floorMinFront, insetWith, rectInFrame, roadFrame } from './envelope';
 import type { Design, Envelope, FloorPlate, MultiPoly, Ring, RuleResult, ScenarioInput, ScenarioResult } from './types';
 import type { RoadFrame } from './envelope';
+import { keptExclusion, minDistance, requiredSeparation, SEPARATION_SOURCE } from './separation';
+import { pointInRing } from './clipper';
 
 const pct = (v: number) => Math.round(v * 1000) / 10;
 const clause = <T extends { clause: string }>(s: T, c: string): T => ({ ...s, clause: c });
@@ -78,6 +80,30 @@ function designChecks(input: ScenarioInput, d: Design, env: Envelope): RuleResul
   out.push({
     id: 'HEIGHT_ROAD', title: 'Road height plane', status: top.top <= 2 * (W + input.road.gap + top.minFront) + 1e-6 ? 'pass' : 'fail', required: top.top, actual: Math.round(2 * (W + input.road.gap + top.minFront) * 10) / 10, unit: 'm', source: SETBACK.heightSource,
     note: `Top floor at ${top.top.toFixed(1)} m starts ${top.minFront.toFixed(1)} m in; allowed 2 × (${W} + ${input.road.gap} + ${top.minFront.toFixed(1)}) = ${(2 * (W + input.road.gap + top.minFront)).toFixed(1)} m`, group: 'space',
+  });
+  const kept = input.keptBuildings ?? [];
+  if (kept.length) {
+    const ok = (d.separationActual ?? 0) >= (d.separationRequired ?? 0) - 0.01;
+    out.push({
+      id: 'SEPARATION',
+      title: 'Distance to kept buildings',
+      status: ok ? 'pass' : 'fail',
+      required: d.separationRequired ?? undefined,
+      actual: d.separationActual === null ? undefined : Math.round(d.separationActual * 10) / 10,
+      unit: 'm',
+      source: SEPARATION_SOURCE,
+      note: `${kept.length} kept building${kept.length === 1 ? '' : 's'}: ${d.separationRequired} m required from a ${d.regimeHeight.toFixed(1)} m new building with ${input.solidWalls ? 'solid walls' : 'walls with openings'}. Kept heights are estimates.`,
+      group: 'space',
+    });
+  } else {
+    out.push({ id: 'SEPARATION', title: 'Distance to kept buildings', status: 'na', source: SEPARATION_SOURCE, note: 'All existing buildings on the plot are cleared, so no wall-to-wall distance applies', group: 'space' });
+  }
+  out.push({
+    id: 'EXISTING',
+    title: 'Existing buildings on the plot',
+    status: 'info',
+    group: 'space',
+    note: `${input.clearedCount ?? 0} to be cleared${input.clearedArea ? ` (about ${Math.round(input.clearedArea)} m² inside the plot)` : ''}, ${kept.length} kept`,
   });
   const highRise = d.height >= CLASS.highRiseHeight;
   out.push({
@@ -159,6 +185,13 @@ function buildCandidate(input: ScenarioInput, env: Envelope, n: number, yard: nu
   const { ring, frontEdge } = input.plot;
   const hf = input.floorHeight;
   const W = input.road.width;
+  const kept = input.keptBuildings ?? [];
+  if (kept.length) {
+    // Ministerial Regulation No. 55, clause 48: keep the required distance from buildings that stay.
+    const exclusion = keptExclusion(kept, n * hf, !!input.solidWalls);
+    if (exclusion.length) region = difference(region, exclusion);
+    if (!region.length) return null;
+  }
   const sFront = setbacks[frontEdge].applied;
   const sBase = Math.max(sFront, yard);
   const base = clipToFront(region, ring, frontEdge, sBase);
@@ -207,7 +240,7 @@ function buildCandidate(input: ScenarioInput, env: Envelope, n: number, yard: nu
   const floors = plates.length;
   const height = floors * hf;
   const gfa = plates.reduce((s, p) => s + p.area, 0);
-  const open = env.plotArea - footprint;
+  const open = env.keptFootprints.length ? multiArea(difference([{ outer: ring, holes: [] }], union(base, env.keptFootprints))) : env.plotArea - footprint;
   const req = parkingRequirement(input, gfa, height);
   const f = roadFrame(ring, frontEdge);
   const { uMin, uMax } = extentAlong(f, base);
@@ -225,11 +258,22 @@ function buildCandidate(input: ScenarioInput, env: Envelope, n: number, yard: nu
       for (let uu = uMin; uu + PARKING.bayWidth <= uMax + 1e-6; uu += PARKING.bayWidth) {
         if (r > 0 && uu + PARKING.bayWidth > driveU - half && uu < driveU + half) continue;
         const bay = rectInFrame(f, uu + 0.05, uu + PARKING.bayWidth - 0.05, n0 + 0.05, n0 + PARKING.bayLength - 0.05);
-        if (allPointsInside(bay, ring)) bays.push(bay);
+        if (!allPointsInside(bay, ring)) continue;
+        if (env.keptFootprints.some((p) => pointInRing(bay[0], p.outer) || bay.some((v) => pointInRing(v, p.outer)))) continue;
+        bays.push(bay);
       }
     }
     let pavedArea = 0;
-    if (rows > 0) pavedArea = (uMax - uMin) * PARKING.aisle + PARKING.driveTwoWay * Math.max(0, sBase - PARKING.bayLength - PARKING.aisle) + bays.length * PARKING.bayWidth * PARKING.bayLength;
+    if (rows > 0) {
+      pavedArea = (uMax - uMin) * PARKING.aisle + PARKING.driveTwoWay * Math.max(0, sBase - PARKING.bayLength - PARKING.aisle) + bays.length * PARKING.bayWidth * PARKING.bayLength;
+      if (env.keptFootprints.length) {
+        const circulation: MultiPoly = [
+          { outer: rectInFrame(f, uMin, uMax, sBase - PARKING.bayLength - PARKING.aisle, sBase - PARKING.bayLength), holes: [] },
+          { outer: rectInFrame(f, driveU - half, driveU + half, 0, sBase - PARKING.bayLength - PARKING.aisle), holes: [] },
+        ];
+        pavedArea -= multiArea(intersection(union([circulation[0]], [circulation[1]]), env.keptFootprints));
+      }
+    }
     plantingArea = Math.max(0, open - pavedArea);
     parking = { required: req.required, provided: bays.length, rows, bays, paved: [], pavedArea };
   }
@@ -274,6 +318,9 @@ function buildCandidate(input: ScenarioInput, env: Envelope, n: number, yard: nu
     privateSetback: setbacks.find((s) => s.index !== frontEdge)?.applied ?? 0,
     junctionDistance,
     trimmedByFar: trimmed,
+    separationRequired: kept.length ? Math.max(...kept.map((k) => requiredSeparation(n * hf, k.height, !!input.solidWalls))) : null,
+    separationActual: kept.length ? minDistance(base, kept.map((k) => k.ring)) : null,
+    regimeHeight: n * hf,
     checks: [],
     feasible: false,
     limiting: [],
@@ -303,9 +350,11 @@ function finalizeLayout(input: ScenarioInput, d: Design, env: Envelope) {
   for (let k = 1; k < parts.length; k++) paved = union(paved, [parts[k]]);
   for (const bay of d.parking.bays) paved = union(paved, [{ outer: bay, holes: [] }]);
   paved = intersection(paved, [{ outer: ring, holes: [] }]);
+  if (env.keptFootprints.length) paved = difference(paved, env.keptFootprints);
   d.parking.paved = paved;
   d.parking.pavedArea = multiArea(paved);
-  d.planting = difference(difference([{ outer: ring, holes: [] }], d.base), paved);
+  const built = env.keptFootprints.length ? union(d.base, env.keptFootprints) : d.base;
+  d.planting = difference(difference([{ outer: ring, holes: [] }], built), paved);
   d.plantingArea = multiArea(d.planting);
   d.checks = designChecks(input, d, env);
   d.feasible = d.checks.every((ch) => ch.status !== 'fail');
@@ -326,6 +375,16 @@ export function evaluateScenario(rawInput: ScenarioInput): ScenarioResult {
       note: input.road.widthSource === 'imagery' ? 'Estimated from satellite imagery; the legal right-of-way is not confirmed' : input.road.widthSource === 'user' ? 'Set by user' : 'Assumed; confirm the legal right-of-way', group: 'access',
     },
   ];
+  if (input.keptBuildings.length) {
+    checks.push({
+      id: 'KEPT_HEIGHTS',
+      title: 'Kept buildings',
+      status: 'review',
+      group: 'space',
+      source: SEPARATION_SOURCE,
+      note: `${input.keptBuildings.length} building${input.keptBuildings.length === 1 ? '' : 's'} kept. Heights are estimated from footprint size; a kept building over 9 m needs more distance.`,
+    });
+  }
   if (envelope.buildableArea < 20) {
     messages.push('Setbacks leave no buildable footprint on this plot.');
     return { input, envelope, designs: [], checks, messages };

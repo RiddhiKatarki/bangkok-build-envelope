@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MapCanvas, type LayerGroup, type PlotState, type ViewState } from './map/MapCanvas';
 import { context, siteFrame } from './map/context';
-import { FRONTAGE_SEARCH, bbox, computeEnvelope, dedupeRing, detectConflicts, detectFrontage, ensureCCW, evaluateScenario, frontageStreetFor, initEngine, makeFrame, repairFrontEdge, roadHalfWidth, toLocal, toLonLat, validateRing } from './engine';
+import { FRONTAGE_SEARCH, bbox, computeEnvelope, dedupeRing, detectConflicts, detectFrontage, ensureCCW, evaluateScenario, frontageStreetFor, initEngine, intersection, makeFrame, multiArea, repairFrontEdge, roadHalfWidth, toLocal, toLonLat, validateRing } from './engine';
 import { DEMO_PLOT_LONLAT, ROAD, SITE } from './data/site';
 import { Checklist, DesignCards, InputPanel, Metrics, Messages, RulesList, StageTools, type RoadState, type Options } from './ui/Panels';
-import type { Design, Envelope, Frame, Pt, Ring, ScenarioInput, ScenarioResult, Street } from './engine/types';
+import type { Design, Envelope, Frame, KeptBuilding, Pt, Ring, ScenarioInput, ScenarioResult, Street } from './engine/types';
 
 const buildingBoxes = context.buildings.map((b) => {
   const xs = b.r.map((p) => p[0]);
@@ -61,7 +61,15 @@ function demoPlot(): PlotState {
   return { ring: ensureCCW(dedupeRing(ring)), frame, frontEdge: 0 };
 }
 
-const defaultOptions: Options = { use: 'condo', floorHeight: 3, parking: 'surface', unitSize: 70, efficiency: 0.75, officeRatio: 0.8 };
+export interface PlotBuilding {
+  id: number;
+  ring: Ring;
+  height: number;
+  areaInside: number;
+  center: [number, number];
+}
+
+const defaultOptions: Options = { use: 'condo', floorHeight: 3, parking: 'surface', unitSize: 70, efficiency: 0.75, officeRatio: 0.8, solidWalls: false };
 const defaultRoad: RoadState = { width: ROAD.width, widthSource: ROAD.widthSource };
 
 export default function App() {
@@ -77,10 +85,11 @@ export default function App() {
   const [notice, setNotice] = useState<string | null>(null);
   const [focus, setFocus] = useState<{ id: string; n: number } | null>(null);
   const [intro, setIntro] = useState(true);
+  const [keptIds, setKeptIds] = useState<Set<number>>(() => new Set());
   const [view, setView] = useState<ViewState>({
     mode: '3d',
     satellite: false,
-    show: { base: true, context: true, neighbors: true, setbacks: true, envelope: true, designs: true, works: true },
+    show: { base: true, context: true, neighbors: true, setbacks: true, envelope: true, designs: true, works: true, clearMarks: true },
     selected: 'A',
     compare: false,
   });
@@ -136,14 +145,54 @@ export default function App() {
       .map(({ r, i }) => ({ id: i, name: r.n || r.c, cls: r.c, halfWidth: roadHalfWidth(r.c), g: r.g }));
   }, [plot, pending]);
 
+  const plotBuildings = useMemo<PlotBuilding[]>(() => {
+    if (!plot || !engineReady) return [];
+    const ringSite = plot.ring.map((p) => {
+      const [lon, lat] = toLonLat(plot.frame, p[0], p[1]);
+      return toLocal(siteFrame, lon, lat);
+    });
+    const xs = ringSite.map((p) => p[0]);
+    const ys = ringSite.map((p) => p[1]);
+    const bb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    const out: PlotBuilding[] = [];
+    context.buildings.forEach((b, i) => {
+      const bx = buildingBoxes[i];
+      if (bx[2] < bb[0] || bx[0] > bb[2] || bx[3] < bb[1] || bx[1] > bb[3]) return;
+      if (!(b.r.some((p) => pip(p, ringSite)) || ringSite.some((p) => pip(p, b.r)))) return;
+      const part = intersection([{ outer: ringSite, holes: [] }], [{ outer: b.r, holes: [] }]);
+      const c = b.r.reduce((s, p) => [s[0] + p[0] / b.r.length, s[1] + p[1] / b.r.length], [0, 0]);
+      out.push({
+        id: i,
+        ring: b.r.map(([x, y]) => toFrame(plot.frame, x, y)),
+        height: b.h,
+        areaInside: multiArea(part),
+        center: [siteFrame.lon0 + c[0] / siteFrame.kx, siteFrame.lat0 + c[1] / siteFrame.ky],
+      });
+    });
+    return out;
+  }, [plot, engineReady]);
+  const keptBuildings = useMemo<KeptBuilding[]>(() => plotBuildings.filter((b) => keptIds.has(b.id)).map((b) => ({ id: b.id, ring: b.ring, height: b.height, areaInside: b.areaInside })), [plotBuildings, keptIds]);
+  useEffect(() => {
+    (window as unknown as { __plotBuildings?: PlotBuilding[] }).__plotBuildings = plotBuildings;
+  }, [plotBuildings]);
+
   const scenario: ScenarioInput | null = useMemo(() => {
     if (!plot || !engineReady || !validity.ok) return null;
     const junctions = context.junctions.map((j) => {
       const [lon, lat] = toLonLat(siteFrame, j[0], j[1]);
       return toLocal(plot.frame, lon, lat);
     });
-    return { plot, road: { ...road, gap: 0, junctions }, ...options };
-  }, [plot, road, options, engineReady, validity.ok]);
+    const cleared = plotBuildings.filter((b) => !keptIds.has(b.id));
+    return {
+      plot,
+      road: { ...road, gap: 0, junctions },
+      ...options,
+      solidWalls: options.solidWalls,
+      keptBuildings,
+      clearedCount: cleared.length,
+      clearedArea: cleared.reduce((s, b) => s + b.areaInside, 0),
+    };
+  }, [plot, road, options, engineReady, validity.ok, plotBuildings, keptIds, keptBuildings]);
 
   const envelope: Envelope | null = useMemo(() => (scenario ? computeEnvelope(scenario) : null), [scenario]);
 
@@ -164,23 +213,6 @@ export default function App() {
     }
   }, [result, view.selected]);
 
-  const hiddenBuildings = useMemo(() => {
-    if (!plot) return [] as number[];
-    const ringSite = plot.ring.map((p) => {
-      const [lon, lat] = toLonLat(plot.frame, p[0], p[1]);
-      return toLocal(siteFrame, lon, lat);
-    });
-    const xs = ringSite.map((p) => p[0]);
-    const ys = ringSite.map((p) => p[1]);
-    const bb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-    const ids: number[] = [];
-    context.buildings.forEach((b, i) => {
-      const bx = buildingBoxes[i];
-      if (bx[2] < bb[0] || bx[0] > bb[2] || bx[3] < bb[1] || bx[1] > bb[3]) return;
-      if (b.r.some((p) => pip(p, ringSite)) || ringSite.some((p) => pip(p, b.r))) ids.push(i);
-    });
-    return ids;
-  }, [plot]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -195,6 +227,7 @@ export default function App() {
   const startDraw = () => {
     previousPlot.current = plot;
     setPlot(null);
+    setKeptIds(new Set());
     setPending(null);
     setResult(null);
     setDrawing(true);
@@ -224,6 +257,7 @@ export default function App() {
     }
     const frontage = detectFrontage(ring, streetsNear(pending.frame, ring, 'roads'));
     setPlot({ ring, frame: pending.frame, frontEdge: frontage.street ? frontage.index : 0 });
+    setKeptIds(new Set());
     setPending(null);
     setDrawing(false);
     setNotice(null);
@@ -280,6 +314,7 @@ export default function App() {
     // Presets are written along the street (x along the front edge, y back from it) and rotated into the plot frame.
     const ring = (shapes[kind] ?? demo.ring).map(([x, y]) => [a[0] + x * u[0] + y * n[0], a[1] + x * u[1] + y * n[1]] as Pt);
     setPlot({ ring, frame: demo.frame, frontEdge: 0 });
+    setKeptIds(new Set());
     setRoad(defaultRoad);
     setPending(null);
     setDrawing(false);
@@ -312,6 +347,7 @@ export default function App() {
 
   const resetDemo = () => {
     setPlot(demoPlot());
+    setKeptIds(new Set());
     setRoad(defaultRoad);
     setOptions(defaultOptions);
     setPending(null);
@@ -352,7 +388,7 @@ export default function App() {
             drawing={drawing}
             onCancel={cancelDraw}
             onFinish={finishDraw}
-            hiddenCount={hiddenBuildings.length}
+            buildings={{ total: plotBuildings.length, kept: keptBuildings.length, clearedArea: plotBuildings.filter((b) => !keptIds.has(b.id)).reduce((t, b) => t + b.areaInside, 0) }}
           />
         </aside>
         <main className="stage">
@@ -364,7 +400,17 @@ export default function App() {
             envelope={envelope}
             result={result}
             dragging={dragging}
-            hiddenBuildings={hiddenBuildings}
+            plotBuildings={plotBuildings}
+            keptIds={[...keptIds]}
+            keptExclusion={envelope?.exclusion ?? []}
+            onToggleBuilding={(id) =>
+              setKeptIds((k) => {
+                const next = new Set(k);
+                if (next.has(id)) next.delete(id);
+                else next.add(id);
+                return next;
+              })
+            }
             view={view}
             fitToken={fitToken}
             focus={focus}

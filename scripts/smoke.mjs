@@ -118,6 +118,9 @@ try {
   check('map renders building data through the worker', mapState.buildings > 500, JSON.stringify(mapState));
   check('demo plot measures about 1,317 m²', /1,31[5-9]m²/.test(metrics), metrics.slice(0, 60));
   check('checklist lists rules', (await page.locator('.check-row').count()) >= 12, `${await page.locator('.check-row').count()} checks`);
+  const clearance = await text('.clearance-label');
+  console.log('CLEARANCE:', clearance, '::', (await text('.summary-row')).slice(0, 80));
+  check('buildings to be cleared are marked on the map and counted', /6 to be cleared/.test(clearance) && /about 4[78]\d m²/.test(clearance) && /6to be cleared/.test(await text('.summary-row')), clearance);
   const shot3d = await shot('3d');
   check('3D scene shows the envelope and a scheme', !!shot3d.skipped || (shot3d.orange > 0.25 && shot3d.teal > 0.15 && shot3d.gray > 3), JSON.stringify(shot3d));
   await page.locator('.check-row').nth(1).click();
@@ -154,6 +157,31 @@ try {
   await wait(500);
   check('selecting scheme B updates the checklist', /Scheme B checklist/.test(await text('.section-head h3')));
   await page.locator('.card').nth(0).click();
+
+  // Keeping an existing building: in the top view, click a building marked for clearance.
+  await page.getByRole('button', { name: 'Top', exact: true }).click();
+  await wait(900);
+  const buildingAt = await page.evaluate(() => {
+    const b = window.__plotBuildings?.[0];
+    if (!b) return null;
+    const p = window.__map.project(b.center);
+    const r = document.querySelector('.map-canvas').getBoundingClientRect();
+    return [r.x + p.x, r.y + p.y];
+  });
+  const beforeKeep = await text('.metric');
+  await page.mouse.click(buildingAt[0], buildingAt[1]);
+  await wait(900);
+  const keptPanel = await text('.summary-row');
+  const keptMetrics = await text('.metric');
+  console.log('KEPT:', keptPanel.slice(0, 90), '::', (await text('.clearance-label')).slice(0, 80), '::', keptMetrics.slice(0, 150));
+  check('clicking a building keeps it and applies the separation rule', /1kept/.test(keptPanel) && /1 kept/.test(await text('.clearance-label')) && keptMetrics !== beforeKeep, keptMetrics.slice(60, 150));
+  check('the separation rule appears in the checklist as a pass', (await page.locator('.check-row.pass', { hasText: 'Distance to kept buildings' }).count()) === 1, `${await page.locator('.check-row', { hasText: 'Distance to kept buildings' }).allTextContents()}`.slice(0, 160));
+  await shot('kept');
+  await page.mouse.click(buildingAt[0], buildingAt[1]);
+  await wait(900);
+  check('clicking it again marks it for clearance', /6 to be cleared/.test(await text('.clearance-label')) && (await text('.metric')) === beforeKeep, (await text('.clearance-label')).slice(0, 60));
+  await page.getByRole('button', { name: '3D', exact: true }).click();
+  await wait(700);
 
   // Drawing: coordinates are metres along the demo plot's own axes (x along its front edge, y back from the street).
   const screenAt = (dx, dy) =>
@@ -195,6 +223,7 @@ try {
   await drawPlot([[4, -3.5], [18, -3.5], [18, 20], [4, 20]]);
   const snapped = await text('.metric');
   console.log('SNAPPED:', snapped.slice(0, 140), '::', (await text('.message')).slice(0, 100));
+  check('a drawn plot gets its frontage set automatically', /edge 1 faces the road/.test(await text('.panel.left')), (await text('.panel.left')).match(/edge [^ ]+ faces the road/)?.[0]);
   check('corners near the street snap to its boundary', (await page.locator('.card').count()) >= 1 && !/covers part of/.test(await text('.message')) && /2[89]\dm²/.test(snapped), snapped.slice(0, 110));
   await wait(600);
   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();

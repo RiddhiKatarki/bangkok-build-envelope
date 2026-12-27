@@ -12,7 +12,7 @@ import { difference } from '../engine/clipper';
 import { clipToFront, frontHalf } from '../engine/envelope';
 import type { Conflict, Envelope, Frame, MultiPoly, Pt, Ring, ScenarioResult, Street } from '../engine/types';
 
-export type LayerGroup = 'base' | 'context' | 'neighbors' | 'setbacks' | 'envelope' | 'designs' | 'works';
+export type LayerGroup = 'base' | 'context' | 'neighbors' | 'setbacks' | 'envelope' | 'designs' | 'works' | 'clearMarks';
 export interface ViewState {
   mode: '3d' | 'top';
   satellite: boolean;
@@ -33,7 +33,10 @@ interface Props {
   envelope: Envelope | null;
   result: ScenarioResult | null;
   dragging: boolean;
-  hiddenBuildings: number[];
+  plotBuildings: { id: number; areaInside: number; center: [number, number] }[];
+  keptIds: number[];
+  keptExclusion: MultiPoly;
+  onToggleBuilding: (id: number) => void;
   view: ViewState;
   fitToken: number;
   conflicts: Conflict[];
@@ -61,7 +64,7 @@ export function MapCanvas(props: Props) {
   const vertexDrag = useRef<number | null>(null);
   const snapPoint = useRef<{ lng: number; lat: number } | null>(null);
   const [ready, setReady] = useState(false);
-  const { plot, pending, drawing, envelope, result, dragging, hiddenBuildings, view, fitToken, focus, conflicts, pendingConflict } = props;
+  const { plot, pending, drawing, envelope, result, dragging, plotBuildings, keptIds, keptExclusion, view, fitToken, focus, conflicts, pendingConflict } = props;
 
   useEffect(() => {
     const map = new maplibregl.Map({
@@ -82,6 +85,27 @@ export function MapCanvas(props: Props) {
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
     map.doubleClickZoom.disable();
     map.on('load', () => {
+      const hatch = document.createElement('canvas');
+      hatch.width = 16;
+      hatch.height = 16;
+      const g = hatch.getContext('2d');
+      if (g) {
+        g.strokeStyle = 'rgba(214, 69, 69, 0.9)';
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(-4, 20);
+        g.lineTo(20, -4);
+        g.moveTo(-4, 4);
+        g.lineTo(4, -4);
+        g.moveTo(12, 20);
+        g.lineTo(20, 12);
+        g.stroke();
+      }
+      try {
+        map.addImage('hatch-red', { width: 16, height: 16, data: g ? g.getImageData(0, 0, 16, 16).data : new Uint8Array(16 * 16 * 4) }, { pixelRatio: 2 });
+      } catch {
+        /* the solid fill below is the fallback */
+      }
       map.addLayer(envelopeLayer.current, 'plot-fill');
       setReady(true);
     });
@@ -173,6 +197,19 @@ export function MapCanvas(props: Props) {
       const i = e.features?.[0]?.properties?.i;
       if (typeof i === 'number') propsRef.current.onDeleteVertex(i);
     });
+    for (const layer of ['cleared-buildings', 'kept-buildings', 'cleared-footprints']) {
+      map.on('click', layer, (e) => {
+        if (propsRef.current.drawing || suppressEdgeClick) return;
+        const id = e.features?.[0]?.properties?.id;
+        if (typeof id === 'number') propsRef.current.onToggleBuilding(id);
+      });
+      map.on('mousemove', layer, () => {
+        map.getCanvas().style.cursor = 'pointer';
+      });
+      map.on('mouseleave', layer, () => {
+        map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';
+      });
+    }
     map.on('click', 'edge-hit', (e) => {
       if (propsRef.current.drawing) return;
       if (suppressEdgeClick) return;
@@ -223,6 +260,8 @@ export function MapCanvas(props: Props) {
     mapRef.current = map;
     (window as unknown as { __map?: MLMap }).__map = map;
     return () => {
+      markerRef.current?.remove();
+      markerRef.current = null;
       map.remove();
       mapRef.current = null;
     };
@@ -298,7 +337,9 @@ export function MapCanvas(props: Props) {
       const sFront = envelope.setbacks[fe]?.applied ?? 0;
       const plotPoly: MultiPoly = [{ outer: plot.ring, holes: [] }];
       const frontStrip = sFront > 0 ? difference(plotPoly, frontHalf(plot.ring, fe, sFront)) : [];
-      const privateStrips = difference(difference(plotPoly, envelope.buildable), frontStrip);
+      const privateStrips = difference(difference(difference(plotPoly, envelope.buildable), frontStrip), keptExclusion);
+      const keptPoly = multiToFeature(plot.frame, keptExclusion, { kind: 'kept' });
+      src('kept-exclusion')?.setData({ type: 'FeatureCollection', features: keptPoly ? [keptPoly] : [] });
       const f = multiToFeature(plot.frame, frontStrip, { kind: 'front' });
       const p = multiToFeature(plot.frame, privateStrips, { kind: 'private' });
       src('setbacks')?.setData({ type: 'FeatureCollection', features: [f, p].filter(Boolean) });
@@ -322,7 +363,7 @@ export function MapCanvas(props: Props) {
       envelopeLayer.current.setGeometry(null);
     }
     map.triggerRepaint();
-  }, [envelope, plot, ready]);
+  }, [envelope, plot, keptExclusion, ready]);
 
   useEffect(() => {
     if (!ready) return;
@@ -355,11 +396,32 @@ export function MapCanvas(props: Props) {
     src('works')?.setData({ type: 'FeatureCollection', features: works });
   }, [result, view.selected, plot, ready]);
 
+  const markerRef = useRef<maplibregl.Marker | null>(null);
   useEffect(() => {
     if (!ready) return;
     const map = mapRef.current!;
-    map.setFilter('ctx-buildings', ['!', ['in', ['id'], ['literal', hiddenBuildings]]]);
-  }, [hiddenBuildings, ready]);
+    const inside = plotBuildings.map((b) => b.id);
+    const kept = keptIds.filter((id) => inside.includes(id));
+    const cleared = inside.filter((id) => !kept.includes(id));
+    map.setFilter('ctx-buildings', ['!', ['in', ['id'], ['literal', inside]]]);
+    for (const layer of ['cleared-buildings', 'cleared-footprints', 'cleared-outline']) map.setFilter(layer, ['in', ['id'], ['literal', cleared]]);
+    for (const layer of ['kept-buildings', 'kept-outline']) map.setFilter(layer, ['in', ['id'], ['literal', kept]]);
+    const label = inside.length && view.show.clearMarks && plot ? `${cleared.length} to be cleared` : '';
+    if (label) {
+      const c: [number, number] = plotBuildings.reduce((s, b) => [s[0] + b.center[0] / plotBuildings.length, s[1] + b.center[1] / plotBuildings.length], [0, 0]);
+      const area = plotBuildings.filter((b) => cleared.includes(b.id)).reduce((t, b) => t + b.areaInside, 0);
+      if (!markerRef.current) {
+        const element = document.createElement('div');
+        element.className = 'clearance-label';
+        markerRef.current = new maplibregl.Marker({ element, anchor: 'center' }).setLngLat(c).addTo(map);
+      }
+      markerRef.current.getElement().innerHTML = `<b>${cleared.length}</b> to be cleared <span>· about ${Math.round(area)} m²</span>${kept.length ? ` · <b class="kept">${kept.length}</b> kept` : ''}`;
+      markerRef.current.setLngLat(c);
+    } else if (markerRef.current) {
+      markerRef.current.remove();
+      markerRef.current = null;
+    }
+  }, [plotBuildings, keptIds, view.show.clearMarks, plot, ready]);
 
   useEffect(() => {
     if (!ready) return;

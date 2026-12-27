@@ -35,6 +35,7 @@ export const LAYER_GROUPS = {
   envelope: ['buildable-fill', 'buildable-line'],
   designs: ['design-B-floors', 'design-A-floors', 'design-B-line', 'design-A-line'],
   works: ['paved', 'planting', 'bays-fill', 'bays-line'],
+  clearMarks: ['cleared-buildings', 'cleared-footprints', 'cleared-outline'],
 };
 
 export function buildStyle(satellite: boolean): StyleSpecification {
@@ -58,6 +59,7 @@ export function buildStyle(satellite: boolean): StyleSpecification {
       conflict: { type: 'geojson', data: EMPTY_FC as never },
       snap: { type: 'geojson', data: EMPTY_FC as never },
       midpoints: { type: 'geojson', data: EMPTY_FC as never },
+      'kept-exclusion': { type: 'geojson', data: EMPTY_FC as never },
       pending: { type: 'geojson', data: EMPTY_FC as never },
       vertices: { type: 'geojson', data: EMPTY_FC as never },
       'front-edge': { type: 'geojson', data: EMPTY_FC as never },
@@ -130,6 +132,13 @@ export function buildStyle(satellite: boolean): StyleSpecification {
           'fill-extrusion-vertical-gradient': true,
         },
       },
+      { id: 'kept-exclusion', type: 'fill', source: 'kept-exclusion', paint: { 'fill-color': '#c2185b', 'fill-opacity': 0.16 } },
+      { id: 'kept-exclusion-line', type: 'line', source: 'kept-exclusion', paint: { 'line-color': '#c2185b', 'line-width': 1.5, 'line-dasharray': [3, 2] } },
+      { id: 'cleared-footprints', type: 'fill', source: 'ctx-buildings', filter: expr(['in', ['id'], ['literal', []]]), paint: { 'fill-pattern': 'hatch-red', 'fill-opacity': 0.8 } },
+      { id: 'cleared-outline', type: 'line', source: 'ctx-buildings', filter: expr(['in', ['id'], ['literal', []]]), paint: { 'line-color': '#d64545', 'line-width': 2, 'line-dasharray': [2, 1.5] } },
+      { id: 'kept-outline', type: 'line', source: 'ctx-buildings', filter: expr(['in', ['id'], ['literal', []]]), paint: { 'line-color': '#0d5c49', 'line-width': 2.5 } },
+      { id: 'cleared-buildings', type: 'fill-extrusion', source: 'ctx-buildings', filter: expr(['in', ['id'], ['literal', []]]), paint: { 'fill-extrusion-color': '#d64545', 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': 0, 'fill-extrusion-opacity': 0.55, 'fill-extrusion-vertical-gradient': false } },
+      { id: 'kept-buildings', type: 'fill-extrusion', source: 'ctx-buildings', filter: expr(['in', ['id'], ['literal', []]]), paint: { 'fill-extrusion-color': '#2f8f83', 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': 0, 'fill-extrusion-opacity': 0.98, 'fill-extrusion-vertical-gradient': true } },
       { id: 'setback-front', type: 'fill', source: 'setbacks', filter: ['==', ['get', 'kind'], 'front'], paint: { 'fill-color': '#f08a2b', 'fill-opacity': 0.32 } },
       { id: 'setback-private', type: 'fill', source: 'setbacks', filter: ['==', ['get', 'kind'], 'private'], paint: { 'fill-color': '#3b6fd6', 'fill-opacity': 0.2 } },
       { id: 'buildable-fill', type: 'fill', source: 'buildable', paint: { 'fill-color': '#f08a2b', 'fill-opacity': 0.14 } },

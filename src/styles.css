@@ -916,3 +916,63 @@ input[type="range"] {
   border-color: #7a1f1f;
   color: #fff;
 }
+
+.summary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.summary-row > div {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 9px 11px;
+  background: #fff;
+}
+.summary-row b {
+  display: block;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.summary-row b.cleared {
+  color: var(--red);
+}
+.summary-row b.kept {
+  color: var(--teal);
+}
+.summary-row span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.summary-row i {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.clearance-label {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1.5px solid var(--red);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+.clearance-label b {
+  color: var(--red);
+  font-weight: 700;
+}
+.clearance-label b.kept {
+  color: var(--teal);
+}
+.clearance-label span {
+  color: var(--ink-3);
+  font-weight: 450;
+}

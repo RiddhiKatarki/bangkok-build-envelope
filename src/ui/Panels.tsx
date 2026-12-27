@@ -14,6 +14,7 @@ export interface Options {
   unitSize: number;
   efficiency: number;
   officeRatio: number;
+  solidWalls: boolean;
 }
 
 export const fmt = (v: number, d = 0) => v.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -53,10 +54,10 @@ export function InputPanel(p: {
   onDraw: () => void;
   onReset: () => void;
   onPreset: (kind: 'demo' | 'lshape' | 'narrow' | 'office') => void;
+  buildings: { total: number; kept: number; clearedArea: number };
   drawing: boolean;
   onCancel: () => void;
   onFinish: () => void;
-  hiddenCount: number;
 }) {
   const o = p.options;
   const set = (patch: Partial<Options>) => p.onOptions({ ...o, ...patch });
@@ -103,10 +104,21 @@ export function InputPanel(p: {
             <button className="chip on" onClick={() => p.onPreset('office')}>Office on demo plot</button>
           </div>
         )}
-        <p className="help">
-          The demo outline is a hypothetical plot over real land. {p.hiddenCount > 0 ? `About ${p.hiddenCount} existing building${p.hiddenCount === 1 ? "" : "s"} inside it are treated as cleared.` : ""}
-        </p>
+        <p className="help">The demo outline is a hypothetical plot over real land.</p>
         <p className="help">Double-click an edge, or drag one of the small + handles on an edge, to add a corner. Right-click a corner to remove it. While drawing, corners within 4 m of a street snap to its boundary, and the outline turns red if it would cover a street or canal. A plot cannot include a public street.</p>
+      </Section>
+
+      <Section title="Existing buildings" extra={<span className="muted">click a building on the map to keep it</span>}>
+        <BuildingSummary buildings={p.buildings} />
+        {p.buildings.kept > 0 && (
+          <>
+            <p className="help">A new building with windows must stay 4–6 m from a kept building, depending on heights (solid walls: 2–3.5 m). The kept footprints also count against open space.</p>
+            <label className="check">
+              <input type="checkbox" checked={o.solidWalls} onChange={(e) => set({ solidWalls: e.target.checked })} />
+              Solid walls toward kept buildings (no windows, 1.8 m parapet)
+            </label>
+          </>
+        )}
       </Section>
 
       <Section title="Frontage" extra={<span className="muted">edge {p.plot ? p.plot.frontEdge + 1 : '–'} faces the road</span>}>
@@ -166,6 +178,25 @@ export function InputPanel(p: {
 }
 
 const SITE_ZONE = 'Y.6-7';
+
+function BuildingSummary({ buildings }: { buildings: { total: number; kept: number; clearedArea: number } }) {
+  if (!buildings.total) return <p className="help">No existing buildings inside the plot.</p>;
+  const cleared = buildings.total - buildings.kept;
+  return (
+    <div className="summary-row">
+      <div>
+        <b className="cleared">{cleared}</b>
+        <span>to be cleared</span>
+        <i>{buildings.kept ? `${fmt(buildings.clearedArea)} m²` : `about ${fmt(buildings.clearedArea)} m²`}</i>
+      </div>
+      <div>
+        <b className="kept">{buildings.kept}</b>
+        <span>kept</span>
+        <i>{buildings.kept ? 'separation rule applies' : 'click one to keep it'}</i>
+      </div>
+    </div>
+  );
+}
 
 export function Metrics(p: { envelope: Envelope | null; design: Design | null; result: ScenarioResult | null; plot: PlotState | null }) {
   const e = p.envelope;
@@ -459,6 +490,7 @@ export function StageTools(p: { view: ViewState; onView: (v: ViewState) => void 
     ['setbacks', 'Setbacks'],
     ['neighbors', 'Neighbours'],
     ['works', 'Parking & planting'],
+    ['clearMarks', 'Marked for clearance'],
   ];
   return (
     <div className="stage-tools">

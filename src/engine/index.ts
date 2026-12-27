@@ -9,6 +9,7 @@ export { evaluateScenario } from './designs';
 export { computeEnvelope, computeSetbacks, allowedHeightAt, floorMinFront, roadFrame } from './envelope';
 export { area, bbox, multiArea, ensureCCW, makeFrame, toLocal, toLonLat, validateRing, dedupeRing, signedAreaRing } from './geometry';
 export { ZONE, SOURCES, PARKING, CLASS } from './rules';
-export { loadClipper, setClipper } from './clipper';
+export { loadClipper, setClipper, intersection, union, difference } from './clipper';
+export { requiredSeparation, keptExclusion, keptFootprintsInside, minDistance, SEPARATION_SOURCE } from './separation';
 export { ROAD_TOLERANCE, FRONTAGE_SEARCH, detectConflicts, detectFrontage, nearestSnap, repairFrontEdge, roadHalfWidth, frontageStreetFor } from './conflicts';
 export * from './types';

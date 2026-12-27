@@ -41,6 +41,13 @@ export interface Conflict {
   centerlineInside: boolean;
 }
 
+export interface KeptBuilding {
+  id: number;
+  ring: Ring;
+  height: number;
+  areaInside: number;
+}
+
 export type RoadWidthSource = 'assumed' | 'imagery' | 'user';
 
 export interface RoadInput {
@@ -59,6 +66,10 @@ export interface ScenarioInput {
   unitSize: number;
   efficiency: number;
   officeRatio: number;
+  keptBuildings: KeptBuilding[];
+  solidWalls: boolean;
+  clearedCount?: number;
+  clearedArea?: number;
 }
 
 export type RuleStatus = 'pass' | 'fail' | 'review' | 'info' | 'na';
@@ -109,6 +120,9 @@ export interface Envelope {
   farMax: number;
   budget: number;
   heightPlane: { width: number; gap: number; frontEdge: number; cap: number };
+  keptFootprints: MultiPoly;
+  keptFootprintArea: number;
+  exclusion: MultiPoly;
   regime: { floors: number; height: number; highRise: boolean; large: boolean };
 }
 
@@ -150,6 +164,9 @@ export interface Design {
   privateSetback: number;
   junctionDistance: number | null;
   trimmedByFar: boolean;
+  separationRequired: number | null;
+  separationActual: number | null;
+  regimeHeight: number;
   checks: RuleResult[];
   feasible: boolean;
   limiting: string[];

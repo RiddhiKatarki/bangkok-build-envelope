@@ -22,6 +22,8 @@ const base = (over: Partial<ScenarioInput> = {}): ScenarioInput => ({
   unitSize: 70,
   efficiency: 0.75,
   officeRatio: 0.8,
+  keptBuildings: [],
+  solidWalls: false,
   ...over,
 });
 const rotate = (r: Pt[], deg: number): Pt[] => {

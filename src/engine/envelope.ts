@@ -1,6 +1,7 @@
 import { capsule, difference, inflate, intersection, union } from './clipper';
 import { area, ensureCCW, halfPlane, multiArea, perimeter, unit, leftNormal } from './geometry';
 import { CLASS, HEIGHT, OPEN_SPACE, SETBACK, ZONE } from './rules';
+import { keptExclusion, keptFootprintsInside } from './separation';
 import type { EdgeSetback, Envelope, MultiPoly, Pt, Ring, ScenarioInput } from './types';
 
 export function computeSetbacks(input: ScenarioInput, buildingHeight: number): EdgeSetback[] {
@@ -86,11 +87,16 @@ export function computeEnvelope(input: ScenarioInput): Envelope {
   const regimeFloors = Math.max(1, Math.floor((CLASS.highRiseHeight - 0.01) / hf));
   const height = regimeFloors * hf;
   const setbacks = computeSetbacks(input, height);
-  const buildable = buildableRegion(ring, setbacks);
+  const kept = input.keptBuildings ?? [];
+  const keptFootprints = kept.length ? keptFootprintsInside(kept, ring) : [];
+  const keptFootprintArea = multiArea(keptFootprints);
+  const exclusion = kept.length ? keptExclusion(kept, height, !!input.solidWalls) : [];
+  const setbackRegion = buildableRegion(ring, setbacks);
+  const buildable = exclusion.length ? difference(setbackRegion, exclusion) : setbackRegion;
   const buildableArea = multiArea(buildable);
   const residential = input.use === 'condo';
   const landRatio = residential ? OPEN_SPACE.residentialLand : OPEN_SPACE.nonResidentialLand;
-  const maxFootprint = Math.min(plotArea * (1 - landRatio), buildableArea);
+  const maxFootprint = Math.max(0, Math.min(plotArea * (1 - landRatio) - keptFootprintArea, buildableArea));
   const sFront = setbacks[input.plot.frontEdge]?.applied ?? 0;
   const floors = [];
   for (let k = 1; k <= regimeFloors; k++) {
@@ -113,6 +119,9 @@ export function computeEnvelope(input: ScenarioInput): Envelope {
     farMax,
     budget: Math.min(farMax, osrMax),
     heightPlane: { width: input.road.width, gap: input.road.gap, frontEdge: input.plot.frontEdge, cap: height },
+    keptFootprints,
+    keptFootprintArea,
+    exclusion,
     regime: {
       floors: regimeFloors,
       height,
