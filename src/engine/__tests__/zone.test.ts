@@ -29,10 +29,10 @@ describe('zone check', () => {
     expect(multiArea(far.outside)).toBeCloseTo(far.outsideArea, 5);
   });
   it('reports the share of a straddling plot that is outside', () => {
-    const ring = square(90, 10, 130, 30);
+    const ring = square(70, 10, 110, 30);
     const r = checkZone(ring, zone, 0);
-    expect(r.outsideArea).toBeCloseTo(30 * 20, 5);
-    expect(r.outsideArea / (40 * 20)).toBeCloseTo(0.75, 5);
+    expect(r.outsideArea).toBeCloseTo(10 * 20, 5);
+    expect(r.outsideArea / (40 * 20)).toBeCloseTo(0.25, 5);
     expect(r.centroidInside).toBe(true);
   });
   it('flags a plot entirely outside', () => {
