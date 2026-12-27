@@ -994,3 +994,9 @@ input[type="range"] {
   background: #c2185b;
   opacity: 0.8;
 }
+
+.sw.zone {
+  background: #f08a2b;
+  opacity: 0.35;
+  border: 1px solid #c96a12;
+}

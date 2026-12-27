@@ -273,8 +273,27 @@ try {
   check('corner plot preset detects the second street', /Corner plot/.test(cornerPanel) && /Soi Ram Inthra 62 runs along edge 1/.test(cornerPanel), cornerPanel.slice(cornerPanel.indexOf('Corner plot'), cornerPanel.indexOf('Corner plot') + 80));
   check('corner plot applies the corner rules', /Corner cut kept clear/.test(cornerChecks) && /Corner plot: height measured from the wider street/.test(cornerChecks) && /Height plane from the wider street/.test(cornerChecks) && !/covers part of/.test(await text('.message')), cornerChecks.slice(0, 120));
   await shot('corner');
+  // Drawing 1.8 km east of the demo site, outside the covered Y.6-7 area, must be refused.
+  await page.evaluate(() => {
+    const ax = 100.66590869, ay = 13.823024, kx = 108090, ky = 110574;
+    const bx = (100.66616488 - ax) * kx, by = (13.82306103 - ay) * ky;
+    const l = Math.hypot(bx, by), ux = bx / l, uy = by / l;
+    window.__map.jumpTo({ center: [ax + (1800 * ux) / kx, ay + (1800 * uy) / ky], zoom: 17.4, pitch: 0, bearing: 0 });
+  });
+  await wait(900);
+  await page.getByRole('button', { name: 'Draw new plot', exact: true }).click();
+  await wait(250);
+  for (const [dx, dy] of [[1788, -12], [1812, -12], [1812, 12]]) await clickAt(dx, dy);
+  await clickAt(1788, 12, true);
+  await wait(900);
+  const refused = await text('.message');
+  console.log('OUTSIDE:', refused.slice(0, 140), ':: finish button still shown:', await page.getByRole('button', { name: 'Finish outline', exact: true }).count());
+  check('a plot drawn outside the zone is refused', /outside the Y\.6-7 area/.test(refused) && (await page.getByRole('button', { name: 'Finish outline', exact: true }).count()) === 1, refused.slice(0, 120));
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await wait(600);
   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
   await wait(1000);
+  check('the covered zone is shaded on the map', (await page.evaluate(() => window.__map.getLayer('zone-fill') ? window.__map.getLayoutProperty('zone-fill', 'visibility') : 'missing')) === 'visible');
   await shot('lshape');
   check('satellite toggle causes no errors', errors.length === 0, errors.slice(0, 2).join(' ~ '));
 } catch (e) {

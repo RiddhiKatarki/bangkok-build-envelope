@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MapCanvas, type LayerGroup, type PlotState, type ViewState } from './map/MapCanvas';
 import { context, siteFrame } from './map/context';
-import { FRONTAGE_SEARCH, ROAD_TOLERANCE, bbox, computeEnvelope, dedupeRing, detectConflicts, detectFrontage, ensureCCW, evaluateScenario, frontageStreetFor, initEngine, intersection, makeFrame, multiArea, repairFrontEdge, roadHalfWidth, toLocal, toLonLat, validateRing } from './engine';
+import { FRONTAGE_SEARCH, ROAD_TOLERANCE, area, bbox, checkZone, computeEnvelope, dedupeRing, detectConflicts, detectFrontage, ensureCCW, evaluateScenario, frontageStreetFor, initEngine, intersection, makeFrame, multiArea, pointInMulti, repairFrontEdge, roadHalfWidth, toLocal, toLonLat, validateRing } from './engine';
+import { ZONE_INFO, zoneRings } from './map/zone';
 import { DEMO_PLOT_LONLAT, ROAD, SITE } from './data/site';
 import { Checklist, DesignCards, InputPanel, Metrics, Messages, RulesList, StageTools, type RoadState, type Options } from './ui/Panels';
-import type { Design, Envelope, Frame, KeptBuilding, Pt, Ring, ScenarioInput, ScenarioResult, Street } from './engine/types';
+import type { Conflict, Design, Envelope, Frame, KeptBuilding, MultiPoly, Pt, Ring, ScenarioInput, ScenarioResult, Street } from './engine/types';
 
 const buildingBoxes = context.buildings.map((b) => {
   const xs = b.r.map((p) => p[0]);
@@ -61,6 +62,12 @@ function demoPlot(): PlotState {
   return { ring: ensureCCW(dedupeRing(ring)), frame, frontEdge: 0 };
 }
 
+// The covered zone in a plot's own metre grid: outer ring first, then its non-residential pockets.
+function zoneIn(frame: Frame): MultiPoly {
+  const convert = (ring: [number, number][]) => ring.map(([lon, lat]) => toLocal(frame, lon, lat));
+  return [{ outer: convert(zoneRings[0]), holes: zoneRings.slice(1).map(convert) }];
+}
+
 export interface PlotBuilding {
   id: number;
   ring: Ring;
@@ -91,7 +98,7 @@ export default function App() {
   const [view, setView] = useState<ViewState>({
     mode: '3d',
     satellite: false,
-    show: { base: true, context: true, neighbors: true, setbacks: true, envelope: true, designs: true, works: true, clearMarks: true },
+    show: { base: true, context: true, neighbors: true, setbacks: true, envelope: true, designs: true, works: true, clearMarks: true, zone: true },
     selected: 'A',
     compare: false,
   });
@@ -117,8 +124,18 @@ export default function App() {
     const fixable = conflicts.length > 0 && conflicts.every(sameStreet);
     return { conflicts, frontage: front.street, gap: front.gap, fixable };
   }, [plot, streets, canals, road.width, engineReady]);
+  const zoneReport = useMemo(() => (plot && engineReady ? checkZone(ensureCCW(plot.ring), zoneIn(plot.frame), ZONE_INFO.toleranceM) : null), [plot, engineReady]);
   const validity = useMemo(() => {
     const shape = plot && engineReady ? validateRing(plot.ring) : { ok: true as boolean, reason: undefined };
+    if (shape.ok && plot && zoneReport && zoneReport.outsideArea > 0.5) {
+      const share = Math.round((100 * zoneReport.outsideArea) / Math.max(1, area(plot.ring)));
+      return {
+        ok: false,
+        reason: zoneReport.centroidInside
+          ? `About ${share}% of this plot lies outside the ${ZONE_INFO.name} area (its boundary is mapped to about ${ZONE_INFO.toleranceM} m). This tool evaluates one zone, so the plot must sit entirely inside the shaded area.`
+          : `This plot is outside the ${ZONE_INFO.name} area, the one zone this tool covers. Draw it inside the shaded area.`,
+      };
+    }
     const c = report?.conflicts[0];
     if (c) {
       const uniq = [...new Map(report!.conflicts.map((x) => [x.name, x])).values()].slice(0, 3);
@@ -126,7 +143,7 @@ export default function App() {
       return { ok: false, reason: `Plot covers part of ${what}. A plot cannot include a public street.` };
     }
     return shape;
-  }, [plot, report, engineReady]);
+  }, [plot, report, engineReady, zoneReport]);
   const streetEdges = useMemo(() => {
     if (!plot || !engineReady || !validity.ok) return [] as { edge: number; id: number; name: string; width: number; gap: number; adjacent: boolean }[];
     const ring = ensureCCW(plot.ring);
@@ -148,6 +165,8 @@ export default function App() {
     if (!pending || pending.ring.length < 3 || !engineReady) return false;
     const ring = ensureCCW(dedupeRing(pending.ring));
     if (ring.length < 3 || !validateRing(ring).ok) return false;
+    const zone = zoneIn(pending.frame);
+    if (ring.length >= 3 ? checkZone(ring, zone, ZONE_INFO.toleranceM).outsideArea > 0.5 : ring.some((p) => !pointInMulti(p, zone))) return true;
     return detectConflicts(ring, streetsNear(pending.frame, ring, 'roads'), streetsNear(pending.frame, ring, 'canals')).length > 0;
   }, [pending, engineReady]);
   const snapStreets = useMemo<Street[]>(() => {
@@ -276,6 +295,15 @@ export default function App() {
       setNotice(v.reason ?? 'This outline cannot be used.');
       return;
     }
+    const zone = checkZone(ring, zoneIn(pending.frame), ZONE_INFO.toleranceM);
+    if (zone.outsideArea > 0.5) {
+      setNotice(
+        zone.centroidInside
+          ? `Part of this outline lies outside the ${ZONE_INFO.name} area, the one zone this tool covers. Finish drawing inside the shaded area.`
+          : `This outline is outside the ${ZONE_INFO.name} area, the one zone this tool covers. Draw it inside the shaded area.`,
+      );
+      return;
+    }
     const frontage = detectFrontage(ring, streetsNear(pending.frame, ring, 'roads'));
     setPlot({ ring, frame: pending.frame, frontEdge: frontage.street ? frontage.index : 0 });
     setKeptIds(new Set());
@@ -350,6 +378,13 @@ export default function App() {
     setFitToken((t) => t + 1);
   };
 
+  const mapConflicts = useMemo<Conflict[]>(() => {
+    const list: Conflict[] = [...(report?.conflicts ?? [])];
+    if (plot && zoneReport && zoneReport.outsideArea > 0.5) {
+      list.push({ kind: 'road', id: -1, name: 'zone', cls: '', depth: 0, area: zoneReport.outsideArea, poly: zoneReport.outside, centerlineInside: false });
+    }
+    return list;
+  }, [report, plot, zoneReport]);
   const showClearance = !!plot && plotBuildings.length > 0 && view.show.clearMarks && !drawing && !dragging;
   const clearedBuildings = plotBuildings.filter((b) => !keptIds.has(b.id));
 
@@ -453,7 +488,7 @@ export default function App() {
             view={view}
             fitToken={fitToken}
             focus={focus}
-            conflicts={report?.conflicts ?? []}
+            conflicts={mapConflicts}
             pendingConflict={pendingConflict}
             snapStreets={snapStreets}
             onAddPoint={addPoint}
@@ -473,6 +508,7 @@ export default function App() {
             <span><i className="sw private" />Private setback</span>
             <span><i className="sw second" />Second street setback</span>
             <span><i className="sw chamfer" />Corner cut</span>
+            <span><i className="sw zone" />Y.6-7 area (covered)</span>
             <span><i className="sw scheme" />Scheme</span>
             <span><i className="sw planting" />Planting</span>
             <span><i className="sw parking" />Parking</span>

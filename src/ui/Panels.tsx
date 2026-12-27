@@ -521,6 +521,7 @@ export function StageTools(p: { view: ViewState; onView: (v: ViewState) => void 
   const v = p.view;
   const toggle = (k: LayerGroup) => p.onView({ ...v, show: { ...v.show, [k]: !v.show[k] } });
   const chips: [LayerGroup, string][] = [
+    ['zone', 'Zone area'],
     ['envelope', 'Envelope'],
     ['setbacks', 'Setbacks'],
     ['neighbors', 'Neighbours'],

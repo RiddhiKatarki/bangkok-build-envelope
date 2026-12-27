@@ -70,6 +70,10 @@ Every checklist row links to the Thai source document (hosted by the Association
 - **Streets, canals, land use, junctions:** © OpenStreetMap contributors, extracted once into `context.json`.
 - **Map:** MapLibre GL JS with our own style; optional satellite view from Esri World Imagery (attribution shown; a production deployment would need a licensed imagery provider).
 
+## The covered zone
+
+The tool covers one zone: the **Y.6-7** area of medium-density residential land that contains the demo site. Its outline is traced from the published plan map by `scripts/fetch-zone.mjs` into `src/data/zone.json` and shaded on the map. The plan uses one orange for Y.4, Y.5 and Y.6, so the area was taken as the orange region containing the site, which carries the single label ย.6-7; its boundary is accurate to about 16 m (the map's pixel size). A plot is only evaluated when it sits entirely inside the area (with a 16 m tolerance): finishing an outline outside it is refused, and dragging a corner past the line blocks the plot with a message.
+
 ## Limitations
 
 - Concept-stage only. Not a permit review. Fire, structural, sanitation and room-layout rules are not evaluated.
@@ -77,4 +81,5 @@ Every checklist row links to the Thai source document (hosted by the Association
 - The demo outline is a hypothetical plot over real land; it is not a registered parcel.
 - Road width is an assumption (8 m) unless the user changes it; the legal right-of-way is not in the data.
 - Office operating area and residential unit counts are derived from assumed ratios the user can change.
-- Corner plots with two roads: only the selected frontage is modelled.
+- Only the Y.6-7 area around the demo site is covered; other Y.6 sub-areas have their own permitted-use lists and are not evaluated.
+- Street and building data covers about 650 m around the demo site; the junction list covers Soi Ram Inthra 62 only.

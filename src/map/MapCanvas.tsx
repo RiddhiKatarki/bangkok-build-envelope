@@ -12,7 +12,7 @@ import { difference, union } from '../engine/clipper';
 import { clipToFront, frontHalf } from '../engine/envelope';
 import type { Conflict, Envelope, Frame, MultiPoly, Pt, Ring, ScenarioResult, Street } from '../engine/types';
 
-export type LayerGroup = 'base' | 'context' | 'neighbors' | 'setbacks' | 'envelope' | 'designs' | 'works' | 'clearMarks';
+export type LayerGroup = 'zone' | 'base' | 'context' | 'neighbors' | 'setbacks' | 'envelope' | 'designs' | 'works' | 'clearMarks';
 export interface ViewState {
   mode: '3d' | 'top';
   satellite: boolean;

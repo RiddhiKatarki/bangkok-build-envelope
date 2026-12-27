@@ -448,7 +448,7 @@ export function evaluateScenario(rawInput: ScenarioInput): ScenarioResult {
   const envelope = computeEnvelope(input);
   const messages: string[] = [];
   const checks: RuleResult[] = [
-    { id: 'ZONE', title: 'Zone', status: 'info', source: ZONE.source, note: `${ZONE.code} ${ZONE.subarea}, ${ZONE.name}. FAR ${ZONE.far}:1 and open space ${ZONE.osr * 100}% of floor area`, group: 'zone' },
+    { id: 'ZONE', title: 'Plot inside the Y.6-7 area', status: 'pass', source: ZONE.source, note: `The one zone this tool covers, traced from the published plan map (boundary accurate to about 16 m). FAR ${ZONE.far}:1 and open space ${ZONE.osr * 100}% of floor area.`, group: 'zone' },
     {
       id: 'ROAD_WIDTH', title: 'Road width', status: input.road.widthSource === 'user' ? 'info' : 'review', actual: input.road.width, unit: 'm',
       note: input.road.widthSource === 'imagery' ? 'Estimated from satellite imagery; the legal right-of-way is not confirmed' : input.road.widthSource === 'user' ? 'Set by user' : 'Assumed; confirm the legal right-of-way', group: 'access',

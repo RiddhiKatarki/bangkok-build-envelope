@@ -38,6 +38,12 @@ export interface Street {
   g: Ring;
 }
 
+export interface ZoneReport {
+  outside: MultiPoly;
+  outsideArea: number;
+  centroidInside: boolean;
+}
+
 export interface Conflict {
   kind: 'road' | 'canal';
   id: number;

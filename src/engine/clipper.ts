@@ -68,10 +68,13 @@ export function pointInRing(p: Pt, r: Ring): boolean {
 function toPaths(multi: MultiPoly): EmbPaths {
   const ps = new (lib().Paths64)();
   for (const poly of multi) {
-    for (const ring of [poly.outer, ...poly.holes]) {
+    for (const [i, ring] of [poly.outer, ...poly.holes].entries()) {
       if (ring.length < 3) continue;
+      // Outers must wind one way and holes the other, or the hole would count as solid ground.
+      const positive = signedAreaRing(ring) > 0;
+      const source = i === 0 ? (positive ? ring : [...ring].reverse()) : positive ? [...ring].reverse() : ring;
       const flat: number[] = [];
-      for (const [x, y] of ring) flat.push(Math.round(x * SCALE), Math.round(y * SCALE));
+      for (const [x, y] of source) flat.push(Math.round(x * SCALE), Math.round(y * SCALE));
       const p = lib().MakePath64(flat);
       ps.push_back(p);
       p.delete();

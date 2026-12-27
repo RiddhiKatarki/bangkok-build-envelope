@@ -1,5 +1,6 @@
 import type { ExpressionSpecification, StyleSpecification } from 'maplibre-gl';
 import { contextGeo, EMPTY_FC } from './context';
+import { zoneFeature, zoneLabelFeature } from './zone';
 
 const M_PER_PX0 = 152010;
 const widths: Record<string, number> = {
@@ -28,6 +29,7 @@ const named = expr(['match', ['get', 'c'], ['motorway', 'trunk', 'primary', 'sec
 const minorLine = expr(['match', ['get', 'c'], ['service', 'pedestrian'], '#eceef1', '#fbfbfc']);
 
 export const LAYER_GROUPS = {
+  zone: ['zone-fill', 'zone-outline', 'zone-label'],
   base: ['landuse', 'water', 'canal-line'],
   context: ['road-casing', 'road-line', 'road-label'],
   neighbors: ['ctx-buildings'],
@@ -50,6 +52,8 @@ export function buildStyle(satellite: boolean): StyleSpecification {
         maxzoom: 19,
         attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
       },
+      zone: { type: 'geojson', data: zoneFeature as never },
+      'zone-label': { type: 'geojson', data: zoneLabelFeature as never },
       'ctx-landuse': { type: 'geojson', data: contextGeo.landuse as never },
       'ctx-water': { type: 'geojson', data: contextGeo.water as never },
       'ctx-canals': { type: 'geojson', data: contextGeo.canals as never },
@@ -73,6 +77,20 @@ export function buildStyle(satellite: boolean): StyleSpecification {
     },
     layers: [
       { id: 'background', type: 'background', paint: { 'background-color': satellite ? '#1b1f24' : '#e9ebef' } },
+      {
+        id: 'zone-fill',
+        type: 'fill',
+        source: 'zone',
+        paint: { 'fill-color': '#f08a2b', 'fill-opacity': expr(['interpolate', ['linear'], ['zoom'], 12, 0.32, 15, 0.2, 17, 0.09, 19, 0.04]) },
+      },
+      { id: 'zone-outline', type: 'line', source: 'zone', paint: { 'line-color': '#c96a12', 'line-width': expr(['interpolate', ['linear'], ['zoom'], 12, 1.5, 17, 2.5]), 'line-opacity': 0.9 } },
+      {
+        id: 'zone-label',
+        type: 'symbol',
+        source: 'zone-label',
+        layout: { 'text-field': 'Y.6-7', 'text-font': ['Noto Sans Regular'], 'text-size': expr(['interpolate', ['linear'], ['zoom'], 12, 14, 16, 20]), 'text-allow-overlap': true, 'text-ignore-placement': true },
+        paint: { 'text-color': '#7a3d05', 'text-halo-color': 'rgba(255,255,255,0.85)', 'text-halo-width': 1.4 },
+      },
       { id: 'satellite', type: 'raster', source: 'satellite', layout: { visibility: satellite ? 'visible' : 'none' }, paint: { 'raster-opacity': 1, 'raster-fade-duration': 0 } },
       {
         id: 'landuse',
