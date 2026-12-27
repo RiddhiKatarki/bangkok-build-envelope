@@ -233,22 +233,15 @@ try {
   await wait(1200);
   check('demo plot restores', /1,31[5-9]m²/.test(await text('.metric')));
 
-  // Adding a corner: double-click a point on the east edge, then drag the new corner outward.
+  // Double-clicking an edge must not add corners: the zoom reflex would otherwise litter the plot.
   const onEdge = await screenAt(28, 10);
   await page.mouse.dblclick(onEdge[0], onEdge[1]);
-  await wait(700);
-  const afterInsert = await text('.section-head');
-  console.log('INSERT:', afterInsert.slice(0, 90), '::', (await text('.metric')).slice(0, 70));
-  check('double-clicking an edge adds a corner', /6 corners/.test(afterInsert), afterInsert.slice(0, 60));
-  const outward = await screenAt(35, 10);
-  await page.mouse.move(onEdge[0], onEdge[1]);
-  await page.mouse.down();
-  await page.mouse.move(outward[0], outward[1], { steps: 8 });
-  await page.mouse.up();
-  await wait(900);
-  const grown = await text('.metric');
-  console.log('DRAGGED:', grown.slice(0, 110), '::', (await text('.message')).slice(0, 80));
-  check('the new corner drags and the plot recalculates', /1,4\d\dm²/.test(grown) && !/covers part of/.test(await text('.message')), grown.slice(0, 80));
+  await wait(500);
+  await page.mouse.dblclick(onEdge[0], onEdge[1] + 6);
+  await wait(600);
+  const afterDoubleClicks = await text('.section-head');
+  console.log('DOUBLE-CLICK:', afterDoubleClicks.slice(0, 60), '::', (await text('.message')).slice(0, 60));
+  check('double-clicking an edge does not add corners', /5 corners/.test(afterDoubleClicks), afterDoubleClicks.slice(0, 60));
   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
   await wait(1000);
   const handle = await screenAt(11, 48);

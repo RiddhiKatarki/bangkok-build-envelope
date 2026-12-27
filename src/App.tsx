@@ -452,7 +452,7 @@ export default function App() {
           <div className={`stage-hint ${drawing ? 'active' : ''}`}>
             {drawing
               ? `${pending?.ring.length ?? 0} corners. Click to add, double-click or press Enter to finish, Esc to cancel.`
-              : 'Drag corners to reshape · double-click an edge or drag a + handle to add a corner · click an edge to set the frontage · right-click a corner to remove it'}
+              : 'Drag corners to reshape · drag a + on an edge to add a corner · click an edge to set the frontage · right-click a corner to remove it'}
           </div>
         </main>
         <aside className="panel right">

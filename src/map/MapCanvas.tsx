@@ -101,6 +101,34 @@ export function MapCanvas(props: Props) {
         g.lineTo(20, 12);
         g.stroke();
       }
+      // The + handle for adding a corner, drawn here so it does not depend on a font.
+      const plus = document.createElement('canvas');
+      plus.width = 28;
+      plus.height = 28;
+      const pg = plus.getContext('2d');
+      if (pg) {
+        pg.fillStyle = 'rgba(255,255,255,0.95)';
+        pg.strokeStyle = '#111418';
+        pg.lineWidth = 1.5;
+        pg.beginPath();
+        pg.arc(14, 14, 9, 0, Math.PI * 2);
+        pg.fill();
+        pg.stroke();
+        pg.strokeStyle = '#111418';
+        pg.lineWidth = 2.2;
+        pg.lineCap = 'round';
+        pg.beginPath();
+        pg.moveTo(14, 9.5);
+        pg.lineTo(14, 18.5);
+        pg.moveTo(9.5, 14);
+        pg.lineTo(18.5, 14);
+        pg.stroke();
+      }
+      try {
+        map.addImage('plus-handle', { width: 28, height: 28, data: pg ? pg.getImageData(0, 0, 28, 28).data : new Uint8Array(28 * 28 * 4) }, { pixelRatio: 2 });
+      } catch {
+        /* the circle fallback below still renders */
+      }
       try {
         map.addImage('hatch-red', { width: 16, height: 16, data: g ? g.getImageData(0, 0, 16, 16).data : new Uint8Array(16 * 16 * 4) }, { pixelRatio: 2 });
       } catch {
@@ -130,9 +158,7 @@ export function MapCanvas(props: Props) {
       e.preventDefault();
       propsRef.current.onFinishDraw();
     });
-    let frontageTimer: number | null = null;
     let suppressEdgeClick = false;
-    let lastHandleInsert = 0;
     const snapLngLat = (lngLat: { lng: number; lat: number }, maxDist: number) => {
       const p = toLocal(siteFrame, lngLat.lng, lngLat.lat);
       const hit = nearestSnap(p, propsRef.current.snapStreets, maxDist);
@@ -160,7 +186,6 @@ export function MapCanvas(props: Props) {
       const i = e.features?.[0]?.properties?.i;
       if (typeof i !== 'number') return;
       e.preventDefault();
-      lastHandleInsert = Date.now();
       const ll = snapLngLat(e.lngLat, 4);
       propsRef.current.onInsertVertex(i, ll.lng, ll.lat);
       beginDrag(i + 1);
@@ -221,31 +246,22 @@ export function MapCanvas(props: Props) {
       if (map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] }).length) return;
       const i = e.features?.[0]?.properties?.i;
       if (typeof i !== 'number') return;
-      // Wait briefly so a double-click can insert a corner instead of changing the frontage.
-      if (frontageTimer) window.clearTimeout(frontageTimer);
-      frontageTimer = window.setTimeout(() => {
-        frontageTimer = null;
-        propsRef.current.onSetFrontEdge(i);
-      }, 260);
+      propsRef.current.onSetFrontEdge(i);
     });
-    map.on('dblclick', 'edge-hit', (e) => {
-      if (propsRef.current.drawing) return;
-      e.preventDefault();
-      if (frontageTimer) {
-        window.clearTimeout(frontageTimer);
-        frontageTimer = null;
-      }
-      if (Date.now() - lastHandleInsert < 450) return;
-      const i = e.features?.[0]?.properties?.i;
-      if (typeof i !== 'number') return;
-      const ll = snapLngLat(e.lngLat, 4);
-      propsRef.current.onInsertVertex(i, ll.lng, ll.lat);
-    });
-    map.on('mousemove', 'midpoint-handles', () => {
+    let hoveredHandle: number | null = null;
+    map.on('mousemove', 'midpoint-handles', (e) => {
       map.getCanvas().style.cursor = 'copy';
+      const i = e.features?.[0]?.properties?.i;
+      if (typeof i === 'number' && i !== hoveredHandle) {
+        if (hoveredHandle !== null) map.setFeatureState({ source: 'midpoints', id: hoveredHandle }, { hover: false });
+        hoveredHandle = i;
+        map.setFeatureState({ source: 'midpoints', id: i }, { hover: true });
+      }
     });
     map.on('mouseleave', 'midpoint-handles', () => {
       map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';
+      if (hoveredHandle !== null) map.setFeatureState({ source: 'midpoints', id: hoveredHandle }, { hover: false });
+      hoveredHandle = null;
     });
     map.on('mousemove', 'edge-hit', (e) => {
       map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : 'pointer';
