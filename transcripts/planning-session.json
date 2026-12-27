@@ -20,17 +20,17 @@
     },
     "cost": 0,
     "tokens": {
-      "input": 6117213,
-      "output": 246070,
-      "reasoning": 238254,
+      "input": 7648332,
+      "output": 252338,
+      "reasoning": 249303,
       "cache": {
-        "read": 121962931,
+        "read": 127602227,
         "write": 0
       }
     },
     "time": {
       "created": 1798301355058,
-      "updated": 1798342517561
+      "updated": 1798345337312
     }
   },
   "messages": [
@@ -35304,19 +35304,22 @@
         },
         "cost": 0,
         "tokens": {
-          "input": 0,
-          "output": 0,
-          "reasoning": 0,
+          "total": 710767,
+          "input": 1595,
+          "output": 161,
+          "reasoning": 403,
           "cache": {
-            "read": 0,
-            "write": 0
+            "write": 0,
+            "read": 708608
           }
         },
         "modelID": "glm-5.4",
         "providerID": "surplus",
         "time": {
-          "created": 1798342517556
+          "created": 1798342517556,
+          "completed": 1798342533443
         },
+        "finish": "tool-calls",
         "id": "msg_2b59123340022wlVre1Jci30gl",
         "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
       },
@@ -35343,22 +35346,1012 @@
           "tool": "bash",
           "callID": "call_b4518b0685cc416c984f7b7d",
           "state": {
-            "metadata": {
-              "output": ""
-            },
-            "status": "running",
+            "status": "completed",
             "input": {
               "command": "opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/planning-session.json && git add transcripts/planning-session.json && git commit -q -m \"Update planning session transcript: corner insertion rework\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; git log --oneline -1 | cut -c1-70",
               "timeout": 150000,
               "workdir": "/config/workspace"
             },
+            "output": "Exporting session: ses_d4ce2f3cdffeWvoSFF2Q6e5C3q\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   6ff7770..311809c  main -> main\n311809c Update planning session transcript: corner insertion rework\n",
+            "metadata": {
+              "output": "Exporting session: ses_d4ce2f3cdffeWvoSFF2Q6e5C3q\n! This token will expire on 2026-12-27T10:14:07Z, or may be revoked before that time as a result of an expected refresh.\n   6ff7770..311809c  main -> main\n311809c Update planning session transcript: corner insertion rework\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/planning-session.json && git add transcripts/planning-session.json && git commit -q -m \"Update planning session transcript: corner insertion rework\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1; git log --oneline -1 | cut -c1-70",
             "time": {
-              "start": 1798342530081
+              "start": 1798342530081,
+              "end": 1798342533439
             }
           },
           "id": "prt_2b591541c001ZhwdLZHOeXqALq",
           "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
           "messageID": "msg_2b59123340022wlVre1Jci30gl"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 710767,
+            "input": 1595,
+            "output": 161,
+            "reasoning": 403,
+            "cache": {
+              "write": 0,
+              "read": 708608
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5916140001WN0lo22zUE4E1m",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b59123340022wlVre1Jci30gl"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b58b8b60001LtJx2Jft0Jc5xZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 711322,
+          "input": 722,
+          "output": 456,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 710144
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798342533463,
+          "completed": 1798342544861
+        },
+        "finish": "stop",
+        "id": "msg_2b5916157002wviQkFe3YmM4pb",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5917b760017u01lcvrFQyZSA",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5916157002wviQkFe3YmM4pb"
+        },
+        {
+          "type": "text",
+          "text": "Fixed and live: **https://riddhiikatarki.github.io/bangkok-build-envelope/** is wrong; the correct link is **https://riddhikatarki.github.io/bangkok-build-envelope/** (25 browser checks and 42 engine tests pass, transcript pushed).\n\n## What was wrong\n\nBoth of your observations had the same cause. The midpoint handles were small white circles with a dark outline, almost identical to the corner circles, so the five-corner demo looked like it had ten corners. And double-clicking anywhere within about 12 px of an edge inserted a vertex, which is exactly where people double-click to zoom. Each attempt added another corner.\n\n## What changed\n\n- **Double-click no longer adds corners.** It is inert, so the zoom reflex can't litter the plot. The browser test now double-clicks an edge twice and confirms the plot still has 5 corners.\n- **The demo plot is back to its original five corners.** It always was in the data; it just looked like more. \"Demo plot\" also resets to five.\n- **Adding a corner is now one clear gesture:** a small round **+** mark sits at the middle of each edge, visually distinct from corners. Drag it to add and place a corner in one motion, or click it to add one at the midpoint. It turns orange when hovered and the cursor becomes a \"+\".\n- **Clicking an edge sets the frontage instantly again.** I'd added a quarter-second delay to distinguish clicks from double-clicks; it's gone, along with the reason for it.\n\n## One behaviour to be aware of\n\nA double-click on an edge now behaves as two single clicks, so it will set that edge as the frontage (the orange front line moves; the panel says which edge faces the road). Click the correct edge to undo. I think that's acceptable, since single-click-to-set-frontage is the stated behaviour, but if you'd rather a double-click do nothing at all I can restore the short delay only for that case.\n\nPlease have a look at the + marks on the live site and tell me if the size and contrast feel right; I can't judge that from the screenshot analysis.",
+          "time": {
+            "start": 1798342540151,
+            "end": 1798342544854
+          },
+          "id": "prt_2b5917b77001JlZISx5m4i56i3",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5916157002wviQkFe3YmM4pb"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 711322,
+            "input": 722,
+            "output": 456,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 710144
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5918dd9001VuIuZBD2cJyA4o",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5916157002wviQkFe3YmM4pb"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1798344403962
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "surplus",
+          "modelID": "glm-5.4"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_2b5adebfa001cK4Obfvw8vbMdb",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "This is a lot better and usable.",
+          "id": "prt_2b5adebfb001veMKfc5YEfBnx5",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5adebfa001cK4Obfvw8vbMdb"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5adebfa001cK4Obfvw8vbMdb",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 711785,
+          "input": 14564,
+          "output": 453,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 696768
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798344403997,
+          "completed": 1798344419295
+        },
+        "finish": "stop",
+        "id": "msg_2b5adec1d002fLsJ9m1Kzf66nY",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5ae13970010QZnh5g0CIqAeJ",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5adec1d002fLsJ9m1Kzf66nY"
+        },
+        {
+          "type": "text",
+          "text": "Good to hear. Where things stand and what I'd suggest next.\n\n## Current state\n\n- **Live:** https://riddhikatarki.github.io/bangkok-build-envelope/ (25 browser checks and 42 engine tests pass on every push)\n- **Repo:** `main` at `311809c`; transcript updated at every milestone\n- **Time left:** about 36 hours (deadline 28 Dec, 15:24 UTC)\n\n## What I'd do with the remaining time, in order\n\n1. **Your visual pass.** I still can't see the page. Ten minutes of you clicking through it (3D view, top view, satellite, office mode, keep/clear, a drawn plot) will surface more than anything I can do by pixel analysis.\n2. **The write-up.** It has to be in your words, but I can give you a structured set of notes for each of the four headings: what you understood, what you did and why, technical decisions, and what's still wrong. The \"calls made where things were unclear\" section practically writes itself from this session (the OSR denominator, the 23 m threshold, surface parking, Clause 48 symmetry, the demo plot's existing houses).\n3. **The transcripts note.** You need a short paragraph on what the AI missed and how you caught it. You caught three real ones today: the parking claim that was wrong for every plot, the \"mostly open ground\" claim, and the parcel that turned out to be a private estate's park.\n4. **Submission** via the MCP server once the doc exists.\n\n## Smaller improvements I could still make\n\nIf you want them, each is under an hour:\n\n- A corner plot with two roads (the corner exceptions in clauses 45–46 are currently out of scope and flagged as such).\n- Sound on \"no street within 30 m\" and canal conflicts (implemented, but not exercised in the smoke test).\n- Loading speed: split the 2.1 MB bundle so the map and 3D library arrive in parallel.\n\nWhich of these would you like me to start on, or would you rather review the site first?",
+          "time": {
+            "start": 1798344414106,
+            "end": 1798344419287
+          },
+          "id": "prt_2b5ae139a001MZAvh7kmWl1VYA",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5adec1d002fLsJ9m1Kzf66nY"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 711785,
+            "input": 14564,
+            "output": 453,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 696768
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5ae27dc001lOFFhuFgAH7N63",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5adec1d002fLsJ9m1Kzf66nY"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1798344637336
+        },
+        "agent": "plan",
+        "model": {
+          "providerID": "surplus",
+          "modelID": "glm-5.4"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_2b5b17b97001jAyg7qHTVY10W3",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Explain the corner plot with two roads edge case.",
+          "id": "prt_2b5b17b9d0011Ic8INiyTCUD7Q",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b17b97001jAyg7qHTVY10W3"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5b17b97001jAyg7qHTVY10W3",
+        "role": "assistant",
+        "mode": "plan",
+        "agent": "plan",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 712939,
+          "input": 711887,
+          "output": 924,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 128
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798344637373,
+          "completed": 1798344685217
+        },
+        "finish": "stop",
+        "id": "msg_2b5b17bbd001hX2TGFma10ojkS",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5b21031001nEvG37D0AWcozD",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b17bbd001hX2TGFma10ojkS"
+        },
+        {
+          "type": "text",
+          "text": "# The corner-plot edge case\n\n## Why it exists\n\nEvery height and setback rule so far assumes **one** street. A corner plot touches two, and the law handles that differently in several places. The tool today lets you pick one frontage edge and ignores the other street completely, so its numbers for a corner plot are, at best, incomplete.\n\n## What the law says (from the research already done)\n\n### Height: the wider street helps, with limits\n\nClauses 45 and 46 of Ministerial Regulation No. 55 give corner buildings two alternative ways to satisfy the height limit:\n\n| Clause | Applies when | Rule |\n|---|---|---|\n| 45 | One building between two streets of different widths, streets ≤ 60 m apart, frontage ≤ 60 m along the wider one | Height at any point ≤ 2 × the shortest horizontal distance to the **opposite boundary of the wider street** |\n| 46 | Building on the corner of two streets of different widths | Same wider-street measurement, plus the building's length along the **narrower** street must be ≤ 60 m (≤ 15 m for shophouses) |\n\nRead together with clause 44 (the general rule, nearest street), the effect is: **you may measure from the wider street's far side instead of the nearer narrow one.** For a 6 m soi meeting a 20 m road, that can raise the allowed height at the narrow-street frontage from 12 m to 40 m.\n\nTwo conditions I'd have to verify before coding: whether the clauses are alternatives to clause 44 or additions to it, and how \"distance to the opposite boundary\" is measured when the wide street is perpendicular to the plot (perpendicular to its *line*, or to its actual edge).\n\n### Setbacks: both streets apply\n\nThe road setback rule (clause 41) is written per street. On a corner plot the front setback applies to **both** street edges, with each street's own width:\n\n| Street | Setback from that edge |\n|---|---|\n| 6 m soi | 6 m from centreline = 3 m inside the plot |\n| 20 m road | 10% of width = 2 m from the boundary |\n\nToday the tool applies 3 m (the private-boundary rule) to the second street edge, so the setback is nearly right by accident, but for the wrong reason, and wrong for a narrow lane (a 4 m lane needs 4 m, not 3 m).\n\n### The 80 m street exception\n\nThe Bangkok ordinance (clause 49) lets a building within 100 m of a street ≥ 80 m wide measure height from that street. It interacts with the above and would need its own check.\n\n## How it would work in the tool\n\n1. **Second frontage.** Let the user mark a second edge as a street frontage. The map already knows which streets touch the plot, so I'd offer \"Corner plot with [street name]\" automatically when a second street touches another edge.\n2. **Setbacks** per street edge, each with its own rule, shown in a second colour.\n3. **Height plane** with a choice: \"nearest street\" (general rule) or \"wider street\" (corner rule), defaulting to the more permissive one that passes the 60 m conditions, with the conditions shown in the checklist.\n4. **New checklist rows:** \"Corner plot: streets within 60 m\", \"Length along narrow street ≤ 60 m\", \"Measured from wider street\".\n5. **Demo preset:** a corner plot at the junction of Soi Ram Inthra 62 and one of its side lanes, so the effect is visible in one click.\n\n## Effort and risk\n\nAbout 3–4 hours including tests. The main risk is interpretation: I'd re-read clauses 45–49 in the Thai in full before coding, and the \"perpendicular to the wide street\" question may need a documented judgement call, like the Clause 48 symmetry one.\n\n## One question for you\n\nShould the second street be **chosen by the user** (click an edge, mark it as frontage) or **detected automatically** from the map data, with the user able to override? I'd recommend detection with override: it keeps the common case to zero clicks while leaving the demo plot's single frontage exactly as it is now.",
+          "time": {
+            "start": 1798344675379,
+            "end": 1798344685210
+          },
+          "id": "prt_2b5b21033001lcdW1UEcqT09R2",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b17bbd001hX2TGFma10ojkS"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 712939,
+            "input": 711887,
+            "output": 924,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 128
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5b2369d001ZYBMbQjFoDK1su",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b17bbd001hX2TGFma10ojkS"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1798344865298
+        },
+        "agent": "plan",
+        "model": {
+          "providerID": "surplus",
+          "modelID": "glm-5.4"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_2b5b4f612001QD6leyEIUAM0uY",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "detection with override sounds good. Verify the cluases before coming up with a plan.",
+          "id": "prt_2b5b4f613001fRSD33GO07vaXG",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b4f612001QD6leyEIUAM0uY"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5b4f612001QD6leyEIUAM0uY",
+        "role": "assistant",
+        "mode": "plan",
+        "agent": "plan",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 716519,
+          "input": 712960,
+          "output": 576,
+          "reasoning": 2983,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798344865333,
+          "completed": 1798344936332
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5b4f635002pkDirZuVKvqpFJ",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5b589ad001p64u2dPS8s1zAn",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b4f635002pkDirZuVKvqpFJ"
+        },
+        {
+          "type": "reasoning",
+          "text": "The user wants me to verify the clauses (corner plot rules) before coming up with a plan. Plan mode is active: read-only. I can do research (network fetches, decoding PDF text) and analysis, but no file writes.\n\nLet me verify clauses 44–49 of MR55 in full (Thai), plus the Bangkok ordinance clause 49 (80 m street exception) and clause 50 (road setback, corner plot provisions — earlier I saw a reference to \"ที่ดินที่อยู่มุมถนนสาธารณะที่กว้างตั้งแต่ 3 เมตรขึ้นไปแต่ไม่เกิน 8 เมตรและมีมุมหักน้อยก...\" in the BMA ordinance clause 50 — a corner plot with a chamfered corner!). Also MR55 clause 41 (road setback) has corner provisions? Earlier extraction of MR55 page 8 showed clause 41 text: \"อาคารที่ก่อสร้างหรือดัดแปลงใกล้ถนนสาธารณะที่มีความกว้างน้อยกว่า 6 เมตรให้ร่นแนวอาคารห่างจากกึ่งกลางถนนสาธารณะอย่างน้อย 3 เมตร อาคารที่สูงเกินสองชั้นหรือเกิน 8 เมตร ... (1) ถ้าถนนสาธารณะนั้นมีความกว้างน้อยกว่า 10 เมตร ให้ร่นแนวอาคารห่างจากกึ่งกลางถนนสาธารณะอย่างน้อย 6 เมตร (2) ... (3) ... ข้อ 42 แหล่งน้ำ ... ข้อ 43 ...\" — no corner-specific provisions in MR41; but clause 43: \"ให้อาคารที่สร้างตามข้อ 41 และข้อ 42 ต้องมีส่วนต่ำสุดของกันสาดหรือส่วนยืนสถาปัตยกรรมสูงจากระดับทางเท้าไม่น้อยกว่า 3.25 เมตร\" (canopy clearance). Also MR55 clause 39 (corner visibility?): \"อาคารที่ก่อสร้างใกล้ทางแยก... มุมหัก\" hmm. Let me extract MR55 clauses 39–49 fully and the BMA ordinance clauses 49–51 fully (Thai), and translate precisely.\n\nKey things to verify:\n1. MR55 Clause 44 (general height rule) — exact text incl. the 80 m street exception? Earlier I saw in BMA clause 49: \"กรณีอาคารตั้งอยู่ริมหรือห่างไม่เกิน 100 เมตรจากถนนสาธารณะที่กว้างไม่น้อยกว่า 80 เมตรและมีทางเข้าออกจากอาคารสู่ทางสาธารณะนั้นกว้างไม่น้อยกว่า 12 เมตร ให้คิดความสูงของอาคารจากความกว้างของถนนสาธารณะที่กว้างที่สุดเป็นเกณฑ์\" — that's in the BMA ordinance clause 49 (Bangkok) — and MR55 clause 44 also has: \"...ของถนนสาธารณะที่อยู่ใกล้อาคารนั้นที่สุด กรณีอาคารตั้งอยู่ริมหรือห่างไม่เกิน 100 เมตรจากถนนสาธารณะที่กว้างไม่น้อยกว่า 80 เมตร...\" I need the full text.\n\n2. MR55 Clauses 45, 46 (corner provisions) — full text: earlier extraction (page 9): \"ข้อ45 อาคารหลังเดียวกันซึ่งมีถนนสาธารณะสองสายขนาดไม่เท่ากันขนาบอยู่ เมื่อระยะระหว่างถนนสาธารณะสองสายนั้นไม่เกิน 60 เมตร และส่วนกว้างของอาคารตามแนวถนนสาธารณะที่กว้างกว่าไม่เกิน 60 เมตร ความสูงของอาคาร ณ จุดใด ต้องไม่เกินสองเท่าของระยะราบที่ใกล้ที่สุดจากจุดนั้นไปตั้งฉากกับแนวเขตถนนสาธารณะด้านตรงข้ามของสายที่กว้างกว่า\" — \"ขนาบอยู่\" means flanked (the two roads flank the building — i.e., the building is between the two roads, both on opposite sides). \"ข้อ46 อาคารหลังเดียวกันซึ่งอยู่ที่มุมถนนสาธารณะสองสายขนาดไม่เท่ากัน ความสูงของอาคาร ณ จุดใด ต้องไม่เกินสองเท่าของระยะราบที่ใกล้ที่สุดจากจุดนั้นไปตั้งฉากกับแนวเขตถนนสาธารณะด้านตรงข้ามของสายที่กว้างกว่า และความยาวของอาคารตามแนวถนนสาธารณะที่แคบกว่าต้องไม่เกิน 60 เมตร สำหรับอาคารซึ่งเป็นห้องแถวหรือตึกแถว ความยาวของอาคารตามแนวถนนสาธารณะที่แคบกว่าต้องไม่เกิน 15 เมตร\". Also there was a footnote \"7 วรรคสี่ของข้อ 39 เพิ่มเติมโดยข้อ 2 แห่งกฎกระทรวงฉบับที่ 58 (พ.ศ. 2546)\" etc. Fine.\n\nSo \"ระยะราบที่ใกล้ที่สุดจากจุดนั้นไปตั้งฉากกับแนวเขตถนนสาธารณะด้านตรงข้าม\" = \"the shortest horizontal distance from that point perpendicular to the boundary line of the public road on the opposite side\" — i.e., the perpendicular distance to the opposite boundary line (as a line). For a corner plot where the wide street is perpendicular to... hmm: for a corner building, the wide street is one of the two adjoining streets; the measurement is to the far boundary of the wider street — the same as the general rule but using the wider street instead of the nearest. OK.\n\n3. BMA ordinance Clause 50 (road setback) — has a corner-plot provision: \"ที่ดินที่อยู่มุมถนนสาธารณะที่กว้างตั้งแต่ 3 เมตรขึ้นไปแต่ไม่เกิน 8 เมตรและมีมุมหักน้อยกว่า...\" (land at the corner of a public road 3–8 m wide with a chamfered corner of less than ...) — need the full text. Also BMA clause 51 (corner buildings setback at intersections for visibility?). Let me extract BMA clauses 49–53 fully again, particularly 50 (rest) and 51.\n\n4. MR55 clause 39 paragraph 4 (amended by MR58): \"มุมอาคารที่อยู่ใกล้กับทางแยก ต้องมีมุมหัก...\" (chamfered corner requirement for buildings near intersections?) — I recall MR55 ข้อ 39 วรรคสี่: \"อาคารที่อยู่ติดกับทางแยก ... ให้มีมุมหัก (chamfer) ที่มุมอาคารด้านทางแยก โดยกว้างไม่น้อยกว่า ...\"? Let me extract.\n\nAlso MR33 (high-rise) has corner rules? Not in scope.\n\nAlso the Bangkok ordinance clause 50's last part about corner lands with narrow roads and \"มุมหัก\" — e.g., \"ที่ดินที่อยู่มุมถนนสาธารณะที่กว้างตั้งแต่ 3 เมตรขึ้นไปแต่ไม่เกิน 8 เมตร และมีมุมหักน้อยกว่า 4.50 ตารางเมตร...\" I need to read it.\n\nPlan for this turn (read-only research):\nA. Extract MR55 text for clauses 39–49 (pages 8–9 of the PDF) — full Thai text; translate the relevant clauses precisely.\nB. Extract BMA ordinance clauses 49–53 fully (Thai).\nC. Possibly check ISA summary or a secondary source on the corner-plot height rule interpretation (e.g., how practitioners apply clauses 45/46 vs 44) — maybe search for \"มาตรา 45 46 กฎกระทรวง 55 มุมถนน ความสูงอาคาร\" — the search engines earlier didn't cooperate (Bing returned no results for Thai queries; Google blocked). Could try Bing with English or DuckDuckGo lite (blocked). I'll rely on primary text; note the interpretation call.\n\nLet me do the extraction with the same decoding approach as before (the CMap approach that worked for mr43-55-upd68(bm): page index 8 & 9 contain clauses 41–48; clauses 39–40 on page 8 earlier part). I'll print pages 8 and 9 fully (they're ~3–5k chars each) and BMA pages for clauses 49–53 (the BMA PDF used a different font mapping: `f[(i-5)/3]` approach worked for bb44-03 with `\\/F(\\d+) |\\(...\\)` regex). Let me re-run those decoders and print the relevant clause ranges.\n\nFor BMA: earlier decoder: `s.map(t => Array.from(t.matchAll(/\\/F(\\d+) |\\(((?:\\\\.|[^\\\\)])*)\\)/gs), ([,i,l]) => i ? (a = f[(i-5)/3], \"\") : Buffer.from(l.replace(/\\\\([0-7]{3}|.)/gs, (_, z) => z.length == 3 ? String.fromCharCode(parseInt(z, 8)) : z), \"latin1\").toString(\"hex\").replace(/..../g, x => a?.[parseInt(x, 16)] || \"?\")).join(\"\").replace(/[\\s\\x00]/g, \"\")).join(\"\")` and then find \"ข้อ49ความสูง\" etc. I'll print from \"ข้อ49ความสูง\" to \"ข้อ53\" (clauses 49–52), which includes the corner provisions.\n\nFor MR55: print page 8 from \"ข้อ39\" and page 9 from start to \"ข้อ47\".\n\nLet me run both extractions (read-only network fetch + decode, no file writes — printing only).",
+          "time": {
+            "start": 1798344903088,
+            "end": 1798344930884
+          },
+          "id": "prt_2b5b589b0001E99Wq8x7NsQImH",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b4f635002pkDirZuVKvqpFJ"
+        },
+        {
+          "type": "text",
+          "text": "Verifying the clauses in the Thai source before planning (read-only). Pulling the full text of Ministerial Regulation No. 55 clauses 39–47 and the Bangkok ordinance clauses 49–52, since both contain corner-plot provisions.",
+          "time": {
+            "start": 1798344930886,
+            "end": 1798344935834
+          },
+          "id": "prt_2b5b5f646001JxfLJ6tKtJxlOH",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b4f635002pkDirZuVKvqpFJ"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_ee09ce0b88ea48f99e13e36f",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e 'fetch(\"https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68(bm).pdf\").then(async r=>{let s=[],f={};for(let [,v] of Buffer.from(await r.arrayBuffer()).toString(\"latin1\").matchAll(/stream\\r?\\n([\\s\\S]*?)endstream/g)){try{let t=require(\"zlib\").inflateSync(Buffer.from(v,\"latin1\")).toString(\"latin1\");if(t.includes(\"begincmap\")){let a=f[t.length]={};for(let [,m,n,o] of t.matchAll(/^<(\\w+)> *<(\\w+)>(?: *<(\\w+)>)?/gm))for(let i=parseInt(m,16);i<=parseInt(o?n:m,16);i++)a[i]=String.fromCharCode(parseInt(o||n,16)+i-parseInt(m,16))}if(t.includes(\"BT\")&&/T[Jj]/.test(t))s.push(t)}catch{}}const dec=(t)=>{let a,x=Array.from(t.matchAll(/\\/C2_(\\d) |<([0-9a-f]+)>/ig),([,k,h])=>k?(a=f[[556,1681,1176,357][k]],\"\"):h.replace(/..../g,v=>a[parseInt(v,16)]||\"?\")).join(\"\").replace(/[\\s\\x00]/g,\"\");return x};const p8=dec(s[8]),p9=dec(s[9]);const fmt=(x)=>x.replace(/(ข้อ\\d+\\/?\\d?)/g,\"\\n$1 \").replace(/\\((\\d|[ก-ฮ])\\)/g,\" ($1) \");const a=p8.indexOf(\"ข้อ39\");console.log(\"=== MR55 page 8 from clause 39 ===\\n\"+fmt(p8.slice(a,a+2600)));const b=p9.indexOf(\"ข้อ45\"),c=p9.indexOf(\"ข้อ47\");console.log(\"\\n=== MR55 page 9: clauses 45-46 ===\\n\"+fmt(p9.slice(b,c)));const d=p9.indexOf(\"ข้อ48\");console.log(\"\\n=== MR55 page 9: footnotes before clause 48 ===\\n\"+p9.slice(c,d).slice(0,400))})'",
+              "timeout": 30000,
+              "workdir": "/config/workspace"
+            },
+            "output": "=== MR55 page 8 from clause 39 ===\n\nข้อ39 เพิมเติมโดย\nข้อ2 แห่งกฎกระทรวงฉบับที58(พ.ศ.2546)ออกตามความในพระราชบัญญัติควบคุมอาคารพ.ศ.25227วรรคสามของ\nข้อ44 เพิมเติมโดย\nข้อ3 แห่งกฎกระทรวงฉบับที68(พ.ศ.2563)ออกตามความในพระราชบัญญัติควบคุมอาคารพ.ศ.2522\n\n=== MR55 page 9: clauses 45-46 ===\n\nข้อ45 อาคารหลังเดียวกันซึงมีถนนสาธารณะสองสายขนาดไม่เท่ากันขนาบอยู่เมือระยะระหว่างถนนสาธารณะสองสายนันไม่เกิน60เมตรและส่วนกว้างของอาคารตามแนวถนนสาธารณะทีกว้างกว่าไม่เกิน60เมตรความสูงของอาคารณจุดใดต้องไม่เกินสองเท่าของระยะราบทีใกล้ทีสุดจากจุดนันไปตังฉากกับแนวเขตถนนสาธารณะด้านตรงข้ามของสายทีกว้างกว่า\nข้อ46 อาคารหลังเดียวกันซึงอยู่ทีมุมถนนสาธารณะสองสายขนาดไม่เท่ากันความสูงของอาคารณจุดใดต้องไม่เกินสองเท่าของระยะราบทีใกล้ทีสุดจากจุดนันไปตังฉากกับแนวเขตถนนสาธารณะด้านตรงข้ามของสายทีกว้างกว่าและความยาวของอาคารตามแนวถนนสาธารณะทีแคบกว่าต้องไม่เกิน60เมตรสําหรับอาคารซึงเป็นห้องแถวหรือตึกแถวความยาวของอาคารตามแนวถนนสาธารณะทีแคบกว่าต้องไม่เกิน15เมตร\n\n=== MR55 page 9: footnotes before clause 48 ===\nข้อ47รัวหรือกําแพงทีสร้างขึนติดต่อหรือห่างจากถนนสาธารณะน้อยกว่าความสูงของรัวให้ก่อสร้างได้สูงไม่เกิน3เมตรเหนือระดับทางเท้าหรือถนนสาธารณะ8\n",
+            "metadata": {
+              "output": "=== MR55 page 8 from clause 39 ===\n\nข้อ39 เพิมเติมโดย\nข้อ2 แห่งกฎกระทรวงฉบับที58(พ.ศ.2546)ออกตามความในพระราชบัญญัติควบคุมอาคารพ.ศ.25227วรรคสามของ\nข้อ44 เพิมเติมโดย\nข้อ3 แห่งกฎกระทรวงฉบับที68(พ.ศ.2563)ออกตามความในพระราชบัญญัติควบคุมอาคารพ.ศ.2522\n\n=== MR55 page 9: clauses 45-46 ===\n\nข้อ45 อาคารหลังเดียวกันซึงมีถนนสาธารณะสองสายขนาดไม่เท่ากันขนาบอยู่เมือระยะระหว่างถนนสาธารณะสองสายนันไม่เกิน60เมตรและส่วนกว้างของอาคารตามแนวถนนสาธารณะทีกว้างกว่าไม่เกิน60เมตรความสูงของอาคารณจุดใดต้องไม่เกินสองเท่าของระยะราบทีใกล้ทีสุดจากจุดนันไปตังฉากกับแนวเขตถนนสาธารณะด้านตรงข้ามของสายทีกว้างกว่า\nข้อ46 อาคารหลังเดียวกันซึงอยู่ทีมุมถนนสาธารณะสองสายขนาดไม่เท่ากันความสูงของอาคารณจุดใดต้องไม่เกินสองเท่าของระยะราบทีใกล้ทีสุดจากจุดนันไปตังฉากกับแนวเขตถนนสาธารณะด้านตรงข้ามของสายทีกว้างกว่าและความยาวของอาคารตามแนวถนนสาธารณะทีแคบกว่าต้องไม่เกิน60เมตรสําหรับอาคารซึงเป็นห้องแถวหรือตึกแถวความยาวของอาคารตามแนวถนนสาธารณะทีแคบกว่าต้องไม่เกิน15เมตร\n\n=== MR55 page 9: footnotes before clause 48 ===\nข้อ47รัวหรือกําแพงทีสร้างขึนติดต่อหรือห่างจากถนนสาธารณะน้อยกว่าความสูงของรัวให้ก่อสร้างได้สูงไม่เกิน3เมตรเหนือระดับทางเท้าหรือถนนสาธารณะ8\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e 'fetch(\"https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68(bm).pdf\").then(async r=>{let s=[],f={};for(let [,v] of Buffer.from(await r.arrayBuffer()).toString(\"latin1\").matchAll(/stream\\r?\\n([\\s\\S]*?)endstream/g)){try{let t=require(\"zlib\").inflateSync(Buffer.from(v,\"latin1\")).toString(\"latin1\");if(t.includes(\"begincmap\")){let a=f[t.length]={};for(let [,m,n,o] of t.matchAll(/^<(\\w+)> *<(\\w+)>(?: *<(\\w+)>)?/gm))for(let i=parseInt(m,16);i<=parseInt(o?n:m,16);i++)a[i]=String.fromCharCode(parseInt(o||n,16)+i-parseInt(m,16))}if(t.includes(\"BT\")&&/T[Jj]/.test(t))s.push(t)}catch{}}const dec=(t)=>{let a,x=Array.from(t.matchAll(/\\/C2_(\\d) |<([0-9a-f]+)>/ig),([,k,h])=>k?(a=f[[556,1681,1176,357][k]],\"\"):h.replace(/..../g,v=>a[parseInt(v,16)]||\"?\")).join(\"\").replace(/[\\s\\x00]/g,\"\");return x};const p8=dec(s[8]),p9=dec(s[9]);const fmt=(x)=>x.replace(/(ข้อ\\d+\\/?\\d?)/g,\"\\n$1 \").replace(/\\((\\d|[ก-ฮ])\\)/g,\" ($1) \");const a=p8.indexOf(\"ข้อ39\");console.log(\"=== MR55 page 8 from clause 39 ===\\n\"+fmt(p8.slice(a,a+2600)));const b=p9.indexOf(\"ข้อ45\"),c=p9.indexOf(\"ข้อ47\");console.log(\"\\n=== MR55 page 9: clauses 45-46 ===\\n\"+fmt(p9.slice(b,c)));const d=p9.indexOf(\"ข้อ48\");console.log(\"\\n=== MR55 page 9: footnotes before clause 48 ===\\n\"+p9.slice(c,d).slice(0,400))})'",
+            "time": {
+              "start": 1798344935830,
+              "end": 1798344936326
+            }
+          },
+          "id": "prt_2b5b6098f001tFRAYbcCpqu2dx",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b4f635002pkDirZuVKvqpFJ"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 716519,
+            "input": 712960,
+            "output": 576,
+            "reasoning": 2983,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5b60b880015TeofQqbEWQjne",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b4f635002pkDirZuVKvqpFJ"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5b4f612001QD6leyEIUAM0uY",
+        "role": "assistant",
+        "mode": "plan",
+        "agent": "plan",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 718296,
+          "input": 4542,
+          "output": 537,
+          "reasoning": 321,
+          "cache": {
+            "write": 0,
+            "read": 712896
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798344936354,
+          "completed": 1798344952750
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5b60ba2002NL6MalnT3vqC54",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5b64ab20013BZ7ek1SuGmovA",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b60ba2002NL6MalnT3vqC54"
+        },
+        {
+          "type": "reasoning",
+          "text": "Page 8's \"ข้อ39\" index found the footnote section; I need the body of clause 39–44 from page 8. Let me print page 8 from the first occurrence of \"ข้อ39\" body... the footnote appears at the end of page 8? Actually the first index found \"ข้อ39 เพิ่มเติมโดย\" is the footnote (at the end of page). Let me print page 8 fully (len ~3,000?) — earlier p8 length was bigger (page 8 had clauses 39–44 + footnotes). Let me print from \"ข้อ39บันได\"? Let me print the whole page 8 (it's ~5k chars) but only the body: find \"ข้อ39\" occurrences and print from the last occurrence before \"ข้อ40\". Simpler: print the entire page 8 text (it was 5k+?). Earlier \"P8 tail\" printing from \"เจ้าของเดียวกัน\" found index -1 for page 8... wait, that earlier attempt printed \"P8 tail: ...ฉบับที68(พ.ศ.2563)...\" meaning \"เจ้าของเดียวกัน\" wasn't on page 8 (idx −1 → slice(−61)) → the clause 48 body is on page 9. Page 8 contains clauses 39(?)–44 + footnotes. Let me print page 8 fully.",
+          "time": {
+            "start": 1798344952500,
+            "end": 1798344952578
+          },
+          "id": "prt_2b5b64ab4001FnU4fHKurZ2MXp",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b60ba2002NL6MalnT3vqC54"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_d285d8c5df7e4622b1ac5d01",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e 'fetch(\"https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68(bm).pdf\").then(async r=>{let s=[],f={};for(let [,v] of Buffer.from(await r.arrayBuffer()).toString(\"latin1\").matchAll(/stream\\r?\\n([\\s\\S]*?)endstream/g)){try{let t=require(\"zlib\").inflateSync(Buffer.from(v,\"latin1\")).toString(\"latin1\");if(t.includes(\"begincmap\")){let a=f[t.length]={};for(let [,m,n,o] of t.matchAll(/^<(\\w+)> *<(\\w+)>(?: *<(\\w+)>)?/gm))for(let i=parseInt(m,16);i<=parseInt(o?n:m,16);i++)a[i]=String.fromCharCode(parseInt(o||n,16)+i-parseInt(m,16))}if(t.includes(\"BT\")&&/T[Jj]/.test(t))s.push(t)}catch{}}const dec=(t)=>{let a,x=Array.from(t.matchAll(/\\/C2_(\\d) |<([0-9a-f]+)>/ig),([,k,h])=>k?(a=f[[556,1681,1176,357][k]],\"\"):h.replace(/..../g,v=>a[parseInt(v,16)]||\"?\")).join(\"\").replace(/[\\s\\x00]/g,\"\");return x};const p8=dec(s[8]);const fmt=(x)=>x.replace(/(ข้อ\\d+)/g,\"\\n$1 \").replace(/\\((\\d|[ก-ฮ])\\)/g,\" ($1) \");const i39=p8.lastIndexOf(\"ข้อ39\");const i44=p8.indexOf(\"ข้อ44ความสูง\");console.log(\"p8 length\",p8.length,\"clause39 body at\",i39,\"clause44 at\",i44);console.log(fmt(p8.slice(i39,i44+900)));const j=p8.indexOf(\"มุมอาคาร\");console.log(\"\\n--- corner/intersection mentions on page 8 ---\");for(const m of p8.matchAll(/.{0,120}(?:ทางแยก|มุมหัก|มุมอาคาร).{0,160}/g))console.log(m[0]+\"\\n\")})'",
+              "timeout": 30000,
+              "workdir": "/config/workspace"
+            },
+            "output": "p8 length 2821 clause39 body at 2620 clause44 at 2115\n\nข้อ39 เพิมเติมโดย\nข้อ2 แห่งกฎกระทรวงฉบับที58(พ.ศ.2546)ออกตามความในพระราชบัญญัติควบคุมอาคารพ.ศ.25227วรรคสามของ\nข้อ44 เพิมเติมโดย\nข้อ3 แห่งกฎกระทรวงฉบับที68(พ.ศ.2563)ออกตามความในพระราชบัญญัติควบคุมอาคารพ.ศ.2522\n\n--- corner/intersection mentions on page 8 ---\n",
+            "metadata": {
+              "output": "p8 length 2821 clause39 body at 2620 clause44 at 2115\n\nข้อ39 เพิมเติมโดย\nข้อ2 แห่งกฎกระทรวงฉบับที58(พ.ศ.2546)ออกตามความในพระราชบัญญัติควบคุมอาคารพ.ศ.25227วรรคสามของ\nข้อ44 เพิมเติมโดย\nข้อ3 แห่งกฎกระทรวงฉบับที68(พ.ศ.2563)ออกตามความในพระราชบัญญัติควบคุมอาคารพ.ศ.2522\n\n--- corner/intersection mentions on page 8 ---\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e 'fetch(\"https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68(bm).pdf\").then(async r=>{let s=[],f={};for(let [,v] of Buffer.from(await r.arrayBuffer()).toString(\"latin1\").matchAll(/stream\\r?\\n([\\s\\S]*?)endstream/g)){try{let t=require(\"zlib\").inflateSync(Buffer.from(v,\"latin1\")).toString(\"latin1\");if(t.includes(\"begincmap\")){let a=f[t.length]={};for(let [,m,n,o] of t.matchAll(/^<(\\w+)> *<(\\w+)>(?: *<(\\w+)>)?/gm))for(let i=parseInt(m,16);i<=parseInt(o?n:m,16);i++)a[i]=String.fromCharCode(parseInt(o||n,16)+i-parseInt(m,16))}if(t.includes(\"BT\")&&/T[Jj]/.test(t))s.push(t)}catch{}}const dec=(t)=>{let a,x=Array.from(t.matchAll(/\\/C2_(\\d) |<([0-9a-f]+)>/ig),([,k,h])=>k?(a=f[[556,1681,1176,357][k]],\"\"):h.replace(/..../g,v=>a[parseInt(v,16)]||\"?\")).join(\"\").replace(/[\\s\\x00]/g,\"\");return x};const p8=dec(s[8]);const fmt=(x)=>x.replace(/(ข้อ\\d+)/g,\"\\n$1 \").replace(/\\((\\d|[ก-ฮ])\\)/g,\" ($1) \");const i39=p8.lastIndexOf(\"ข้อ39\");const i44=p8.indexOf(\"ข้อ44ความสูง\");console.log(\"p8 length\",p8.length,\"clause39 body at\",i39,\"clause44 at\",i44);console.log(fmt(p8.slice(i39,i44+900)));const j=p8.indexOf(\"มุมอาคาร\");console.log(\"\\n--- corner/intersection mentions on page 8 ---\");for(const m of p8.matchAll(/.{0,120}(?:ทางแยก|มุมหัก|มุมอาคาร).{0,160}/g))console.log(m[0]+\"\\n\")})'",
+            "time": {
+              "start": 1798344952584,
+              "end": 1798344952741
+            }
+          },
+          "id": "prt_2b5b64b04001WiuiN1XBiJSOQg",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b60ba2002NL6MalnT3vqC54"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 718296,
+            "input": 4542,
+            "output": 537,
+            "reasoning": 321,
+            "cache": {
+              "write": 0,
+              "read": 712896
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5b64baa001SYV8wA1s3CEusc",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b60ba2002NL6MalnT3vqC54"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5b4f612001QD6leyEIUAM0uY",
+        "role": "assistant",
+        "mode": "plan",
+        "agent": "plan",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 719081,
+          "input": 1143,
+          "output": 439,
+          "reasoning": 123,
+          "cache": {
+            "write": 0,
+            "read": 717376
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798344952772,
+          "completed": 1798344963817
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5b64bc3002E27d8UP7yveuNm",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5b675fd0017ZtTD6b02HgBKu",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b64bc3002E27d8UP7yveuNm"
+        },
+        {
+          "type": "reasoning",
+          "text": "Page 8 is short (2,821 chars) and contains clauses 44 + footnotes. The body of clauses 39–43 is on earlier pages (page 7?). Let me print pages 6, 7 fully to find clauses 39–43 (with corner/intersection provisions: clause 39 para 4 (มุมอาคาร near intersections), clause 40 (ไม่ลำเข้าไปในที่สาธารณะ), clause 41 (road setbacks), clause 42 (water), clause 43 (canopy)).",
+          "time": {
+            "start": 1798344963584,
+            "end": 1798344963629
+          },
+          "id": "prt_2b5b67600001OCr6VkP6dzewUV",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b64bc3002E27d8UP7yveuNm"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_dfa73b6e3d544708ad123397",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e 'fetch(\"https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68(bm).pdf\").then(async r=>{let s=[],f={};for(let [,v] of Buffer.from(await r.arrayBuffer()).toString(\"latin1\").matchAll(/stream\\r?\\n([\\s\\S]*?)endstream/g)){try{let t=require(\"zlib\").inflateSync(Buffer.from(v,\"latin1\")).toString(\"latin1\");if(t.includes(\"begincmap\")){let a=f[t.length]={};for(let [,m,n,o] of t.matchAll(/^<(\\w+)> *<(\\w+)>(?: *<(\\w+)>)?/gm))for(let i=parseInt(m,16);i<=parseInt(o?n:m,16);i++)a[i]=String.fromCharCode(parseInt(o||n,16)+i-parseInt(m,16))}if(t.includes(\"BT\")&&/T[Jj]/.test(t))s.push(t)}catch{}}const dec=(t)=>{let a,x=Array.from(t.matchAll(/\\/C2_(\\d) |<([0-9a-f]+)>/ig),([,k,h])=>k?(a=f[[556,1681,1176,357][k]],\"\"):h.replace(/..../g,v=>a[parseInt(v,16)]||\"?\")).join(\"\").replace(/[\\s\\x00]/g,\"\");return x};const fmt=(x)=>x.replace(/(ข้อ\\d+)/g,\"\\n$1 \").replace(/\\((\\d|[ก-ฮ])\\)/g,\" ($1) \");for(const j of [6,7]){const p=dec(s[j]);const a=p.indexOf(\"ข้อ39\");console.log(`\\n=== page ${j} (len ${p.length}) from clause 39 ===`);if(a>=0)console.log(fmt(p.slice(a)))}})'",
+              "timeout": 30000,
+              "workdir": "/config/workspace"
+            },
+            "output": "\n=== page 6 (len 2426) from clause 39 ===\n\n=== page 7 (len 3042) from clause 39 ===\n\nข้อ39 โรงงานทีมีพืนทีทีใช้ประกอบกิจการของอาคารทุกชันรวมกันตังแต่200ตารางเมตรแต่ไม่เกิน500ตารางเมตรต้องมีทีว่างห่างแนวเขตทีดินทีใช้ก่อสร้างอาคารนันไม่น้อยกว่า3เมตรจํานวนสองด้านโดยผนังอาคารทังสองด้านนีให้ทําเป็นผนังทึบด้วยอิฐหรือคอนกรีตยกเว้นประตูหนีไฟส่วนด้านทีเหลือให้มีทีว่างไม่น้อยกว่า6เมตรโรงงานทีมีพืนทีทีใช้ประกอบกิจการของอาคารทุกชันรวมกันตังแต่500ตารางเมตรแต่ไม่เกิน1,000ตารางเมตรต้องมีทีว่างห่างแนวเขตทีดินทีใช้ก่อสร้างอาคารนันไม่น้อยกว่า6เมตรทุกด้าน5วรรคสามของ\nข้อ38 เพิมเติมโดย\nข้อ1 แห่งกฎกระทรวงฉบับที58(พ.ศ.2546)ออกตามความในพระราชบัญญัติควบคุมอาคารพ.ศ.2522\n",
+            "metadata": {
+              "output": "\n=== page 6 (len 2426) from clause 39 ===\n\n=== page 7 (len 3042) from clause 39 ===\n\nข้อ39 โรงงานทีมีพืนทีทีใช้ประกอบกิจการของอาคารทุกชันรวมกันตังแต่200ตารางเมตรแต่ไม่เกิน500ตารางเมตรต้องมีทีว่างห่างแนวเขตทีดินทีใช้ก่อสร้างอาคารนันไม่น้อยกว่า3เมตรจํานวนสองด้านโดยผนังอาคารทังสองด้านนีให้ทําเป็นผนังทึบด้วยอิฐหรือคอนกรีตยกเว้นประตูหนีไฟส่วนด้านทีเหลือให้มีทีว่างไม่น้อยกว่า6เมตรโรงงานทีมีพืนทีทีใช้ประกอบกิจการของอาคารทุกชันรวมกันตังแต่500ตารางเมตรแต่ไม่เกิน1,000ตารางเมตรต้องมีทีว่างห่างแนวเขตทีดินทีใช้ก่อสร้างอาคารนันไม่น้อยกว่า6เมตรทุกด้าน5วรรคสามของ\nข้อ38 เพิมเติมโดย\nข้อ1 แห่งกฎกระทรวงฉบับที58(พ.ศ.2546)ออกตามความในพระราชบัญญัติควบคุมอาคารพ.ศ.2522\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e 'fetch(\"https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68(bm).pdf\").then(async r=>{let s=[],f={};for(let [,v] of Buffer.from(await r.arrayBuffer()).toString(\"latin1\").matchAll(/stream\\r?\\n([\\s\\S]*?)endstream/g)){try{let t=require(\"zlib\").inflateSync(Buffer.from(v,\"latin1\")).toString(\"latin1\");if(t.includes(\"begincmap\")){let a=f[t.length]={};for(let [,m,n,o] of t.matchAll(/^<(\\w+)> *<(\\w+)>(?: *<(\\w+)>)?/gm))for(let i=parseInt(m,16);i<=parseInt(o?n:m,16);i++)a[i]=String.fromCharCode(parseInt(o||n,16)+i-parseInt(m,16))}if(t.includes(\"BT\")&&/T[Jj]/.test(t))s.push(t)}catch{}}const dec=(t)=>{let a,x=Array.from(t.matchAll(/\\/C2_(\\d) |<([0-9a-f]+)>/ig),([,k,h])=>k?(a=f[[556,1681,1176,357][k]],\"\"):h.replace(/..../g,v=>a[parseInt(v,16)]||\"?\")).join(\"\").replace(/[\\s\\x00]/g,\"\");return x};const fmt=(x)=>x.replace(/(ข้อ\\d+)/g,\"\\n$1 \").replace(/\\((\\d|[ก-ฮ])\\)/g,\" ($1) \");for(const j of [6,7]){const p=dec(s[j]);const a=p.indexOf(\"ข้อ39\");console.log(`\\n=== page ${j} (len ${p.length}) from clause 39 ===`);if(a>=0)console.log(fmt(p.slice(a)))}})'",
+            "time": {
+              "start": 1798344963634,
+              "end": 1798344963812
+            }
+          },
+          "id": "prt_2b5b6762f001FXFKiAkuJvUY2q",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b64bc3002E27d8UP7yveuNm"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 719081,
+            "input": 1143,
+            "output": 439,
+            "reasoning": 123,
+            "cache": {
+              "write": 0,
+              "read": 717376
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5b676e6001SDO6Tfi4aAkGCe",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b64bc3002E27d8UP7yveuNm"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5b4f612001QD6leyEIUAM0uY",
+        "role": "assistant",
+        "mode": "plan",
+        "agent": "plan",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 721085,
+          "input": 1152,
+          "output": 879,
+          "reasoning": 590,
+          "cache": {
+            "write": 0,
+            "read": 718464
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798344963847,
+          "completed": 1798344984434
+        },
+        "finish": "tool-calls",
+        "id": "msg_2b5b67707002b1ZrCv5UypUduC",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5b6a2ce001B5bB4g5Jamq5a9",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b67707002b1ZrCv5UypUduC"
+        },
+        {
+          "type": "reasoning",
+          "text": "Page 7's clause numbering is different from what I assumed: in MR55 (as amended), clause 38 = factories (โรงงาน), clause 39 = warehouses (คลังสินค้า)... and the footnotes said \"5 วรรคสามของข้อ38 เพิ่มเติมโดยข้อ1 แห่งกฎกระทรวงฉบับที่ 58\". So earlier my earlier extraction labeled \"ข้อ39 โรงงาน 200–500 m²\" as clause 39 — fine, consistent: this \"ข้อ39\" on page 7 is actually the continuation text of clause 38 (โรงงาน) and the heading \"ข้อ39\" starts the warehouses (คลังสินค้า) paragraph. OK whatever: the clauses relevant to us: road setbacks = ข้อ 41, water = 42, canopy = 43, height = 44, corner = 45–46, fence = 47, same-owner = 48. And the \"มุมอาคาร/ทางแยก\" (chamfer) provisions: MR55 clause 49 is \"การก่อสร้างอาคารในบริเวณด้านข้างของห้องแถวหรือตึกแถว\" (from page 9). The intersection/chamfer rule in MR55 is in clause 49? No. In MR55, \"ข้อ 49 การก่อสร้างอาคารในบริเวณด้านข้างของห้องแถวหรือตึกแถว\" and \"ข้อ 10 มุมอาคาร...\"? I recall MR55 clause 10: \"อาคารที่ตั้งอยู่หัวมุมถนน... ต้องมีมุมหัก\"? Hmm — actually the intersection sight-line rule (มุมหัก/มุมมน ที่หัวมุมถนน) is in MR33? No... Let me search the whole MR55 text for \"ทางแยก\" / \"มุมหัก\" / \"หัวมุม\" across all pages.\n\nAlso the BMA ordinance has \"ที่ดินที่อยู่มุมถนนสาธารณะ...มุมหัก\" in clause 50 — let me extract BMA clauses 49–53 fully.",
+          "time": {
+            "start": 1798344975056,
+            "end": 1798344984015
+          },
+          "id": "prt_2b5b6a2d0001s3LdItt880r4Gt",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b67707002b1ZrCv5UypUduC"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_44be706a46f34431afb1e78a",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "node -e '\n(async()=>{\nconst decMr=async()=>{let s=[],f={};for(let [,v] of Buffer.from(await (await fetch(\"https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68(bm).pdf\")).arrayBuffer()).toString(\"latin1\").matchAll(/stream\\r?\\n([\\s\\S]*?)endstream/g)){try{let t=require(\"zlib\").inflateSync(Buffer.from(v,\"latin1\")).toString(\"latin1\");if(t.includes(\"begincmap\")){let a=f[t.length]={};for(let [,m,n,o] of t.matchAll(/^<(\\w+)> *<(\\w+)>(?: *<(\\w+)>)?/gm))for(let i=parseInt(m,16);i<=parseInt(o?n:m,16);i++)a[i]=String.fromCharCode(parseInt(o||n,16)+i-parseInt(m,16))}if(t.includes(\"BT\")&&/T[Jj]/.test(t))s.push(t)}catch{}}return s.map(t=>{let a,x=Array.from(t.matchAll(/\\/C2_(\\d) |<([0-9a-f]+)>/ig),([,k,h])=>k?(a=f[[556,1681,1176,357][k]],\"\"):h.replace(/..../g,v=>a[parseInt(v,16)]||\"?\")).join(\"\").replace(/[\\s\\x00]/g,\"\");return x}).join(\"\")};\nconst decBma=async()=>{let s=[],f=[];for(let [,v] of Buffer.from(await (await fetch(\"https://download.asa.or.th/03media/04law/cba/bb/bb44-03.pdf\")).arrayBuffer()).toString(\"latin1\").matchAll(/stream\\r?\\n([\\s\\S]*?)endstream/g)){try{let t=require(\"zlib\").inflateSync(Buffer.from(v,\"latin1\")).toString(\"latin1\");if(t.includes(\"begincmap\")){let a={};f.push(a);for(let [,m,n,o] of t.matchAll(/^<(\\w+)> *<(\\w+)>(?: *<(\\w+)>)?/gm))for(let i=parseInt(m,16);i<=parseInt(o?n:m,16);i++)a[i]=String.fromCharCode(parseInt(o||n,16)+i-parseInt(m,16))}if(t.includes(\"BT\")&&/T[Jj]/.test(t))s.push(t)}catch{}}let a;return s.map(t=>Array.from(t.matchAll(/\\/F(\\d+) |\\(((?:\\\\.|[^\\\\)])*)\\)/gs),([,i,l])=>i?(a=f[(i-5)/3],\"\"):Buffer.from(l.replace(/\\\\([0-7]{3}|.)/gs,(_,z)=>z.length==3?String.fromCharCode(parseInt(z,8)):z),\"latin1\").toString(\"hex\").replace(/..../g,x=>a?.[parseInt(x,16)]||\"?\")).join(\"\").replace(/[\\s\\x00]/g,\"\")).join(\"\")};\nconst fmt=(x)=>x.replace(/(ข้อ\\d+)/g,\"\\n$1 \").replace(/\\((\\d|[ก-ฮ])\\)/g,\" ($1) \");\nconst mr=await decMr();\nconsole.log(\"=== MR55: every mention of intersection / chamfer / corner ===\");\nfor(const m of mr.matchAll(/.{0,160}(?:ทางแยก|มุมหัก|หัวมุม|มุมถนน|มุมที่ดิน).{0,200}/g))console.log(\"• \"+m[0]+\"\\n\");\nconst bma=await decBma();\nconst a=bma.indexOf(\"ข้อ49ความสูง\"),b=bma.indexOf(\"ข้อ53อาคาร\");\nconsole.log(\"=== BMA ordinance clauses 49-52 ===\\n\"+fmt(bma.slice(a,b)));\n})();'",
+              "timeout": 40000,
+              "workdir": "/config/workspace"
+            },
+            "output": "=== MR55: every mention of intersection / chamfer / corner ===\n• มตรโดยวัดระหว่างจุดศูนย์กลางของเสาแรกถึงจุดศูนย์กลางของเสาสุดท้ายไม่ว่าจะเป็นเจ้าของเดียวกันและใช้โครงสร้างเดียวกันหรือแยกกันก็ตาม?????รัวหรือกําแพงกันเขตทีอยู่มุมถนนสาธารณะทีมีความกว้างตังแต่3เมตรขึนไปและมีมุมหักน้อยกว่า135องศาต้องปาดมุมรัวหรือกําแพงกันเขตนันโดยให้ส่วนทีปาดมุมมีระยะไม่น้อยกว่า4เมตรและทํามุมกับแนวถนนสาธารณะเป็นมุมเท่าๆกัน?????สะพานส่วนบุคคลสําหรับ\n\n• 0เมตรความสูงของอาคารณจุดใดต้องไม่เกินสองเท่าของระยะราบทีใกล้ทีสุดจากจุดนันไปตังฉากกับแนวเขตถนนสาธารณะด้านตรงข้ามของสายทีกว้างกว่าข้อ46อาคารหลังเดียวกันซึงอยู่ทีมุมถนนสาธารณะสองสายขนาดไม่เท่ากันความสูงของอาคารณจุดใดต้องไม่เกินสองเท่าของระยะราบทีใกล้ทีสุดจากจุดนันไปตังฉากกับแนวเขตถนนสาธารณะด้านตรงข้ามของสายทีกว้างกว่าและความยาวของอาคารตามแนวถนนสาธารณะทีแคบกว่าต้องไม\n\n=== BMA ordinance clauses 49-52 ===\n\nข้อ49 ความสูงของอาคารไม่ว่าจากจุดหนึงจุดใดต้องไม่เกิน2เท่าของระยะราบวัดจากจุดนันไปตังฉากกับแนวถนนด้านตรงข้ามของถนนสาธารณะทีอยู่ใกล้อาคารนันทีสุดกรณีอาคารตังอยู่ริมหรือห่างไม่เกิน100เมตรจากถนนสาธารณะทีกว้างไม่น้อยกว่า80เมตรและมีทางเข้าออกจากอาคารสู่ทางสาธารณะนันกว้างไม่น้อยกว่า12เมตรให้คิดความสูงของอาคารจากความกว้างของถนนสาธารณะทีกว้างทีสุดเป็นเกณฑ์ข้อบัญญัติกรุงเทพมหานครกฎหมายอาคาร15\nข้อ50 อาคารทีก่อสร้างหรือดัดแปลงใกล้ถนนสาธารณะทีมีความกว้างน้อยกว่า6เมตรให้ร่นแนวอาคารห่างจากกึงกลางถนนสาธารณะอย่างน้อย3เมตรมิให้มีส่วนของอาคารลําเข้ามาในแนวร่นดังกล่าวยกเว้นรัวหรือกําแพงกันแนวเขตทีสูงไม่เกิน2เมตรอาคารทีสูงเกิน2ชันหรือเกิน8เมตรอาคารขนาดใหญ่ห้องแถวตึกแถวอาคารพาณิชย์โรงงานอาคารสาธารณะคลังสินค้าป้ายหรือสิงทีสร้างขึนสําหรับติดหรือตังป้ายยกเว้นอาคารอยู่อาศัยสูงไม่เกิน3ชันหรือไม่เกิน10เมตรและพืนทีไม่เกิน1,000ตารางเมตรทีก่อสร้างหรือดัดแปลงใกล้ถนนสาธารณะต้องมีระยะร่นดังต่อไปนี (1) ถ้าถนนสาธารณะนันมีความกว้างน้อยกว่า10เมตรให้ร่นแนวอาคารห่างจากกึงกลางถนนสาธารณะอย่างน้อย6เมตร (2) ถ้าถนนสาธารณะนันมีความกว้างตังแต่10เมตรขึนไปแต่ไม่เกิน20เมตรให้ร่นแนวอาคารห่างจากเขตถนนสาธารณะอย่างน้อย1ใน10ของความกว้างของถนนสาธารณะ (3) ถ้าถนนสาธารณะนันมีความกว้างเกิน20เมตรขึนไปให้ร่นแนวอาคารห่างจากเขตถนนสาธารณะอย่างน้อย2เมตร\nข้อ51 ทีดินทีอยู่มุมถนนสาธารณะทีกว้างตังแต่3เมตรขึนไปแต่ไม่เกิน8เมตรและมีมุมหักน้อยกว่า135องศารัวหรือกําแพงกันเขตต้องปาดมุมมีระยะไม่น้อยกว่า4เมตรและทํามุมกับแนวถนนสาธารณะเป็นมุมเท่าๆกันห้ามมิให้รัวกําแพงหรือส่วนของอาคารยืนลําเข้ามาในทีดินส่วนทีปาดมุม\nข้อ52 อาคารแต่ละหลังหรือหน่วยต้องมีทีว่างตามทีกําหนดดังต่อไปนี (1) อาคารอยู่อาศัยต้องมีทีว่างไม่น้อยกว่า30ใน100ส่วนของพืนทีทีดิน (2) ห้องแถวตึกแถวอาคารพาณิชย์โรงงานอาคารสาธารณะและอาคารอืนซึงไม่ได้ใช้เป็นทีอยู่อาศัยต้องมีทีว่างไม่น้อยกว่า10ใน100ส่วนของพืนทีทีดินแต่ถ้าอาคารนันใช้เป็นทีอยู่อาศัยด้วยต้องมีทีว่างตาม (1)  (3) ห้องแถวหรือตึกแถวสูงไม่เกิน3ชันและไม่อยู่ริมทางสาธารณะต้องมีทีว่างด้านหน้าอาคารกว้างไม่น้อยกว่า6เมตรถ้าสูงเกิน3ชันต้องมีทีว่างกว้างไม่น้อยกว่า12เมตรทีว่างนีอาจใช้ร่วมกับทีว่างของห้องแถวหรือตึกแถวอืนได้ (4) ห้องแถวหรือตึกแถวต้องมีทีว่างด้านหลังอาคารกว้างไม่น้อยกว่า3เมตรเพือใช้ติดต่อถึงกันโดยไม่ให้มีส่วนใดของอาคารยืนลําเข้าไปในพืนทีดังกล่าวในกรณีทีอาคารหันหลังเข้าหากันจะต้องมีทีว่างด้านหลังอาคารกว้างไม่น้อยกว่า6เมตร (5) ห้องแถวหรือตึกแถวทีมีด้านข้างใกล้เขตทีดินของผู้อืนต้องมีทีว่างระหว่างด้านข้างของห้องแถวหรือตึกแถวกับเขตทีดินของผู้อืนกว้างไม่น้อยกว่า2เมตรเว้นแต่ห้องแถวหรือตึกแถวทีก่อสร้างขึนทดแทนอาคารเดิมโดยมีพืนทีไม่มากกว่าพืนทีของอาคารเดิมและมีความสูงไม่เกิน15เมตร (6) อาคารพาณิชย์โรงงานอุตสาหกรรมคลังสินค้าอาคารสาธารณะอาคารสูงเกิน2ชันหรือสูงเกิน8เมตรยกเว้นอาคารอยู่อาศัยสูงไม่เกิน3ชันทีไม่อยู่ริมทางสาธารณะให้มีทีว่างด้านหน้ากว้างไม่น้อยกว่า6เมตรอาคารตามวรรคหนึงถ้าสูงเกิน3ชันให้มีทีว่างกว้างไม่น้อยกว่า12เมตรทีว่างตามวรรคหนึงและวรรคสองต้องมีพืนทีต่อเนืองกันยาวไม่น้อยกว่า1ใน6ของความยาวเส้นรอบรูปภายนอกอาคารโดยอาจรวมทีว่างด้านข้างทีต่อเชือมกับทีว่างด้านหน้าอาคารด้วยก็ได้และทีว่างนีต้องต่อเชือมกับถนนภายในกว้างไม่น้อยกว่า6เมตรออกสู่ทางสาธารณะได้ถ้าหากเป็นถนนลอดใต้อาคารความสูงสุทธิของช่องลอดต้องไม่น้อยกว่า5เมตรทีว่างนีอาจใช้ร่วมกับทีว่างของอาคารอืนได้ (7) อาคารพาณิชย์โรงงานอุตสาหกรรมและอาคารสาธารณะจะต้องมีทีว่างโดยปราศจากสิงปกคลุมเป็นทางเดินหลังอาคารได้ถึงกันกว้างไม่น้อยกว่า2เมตรโดยให้แสดงเขตดังกล่าวให้ปรากฏด้วยทีว่างตามวรรคหนึงจะก่อสร้างอาคารรัวกําแพงหรือสิงก่อสร้างอืนใดหรือจัดให้เป็นบ่อนําสระว่ายนําทีพักมูลฝอยหรือทีพักรวมมูลฝอยหรือสิงของอืนใดทีจะขัดขวางทางเดินร่วมไม่ได้พระราชบัญญัติควบคุมอาคารกฎหมายอาคาร16\n",
+            "metadata": {
+              "output": "=== MR55: every mention of intersection / chamfer / corner ===\n• มตรโดยวัดระหว่างจุดศูนย์กลางของเสาแรกถึงจุดศูนย์กลางของเสาสุดท้ายไม่ว่าจะเป็นเจ้าของเดียวกันและใช้โครงสร้างเดียวกันหรือแยกกันก็ตาม?????รัวหรือกําแพงกันเขตทีอยู่มุมถนนสาธารณะทีมีความกว้างตังแต่3เมตรขึนไปและมีมุมหักน้อยกว่า135องศาต้องปาดมุมรัวหรือกําแพงกันเขตนันโดยให้ส่วนทีปาดมุมมีระยะไม่น้อยกว่า4เมตรและทํามุมกับแนวถนนสาธารณะเป็นมุมเท่าๆกัน?????สะพานส่วนบุคคลสําหรับ\n\n• 0เมตรความสูงของอาคารณจุดใดต้องไม่เกินสองเท่าของระยะราบทีใกล้ทีสุดจากจุดนันไปตังฉากกับแนวเขตถนนสาธารณะด้านตรงข้ามของสายทีกว้างกว่าข้อ46อาคารหลังเดียวกันซึงอยู่ทีมุมถนนสาธารณะสองสายขนาดไม่เท่ากันความสูงของอาคารณจุดใดต้องไม่เกินสองเท่าของระยะราบทีใกล้ทีสุดจากจุดนันไปตังฉากกับแนวเขตถนนสาธารณะด้านตรงข้ามของสายทีกว้างกว่าและความยาวของอาคารตามแนวถนนสาธารณะทีแคบกว่าต้องไม\n\n=== BMA ordinance clauses 49-52 ===\n\nข้อ49 ความสูงของอาคารไม่ว่าจากจุดหนึงจุดใดต้องไม่เกิน2เท่าของระยะราบวัดจากจุดนันไปตังฉากกับแนวถนนด้านตรงข้ามของถนนสาธารณะทีอยู่ใกล้อาคารนันทีสุดกรณีอาคารตังอยู่ริมหรือห่างไม่เกิน100เมตรจากถนนสาธารณะทีกว้างไม่น้อยกว่า80เมตรและมีทางเข้าออกจากอาคารสู่ทางสาธารณะนันกว้างไม่น้อยกว่า12เมตรให้คิดความสูงของอาคารจากความกว้างของถนนสาธารณะทีกว้างทีสุดเป็นเกณฑ์ข้อบัญญัติกรุงเทพมหานครกฎหมายอาคาร15\nข้อ50 อาคารทีก่อสร้างหรือดัดแปลงใกล้ถนนสาธารณะทีมีความกว้างน้อยกว่า6เมตรให้ร่นแนวอาคารห่างจากกึงกลางถนนสาธารณะอย่างน้อย3เมตรมิให้มีส่วนของอาคารลําเข้ามาในแนวร่นดังกล่าวยกเว้นรัวหรือกําแพงกันแนวเขตทีสูงไม่เกิน2เมตรอาคารทีสูงเกิน2ชันหรือเกิน8เมตรอาคารขนาดใหญ่ห้องแถวตึกแถวอาคารพาณิชย์โรงงานอาคารสาธารณะคลังสินค้าป้ายหรือสิงทีสร้างขึนสําหรับติดหรือตังป้ายยกเว้นอาคารอยู่อาศัยสูงไม่เกิน3ชันหรือไม่เกิน10เมตรและพืนทีไม่เกิน1,000ตารางเมตรทีก่อสร้างหรือดัดแปลงใกล้ถนนสาธารณะต้องมีระยะร่นดังต่อไปนี (1) ถ้าถนนสาธารณะนันมีความกว้างน้อยกว่า10เมตรให้ร่นแนวอาคารห่างจากกึงกลางถนนสาธารณะอย่างน้อย6เมตร (2) ถ้าถนนสาธารณะนันมีความกว้างตังแต่10เมตรขึนไปแต่ไม่เกิน20เมตรให้ร่นแนวอาคารห่างจากเขตถนนสาธารณะอย่างน้อย1ใน10ของความกว้างของถนนสาธารณะ (3) ถ้าถนนสาธารณะนันมีความกว้างเกิน20เมตรขึนไปให้ร่นแนวอาคารห่างจากเขตถนนสาธารณะอย่างน้อย2เมตร\nข้อ51 ทีดินทีอยู่มุมถนนสาธารณะทีกว้างตังแต่3เมตรขึนไปแต่ไม่เกิน8เมตรและมีมุมหักน้อยกว่า135องศารัวหรือกําแพงกันเขตต้องปาดมุมมีระยะไม่น้อยกว่า4เมตรและทํามุมกับแนวถนนสาธารณะเป็นมุมเท่าๆกันห้ามมิให้รัวกําแพงหรือส่วนของอาคารยืนลําเข้ามาในทีดินส่วนทีปาดมุม\nข้อ52 อาคารแต่ละหลังหรือหน่วยต้องมีทีว่างตามทีกําหนดดังต่อไปนี (1) อาคารอยู่อาศัยต้องมีทีว่างไม่น้อยกว่า30ใน100ส่วนของพืนทีทีดิน (2) ห้องแถวตึกแถวอาคารพาณิชย์โรงงานอาคารสาธารณะและอาคารอืนซึงไม่ได้ใช้เป็นทีอยู่อาศัยต้องมีทีว่างไม่น้อยกว่า10ใน100ส่วนของพืนทีทีดินแต่ถ้าอาคารนันใช้เป็นทีอยู่อาศัยด้วยต้องมีทีว่างตาม (1)  (3) ห้องแถวหรือตึกแถวสูงไม่เกิน3ชันและไม่อยู่ริมทางสาธารณะต้องมีทีว่างด้านหน้าอาคารกว้างไม่น้อยกว่า6เมตรถ้าสูงเกิน3ชันต้องมีทีว่างกว้างไม่น้อยกว่า12เมตรทีว่างนีอาจใช้ร่วมกับทีว่างของห้องแถวหรือตึกแถวอืนได้ (4) ห้องแถวหรือตึกแถวต้องมีทีว่างด้านหลังอาคารกว้างไม่น้อยกว่า3เมตรเพือใช้ติดต่อถึงกันโดยไม่ให้มีส่วนใดของอาคารยืนลําเข้าไปในพืนทีดังกล่าวในกรณีทีอาคารหันหลังเข้าหากันจะต้องมีทีว่างด้านหลังอาคารกว้างไม่น้อยกว่า6เมตร (5) ห้องแถวหรือตึกแถวทีมีด้านข้างใกล้เขตทีดินของผู้อืนต้องมีทีว่างระหว่างด้านข้างของห้องแถวหรือตึกแถวกับเขตทีดินของผู้อืนกว้างไม่น้อยกว่า2เมตรเว้นแต่ห้องแถวหรือตึกแถวทีก่อสร้างขึนทดแทนอาคารเดิมโดยมีพืนทีไม่มากกว่าพืนทีของอาคารเดิมและมีความสูงไม่เกิน15เมตร (6) อาคารพาณิชย์โรงงานอุตสาหกรรมคลังสินค้าอาคารสาธารณะอาคารสูงเกิน2ชันหรือสูงเกิน8เมตรยกเว้นอาคารอยู่อาศัยสูงไม่เกิน3ชันทีไม่อยู่ริมทางสาธารณะให้มีทีว่างด้านหน้ากว้างไม่น้อยกว่า6เมตรอาคารตามวรรคหนึงถ้าสูงเกิน3ชันให้มีทีว่างกว้างไม่น้อยกว่า12เมตรทีว่างตามวรรคหนึงและวรรคสองต้องมีพืนทีต่อเนืองกันยาวไม่น้อยกว่า1ใน6ของความยาวเส้นรอบรูปภายนอกอาคารโดยอาจรวมทีว่างด้านข้างทีต่อเชือมกับทีว่างด้านหน้าอาคารด้วยก็ได้และทีว่างนีต้องต่อเชือมกับถนนภายในกว้างไม่น้อยกว่า6เมตรออกสู่ทางสาธารณะได้ถ้าหากเป็นถนนลอดใต้อาคารความสูงสุทธิของช่องลอดต้องไม่น้อยกว่า5เมตรทีว่างนีอาจใช้ร่วมกับทีว่างของอาคารอืนได้ (7) อาคารพาณิชย์โรงงานอุตสาหกรรมและอาคารสาธารณะจะต้องมีทีว่างโดยปราศจากสิงปกคลุมเป็นทางเดินหลังอาคารได้ถึงกันกว้างไม่น้อยกว่า2เมตรโดยให้แสดงเขตดังกล่าวให้ปรากฏด้วยทีว่างตามวรรคหนึงจะก่อสร้างอาคารรัวกําแพงหรือสิงก่อสร้างอืนใดหรือจัดให้เป็นบ่อนําสระว่ายนําทีพักมูลฝอยหรือทีพักรวมมูลฝอยหรือสิงของอืนใดทีจะขัดขวางทางเดินร่วมไม่ได้พระราชบัญญัติควบคุมอาคารกฎหมายอาคาร16\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "node -e '\n(async()=>{\nconst decMr=async()=>{let s=[],f={};for(let [,v] of Buffer.from(await (await fetch(\"https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68(bm).pdf\")).arrayBuffer()).toString(\"latin1\").matchAll(/stream\\r?\\n([\\s\\S]*?)endstream/g)){try{let t=require(\"zlib\").inflateSync(Buffer.from(v,\"latin1\")).toString(\"latin1\");if(t.includes(\"begincmap\")){let a=f[t.length]={};for(let [,m,n,o] of t.matchAll(/^<(\\w+)> *<(\\w+)>(?: *<(\\w+)>)?/gm))for(let i=parseInt(m,16);i<=parseInt(o?n:m,16);i++)a[i]=String.fromCharCode(parseInt(o||n,16)+i-parseInt(m,16))}if(t.includes(\"BT\")&&/T[Jj]/.test(t))s.push(t)}catch{}}return s.map(t=>{let a,x=Array.from(t.matchAll(/\\/C2_(\\d) |<([0-9a-f]+)>/ig),([,k,h])=>k?(a=f[[556,1681,1176,357][k]],\"\"):h.replace(/..../g,v=>a[parseInt(v,16)]||\"?\")).join(\"\").replace(/[\\s\\x00]/g,\"\");return x}).join(\"\")};\nconst decBma=async()=>{let s=[],f=[];for(let [,v] of Buffer.from(await (await fetch(\"https://download.asa.or.th/03media/04law/cba/bb/bb44-03.pdf\")).arrayBuffer()).toString(\"latin1\").matchAll(/stream\\r?\\n([\\s\\S]*?)endstream/g)){try{let t=require(\"zlib\").inflateSync(Buffer.from(v,\"latin1\")).toString(\"latin1\");if(t.includes(\"begincmap\")){let a={};f.push(a);for(let [,m,n,o] of t.matchAll(/^<(\\w+)> *<(\\w+)>(?: *<(\\w+)>)?/gm))for(let i=parseInt(m,16);i<=parseInt(o?n:m,16);i++)a[i]=String.fromCharCode(parseInt(o||n,16)+i-parseInt(m,16))}if(t.includes(\"BT\")&&/T[Jj]/.test(t))s.push(t)}catch{}}let a;return s.map(t=>Array.from(t.matchAll(/\\/F(\\d+) |\\(((?:\\\\.|[^\\\\)])*)\\)/gs),([,i,l])=>i?(a=f[(i-5)/3],\"\"):Buffer.from(l.replace(/\\\\([0-7]{3}|.)/gs,(_,z)=>z.length==3?String.fromCharCode(parseInt(z,8)):z),\"latin1\").toString(\"hex\").replace(/..../g,x=>a?.[parseInt(x,16)]||\"?\")).join(\"\").replace(/[\\s\\x00]/g,\"\")).join(\"\")};\nconst fmt=(x)=>x.replace(/(ข้อ\\d+)/g,\"\\n$1 \").replace(/\\((\\d|[ก-ฮ])\\)/g,\" ($1) \");\nconst mr=await decMr();\nconsole.log(\"=== MR55: every mention of intersection / chamfer / corner ===\");\nfor(const m of mr.matchAll(/.{0,160}(?:ทางแยก|มุมหัก|หัวมุม|มุมถนน|มุมที่ดิน).{0,200}/g))console.log(\"• \"+m[0]+\"\\n\");\nconst bma=await decBma();\nconst a=bma.indexOf(\"ข้อ49ความสูง\"),b=bma.indexOf(\"ข้อ53อาคาร\");\nconsole.log(\"=== BMA ordinance clauses 49-52 ===\\n\"+fmt(bma.slice(a,b)));\n})();'",
+            "time": {
+              "start": 1798344984021,
+              "end": 1798344984428
+            }
+          },
+          "id": "prt_2b5b6c5d1001YEeJqGOmkESH3o",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b67707002b1ZrCv5UypUduC"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 721085,
+            "input": 1152,
+            "output": 879,
+            "reasoning": 590,
+            "cache": {
+              "write": 0,
+              "read": 718464
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5b6c76f001Ndjs5S5QSeipp2",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b67707002b1ZrCv5UypUduC"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5b4f612001QD6leyEIUAM0uY",
+        "role": "assistant",
+        "mode": "plan",
+        "agent": "plan",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 732670,
+          "input": 5227,
+          "output": 1262,
+          "reasoning": 6629,
+          "cache": {
+            "write": 0,
+            "read": 719552
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798344984454,
+          "completed": 1798345065883
+        },
+        "finish": "stop",
+        "id": "msg_2b5b6c786002AjPwDYd3W3yl71",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5b6ed18001EyBwsyGWkCmC0R",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b6c786002AjPwDYd3W3yl71"
+        },
+        {
+          "type": "reasoning",
+          "text": "Now I have verified text. Summary of findings:\n\n**MR55:**\n- Clause 44 (general): height ≤ 2 × horizontal distance measured perpendicularly to the opposite boundary of the nearest public road; plus (MR44 para 2? \"กรณีอาคารตั้งอยู่ริมหรือห่างไม่เกิน 100 เมตรจากถนนสาธารณะที่กว้างไม่น้อยกว่า 80 เมตร...\" — I saw this in the BMA clause 49; for MR55 clause 44, earlier extraction (first research) showed: \"ความสูงของอาคารไม่ว่าจากจุดหนึ่งจุดใดต้องไม่เกินสองเท่าของระยะราบวัดจากจุดนั้นไปตั้งฉากกับแนวเขตด้านตรงข้ามของถนนสาธารณะที่อยู่ใกล้อาคารนั้นที่สุด ความสูงของอาคารให้วัดแนวดิ่ง... 7 ในกรณีที่อาคารนั้นมีสิ่งที่สร้างขึ้นอย่างอื่นเป็นอาคาร... ไม่ต้องนำความสูง... วรรคสี่ของข้อ 39 เพิ่มเติมโดยข้อ 2 แห่ง กฎกระทรวง 58; วรรคสามของข้อ 44 เพิ่มเติมโดยข้อ 3 แห่ง กฎกระทรวง 68\" — so MR44 has 3 paragraphs; the 80 m exception exists only in the BMA ordinance (clause 49), not in MR44. Let me double check MR44 full text on page 8 (from \"ข้อ44ความสูง\" to the footnotes): earlier output: \"ข้อ44ความสูงของอาคารไม่ว่าจากจุดหนึ่งจุดใดต้องไม่เกินสองเท่าของระยะราบวัดจากจุดนั้นไปตั้งฉากกับแนวเขตด้านตรงข้ามของถนนสาธารณะที่อยู่ใกล้อาคารนั้นที่สุด ความสูงของอาคารให้วัดแนวดิ่งจากระดับถนนหรือระดับพื้นดินที่ก่อสร้างขึ้นไปถึงส่วนของอาคารที่สูงที่สุด สำหรับอาคารทรงจั่วหรือปั้นหยาให้วัดถึงยอดผนังของชั้นสูงสุด 7 ในกรณีที่อาคารนั้นมีสิ่งที่สร้างขึ้นอย่างอื่นเป็นอาคารตามกฎหมายว่าด้วยการควบคุมอาคารตั้งอยู่บนหลังคาดาดฟ้าหรือส่วนหนึ่งส่วนใดของอาคารด้วย ไม่ต้องนำความสูงของสิ่งที่สร้างขึ้นอย่างอื่นนั้นมาคิดรวมเป็นความสูงของอาคาร\" — no 80 m paragraph in MR44 ✓. So the 80 m rule is Bangkok-specific (BMA 49).\n\n- Clause 45: one building flanked by two public roads of different widths (\"ขนาบอยู่\"), when the distance between the two roads ≤ 60 m and the building's width along the wider road ≤ 60 m: height at any point ≤ 2 × shortest horizontal distance from that point perpendicular to the opposite boundary of the wider road.\n- Clause 46: one building on the corner of two public roads of different widths: height at any point ≤ 2 × shortest horizontal distance perpendicular to the opposite boundary of the wider road; AND the building's length along the narrower road ≤ 60 m (≤ 15 m for shophouses/row houses).\n\nInterpretation questions:\n(a) Are 45/46 alternatives to 44 or additional? Text of 46: \"ความสูงของอาคาร ณ จุดใด ต้องไม่เกินสองเท่าของระยะราบที่ใกล้ที่สุดจากจุดนั้นไปตั้งฉากกับแนวเขตถนนสาธารณะด้านตรงข้ามของสายที่กว้างกว่า\" — it states the height rule for corner buildings as measured from the wider road (instead of \"the nearest road\" in 44). Standard practice (per Thai architect guides): for corner plots (มุมถนน) with roads of different widths, height may be measured from the wider road (ข้อ 46), provided length along the narrow road ≤ 60 m. So 46 replaces 44's \"nearest\" with \"wider\" — an alternative (special case). I'm fairly confident this is the accepted reading: these are special provisions that supersede the general one for the described situations.\n\n(b) \"ระยะราบที่ใกล้ที่สุดจากจุดนั้นไปตั้งฉากกับแนวเขตถนนสาธารณะด้านตรงข้าม\" — \"the shortest horizontal distance from that point, perpendicular to the boundary line of the public road on the opposite side\". For the general rule (44) this is the perpendicular distance to the far boundary line of the nearest road. For the corner rule, the same but with the wider road's far boundary line. In a corner plot where the wider road runs along one side, the \"far boundary line\" of the wider road is a line parallel to it; the perpendicular distance from any plot point to that line = (road width + distance from the plot's edge on that road side). So the formula: H(x) = 2 × (W_wide + d(x)) where d(x) = distance from the plot's edge along the wider road. For points far from that edge (deep along the narrow road), the allowed height is huge — it's the same formula as the single-road case with the wider road as the frontage. So effectively: treat the wider street as \"the frontage\" for the height rule. The catch: the setback rule still applies to both streets; and the building's length along the narrow street ≤ 60 m (46) — for a plot whose narrow-street frontage is ≤ 60 m, automatically satisfied.\n\n(c) \"ขนาบอยู่\" in 45 = the two roads flank the building on opposite sides (through plot), not a corner. So for a corner plot, clause 46 applies; 45 is for a plot with roads on two opposite sides (distance between the roads ≤ 60 m). Both use the wider-road measurement. So the tool's \"two streets\" case should handle both: corner (adjacent edges) → 46; opposite (through lot) → 45 (requires distance between roads ≤ 60 m and building width along the wider road ≤ 60 m).\n\n(d) Equal widths: 45/46 apply only when the two roads have *different* widths (\"ขนาดไม่เท่ากัน\"); if equal, the general rule (44) applies (nearest = either; both same width → same result anyway).\n\n(e) Bangkok ordinance clause 49 adds the 80 m rule: if the building is on or within 100 m of a public road ≥ 80 m wide AND has access to that road ≥ 12 m wide: compute height from the widest road. Rare in our demo area (no 80 m road nearby) → implement as a check only if a ≥ 80 m road is within 100 m (not applicable in the demo; can implement generically: detect such roads; show the rule as 'na').\n\n(f) BMA clause 51: corner land at the junction of public roads ≥ 3 m wide where the corner angle is < 135°: the fence/wall must be chamfered with a ≥ 4 m cut at equal angles; no fence, wall, or building part may protrude into the chamfered area. (MR55 has the same in clause 11(?): \"รัวหรือกำแพงกันเขตที่อยู่มุมถนนสาธารณะที่มีความกว้างตั้งแต่ 3 เมตรขึ้นไป และมีมุมหักน้อยกว่า 135 องศา ต้องปาดมุมรัว... โดยให้ส่วนที่ปาดมุมมีระยะไม่น้อยกว่า 4 เมตร และทำมุมกับแนวถนนสาธารณะเป็นมุมเท่าๆ กัน\" — \"ห้ามมิให้รัว กำแพง หรือส่วนของอาคารยืนลำเข้ามาในที่ดินส่วนที่ปาดมุม\" (BMA 51).) So: a chamfer (มุมปาด) of 4 m × 4 m (equal angles → for a 90° corner, a 4 m × 4 m cut) must be kept free of buildings at the corner where the plot angle is < 135° (i.e., a sharp corner; for a 90° corner → applies). Hmm: \"ที่ดินที่อยู่มุมถนนสาธารณะที่กว้างตั้งแต่ 3 เมตรขึ้นไป\" — the land is at the corner of a public road(s) ≥ 3 m wide and \"มีมุมหักน้อยกว่า 135 องศา\" (the corner angle < 135°) → the fence must be chamfered ≥ 4 m; building parts may not protrude into the chamfer. So for corner plots: an additional exclusion: a 4 m × 4 m triangle at the street corner. (This is the visibility sight-line rule.) Worth implementing as an exclusion zone at the corner vertex: triangle formed by points 4 m along each street edge from the corner.\n\nSo the corner-plot rules to implement:\n1. Setbacks from both streets (each by its own width rule).\n2. Height measured from the wider street (clause 46) if widths differ, with conditions: length along narrow street ≤ 60 m (15 m for row houses — N/A). For through lots (clause 45): distance between roads ≤ 60 m and building width along the wider road ≤ 60 m.\n3. Chamfer at the corner (BMA 51 / MR55): 4 m × 4 m exclusion at the corner where the interior angle < 135°, both streets ≥ 3 m.\n4. 80 m road exception (BMA 49) — detect; in the demo area N/A; show as 'na'.\n\nAlso the \"which street is nearer\" question for equal widths: 44 → nearest; equal → same.\n\nAlso what about the BMA ordinance clause 49's main rule: same as MR44 (nearest road) ✓ consistent.\n\nNow, also verify MR55 clause 44's third paragraph (amended by MR68 B.E. 2563) — it's about rooftop structures (not counted) ✓ irrelevant.\n\nOne more check: clause 46 says \"อาคารหลังเดียวกัน\" (the same single building) — applies per building.\n\nAnd the \"60 m\" conditions in 46: \"ความยาวของอาคารตามแนวถนนสาธารณะที่แคบกว่าต้องไม่เกิน 60 เมตร\" ✓.\n\nNow, also consider how the general rule interacts on a corner plot if we DON'T use the wider-road rule: height from the nearest road — but at a corner, \"nearest road\" varies by point: near the narrow street the nearest is the narrow one; the general rule says \"the public road nearest to the building\" (ที่อยู่ใกล้อาคารนั้นที่สุด) — nearest to the *building* (as a whole? or per point?). The text: \"ระยะราบวัดจากจุดนั้นไปตั้งฉากกับแนวเขตด้านตรงข้ามของถนนสาธารณะที่อยู่ใกล้อาคารนั้นที่สุด\" = distance from that point perpendicular to the far-side boundary of the road that is nearest to the building — the road is chosen once (nearest to the building), then per-point distances to its far boundary. With clause 46, the road is the wider one. OK.\n\nSo the implementation plan (to propose after verification):\n\n**Detection**: at the plot's corners (vertices), if two street corridors touch two adjacent edges that meet at a vertex → corner plot at that vertex; if two (non-adjacent) edges touch streets → through lot (clause 45) if the distance between the two roads ≤ 60 m. Override: the user can mark/unmark \"Corner plot\" via a toggle in the Frontage section (\"Streets touching this plot: [Soi A (frontage)] [Soi B (corner)]\") with checkboxes to include/exclude each detected street; a street can be marked as \"frontage\" (the wider is used for height).\n\n**Setbacks**: per street edge: the road setback rule with that street's width. For the second street, width from the user? The road width slider currently applies to the frontage street; for the second street use the class-based assumed width (or allow a second width input). Keep: second street width assumed by class, editable via a small input (maybe later).\n\n**Height**: if two streets with different widths and (corner: length along narrow ≤ 60 m → always for our plots unless the plot's narrow-street frontage > 60 m) → measure from the wider street: H(x) = 2 × (W_wide + d_wide(x)). Else from the nearest (the frontage as chosen).\n\n**Chamfer**: at the corner vertex where two street edges meet at an interior angle < 135°: exclude a triangle with legs 4 m along both street edges (if both streets ≥ 3 m). Shown as a small exclusion zone \"Corner cut (clause 51)\".\n\n**Checklist rows**: \"Corner plot: height measured from [wider street] (clause 46)\", \"Length along [narrow street] ≤ 60 m\", \"Corner cut 4 m kept clear (BMA clause 51)\", \"80 m road exception: not applicable\".\n\n**Demo preset**: \"Corner plot\" preset: a plot at the junction of Soi Ram Inthra 62 and the east lane (x≈37) — e.g., the demo plot widened to the lane? The demo plot spans x 0–28 (demo frame); the east lane centerline at x≈36.6–37.2 (A-frame). A corner plot would be x from 10 to ~33 (lane boundary at 33.1), y 0–48: front edge on the soi (y=0) and east edge on the lane (x=33.1 → with lane halfWidth 3.5 → setback from the lane centerline 6 m → building line at x = 36.7 − 6 = 30.7). Soi width 8 (user) vs lane width 7 (residential class) → different widths → clause 46: wider = soi (8) → height from the soi: same as now (the soi is the frontage anyway) → the visible difference vs the single-frontage case: the east setback becomes 6 m from the lane's centerline (30.7) instead of 3 m from the plot edge (30.0) — nearly the same! Hmm, the lane's centerline is 3.7 m from the plot edge → setback = 6 − 3.7 = 2.3 m from the plot edge (vs 3 m private) → almost no change. And the chamfer at the corner (soi × lane): a 4×4 m cut at the SE corner → a visible change. To make the corner rule visibly matter, the demo corner plot should have the *narrow* street as the chosen frontage... e.g., a plot whose long edge is on the lane (narrow, 7 m) and short edge on the soi (8 m)? Widths 7 vs 8 → the wider is the soi → height from the soi → allowed height at the soi edge = 2×(8+2) = 20 vs from the lane 2×(7+2.3)=18.6. Meh — small difference because the soi and the lane have similar widths. A better demo: a plot at the corner of Soi Ram Inthra 62 and Nawamin Road (secondary, 15 m) or Ram Inthra Road (primary, 18 m) — but those are outside the Y.6-7 area? The demo site is Y.6-7; Ram Inthra Road is ~300 m south of the demo plot (y ≈ −290 in A-frame) — the zone there may differ (Y.6-7 extends? unknown). The planning raster check could tell (orange = Y.6 family). Hmm, the earlier \"big\" raster analysis showed Y.6-7 label near the demo; the area south toward Ram Inthra Road (y −290) — the soi's south side has houses; zone likely the same Y.6-7 block... but the sub-area (ย.6-7) boundaries are unknown; I can sample the raster color only (Y.6 family), not the sub-index.\n\nSimplest: the demo corner preset at the soi/lane junction demonstrates the mechanics (two setbacks, chamfer, height from the wider); the checklist shows the numbers. For a dramatic height difference, the user could set the frontage street width small (e.g., 4 m lane) vs soi 8 m... whatever. The tool's purpose: correct handling.\n\nHmm, wait. Actually, let me reconsider the demo: a corner plot where the user's *frontage* (chosen edge) is the narrow lane and the soi is the wide street: e.g., plot x from 28 (demo frame) to the lane... no. Let me think again about which plots at the junction: the soi runs E-W at y≈−4 (A-frame); the east lane runs N-S at x≈36.7. The NE corner of the junction = the plot east of the demo plot: x from 40.2 (lane boundary + ...) hmm, the demo plot's east edge is at x=28; the lane's west boundary at x≈33.2; so between x=28 and 33.2 there's a 5 m strip (part of the demo plot's... no, the demo plot ends at 28). The NE-corner plot would be x ∈ [33.2, ...], y ∈ [0, ...]: front (south) edge on the soi, west edge on the lane. Its soi frontage width (x from 33.2 to ~61?) unknown parcels. Fine — a hypothetical corner plot: x ∈ [33.5, 60], y ∈ [0.5, 40] (A-frame), with the soi (8 m) on the south edge and the lane (7 m class) on the west edge. Is the soi straight there? The soi's centerline continues east ✓. The lane (way 173) runs north from (36.6,−4) ✓.\n\nBuildings there: existing houses (fine, marked for clearance).\n\nSo the \"Corner plot\" preset: ring [[33.5,0.5],[60,0.5],[60,40],[33.5,40]] in the A-frame (rotated into the plot frame like the other presets). Frontage auto-detected: edge 0 (soi) and edge 3 (west, lane) → corner at vertex (33.5,0.5) → chamfer there.\n\nHeight: wider = soi (8 m user width) vs lane 7 (class) → from the soi: H = 2×(8 + d) → at the soi setback line (y = 0.5 + 1.5 = 2 → hmm: the soi centerline at y≈−4.0; the plot's front edge at y=0.5 → distance from centerline 4.5; setback 6 m from the centerline → building line at y = −4 + 6 = 2.0 (1.5 m inside the plot) but the clearance 2 m → 2.5 → building line at y=2.5; H at the building line = 2 × (6 + (2.5 − 2.0))... wait the formula H = 2×(W + gap + distance inside plot) assumes the front edge = road boundary; here the plot edge is 0.5 m from the soi boundary (centerline 4 m from the boundary, plot edge at 4.5 from centerline) → gap = 0.5 → H = 2×(8 + 0.5 + d) ✓ (the engine supports `gap`). Currently gap is fixed 0 in the UI; for the preset I can set the front edge exactly at the soi boundary (y = 0.0 → centerline at −4.0 → boundary at 0.0 ✓). So the preset: y from 0 to 40; x from 33.5 to 60.\n\nOK. That's the plan content. Before writing the plan, one more verification: the chamfer rule's precise geometry — \"ปาดมุม... โดยให้ส่วนที่ปาดมุมมีระยะไม่น้อยกว่า 4 เมตร และทำมุมกับแนวถนนสาธารณะเป็นมุมเท่าๆ กัน\" → the chamfer's length (the cut edge) ≥ 4 m, making equal angles with both road lines → for a 90° corner: the cut is a 45° line of length 4 m → legs = 4/√2 = 2.83 m along each road. Hmm: \"ส่วนที่ปาดมุมมีระยะไม่น้อยกว่า 4 เมตร\" = the chamfered part has a length of not less than 4 m — the chamfer edge itself is ≥ 4 m. With equal angles to both roads. So the excluded triangle: legs a = 4·sin(θ/2)... For a corner with interior angle φ (e.g., 90°), the cut line makes equal angles with the two road lines; the triangle's legs along the roads: L = (4/2)/cos(φ/2) = 2/cos(45°) = 2.83 m each. So the exclusion triangle: corner vertex, points 2.83 m along each street edge, hypotenuse 4 m. Many Thai guides describe it as \"ปาดมุม 4×4 เมตร\"? I've seen \"มุมปาด ยาวไม่น้อยกว่า 4 เมตร\" and diagrams showing the cut line 4 m long... Others describe \"รัวปาดมุมกว้าง 4 เมตร\" hmm. I'll go with the literal text: the chamfer (cut) edge ≥ 4 m, equal angles → legs 2.83 m for a right angle; and note the interpretation call (some offices read it as 4 m legs). To be safe, could use the more conservative (4 m legs → cut 5.66 m)? The conservative reading excludes more area (a larger triangle) — for a right angle: legs 4 m → cut edge 5.66 m ≥ 4 ✓ satisfies both readings. I'd implement the conservative one (4 m along each street edge) and label it: \"4 m along each street (the cut itself is then 5.7 m, satisfying the 4 m minimum under either reading)\". Good.\n\nAlso \"มีมุมหักน้อยกว่า 135 องศา\" — the land's corner angle < 135° (sharp corner → visibility obstruction). For 90° corners ✓ applies.\n\nAlso the BMA clause 51 says \"ที่ดินที่อยู่มุมถนนสาธารณะที่กว้างตั้งแต่ 3 เมตรขึ้นไป\" — at the corner of a public road ≥ 3 m wide (the roads involved ≥ 3 m).\n\nAlso MR55 has the same chamfer for fences (clause 11?), and BMA 51 extends to building parts (\"ห้ามมิให้รัว กำแพง หรือส่วนของอาคารยืนลำเข้ามาในที่ดินส่วนที่ปาดมุม\") ✓.\n\nNow the plan. Also mention the interpretation questions and my calls:\n1. Clauses 45/46 as alternatives to 44 (the wider street may be used) — standard practice; the text of 46 restates the height rule for corner buildings → treat as the governing rule for corner plots of different widths.\n2. Measurement perpendicular to the far boundary line of the wider street (line, not segment) — consistent with 44's wording and with the tool's single-street model.\n3. Equal widths → general rule (same result).\n4. Chamfer: conservative 4 m legs.\n5. 80 m rule: Bangkok only; detect & report; not applicable at the demo site.\n\nAlso the \"distance between the two roads ≤ 60 m\" for clause 45 (through lot): measure as the perpendicular distance between the two road centrelines/boundaries? \"ระยะระหว่างถนนสาธารณะสองสายนั้นไม่เกิน 60 เมตร\" = distance between the two roads ≤ 60 m (edge to edge presumably, i.e., the plot depth between them ≤ 60 m). I'd use the plot's extent between the two street boundaries (the distance between the two far... hmm: between the two road boundaries facing the plot). Call: distance between the two road boundaries (near edges) ≤ 60 m, measured along the plot (e.g., min over the plot of ... simpler: the plot's dimension perpendicular to the roads: use the distance between the two setback lines? I'd use the distance between the two street boundary lines at the plot's centroid).\n\nAnd 45's \"ส่วนกว้างของอาคารตามแนวถนนสาธารณะที่กว้างกว่าไม่เกิน 60 เมตร\" = building width along the wider road ≤ 60 m ✓ check per design (the base plate's extent along the wider road ≤ 60).\n\nLet me also double-check the Thai for clause 45's \"ขนาบอยู่\" = flanked on both sides ✓ (two roads on opposite sides).\n\nNow write the verification summary + plan in the response. Keep it organized and concise: findings table, interpretation calls, plan (engine, UI, tests, demo), effort, questions.\n\nQuestions for the user:\n1. Chamfer: conservative 4 m legs (OK?) — I'll recommend conservative and proceed unless they object.\n2. Second street width: assumed from the street class (editable?) — recommend editable with a small input; or just assumed. Keep: assumed by class with the same \"assumed\" flag; allow override later if needed.\n3. Should the height rule default to the more permissive legal reading (wider street) automatically, with the checklist explaining? Recommend yes.\n4. Add a \"Corner plot\" demo preset? Recommend yes.\n\nAlso note that plan mode: no changes made. The user said \"Verify the clauses before coming up with a plan\" → so present verification + plan; don't execute.",
+          "time": {
+            "start": 1798344994074,
+            "end": 1798345053647
+          },
+          "id": "prt_2b5b6ed19001ZigxDxBaWelE3c",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b6c786002AjPwDYd3W3yl71"
+        },
+        {
+          "type": "text",
+          "text": "I've now read the full Thai text of every relevant clause. Here's what the law actually says, where my earlier summary was off, and the plan that follows. Nothing has been changed.\n\n## 1. What the clauses say (verified against the Thai)\n\n| Clause | Situation | Rule | My earlier summary |\n|---|---|---|---|\n| **MR55 §44** | Any building | Height ≤ 2 × perpendicular distance to the far boundary of the street **nearest the building** | Correct |\n| **MR55 §46** | Building on the **corner** of two streets of **different widths** | Height ≤ 2 × perpendicular distance to the far boundary of the **wider** street, **and** building length along the narrower street ≤ 60 m (15 m for shophouses) | Correct |\n| **MR55 §45** | Building **flanked** by two streets of different widths (roads on opposite sides) | Same wider-street measurement, **if** the distance between the two roads ≤ 60 m **and** the building's width along the wider road ≤ 60 m | I had conflated this with the corner case; it's a through-lot rule |\n| **BMA §49** | Building on or within 100 m of a street **≥ 80 m wide**, with access ≥ 12 m to it | Height computed from the **widest** street | Correct, but it exists only in the Bangkok ordinance, not in MR55, and no such street is near the demo site |\n| **BMA §51** (= MR55 fence rule, extended to buildings) | Land at a corner where the corner angle is **under 135°**, streets ≥ 3 m wide | The corner must be **cut** (chamfered): the cut is ≥ 4 m long at equal angles to both streets; no fence, wall or **building part** may enter the cut | I had missed this entirely |\n| **MR55 §41 / BMA §50** | Road setback | Written per street, so it applies to **both** streets with each street's own width | Correct |\n\n## 2. Interpretation calls I'd make (and flag in the tool)\n\n1. **§46 replaces \"nearest\" with \"wider\".** The clause restates the height rule for corner buildings, so I read it as the governing rule for a corner plot with streets of different widths. Equal widths fall back to §44 (same answer either way).\n2. **\"Perpendicular to the far boundary\" means the boundary *line***, as in §44, so the formula stays `H = 2 × (street width + distance inside the plot)` with the wider street in place of the frontage.\n3. **Chamfer: conservative reading.** The text says the *cut* is ≥ 4 m. I'll exclude **4 m along each street** (a 5.7 m cut on a right-angle corner), which satisfies the literal text and the common \"4 × 4 m\" reading.\n4. **§45 distance \"between the two roads\"**: the gap between the two road boundaries facing the plot (the plot's depth between them).\n5. **§49 (80 m street)**: detect and report only; not applicable at the demo site.\n\n## 3. Plan\n\n**Detection with override**\n- When a plot is drawn or changed, find every street corridor that touches an edge. Two touching edges that share a vertex make a **corner plot** at that vertex; two touching edges that don't share a vertex make a **through lot**.\n- The Frontage panel lists the detected streets with a checkbox each (default on) and shows which is wider. Unchecking one reverts that edge to a private boundary. A detected street can also be promoted to be the frontage.\n\n**Engine**\n- Per-edge road setbacks using each street's own width. The frontage street uses the width slider; a second street uses its street-class width, shown as \"assumed\".\n- Corner plot (§46): height measured from the wider street when widths differ and the building's length along the narrower street is ≤ 60 m. Otherwise fall back to §44.\n- Through lot (§45): wider-street measurement only if both 60 m conditions hold.\n- Corner cut (§51): a triangular exclusion at the shared vertex, 4 m along each street edge, drawn as its own zone.\n- New checklist rows: \"Height measured from [street] (§46)\", \"Length along [narrow street] ≤ 60 m\", \"Corner cut kept clear (§51)\", \"80 m street: not applicable\".\n\n**Map**\n- Second street's setback in a second colour, the corner cut in a third, both with labels.\n- Height plane visibly re-anchored to the wider street.\n\n**Demo**\n- A \"Corner plot\" preset at the junction of Soi Ram Inthra 62 and its eastern side lane, so all of the above shows in one click.\n\n**Tests**\n- Unit: right-angle corner with 8 m and 6 m streets gives the §46 plane from the 8 m street; length-along-narrow check fails at 61 m; equal widths fall back to §44; through-lot conditions; chamfer triangle geometry; 135° threshold.\n- Browser: the corner preset evaluates, shows both setbacks and the cut, and the checklist rows appear.\n\n**Effort:** about 4 hours including the pipeline run. The through-lot case is the least common; I'd build it last and drop it if time gets tight.\n\n## 4. Two things I'd like your view on\n\n1. **Chamfer size**: conservative 4 m along each street (my recommendation), or the literal 4 m cut (2.8 m along each street)?\n2. **Through lots (§45)**: include now, or corner plots only and flag through lots as \"not evaluated\"?\n\nOnce you answer, I'll wait for your go-ahead before touching anything.",
+          "time": {
+            "start": 1798345053650,
+            "end": 1798345065877
+          },
+          "id": "prt_2b5b7d5d20014tRXUwi8YQgYhm",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b6c786002AjPwDYd3W3yl71"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 732670,
+            "input": 5227,
+            "output": 1262,
+            "reasoning": 6629,
+            "cache": {
+              "write": 0,
+              "read": 719552
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5b8059800148IBdprjI3sBfc",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5b6c786002AjPwDYd3W3yl71"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1798345249301
+        },
+        "agent": "plan",
+        "model": {
+          "providerID": "surplus",
+          "modelID": "glm-5.4"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_2b5bad215001mMFUJ02NYw1AmZ",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "1) conservative chamfer size\n2) What is a through lot?",
+          "id": "prt_2b5bad216001LNQWJmwYEuQx8x",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bad215001mMFUJ02NYw1AmZ"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bad215001mMFUJ02NYw1AmZ",
+        "role": "assistant",
+        "mode": "plan",
+        "agent": "plan",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 733268,
+          "input": 77327,
+          "output": 581,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 655360
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345249336,
+          "completed": 1798345264030
+        },
+        "finish": "stop",
+        "id": "msg_2b5bad238002I0R9dxojQYrH0i",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5baef4d0013MI583lN2Qyloi",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bad238002I0R9dxojQYrH0i"
+        },
+        {
+          "type": "text",
+          "text": "Noted on the chamfer: 4 m along each street.\n\n## What a through lot is\n\nA plot with a **street on two opposite sides**, so you can pass through it from one street to the other. The Thai word in the clause, **ขนาบ** (*khanap*), means \"flanked on both sides\".\n\n```text\n        STREET A (wide, 16 m)\n════════════════════════════════════════\n   ┌──────────────────────────────┐\n   │                              │\n   │         plot, 40 m deep      │   ← the \"distance between\n   │                              │       the two roads\"\n   └──────────────────────────────┘\n════════════════════════════════════════\n        STREET B (narrow, 6 m)\n```\n\nCompare the three cases:\n\n| | Streets touch | Which clause |\n|---|---|---|\n| Ordinary plot | one edge | §44, height from that street |\n| **Corner plot** | two edges that **share a corner** | §46 |\n| **Through lot** | two edges that **don't** share a corner (opposite sides) | §45 |\n\n## Why the law treats it separately\n\nOn a through lot, the general rule (§44) measures height from whichever street is *nearest the building*, which is usually the narrow one. §45 lets you measure from the **wider** street instead, but only if:\n\n- the two streets are **≤ 60 m apart**, and\n- the building's width along the wider street is **≤ 60 m**.\n\nThe idea is that a building squeezed between two close streets is well exposed on both sides, so the wide street's light and air count for the whole building. Beyond 60 m the middle of the plot is too far from the wide street for that to be credible.\n\n## How common it is\n\nIn the demo neighbourhood, quite rare: the back-to-back housing blocks mean most plots have one street, and junctions give corner plots. Through lots turn up on narrow blocks between two parallel sois.\n\n## My recommendation\n\nBuild **corner plots now** and leave through lots out, shown as \"not evaluated\" if detected. The reason is simply sequencing: the corner case needs the same building blocks (two street edges, per-street setbacks, wider-street height), so once that's in, the through-lot case is about 45 minutes more. I'd rather land the common case cleanly and add §45 as a follow-up if time allows, which it should.\n\nShall I proceed on that basis: corner plots with the conservative chamfer now, through lots detected but deferred?",
+          "time": {
+            "start": 1798345256783,
+            "end": 1798345264023
+          },
+          "id": "prt_2b5baef4f0014koNpIIWEnjvFP",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bad238002I0R9dxojQYrH0i"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 733268,
+            "input": 77327,
+            "output": 581,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 655360
+            }
+          },
+          "cost": 0,
+          "id": "prt_2b5bb0b99001Os4V1cmxiGqLRu",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bad238002I0R9dxojQYrH0i"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1798345337281
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "surplus",
+          "modelID": "glm-5.4"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Export the session and push it to the repo.execute corner plots with chamfer now.",
+          "id": "prt_2b5bc29c3001Jurwju54hSg1mV",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bc29c1001SSs3I6972AgkNP"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_2b5bc29c1001SSs3I6972AgkNP",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/config/workspace",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "modelID": "glm-5.4",
+        "providerID": "surplus",
+        "time": {
+          "created": 1798345337308
+        },
+        "id": "msg_2b5bc29dc002iAAc4xWFkCsEOh",
+        "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_2b5bc5936001odtFSxvE7nsKlm",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bc29dc002iAAc4xWFkCsEOh"
+        },
+        {
+          "type": "reasoning",
+          "text": "The user wants me to:\n1. Export the session and push it to the repo.\n2. Execute corner plots with the conservative chamfer now (build mode).\n\nLet me plan the implementation carefully.\n\n### Design\n\n**Data model changes (types.ts)**\n- `PlotInput`: add `streets: PlotStreet[]` — each: `{ edge: number; name: string; width: number; widthSource: 'user' | 'assumed'; id?: number }`. The frontage street remains `road: RoadInput` (width etc.) with `frontEdge`. The second street: `secondStreet?: { edge: number; name: string; width: number } | null`.\n- Corner detection: adjacent edges sharing a vertex.\n- `corner: { vertex: number; edgeA: number; edgeB: number }` derived.\n\nKeep it simple: `PlotInput.secondStreet: { edge: number; name: string; width: number } | null`. The engine computes: corner vertex = the shared vertex between frontEdge and secondStreet.edge (if adjacent) → corner plot; if not adjacent → through lot → flagged (not evaluated) → but detection in App only sets secondStreet when adjacent (corner); for non-adjacent → message \"Through lot (two streets on opposite sides): not evaluated\" (review).\n\n**Setbacks (computeSetbacks)**: currently: frontEdge → road rule with `input.road.width` and gap; others private. Add: edge === secondStreet.edge → road rule with secondStreet.width (gap 0 assumed — the plot edge coincides with that street's boundary; could compute gap from geometry but keep 0), source note \"street class width (assumed)\".\n\n**Height plane**: currently `H(x) = 2(W_front + gap + s_front(x))` with `floorMinFront(k) = k·hf/2 − W_front − gap` measured from the front edge line. For a corner plot with a wider second street (W2 > W1): §46 says measure from the wider street. Implement by choosing the \"height street\": if corner and W2 ≠ W1 → the wider one; the height plane is then anchored to that street's edge line: for floors: `clipToFront(region, ring, heightEdge, minFront_k)` where minFront_k = max(setback_applied_for_that_edge, k·hf/2 − W_height − gap_height). So generalize: `heightEdge` = frontEdge or secondStreet.edge; `W_h`, `gap_h` accordingly. Then everywhere `frontHalf(ring, frontEdge, s)` is used for the height plane, use `heightEdge`. Note: the road setback for the height edge is already applied in the buildable region; the height-plane clip uses max(applied, k·hf/2 − W − gap).\n\nBut there's a subtlety: the generator (buildCandidate) uses `clipToFront(base, ring, frontEdge, minFront)` for floor plates (stepping back from the front edge) and the parking layout is in the front yard along the front edge (u along the front edge). If the height street is the second street (wider), the step-backs happen relative to the second street's edge, not the front edge → the floor plates become clipped by the second street's line. That's fine geometrically: plates = base ∩ halfplane(heightEdge, s_k). The parking/candidate logic remains oriented to the front edge (where the driveway is). OK.\n\nAlso the §46 condition: \"building length along the narrower street ≤ 60 m\" → for the design: the base plate's extent along the narrower street's edge direction ≤ 60 m → check per design (checklist row) — and if violated, the height must be measured from the narrower (nearest) street instead... Simplest: evaluate the condition; if it fails, fall back to §44 (height from the frontage/nearest) for that candidate → to keep it simple: since the height street is chosen at the envelope level, I'd compute both planes? Hmm. Let me think about what's practical: plots along a narrow street with > 60 m frontage are rare; handle by: at envelope level choose the height street = wider (if corner and widths differ); per candidate check the 60 m condition; if the base extent along the narrow street > 60 → the row fails (\"Length along narrow street > 60 m: measure from the nearest street instead\") and the candidate is infeasible? That would wrongly reject a legit design that would be feasible under §44. Alternative: when the condition fails, recompute the candidate with the height street = frontage. Implement via generating candidates under both regimes: `heightEdge` param ∈ {front, second}; pick per candidate: use the wider street if the condition holds; else use the front edge. Since the candidate generation depends on the height edge (region exclusion? no — the setbacks don't depend on the height edge; only the floor plate clipping does), I can compute for each candidate: `narrowLength = extent of base along the narrow street's direction`; if ≤ 60 → heightEdge = wider; else heightEdge = front (nearest). The envelope display uses the wider street if the plot's narrow-street frontage length ≤ 60 (plot-level condition: the plot edge length along the narrow street ≤ 60 → any building inside satisfies it) else the front.\n\nHmm, wait. Let me reconsider \"length along the narrower street\": for a corner plot where the frontage (chosen) is the wider street and the second street is narrower: the building's length along the narrower street = the building's depth from the wider street (its extent in the direction perpendicular to the wider street, i.e., along the narrow street) ≤ 60 m. For our plots (depth ≤ 48 m) ✓ always.\n\n**Through lot**: secondStreet.edge not adjacent to frontEdge → `throughLot = true` → the engine: setbacks still apply from both streets (correct); height: §44 (nearest = frontage) — §45 not evaluated → a review row. Also note: with two opposite street edges, both get road setbacks ✓ good.\n\n**Chamfer (§51)**: corner vertex where two street edges meet, interior angle < 135° → exclude a triangle: corner vertex C, points P1 = C + 4 m along edge A (into the plot), P2 = C + 4 m along edge B. The exclusion polygon = triangle (C, P1, P2). If the edges are shorter than 4 m (tiny plot), clamp to edge length × 0.5? Use min(4, len/2). Subtract from the buildable region. Note the chamfer applies when both streets ≥ 3 m wide ✓ (ours are).\n\nInterior angle at the vertex between the two street edges: compute the angle between the inward directions... The \"corner angle of the land\" (มุมหัก) — the angle of the plot at that vertex: interior angle φ. For a 90° corner φ = 90 < 135 ✓ applies. If φ ≥ 135 (obtuse corner) → no chamfer needed.\n\n**Road width for the second street**: class-based (roadHalfWidth(cls) × 2) from the detected street; UI: show \"Second street: [name], [width] m (assumed)\" with an override input? Keep an editable number input (4–30) → `widthSource: 'user'`. Fine.\n\n**App detection**: in `report` memo (street conflicts): after computing conflicts (none), detect streets touching edges: for each edge, `frontageStreetFor(ring, edge, streets)` → gap (distance from edge midpoint to the street boundary). If gap ≤ 2 m (touching, within tolerance) → that edge is a street edge. The front edge's street is the frontage. Other street edges: pick the one with the smallest gap (if multiple) as the second street; if multiple second streets (3 streets) → take the adjacent one first. State: `secondStreet: { edge, id, name, width } | null` with `auto` detection on plot change, but the user can override (uncheck / re-check). Implement: state `secondStreetOverride: { edge: number | null; enabled: boolean; width?: number } | null`... Simpler: keep state `secondEdge: number | null | undefined` (undefined = auto; null = user turned it off; number = user chose) and `secondWidth: number | null` (null = class width). Auto-detect in a memo `detectedSecond`; effective = override ?? detected. When the plot is replaced (new plot/preset/demo) → reset overrides (undefined).\n\nUI (Frontage section): if a second street is detected or set: show a block: \"Corner plot: [name] on edge N · width [input] m (assumed)\" with a checkbox to include/exclude; if excluded → button \"Use as corner plot\". Also for a through lot: \"Two streets on opposite sides: through-lot rule (§45) not evaluated\" message.\n\nAlso allow the user to mark an edge as the second street by... skip; auto + toggle is enough (\"detection with override\" — override = turn off, or turn on if detection missed it? If detection misses because the gap > 2 m (e.g., plot edge 2.5 m from the street boundary), the user can't turn it on. Add: in the edge list? Keep simple: provide a \"Streets\" list with all detected streets within 6 m of any edge; each with a checkbox (auto-checked when gap ≤ 2 m). OK.)\n\n**Engine API**: `ScenarioInput.plot.secondStreet: { edge: number; name: string; width: number } | null`.\n\ncomputeEnvelope changes:\n```ts\nconst second = input.plot.secondStreet;\nconst setbacks = computeSetbacks(input, height);  // handles second street edge\n// chamfer\nconst corner = second ? cornerInfo(ring, input.plot.frontEdge, second.edge) : null; // { vertex, angle, chamfer: MultiPoly }\n// buildable = inset − exclusion(kept) − chamfer\n// height street\nconst heightEdge = chooseHeightEdge(...)  // wider if corner & widths differ & plot narrow-side length ≤ 60; else front\n```\nWhere to store: `Envelope.heightPlane: { width, gap, frontEdge (height edge), cap }` — reuse `frontEdge` as the height edge for the plane; add `heightStreetName`.\n\nThe floor plates in computeEnvelope use `clipToFront(buildable, ring, input.plot.frontEdge, minFront)` → change to `heightEdge` with `W_h`, `gap_h`. `sFront` (for the height edge) = setbacks[heightEdge].applied.\n\nIn buildCandidate: `floorMinFront(k, hf, W, gap)` with W = height street width; `clipToFront(base, ring, heightEdge, minFront)`. But `sBase` (front yard) is relative to the front edge: `base = clipToFront(region, ring, frontEdge, sBase)` ✓ unchanged. Then plates: `minFront = Math.max(setbacks[heightEdge].applied, floorMinFront(k, hf, W_h, gap_h))` → `clipToFront(base, ring, heightEdge, minFront)`. When heightEdge === frontEdge: `Math.max(sBase, ...)` as before (sBase ≥ sFront) ✓ — generalize: `const sHeight = heightEdge === frontEdge ? sBase : setbacks[heightEdge].applied`.\n\nChecks: HEIGHT_ROAD row: uses `top.minFront` with W_front → generalize to the height street: `top.minFront` is the distance from the height edge line; the row's formula: `top.top <= 2*(W_h + gap_h + top.minFront)` and note mentions the street. Also add rows:\n- 'CORNER_HEIGHT' (if corner and wider used): \"Height measured from the wider street\" pass/info: \"[name] ([W] m) instead of [front] ([W1] m), clause 46; length along [narrow] = X m ≤ 60\".\n- 'CORNER_LENGTH': the §46 condition: building length along the narrow street ≤ 60 → pass/fail per design. If fail → the candidate must use the front street for height... implement per candidate: compute `narrowLen` (extent of base along the narrow street direction); `useWider = corner && W2 !== W1 && narrowLen <= 60`. Since narrowLen depends on the base (which doesn't depend on the height edge), compute base first, then decide the height edge per candidate ✓.\n- 'CORNER_CUT' (§51): \"Corner cut kept clear\" pass (by construction) with note: \"4 m along each street at the [street A]/[street B] corner (cut 5.7 m)\".\n- 'THROUGH_LOT' (if through): review: \"Two streets on opposite sides (through lot): the clause 45 wider-street rule is not evaluated; height is measured from the frontage.\"\n\nMapCanvas: \n- setbacks layer: 'front' (frontage) and 'private' and add 'second' kind → color (teal-ish? use a distinct color, e.g., #8e44ad purple) and 'chamfer' kind (dark red/pink). The setback features come from App? No — computed inside MapCanvas's envelope effect: `frontStrip = plot − frontHalf(frontEdge, sFront)`; `privateStrips = plot − buildable − frontStrip − keptExclusion`. Add: `secondStrip = plot − frontHalf(second.edge, s_second) ∩ ...` hmm: the second strip = (plot ∩ {s2 < s2_applied}) minus the front strip; then private strips = plot − buildable − frontStrip − secondStrip − keptExclusion − chamfer. The chamfer polygon = plot ∩ triangle... I need the chamfer polygon in the envelope: add `Envelope.corner: { vertex: number; chamfer: MultiPoly; angle: number } | null` and `secondEdge`, `secondSetback`.\n- Height plane (Three.js envelope): uses `envelope.heightPlane.frontEdge` (height edge) ✓ automatically if I set it to the height edge: the `front: { a: ring[fe], b: ring[(fe+1)%n] }` with fe = heightPlane.frontEdge ✓.\n- The flat/ramp split: `sCap = cap/2 − width − gap` and `sFront` → use the height edge's applied setback.\n\nMapCanvas gets `envelope.heightPlane.width/gap/frontEdge` ✓ and needs the second street info for the strips: from `envelope.second: { edge, name, width, applied } | null` and `envelope.corner`.\n\nThe edge-hit/front-edge highlight: the front edge line (orange) remains the frontage; add a second-street edge line in the second color (purple) → 'second-edge' layer (source 'second-edge').\n\nSmoke test: \"Corner plot\" preset → check `.message`/panel shows \"Corner plot\", metrics change, checklist rows: 'Height measured from the wider street' or 'Corner cut kept clear' present; ASCII screenshot optional.\n\nEngine tests: \n- corner plot square 30×40 with street A (8 m) along the front edge (y=0) and street B (6 m) along the east edge (x=30): setbacks: front 2 m (6−4=2 vs clearance...), east: 6 − 3 = 3 m; chamfer at (30,0): triangle (30,0),(26,0),(30,4) → buildable = (30−2−3) × (40−2−3) − triangle 8 = 25×35 − 8 = 867.\n- Height: wider = A (8) = frontage → same as before. Case 2: frontage narrow (6 m) and second wide (12 m): height from the second street: floor k min front distance relative to the second edge: k·hf/2 − 12; and the ramp anchored on the east edge.\n- Length condition: plot with narrow-street frontage... e.g., the building's extent along the narrow street > 60 → falls back to the front street. Test: plot 30 (front, wide 12) × 70 (deep along the narrow 6 m street): building length along the narrow street = depth up to 70 > 60 → fallback → HEIGHT row uses the front street. Hmm, in that geometry the narrow street is the east edge (length 70) and the building's extent along it (y-extent) could be ≤ 60 if the building is set back... The candidate's base extent along y might be up to 64 (70 − setbacks) > 60 → fallback for that candidate; smaller candidates (yard 11 etc.) might have extent ≤ 60 → use wider. Fine — test the envelope-level decision only (plot-level: narrow edge length 70 > 60 → envelope uses the front) and a candidate-level check that rows exist.\n\nThrough lot: square with front street and back street (edge 2): setbacks both; `throughLot` true; review row present; height from the front.\n\nChamfer angle: corner vertex angle 90 → applies; a plot with an obtuse corner (≥135°) → no chamfer.\n\nLet me now write the code. Files: types.ts, envelope.ts, designs.ts (buildCandidate + checks), rules.ts (sources for 45/46/51), App.tsx (detection, state, UI), MapCanvas (layers), style.ts, Panels (Frontage section), presets (corner plot), smoke, tests, README.\n\n**rules.ts additions**:\n```ts\nexport const CORNER = {\n  chamferLeg: 4, minStreet: 3, maxAngle: 135, maxLengthNarrow: 60, throughMaxDistance: 60,\n  heightSource: withClause(SOURCES.mr55, 'Clauses 45-46'),\n  cutSource: withClause(SOURCES.bma, 'Clause 51'),\n};\n```\n\n**types.ts**:\n```ts\nexport interface SecondStreet { edge: number; name: string; width: number; widthSource: RoadWidthSource }\nPlotInput: secondStreet: SecondStreet | null;\nEnvelope: second: { edge: number; name: string; width: number; applied: number } | null; corner: { vertex: number; angle: number; chamfer: MultiPoly; legs: [number, number] } | null; heightStreet: { name: string; width: number; edge: number; wider: boolean } ; throughLot: boolean;\nDesign: narrowLength: number | null;\n```\n\n**envelope.ts**:\n- computeSetbacks: handle `input.plot.secondStreet`.\n- `cornerInfo(ring, edgeA, edgeB)`: shared vertex: edges i (v_i→v_{i+1}); adjacent if edgeB === (edgeA+1)%n → shared vertex = edgeA+1 (= edgeB's start) or edgeB === (edgeA−1+n)%n → shared vertex = edgeA (edgeA's start = edgeB's end). Interior angle at vertex V between the two edges: vectors from V to the other endpoint of each edge; angle = acos(dot/(|a||b|)). Chamfer triangle: V, V + 4·dirA, V + 4·dirB where dirA = unit vector from V toward the other endpoint of edge A; legs = min(4, lenA/2), min(4, lenB/2). If angle ≥ 135 → no chamfer (return corner with chamfer []).\n- Height street selection at envelope level: `corner = second && adjacent`; `wider = corner && second.width !== road.width && plotEdgeLength(narrow edge) <= 60` → if second.width > road.width → heightEdge = second.edge (W = second.width, gap 0) else front. Store in heightPlane: { width, gap, frontEdge: heightEdge, cap } + `heightStreetName`.\n- Floors: `minFront_k = max(sHeightEdge, floorMinFront(k, hf, W_h, gap_h))` → `clipToFront(buildable, ring, heightEdge, minFront_k)`.\n- Buildable: inset − kept exclusion − chamfer.\n\n**designs.ts**: buildCandidate: `const hp = env.heightPlane; const heightEdge = hp.frontEdge; const W_h = hp.width; const gap_h = hp.gap;` → but the per-candidate 60 m condition: compute after base: `narrowLength = extentAlong(roadFrame(ring, narrowEdge), base).length` → `useWider = env.corner && env.heightPlane.wider && narrowLength <= 60` → if env says wider but the candidate fails → heightEdge = frontEdge (fallback). Let me structure: envelope stores `widerAvailable: boolean` (corner && different widths && plot narrow edge ≤ 60) and `heightEdgeWide`/`heightEdgeFront`. In buildCandidate: `const useWider = env.widerAvailable && narrowLength <= CORNER.maxLengthNarrow; const heightEdge = useWider ? env.second.edge : frontEdge; const W_h = useWider ? env.second.width : W; const gap_h = useWider ? 0 : input.road.gap; const sH = heightEdge === frontEdge ? sBase : setbacks[heightEdge].applied;` then plates: `minFront = Math.max(sH, floorMinFront(k, hf, W_h, gap_h)); poly = clipToFront(base, ring, heightEdge, minFront)`. Store `d.heightEdge = heightEdge; d.heightWidth = W_h; d.heightGap = gap_h; d.narrowLength = narrowLength; d.usedWider = useWider`.\n- designChecks HEIGHT_ROAD: use `d.heightWidth/d.heightGap` and the street name: `allowed = 2*(W_h + gap_h + top.minFront)`.\n- Rows: 'CORNER_HEIGHT' (info/pass) when usedWider; 'CORNER_LENGTH' (pass/fail... if not usedWider due to length → the row says \"Building is X m along the narrow street (> 60 m): height measured from [front] instead\" status 'pass'? It's a rule condition; the design complies by using the nearest street → 'pass' with note. If usedWider → 'pass' with note \"X m ≤ 60 m\".) ; 'CORNER_CUT' (pass by construction, note) when chamfer exists; 'THROUGH_LOT' (review) when through.\n\n**App**: detection memo:\n```ts\nconst detectedStreets = useMemo(() => { // edges touching a street\n  if (!plot || !engineReady) return [];\n  const ring = ensureCCW(plot.ring);\n  const out = [];\n  for (let e = 0; e < ring.length; e++) {\n    if (e === plot.frontEdge) continue;\n    const { street, gap } = frontageStreetFor(ring, e, streets);\n    if (street && gap <= ROAD_TOLERANCE + 0.5) out.push({ edge: e, id: street.id, name: street.name, width: street.halfWidth * 2, gap });\n  }\n  return out.sort((a, b) => a.gap - b.gap);\n}, [plot, streets, engineReady]);\n```\nHmm: `frontageStreetFor(ring, edge, streets)` returns the nearest street to the edge midpoint: gap = dist − halfWidth. For an edge along a street: gap ≈ 0. For the opposite edge of a 40 m deep plot: the nearest street might be the same street (gap 40) or another street behind (gap ~0 if a back street exists) → through lot ✓.\n\nBut a subtlety: for a *short* edge (e.g., the 6 m edge DE of the demo plot), its midpoint might be within 2 m of a street that runs past the plot's corner? Fine.\n\nAnother subtlety: side edge midpoints near a street that touches only at the corner (e.g., the lane's end at the soi): the demo plot's west edge (48 m long) midpoint is 24 m from the soi and ~9 m from the west lane → gap 5.5 → not detected ✓. The east edge midpoint: lane at x≈36.7 → 8.7 − 3.5 = 5.2 → not detected ✓. Good: the demo plot stays single-frontage.\n\nSecond street selection: among detected (excluding the front edge), prefer an edge adjacent to the front edge (corner), else the nearest (through). State: `secondOverride: { enabled: boolean; edge: number | null } | null` and `secondWidthOverride: number | null`.\n\nEffective second: \n```ts\nconst detected = detectedStreets[0] ?? null;\nconst adjacent = (e) => e === (plot.frontEdge + 1) % n || e === (plot.frontEdge - 1 + n) % n;\nconst detectedCorner = detectedStreets.find(s => adjacent(s.edge)) ?? null; const detectedThrough = detectedStreets.find(s => !adjacent(s.edge)) ?? null;\n```\nKeep it simpler: `secondCandidate = detectedCorner ?? detectedThrough`; `secondEnabled` = override?.enabled ?? true; effective second = secondEnabled && secondCandidate ? { ...secondCandidate, width: secondWidthOverride ?? secondCandidate.width } : null. If the user disabled → null.\n\nUI: in the Frontage section: if secondCandidate: a block \"Corner plot\" (or \"Through lot\"): \"[name] along edge N · [width input] m · assumed\" + checkbox \"Treat as a second street (corner plot)\" checked by default. For through lot: note \"Through lot: wider-street rule for two opposite streets (clause 45) is not evaluated; height is measured from the frontage.\"\n\nPreset \"Corner plot\": ring (A-frame): [[33.5,0],[60,0],[60,40],[33.5,40]] → rotated into the plot frame like other presets. Wait: the lane's centerline x≈36.6 at y=−4 → 37.2 at y=70; at y=0..40 → x≈36.7–36.9; its west boundary ≈ 33.2–33.4; so the plot's west edge at x=33.5 is ~0.1–0.3 m inside the lane corridor → within tolerance (1.5) ✓ and gap ≈ 0 → detected ✓. The soi: front edge at y=0 ✓ (soi boundary at y≈0.3 → hmm: the soi centerline y≈−4.0 (A-frame), halfWidth (class 3.5) → corridor to y=−0.5; the plot's front edge at y=0 → 0.5 m from the boundary → gap 0.5 ≤ 2 ✓ detected as frontage ✓ and no conflict ✓.\n\nAre there buildings in that area? Yes probably (houses) → marked for clearance ✓ fine. Any other street crossing x∈[33.5,60], y∈[0,40]? The east lane runs along x≈36.8 from y=−4 up to y=70 → it passes THROUGH the plot's west part (x 33.2–40.4 corridor)! The plot x from 33.5 → the lane corridor (33.2–40.4) overlaps the plot by 7 m → CONFLICT (plot covers the lane). I need the plot's west edge at the lane's east boundary: x = 36.8 + 3.5 = 40.3 → use x from 40.5 to 66 (soi frontage 25.5 m), y 0–40. The east side: is there another lane near x=66? Earlier data: roads near the demo plot (A-frame): 106 soi; 168 at x≈−55; 173 at x≈37; 260 soi (west part); 312 at (26–36, −45..−61) south of the soi; 313 far west. East of x=40 up to 66: no roads listed within the 60 m scan... the earlier scan printed roads with a point within x∈(−60,60), y∈(−40,80): 106 soi, 168, 173, 260, 312, 313, 337 — so between x=40 and 66 there's no road except the soi ✓. So the corner preset: x ∈ [40.5, 64], y ∈ [0, 38] (23.5 m frontage). The soi continues east ✓ (way 106 extends to x=452).\n\nCheck conflicts with buildings? Buildings are allowed. \n\nThe chamfer at the corner vertex (40.5, 0) ✓ angle 90°.\n\nFrontage = edge 0 (soi, y=0) — detectFrontage picks the edge nearest a street & parallel: edge 0 (soi) gap 0.5 → score ~0.5; edge 3 (west, x=40.5) → lane gap ≈ 40.5 − 40.3 = 0.2 → score 0.2 → the west edge would be chosen as the frontage (closer)! Either is fine (both are streets), but the height rule: wider street = soi (8 m user) vs lane (7 m class) → soi is wider → if the frontage is the lane, the height comes from the soi (second street) → demonstrates the §46 rule ✓✓ (height measured from the wider street = the second street). But the parking/candidate logic uses the front edge (lane side: 38 m long edge, setback 6 − 3.7 = 2.3 m) — fine. However, the road width slider applies to the frontage street (the lane) — the user-set 8 m would apply to the lane, and the soi (second) gets the class width 7 → then the lane (8) is wider than the soi (7) → height from the lane (front) → no visible §46 effect. Hmm. To make the demo clear: the preset should set frontEdge = 0 (soi) explicitly and the second = lane (7 m assumed): then wider = soi (8, user) = the frontage → height from the front → the same plane as a single-frontage plot → §46 not visibly used. Alternatively make the lane the frontage with its class width and the soi as the second street with class width 7 too... Both 7 → equal → §44. Hmm.\n\nWhat's the most illustrative? The §46 rule matters when the frontage is the *narrow* street and a *wider* street is on the side. In our demo area the soi (residential class 7 m; user-set 8) and lanes (residential 7 m) are equal in class. The user can set the frontage (lane) width to e.g. 4 m via the slider → then the soi (7 m class) is wider → §46 kicks in ✓. Or I set the preset's frontEdge = west edge (lane) and the slider to 4 m? The slider is \"road width\" for the frontage street → set to 4 for the preset (widthSource 'user')... that's a manipulation, but it reflects reality: side lanes are narrower (~4–5 m) than the soi (~6–8 m). OK: preset \"Corner plot\": frontage = the lane (west edge), width 5 m (user), second = soi (7 m class, assumed) → wider = soi → height from the soi edge (the south edge) → visible: the ramp/step-backs anchored to the south edge instead of the west edge.\n\nHmm, wait: is the soi wider than the lane in reality? The soi's carriageway ~6–9 m (imagery estimate); the lane ~4–5 m probably. Fine: 5 m vs 7 m.\n\nBut the frontage = west edge (x=40.5, from y=38 down to y=0 or up?). The ring order: A-frame points [[40.5,0],[64,0],[64,38],[40.5,38]] (CCW in a standard math frame; after rotation into the ENU plot frame the orientation may flip → ensureCCW). Edges: 0: (40.5,0)→(64,0) south (soi); 1: east; 2: north; 3: west (40.5,38)→(40.5,0) (lane). frontEdge = 3. Second street = edge 0 (soi) → adjacent to edge 3 (shares vertex (40.5,0)) ✓ corner.\n\nIn the engine, the front setback uses `road.width` (5 m) → 6 − 2.5 = 3.5 m from the plot edge; the soi edge: class 7 m → 10% n/a (<10) → 6 − 3.5 = 2.5 m from the soi boundary; the plot edge y=0 is 0.5 m from the soi boundary → 2.0 m inside the plot; but the engine assumes gap=0 for the second street → 2.5 m (slightly conservative) ✓ fine.\n\nChamfer at (40.5,0): 4 m along each ✓.\n\nHeight: wider = soi (7 > 5) ✓ → from the south edge: H = 2 × (7 + s) → at the soi setback line (2.5 m inside): 19 m; from the lane: 2 × (5 + 3.5) = 17 m at the lane setback. Visible difference ✓ modest. With floorHeight 3: floors up to 22 m: the step-backs: floor k needs s ≥ k·1.5 − 7: k=6 (18 m): 2 m → within the 2.5 setback → no step-back; k=7 (21): 3.5 → 1 m step-back from the soi edge. With the lane (front) instead: k·1.5 − 5: k=6: 4 → 0.5 m step-back from the lane; k=7: 5.5 → 2 m step-back from the lane. OK.\n\nSo the demo shows: two setbacks, a corner cut, and height from the wider soi. \n\nAlso the `detectFrontage` auto-pick would choose... for the preset I set frontEdge explicitly (3) ✓ (presets set frontEdge 0 currently → make the preset support a frontEdge: shapes map → { ring, frontEdge, roadWidth }).\n\n**Preset data**: add `corner: { ring: [[40.5,0],[64,0],[64,38],[40.5,38]], frontEdge: 3, road: { width: 5, widthSource: 'user' } }` in A-frame → rotated by u,n from the demo plot's A→B ✓ (same as other presets).\n\nNow the UI for the second street + the Messages for through lot. And the MapCanvas layers: 'second-edge' line (purple), 'setbacks' kinds 'second' and 'chamfer'.\n\nLet me write all the code now. This is a big change; go step by step: engine → tests → App/UI/Map → smoke → push.\n\nEngine code:\n\ntypes.ts:\n```ts\nexport interface SecondStreet { edge: number; name: string; width: number; widthSource: RoadWidthSource; }\nPlotInput: secondStreet: SecondStreet | null;\nEnvelope: second: { edge: number; name: string; width: number; applied: number } | null;\n           corner: { vertex: number; angle: number; chamfer: MultiPoly; legs: [number, number] } | null;\n           throughLot: boolean;\n           heightPlane: { width; gap; frontEdge; cap; streetName: string; wider: boolean }\nDesign: heightEdge: number; heightWidth: number; heightGap: number; usedWider: boolean; narrowLength: number | null;\n```\n\nenvelope.ts:\n```ts\nexport function cornerBetween(ring: Ring, edgeA: number, edgeB: number): { vertex: number; angle: number } | null {\n  const n = ring.length;\n  let vertex = -1;\n  if (edgeB === (edgeA + 1) % n) vertex = (edgeA + 1) % n;\n  else if (edgeA === (edgeB + 1) % n) vertex = (edgeB + 1) % n;\n  else return null;\n  const v = ring[vertex];\n  const other = (e: number) => ring[(e + 1) % n] === v ? ring[e] : ring[(e + 1) % n];  // careful: compare by index\n  ...\n}\n```\nSimpler: for edge e, endpoints are ring[e] and ring[(e+1)%n]; the \"other\" endpoint (not the vertex) = ring[e] === ring[vertex] (index equality) ? ring[(e+1)%n] : ring[e]. Use index comparisons: `const otherOf = (e) => (e === vertex ? ring[(e+1)%n] : ring[e])` — since the vertex index `vertex` equals either e or (e+1)%n for each of the two edges: for edgeA: if vertex === edgeA → other = ring[(edgeA+1)%n]; else (vertex === (edgeA+1)%n) → other = ring[edgeA]. So `otherOf(e) = (e === vertex) ? ring[(e+1)%n] : ring[e]` ✓.\n\nAngle between vectors (otherA − v) and (otherB − v): acos(clamp(dot/(|a||b|))) in degrees.\n\nChamfer: legs = [min(4, lenA/2), min(4, lenB/2)] → triangle [v, v + dirA·legA, v + dirB·legB] → MultiPoly [{outer: tri, holes: []}] (ensure CCW: signedArea > 0 else reverse).\n\ncomputeSetbacks(input, height): add branch `else if (input.plot.secondStreet && i === input.plot.secondStreet.edge)` → road rule with secondStreet.width: `road = SETBACK.road(width)`; fromBoundary = centreline ? d − width/2 : d; applied = max(fromBoundary, clearance) (gap 0).\n\ncomputeEnvelope:\n```ts\nconst second = input.plot.secondStreet ?? null;\nconst setbacks = computeSetbacks(input, height);\nconst cornerGeo = second ? cornerBetween(ring, input.plot.frontEdge, second.edge) : null;\nconst throughLot = !!second && !cornerGeo;\nlet chamfer: MultiPoly = [];\nif (cornerGeo && cornerGeo.angle < CORNER.maxAngle && second.width >= CORNER.minStreet && input.road.width >= CORNER.minStreet) chamfer = chamferTriangle(ring, cornerGeo.vertex, input.plot.frontEdge, second.edge);\n```\nHmm: the chamfer triangle must be clipped to the plot (the triangle is inside the plot near the corner if the corner is convex; for a reflex corner it's not relevant since angle ≥ 135). Also intersect with the plot to be safe: `intersection([tri], plotPoly)`.\n\nBuildable = inset(region) − keptExclusion − chamfer.\n\nHeight street:\n```ts\nconst frontLen = edgeLength(ring, frontEdge), secondLen = edgeLength(ring, second.edge);\nconst widerOk = !!cornerGeo && second.width !== input.road.width && secondLen <= CORNER.maxLengthNarrow ... \n```\nWait, the §46 length condition: \"ความยาวของอาคารตามแนวถนนสาธารณะที่แคบกว่า\" = the building's length along the narrower street ≤ 60 m. The building's extent along the narrow street's direction = its dimension parallel to the narrow street edge. For the envelope: use the plot's narrow edge length ≤ 60 as the plot-level condition; candidates check their own extent.\n\n```ts\nconst narrowEdge = second.width < input.road.width ? second.edge : frontEdge;  // if equal widths: no wider rule\nconst useSecond = !!cornerGeo && second.width > input.road.width && ring.length... && edgeLength(ring, narrowEdge) <= CORNER.maxLengthNarrow;\nconst heightEdge = useSecond ? second.edge : frontEdge; const hpWidth = useSecond ? second.width : input.road.width; const hpGap = useSecond ? 0 : input.road.gap;\nconst sHeight = setbacks[heightEdge].applied;\nfloors: minFront_k = max(sHeight, floorMinFront(k, hf, hpWidth, hpGap)) → clipToFront(buildable, ring, heightEdge, minFront_k)\n```\nEnvelope fields: `heightPlane: { width: hpWidth, gap: hpGap, frontEdge: heightEdge, cap: height, streetName: useSecond ? second.name : frontName?, wider: useSecond }` — the frontage street name isn't in ScenarioInput (only width) → add `name?: string` to RoadInput? Use 'frontage' if unknown. I'll add `frontName` to RoadInput? Keep: `heightPlane.streetName = useSecond ? second.name : 'frontage'`.\n\nAlso `secondSetback: second ? { ...second, applied: setbacks[second.edge].applied } : null`, `corner: cornerGeo ? { ...cornerGeo, chamfer } : null`, `throughLot`.\n\ndesigns.ts buildCandidate: \n```ts\nconst second = input.plot.secondStreet; const envCorner = env.corner;\n// after base:\nlet heightEdge = frontEdge, W_h = W, gap_h = input.road.gap, usedWider = false, narrowLength: number | null = null;\nif (second && envCorner && second.width > W) {\n  const narrowEdge = frontEdge;  // frontage is the narrower street\n  const fr = roadFrame(ring, narrowEdge); const ext = extentAlong(fr, base); narrowLength = ext.uMax - ext.uMin;\n  if (env.heightPlane.wider && narrowLength <= CORNER.maxLengthNarrow) { heightEdge = second.edge; W_h = second.width; gap_h = 0; usedWider = true; }\n}\n```\nHmm: what if the frontage is the wider street and the second is narrower? Then the height comes from the front (wider) anyway → no change; the §46 length condition (building length along the narrow street ≤ 60) still applies as the condition for using the wider street's measurement: if the building is > 60 m along the narrow street → must use the nearest (§44)... but the wider IS the front here, and \"nearest the building\" might be the narrow one → the fallback would be the narrow street (second). Handle: if front is wider: narrowLength = extent of base along the second edge direction; if > 60 → heightEdge = second.edge (nearest/narrow) with W = second.width. OK generalize:\n\n```ts\nif (second && env.corner && second.width !== W) {\n  const widerIsSecond = second.width > W;\n  const narrowEdge = widerIsSecond ? frontEdge : second.edge;\n  const fr = roadFrame(ring, narrowEdge);\n  const ext = extentAlong(fr, base);\n  narrowLength = ext.uMax - ext.uMin;\n  const ok = narrowLength <= CORNER.maxLengthNarrow;\n  usedWider = ok;\n  heightEdge = ok ? (widerIsSecond ? second.edge : frontEdge) : (widerIsSecond ? frontEdge : second.edge);\n  W_h = ok ? Math.max(W, second.width) : Math.min(W, second.width);\n  gap_h = heightEdge === frontEdge ? input.road.gap : 0;\n}\n```\n✓. Then plates use heightEdge/W_h/gap_h with `sH = heightEdge === frontEdge ? sBase : setbacks[heightEdge].applied`.\n\nNote the base is computed from `region` with `clipToFront(region, ring, frontEdge, sBase)` ✓.\n\ndesignChecks HEIGHT_ROAD: use d.heightWidth, d.heightGap; note: `Top floor at ... starts ${top.minFront} m in from the ${usedWider ? 'wider street' : 'frontage'}; allowed 2 × (W_h + gap_h + minFront)`.\n\nRows:\n```ts\nif (input.plot.secondStreet && env.corner) {\n  // CORNER_HEIGHT\n  out.push({ id: 'CORNER_HEIGHT', title: 'Corner plot: height measured from the wider street', status: d.usedWider ? 'pass' : 'pass', ... note: d.usedWider ? `Measured from ${second.name} (${W_wide} m), the wider street, instead of ${narrow} (${W_narrow} m). Building is ${narrowLength} m along the narrower street (limit 60 m).` : `Building is ${narrowLength} m along the narrower street, over the 60 m limit, so height is measured from the nearest street instead`, source: CORNER.heightSource, group: 'space' });\n  // CORNER_CUT\n  if (env.corner.chamfer.length) out.push({ id: 'CORNER_CUT', title: 'Corner cut kept clear', status: 'pass', source: CORNER.cutSource, note: `${legs} m cut back along each street at the corner (${angle}°) , nothing built in it (BMA clause 51)`, group: 'space' });\n} else if (input.plot.secondStreet && env.throughLot) {\n  out.push({ id: 'THROUGH_LOT', title: 'Through lot (streets on opposite sides)', status: 'review', source: CORNER.heightSource, note: 'Clause 45 may allow height from the wider street when the streets are 60 m apart or less; not evaluated. Height is measured from the frontage.', group: 'space' });\n}\n```\nFor CORNER_CUT: is it \"pass by construction\"? The base region excludes the chamfer ✓ (region − chamfer in the envelope's buildable... wait: in buildCandidate the `region` passed in is `entry.region` = insetWith(ring, perEdge) — the cache computed WITHOUT the chamfer and kept exclusion! The kept exclusion is subtracted per candidate; the chamfer must also be subtracted: `if (env.corner?.chamfer.length) region = difference(region, env.corner.chamfer)`. Let me add that next to the kept exclusion.\n\nAlso the chamfer \"pass\" status: by construction ✓.\n\nMapCanvas envelope effect:\n```ts\nconst sFront = envelope.setbacks[fe]?.applied ?? 0;\nconst frontStrip = difference(plotPoly, frontHalf(ring, fe, sFront));\nconst second = envelope.second;\nconst secondStrip = second ? difference(difference(plotPoly, frontHalf(ring, second.edge, second.applied)), frontStrip) : [];\nconst chamferPoly = envelope.corner?.chamfer ?? [];\nconst privateStrips = difference(difference(difference(difference(plotPoly, buildable), frontStrip), union(secondStrip, chamferPoly)), keptExclusion);\nfeatures: front, second, chamfer, private\n'second-edge' source: the second street edge line.\n```\nStyle: 'setback-second' fill (#8e44ad, opacity 0.3), 'setback-chamfer' fill (#b3123f? use dark pink #c2185b like kept? use a distinct: #7b1fa2 for second, and chamfer #d81b60 dashed outline), 'second-edge' line purple width 6.\n\nAlso the \"front-edge\" orange line remains.\n\nApp: detection + state + UI + preset. Panels: Frontage section extension.\n\nThe engine's `RoadInput` name: skip.\n\nLet me write the code now. Also update `base()` in tests (secondStreet: null) — ScenarioInput's plot needs `secondStreet`. I'll make `secondStreet` optional in PlotInput (`secondStreet?: SecondStreet | null`) to avoid breaking the tests; engine treats undefined as null.\n\nSmoke: add after the L-shape test: click 'Corner plot' → check `.message`? Check the Frontage panel text includes 'Corner plot' and the checklist includes 'Corner cut kept clear' and 'Corner plot: height measured from the wider street'; metrics change (Footprint after setbacks). Also verify a second setback kind renders: check `window.__map.getSource('setbacks')`... skip.\n\nLet me write everything.",
+          "time": {
+            "start": 1798345349432,
+            "end": 1798345454774
+          },
+          "id": "prt_2b5bc5938001WGpHOhhzpNOHD5",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bc29dc002iAAc4xWFkCsEOh"
+        },
+        {
+          "type": "text",
+          "text": "Exporting the transcript first, then building the corner-plot rules.",
+          "time": {
+            "start": 1798345454778,
+            "end": 1798345455984
+          },
+          "id": "prt_2b5bdf4ba001JxrEOkfaXGWxNH",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bc29dc002iAAc4xWFkCsEOh"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_bed4e67b98b24fc3a6bcc5d1",
+          "state": {
+            "metadata": {
+              "output": "## main...origin/main\n?? brief.pdf\n?? session-export.json\n"
+            },
+            "status": "running",
+            "input": {
+              "command": "git status --short --branch | head -3 && opencode export ses_d4ce2f3cdffeWvoSFF2Q6e5C3q > transcripts/planning-session.json && git add transcripts/planning-session.json && git commit -q -m \"Update planning session transcript: corner-plot clause verification\" && export GH_TOKEN=$(timeout 20 gh auth token) && GIT_ASKPASS= GIT_TERMINAL_PROMPT=0 timeout 100 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main 2>&1 | grep -v \"This token\" | tail -1",
+              "timeout": 150000,
+              "workdir": "/config/workspace"
+            },
+            "time": {
+              "start": 1798345455974
+            }
+          },
+          "id": "prt_2b5bdf95f001Uz8VQWOkK7EegR",
+          "sessionID": "ses_d4ce2f3cdffeWvoSFF2Q6e5C3q",
+          "messageID": "msg_2b5bc29dc002iAAc4xWFkCsEOh"
         }
       ]
     }
