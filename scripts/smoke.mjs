@@ -336,25 +336,30 @@ try {
   // While drawing, a right-click or Backspace takes back the last corner.
   await page.getByRole('button', { name: 'Draw new plot', exact: true }).click();
   await wait(250);
-  const finishContrast = await page.evaluate(() => {
-    const b = [...document.querySelectorAll('.panel .btn.primary')].find((x) => /Finish outline/.test(x.textContent));
-    if (!b) return 0;
-    const lum = (c) => {
-      const [r, g, bl] = c
-        .match(/[\d.]+/g)
-        .slice(0, 3)
-        .map(Number)
-        .map((v) => {
-          v /= 255;
-          return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-        });
-      return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
-    };
-    const cs = getComputedStyle(b);
-    const [hi, lo] = [lum(cs.color), lum(cs.backgroundColor)].sort((x, y) => y - x);
-    return +((hi + 0.05) / (lo + 0.05)).toFixed(1);
-  });
-  check('the Finish outline button reads clearly while drawing', finishContrast >= 4.5, `${finishContrast}:1 text to fill`);
+  const finishStyle = () =>
+    page.evaluate(() => {
+      const b = [...document.querySelectorAll(".panel .btn.primary")].find((x) => /Finish outline/.test(x.textContent));
+      if (!b) return 0;
+      const lum = (c) => {
+        const [r, g, bl] = c
+          .match(/[\d.]+/g)
+          .slice(0, 3)
+          .map(Number)
+          .map((v) => {
+            v /= 255;
+            return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+          });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+      };
+      const cs = getComputedStyle(b);
+      const [hi, lo] = [lum(cs.color), lum(cs.backgroundColor)].sort((x, y) => y - x);
+      return +((hi + 0.05) / (lo + 0.05)).toFixed(1);
+    });
+  // The button appears when the row re-renders; measure it once the page has painted that.
+  await page.waitForFunction(() => [...document.querySelectorAll(".panel .btn.primary")].some((x) => /Finish outline/.test(x.textContent)), null, { timeout: 10000 }).catch(() => {});
+  await wait(300);
+  const finishContrast = await finishStyle();
+  check("the Finish outline button reads clearly while drawing", finishContrast >= 4.5, `${finishContrast}:1 text to fill`);
   for (const [dx, dy] of [[4, -3.5], [18, -3.5], [18, 20]]) await clickAt(dx, dy);
   let hint = await seeText('.stage-hint', /^3 corners\./);
   check('the drawing hint counts the corners', /^3 corners\./.test(hint), hint.slice(0, 70));

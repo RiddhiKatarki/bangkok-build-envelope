@@ -1271,8 +1271,11 @@ input[type="range"] {
 .panel a {
   border-bottom-color: #3a414c;
 }
+/* No fill transition: the drawing row swaps a button's class in place, and a fading fill would pass through a
+   moment of dark text on a still-dark fill (or the reverse). */
 .panel .btn {
   background: var(--surface);
+  transition: border-color 0.15s;
 }
 .panel .btn:hover:not(:disabled) {
   background: var(--surface-2);
