@@ -123,13 +123,14 @@ a:hover {
 
 .workspace {
   display: grid;
-  grid-template-columns: 304px minmax(0, 1fr) 392px;
+  grid-template-columns: 304px minmax(0, 1fr) 336px;
   min-height: 0;
 }
 .panel {
   overflow-y: auto;
   background: var(--panel);
   scrollbar-width: thin;
+  min-width: 0;
 }
 .panel.left {
   border-right: 1px solid var(--line);
@@ -313,7 +314,7 @@ input[type="range"] {
   box-shadow: 0 1px 2px rgba(20, 24, 31, 0.12);
 }
 .segmented.small button {
-  padding: 5px 10px;
+  padding: 5px 8px;
   font-size: 12px;
 }
 .rule-hint {
@@ -343,6 +344,8 @@ input[type="range"] {
   flex-direction: column;
   gap: 8px;
   z-index: 2;
+  /* The legend holds the right 46% of the stage; the toolbar keeps to the left half so the two never overlap. */
+  max-width: calc(50% - 20px);
 }
 .stage-tools .segmented {
   background: rgba(255, 255, 255, 0.92);
@@ -352,7 +355,7 @@ input[type="range"] {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  max-width: 420px;
+  max-width: 100%;
 }
 .chip {
   font-size: 12px;
@@ -487,7 +490,7 @@ input[type="range"] {
 }
 .bar-row {
   display: grid;
-  grid-template-columns: 132px 1fr 100px;
+  grid-template-columns: 112px 1fr 88px;
   align-items: center;
   gap: 10px;
   font-size: 12px;
@@ -783,7 +786,7 @@ input[type="range"] {
 
 @media (max-width: 1240px) {
   .workspace {
-    grid-template-columns: 272px minmax(0, 1fr) 340px;
+    grid-template-columns: 272px minmax(0, 1fr) 300px;
   }
 }
 @media (max-width: 980px) {
@@ -910,12 +913,12 @@ input[type="range"] {
 }
 .legend {
   display: grid;
-  gap: 5px;
-  padding: 9px 11px;
+  gap: 4px;
+  padding: 8px 10px;
   background: rgba(255, 255, 255, 0.93);
   border-radius: 10px;
   box-shadow: var(--shadow);
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ink-2);
 }
 .legend span {
@@ -1169,4 +1172,210 @@ input[type="range"] {
   border: 2px solid #ffffff;
   box-shadow: 0 0 0 1px #1d4ed8;
   border-radius: 50%;
+}
+
+/* Collapsible side panels: an arrow tab on each edge of the stage hides or shows the panel beside it. */
+.panel-toggle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 20px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: #16191f;
+  color: #b4bbc6;
+  box-shadow: 0 1px 3px rgba(20, 24, 31, 0.25);
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+.panel-toggle:hover {
+  color: #fff;
+  background: #262b33;
+}
+.panel-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.panel-toggle.left {
+  left: 0;
+  border-radius: 0 8px 8px 0;
+}
+.panel-toggle.right {
+  right: 0;
+  border-radius: 8px 0 0 8px;
+}
+.app.orbiting .panel-toggle {
+  display: none;
+}
+@media (min-width: 981px) {
+  .app.fold-left:not(.orbiting) .workspace {
+    grid-template-columns: 0 minmax(0, 1fr) 336px;
+  }
+  .app.fold-right:not(.orbiting) .workspace {
+    grid-template-columns: 304px minmax(0, 1fr) 0;
+  }
+  .app.fold-left.fold-right:not(.orbiting) .workspace {
+    grid-template-columns: 0 minmax(0, 1fr) 0;
+  }
+  .app.fold-left:not(.orbiting) .panel.left,
+  .app.fold-right:not(.orbiting) .panel.right {
+    border: 0;
+    /* Padding would keep a strip of the panel over the map even in a zero-width column. */
+    padding: 0;
+    overflow: hidden;
+  }
+}
+@media (max-width: 1240px) {
+  .app.fold-left:not(.orbiting) .workspace {
+    grid-template-columns: 0 minmax(0, 1fr) 300px;
+  }
+  .app.fold-right:not(.orbiting) .workspace {
+    grid-template-columns: 272px minmax(0, 1fr) 0;
+  }
+}
+@media (max-width: 980px) {
+  .panel-toggle {
+    display: none;
+  }
+}
+
+/* Dark theme for the two side panels. The colour variables are redefined on .panel and the few hard-coded light
+   surfaces are overridden below it; the stage and the map's own controls keep the light look. */
+.panel {
+  --panel: #16191f;
+  --surface: #1e2229;
+  --surface-2: #262b33;
+  --ink: #e9ecf1;
+  --ink-2: #aeb5c0;
+  --ink-3: #8a92a0;
+  --line: #2c323b;
+  --line-2: #242931;
+  --accent-soft: #2d2216;
+  --teal: #3fbf9a;
+  --indigo: #7f8ff0;
+  --green: #5fc47e;
+  --red: #f0716f;
+  --amber: #e6b04a;
+  --blue: #6f9bef;
+  color: var(--ink);
+  color-scheme: dark;
+  scrollbar-color: #3a414c transparent;
+  box-shadow: inset 0 1px 0 #262b33;
+}
+.panel a {
+  border-bottom-color: #3a414c;
+}
+.panel .btn {
+  background: var(--surface);
+}
+.panel .btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: #4a5260;
+}
+.panel .btn.primary {
+  border-color: var(--ink);
+  color: #15181d;
+}
+.panel .btn.primary:hover {
+  background: #d5dae1;
+}
+.panel .site-card {
+  background: linear-gradient(180deg, #2a2118, #1e2229);
+  border-color: #4a3722;
+}
+.panel .field input[type="number"],
+.panel .summary-row > div,
+.panel .metric,
+.panel .card {
+  background: var(--surface);
+}
+.panel .field select {
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23aeb5c0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center;
+  color: var(--ink);
+}
+.panel input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+.panel .segmented {
+  background: var(--surface-2);
+}
+.panel .segmented button.on {
+  background: #343b45;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.panel .chip,
+.panel .presets .chip {
+  background: var(--surface);
+  box-shadow: none;
+}
+.panel .chip::before {
+  background: #4a5260;
+}
+.panel .chip.on {
+  border-color: #4a5260;
+}
+.panel .bar {
+  background: #2c323b;
+}
+.panel .message {
+  border-color: #5a4023;
+  color: #f3c98b;
+}
+.panel .message.error {
+  background: #3a1f1f;
+  border-color: #6b2f2f;
+  color: #f4a3a3;
+}
+.panel .message.error .btn.small {
+  background: #8f2a2a;
+  border-color: #8f2a2a;
+  color: #ffe3e3;
+}
+.panel .card:hover {
+  border-color: #4a5260;
+}
+.panel .card.selected {
+  box-shadow: 0 0 0 2px rgba(63, 191, 154, 0.22);
+}
+.panel .card.failing {
+  border-color: #6b2f2f;
+}
+.panel .card-id {
+  color: #12141a;
+}
+.panel .pill.ok,
+.panel .t.pass,
+.panel .flag.pass {
+  background: #173a30;
+  color: #5fd3b2;
+}
+.panel .pill.bad,
+.panel .t.fail,
+.panel .flag.fail {
+  background: #3d2020;
+  color: #f28b8b;
+}
+.panel .t.review,
+.panel .flag.review {
+  background: #3b321a;
+  color: #f0c674;
+}
+.panel .flag.info {
+  background: #222a3d;
+  color: #9fb2ee;
+}
+.panel .flag.na {
+  background: #2c323b;
+}
+.panel .check-row:hover {
+  background: #1b1f26;
+}
+.panel .schedule tr.sum td {
+  background: var(--surface);
 }

@@ -53,6 +53,13 @@ export interface PlotBuilding {
 const defaultOptions: Options = { use: 'condo', floorHeight: 3, maxFloors: null, parking: 'surface', unitSize: 70, efficiency: 0.75, officeRatio: 0.8, solidWalls: false };
 const defaultRoad: RoadState = { width: ROAD.width, widthSource: ROAD.widthSource };
 
+/** The arrow on a panel tab: it points the way the panel will go. */
+const Chevron = ({ dir }: { dir: 'left' | 'right' }) => (
+  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+    <path d={dir === 'left' ? 'M7.5 2.5 4 6l3.5 3.5' : 'M4.5 2.5 8 6l-3.5 3.5'} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 export default function App() {
   const [engineReady, setEngineReady] = useState(false);
   const [plot, setPlot] = useState<PlotState | null>(null);
@@ -67,6 +74,7 @@ export default function App() {
   const [focus, setFocus] = useState<{ id: string; n: number } | null>(null);
   const [intro, setIntro] = useState(true);
   const [orbitSpin, setOrbitSpin] = useState(true);
+  const [panels, setPanels] = useState({ left: true, right: true });
   const [keptIds, setKeptIds] = useState<Set<number>>(() => new Set());
   const [secondOverride, setSecondOverride] = useState<boolean | null>(null);
   const [secondWidth, setSecondWidth] = useState<number | null>(null);
@@ -467,7 +475,7 @@ export default function App() {
   const selected: Design | null = result?.designs.find((d) => d.id === view.selected) ?? null;
 
   return (
-    <div className={`app${view.orbit ? ' orbiting' : ''}`}>
+    <div className={`app${view.orbit ? ' orbiting' : ''}${panels.left ? '' : ' fold-left'}${panels.right ? '' : ' fold-right'}`}>
       <header className="topbar">
         <div className="brand">
           <span className="brand-mark" />
@@ -555,6 +563,24 @@ export default function App() {
             onSetFrontEdge={(i) => setPlot((p) => (p ? { ...p, frontEdge: i } : p))}
             onInsertVertex={insertVertex}
           />
+          <button
+            type="button"
+            className="panel-toggle left"
+            aria-label={panels.left ? 'Hide the input panel' : 'Show the input panel'}
+            aria-expanded={panels.left}
+            onClick={() => setPanels((p) => ({ ...p, left: !p.left }))}
+          >
+            <Chevron dir={panels.left ? 'left' : 'right'} />
+          </button>
+          <button
+            type="button"
+            className="panel-toggle right"
+            aria-label={panels.right ? 'Hide the results panel' : 'Show the results panel'}
+            aria-expanded={panels.right}
+            onClick={() => setPanels((p) => ({ ...p, right: !p.right }))}
+          >
+            <Chevron dir={panels.right ? 'right' : 'left'} />
+          </button>
           <StageTools view={view} onView={setView} onOrbit={setOrbit} canOrbit={!!plot && !drawing} />
           {view.orbit && (
             <div className="orbit-bar" role="group" aria-label="360° view">

@@ -547,6 +547,7 @@ try {
         hintShown: !!document.querySelector('.stage-hint')?.getClientRects().length,
         handlers: [m.dragPan.isEnabled(), m.dragRotate.isEnabled(), m.scrollZoom.isEnabled(), m.keyboard.isEnabled()],
         compass: document.querySelectorAll('.maplibregl-ctrl-compass').length,
+        tabsShown: [...document.querySelectorAll('.panel-toggle')].filter((t) => t.getClientRects().length).length,
       };
     });
   const bearingDelta = (a, b) => Math.abs((((b - a) % 360) + 540) % 360 - 180);
@@ -593,7 +594,7 @@ try {
   await wait(1500);
   const opened = await layout();
   console.log('ORBIT OPEN:', JSON.stringify(opened));
-  check('the 360° view fills the width with the panels and plot handles hidden', opened.orbiting && opened.panels.every((d) => d === 'none') && opened.handlesShown === 0 && opened.stageWidth > 1500 && /Pause/.test(opened.bar) && /Esc to leave/.test(opened.bar) && !opened.hintShown, JSON.stringify(opened));
+  check('the 360° view fills the width with the panels and plot handles hidden', opened.orbiting && opened.panels.every((d) => d === 'none') && opened.handlesShown === 0 && opened.stageWidth > 1500 && opened.tabsShown === 0 && /Pause/.test(opened.bar) && /Esc to leave/.test(opened.bar) && !opened.hintShown, JSON.stringify(opened));
   check("inside it the map's own gestures are off and the compass is gone", opened.handlers.every((on) => !on) && opened.compass === 0, JSON.stringify(opened.handlers));
   const plotCenter = await page.evaluate(async () => {
     const d = await window.__map.getSource('plot').getData();
@@ -655,18 +656,97 @@ try {
   const r2 = (await cam()).bearing;
   check('Resume turns the view again', bearingDelta(r1, r2) > 0.5, `${bearingDelta(r1, r2).toFixed(2)}° in 1.3 s`);
   await page.keyboard.press('Escape');
-  await wait(1600);
+  // The camera eases back over a few frames; a slow renderer takes longer.
+  await page.waitForFunction((b) => { const m = window.__map; return !m.isMoving() && Math.abs(m.getZoom() - b.zoom) < 0.05 && Math.abs(m.getPitch() - b.pitch) < 1; }, camBefore, { timeout: 20000 }).catch(() => {});
   const closed = { ...(await cam()), ...(await layout()) };
-  check('Esc leaves the 360° view and restores the camera', !closed.orbiting && closed.panels.every((d) => d !== 'none') && closed.handlesShown === 5 && closed.handlers.every(Boolean) && closed.compass === 1 && bearingDelta(closed.bearing, camBefore.bearing) < 1 && Math.abs(closed.zoom - camBefore.zoom) < 0.05 && Math.abs(closed.pitch - camBefore.pitch) < 1 && closed.padding === 0, JSON.stringify({ before: camBefore, after: closed }));
+  check('Esc leaves the 360° view and restores the camera', !closed.orbiting && closed.panels.every((d) => d !== 'none') && closed.handlesShown === 5 && closed.handlers.every(Boolean) && closed.compass === 1 && closed.tabsShown === 2 && bearingDelta(closed.bearing, camBefore.bearing) < 1 && Math.abs(closed.zoom - camBefore.zoom) < 0.05 && Math.abs(closed.pitch - camBefore.pitch) < 1 && closed.padding === 0, JSON.stringify({ before: camBefore, after: closed }));
   await page.getByRole('button', { name: '360°', exact: true }).click();
   await wait(1300);
   await page.getByRole('button', { name: 'Top', exact: true }).click();
-  await wait(1300);
+  await page.waitForFunction(() => { const m = window.__map; return !m.isMoving() && m.getPitch() === 0 && !document.querySelector('.app').classList.contains('orbiting'); }, null, { timeout: 20000 }).catch(() => {});
   const topped = { ...(await cam()), ...(await layout()) };
   check('Top leaves the 360° view for the top view', !topped.orbiting && topped.pitch === 0 && topped.bearing === 0 && topped.padding === 0, JSON.stringify(topped));
   await page.getByRole('button', { name: '3D', exact: true }).click();
   await wait(800);
-  check('the 360° view causes no errors', errors.length === 0, errors.slice(0, 2).join(' ~ '));
+
+  // Side panels: a dark theme, tabs that fold them away, a narrower results panel, and a toolbar clear of the legend.
+  const panelLayout = () =>
+    page.evaluate(() => {
+      const rect = (sel) => {
+        const b = document.querySelector(sel)?.getBoundingClientRect();
+        return b ? [b.left, b.top, b.right, b.bottom].map((v) => Math.round(v)) : null;
+      };
+      const overlaps = (a, b) => !!a && !!b && a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+      const lum = (c) => {
+        const [r, g, b] = c
+          .match(/[\d.]+/g)
+          .slice(0, 3)
+          .map(Number)
+          .map((v) => {
+            v /= 255;
+            return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+          });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const contrast = (fg, bg) => {
+        const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+        return +((a + 0.05) / (b + 0.05)).toFixed(1);
+      };
+      const p = document.querySelector('.panel.left');
+      const right = document.querySelector('.panel.right');
+      const rr = right.getBoundingClientRect();
+      const tools = rect('.stage-tools');
+      const notes = rect('.map-notes');
+      const help = getComputedStyle(document.querySelector('.panel .help')).color;
+      const pbg = getComputedStyle(p).backgroundColor;
+      return {
+        tools,
+        notes,
+        overlap: overlaps(tools, notes),
+        panelBg: pbg,
+        textContrast: contrast(getComputedStyle(p).color, pbg),
+        helpContrast: contrast(help, pbg),
+        scheme: getComputedStyle(p).colorScheme,
+        metricBg: getComputedStyle(document.querySelector('.metric')).backgroundColor,
+        grid: getComputedStyle(document.querySelector('.workspace')).gridTemplateColumns,
+        stage: Math.round(document.querySelector('.stage').getBoundingClientRect().width),
+        left: Math.round(p.getBoundingClientRect().width),
+        right: Math.round(rr.width),
+        rightOverflow: [...right.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().right > rr.right - 15).length,
+      };
+    });
+  const lay = await panelLayout();
+  console.log('PANELS:', JSON.stringify(lay));
+  check('the map toolbar keeps clear of the legend', !lay.overlap && lay.tools[2] < lay.notes[0], JSON.stringify([lay.tools, lay.notes]));
+  check('the side panels use a dark theme with readable text', lay.panelBg === 'rgb(22, 25, 31)' && lay.metricBg === 'rgb(30, 34, 41)' && lay.scheme === 'dark' && lay.textContrast >= 7 && lay.helpContrast >= 4.5, JSON.stringify({ bg: lay.panelBg, metric: lay.metricBg, text: lay.textContrast, help: lay.helpContrast }));
+  check('the results panel is narrower and nothing in it overflows', lay.right <= 340 && lay.right >= 300 && lay.rightOverflow === 0, JSON.stringify({ right: lay.right, overflow: lay.rightOverflow }));
+  await page.setViewportSize({ width: 1000, height: 700 });
+  await wait(900);
+  const narrow = await panelLayout();
+  check('on a narrow window the toolbar still keeps clear of the legend and the results panel still fits', !narrow.overlap && narrow.right <= 300 && narrow.rightOverflow === 0, JSON.stringify({ tools: narrow.tools, notes: narrow.notes, right: narrow.right, overflow: narrow.rightOverflow }));
+  await page.setViewportSize({ width: 1560, height: 980 });
+  await wait(900);
+  const stageWide = async (min) =>
+    page
+      .waitForFunction((min) => document.querySelector('.stage').getBoundingClientRect().width >= min, min, { timeout: 15000 })
+      .catch(() => {});
+  await page.getByRole('button', { name: 'Hide the input panel', exact: true }).click();
+  await stageWide(1220);
+  const foldedLeft = await panelLayout();
+  check('the left tab folds the input panel away and the map takes its width', foldedLeft.left === 0 && foldedLeft.grid.startsWith('0px') && foldedLeft.stage >= 1220 && foldedLeft.right === lay.right, JSON.stringify({ grid: foldedLeft.grid, stage: foldedLeft.stage }));
+  await page.getByRole('button', { name: 'Hide the results panel', exact: true }).click();
+  await stageWide(1555);
+  const foldedBoth = await panelLayout();
+  // The map follows the layout on its next frame.
+  await page.waitForFunction(() => window.__map.getCanvas().width >= 1555, null, { timeout: 15000 }).catch(() => {});
+  const canvasWidth = await page.evaluate(() => window.__map.getCanvas().width);
+  check('the right tab folds the results panel too', foldedBoth.left === 0 && foldedBoth.right === 0 && foldedBoth.stage >= 1555 && canvasWidth === foldedBoth.stage, JSON.stringify({ grid: foldedBoth.grid, stage: foldedBoth.stage, canvasWidth }));
+  await page.getByRole('button', { name: 'Show the results panel', exact: true }).click();
+  await page.getByRole('button', { name: 'Show the input panel', exact: true }).click();
+  await page.waitForFunction((w) => document.querySelector('.stage').getBoundingClientRect().width <= w, lay.stage, { timeout: 15000 }).catch(() => {});
+  const reopened = await panelLayout();
+  check('both panels come back', reopened.grid === lay.grid && reopened.left === lay.left && reopened.right === lay.right, JSON.stringify({ grid: reopened.grid }));
+  check('the panels and the 360° view cause no errors', errors.length === 0, errors.slice(0, 2).join(' ~ '));
   check('satellite toggle causes no errors', errors.length === 0, errors.slice(0, 2).join(' ~ '));
 } catch (e) {
   console.log('FAIL smoke crashed:', e.message);
