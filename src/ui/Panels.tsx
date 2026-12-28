@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { Design, Envelope, RuleResult, RuleStatus, ScenarioResult, TransitAccess, Use, ParkingStrategy, RoadWidthSource } from '../engine/types';
 import type { LayerGroup, PlotState, ViewState } from '../map/MapCanvas';
 import { CANAL, CLASS, HEIGHT, OPEN_SPACE, PARKING, SETBACK, SOURCES, USE_RULES, ZONE } from '../engine/rules';
 import type { PresetKind } from '../data/site';
+import { savedDate } from '../data/savedPlots';
 
 export interface RoadState {
   width: number;
@@ -68,6 +69,13 @@ export function InputPanel(p: {
   drawing: boolean;
   onCancel: () => void;
   onFinish: () => void;
+  saved: { id: string; name: string; area: number; savedAt: string }[];
+  activeSavedId: string | null;
+  canSave: boolean;
+  defaultName: string;
+  onSave: (name: string | null) => void;
+  onOpenSaved: (id: string) => void;
+  onDeleteSaved: (id: string) => void;
 }) {
   const o = p.options;
   const set = (patch: Partial<Options>) => p.onOptions({ ...o, ...patch });
@@ -119,6 +127,9 @@ export function InputPanel(p: {
             <button className="chip on" onClick={() => p.onPreset('transit')}>Office by the station</button>
             <button className="chip on" onClick={() => p.onPreset('canal')}>Canal-side plot</button>
           </div>
+        )}
+        {!p.drawing && (
+          <SavedPlots saved={p.saved} activeSavedId={p.activeSavedId} canSave={p.canSave} defaultName={p.defaultName} onSave={p.onSave} onOpenSaved={p.onOpenSaved} onDeleteSaved={p.onDeleteSaved} />
         )}
         <p className="help">The demo outline is a hypothetical plot over real land.</p>
         <p className="help">Drag one of the small + marks on an edge to add a corner. Right-click a corner to remove it, or click it and press Delete. While drawing, corners within 4 m of a street snap to its boundary, right-click takes back the last corner, and the outline turns red if it would cover a street or canal. A plot cannot include a public street.</p>
@@ -273,6 +284,70 @@ export function InputPanel(p: {
 }
 
 const SITE_ZONE = 'Y.6-7';
+
+/** The plots saved in this browser: name the current one to save it, click one to open it. */
+function SavedPlots(p: {
+  saved: { id: string; name: string; area: number; savedAt: string }[];
+  activeSavedId: string | null;
+  canSave: boolean;
+  defaultName: string;
+  onSave: (name: string | null) => void;
+  onOpenSaved: (id: string) => void;
+  onDeleteSaved: (id: string) => void;
+}) {
+  const [name, setName] = useState('');
+  const save = () => {
+    p.onSave(name.trim() || null);
+    setName('');
+  };
+  return (
+    <div className="saved">
+      <div className="saved-head">
+        <h4>Saved plots</h4>
+        <span className="muted">kept in this browser</span>
+      </div>
+      <div className="row">
+        <input
+          type="text"
+          aria-label="Name for the saved plot"
+          placeholder={p.defaultName}
+          value={name}
+          maxLength={40}
+          onChange={(e) => setName(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              save();
+            }
+          }}
+        />
+        <button className="btn" onClick={save} disabled={!p.canSave} title={p.canSave ? 'Save this plot with its inputs' : 'Only a plot the tool can evaluate can be saved'}>
+          Save
+        </button>
+      </div>
+      {p.saved.length ? (
+        <ul className="saved-list">
+          {p.saved.map((s) => (
+            <li key={s.id} className={s.id === p.activeSavedId ? 'active' : ''}>
+              <button type="button" className="saved-load" onClick={() => p.onOpenSaved(s.id)} title="Open this plot">
+                <span className="saved-name">{s.name}</span>
+                <span className="saved-meta">
+                  {fmt(s.area)} m² · {savedDate(s.savedAt)}
+                  {s.id === p.activeSavedId ? ' · current' : ''}
+                </span>
+              </button>
+              <button type="button" className="saved-delete" aria-label={`Delete ${s.name}`} title="Delete this saved plot" onClick={() => p.onDeleteSaved(s.id)}>
+                ×
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="help">Save a plot to come back to it later. It is kept in this browser with its road width, building type and kept buildings, and the others are outlined on the map while you work on one.</p>
+      )}
+    </div>
+  );
+}
 
 function BuildingSummary({ buildings }: { buildings: { total: number; kept: number; clearedArea: number } }) {
   if (!buildings.total) return <p className="help">No existing buildings inside the plot.</p>;
@@ -584,6 +659,7 @@ export function StageTools(p: { view: ViewState; onView: (v: ViewState) => void;
   const toggle = (k: LayerGroup) => p.onView({ ...v, show: { ...v.show, [k]: !v.show[k] } });
   const chips: [LayerGroup, string][] = [
     ['zone', 'Zone area'],
+    ['saved', 'Saved plots'],
     ['envelope', 'Envelope'],
     ['setbacks', 'Setbacks'],
     ['neighbors', 'Neighbours'],

@@ -15,7 +15,7 @@ import { difference, union } from '../engine/clipper';
 import { clipToFront, frontHalf } from '../engine/envelope';
 import type { Conflict, Envelope, Frame, MultiPoly, Pt, Ring, ScenarioResult, Street } from '../engine/types';
 
-export type LayerGroup = 'zone' | 'base' | 'context' | 'neighbors' | 'setbacks' | 'envelope' | 'designs' | 'works' | 'clearMarks';
+export type LayerGroup = 'zone' | 'base' | 'context' | 'saved' | 'neighbors' | 'setbacks' | 'envelope' | 'designs' | 'works' | 'clearMarks';
 export interface ViewState {
   mode: '3d' | 'top';
   satellite: boolean;
@@ -51,6 +51,8 @@ interface Props {
   conflicts: Conflict[];
   pendingConflict: boolean;
   snapStreets: Street[];
+  /** Plots saved in this browser other than the active one, drawn as outlines. */
+  savedOutlines: { id: string; name: string; lonlat: [number, number][] }[];
   focus: { id: string; n: number } | null;
   onAddPoint: (lng: number, lat: number) => void;
   onFinishDraw: () => void;
@@ -79,7 +81,7 @@ export function MapCanvas(props: Props) {
   const layerOnTop = useRef(false);
   const snapPoint = useRef<{ lng: number; lat: number } | null>(null);
   const [ready, setReady] = useState(false);
-  const { plot, pending, drawing, envelope, result, dragging, plotBuildings, keptIds, keptExclusion, view, orbitSpin, fitToken, focus, conflicts, pendingConflict } = props;
+  const { plot, pending, drawing, envelope, result, dragging, plotBuildings, keptIds, keptExclusion, view, orbitSpin, fitToken, focus, conflicts, pendingConflict, savedOutlines } = props;
 
   useEffect(() => {
     const map = new maplibregl.Map({
@@ -301,6 +303,14 @@ export function MapCanvas(props: Props) {
     }) : [];
     src('conflict')?.setData({ type: 'FeatureCollection', features });
   }, [conflicts, plot, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    src('saved-plots')?.setData({
+      type: 'FeatureCollection',
+      features: savedOutlines.map((s) => ({ type: 'Feature', id: s.id, properties: { id: s.id, name: s.name }, geometry: { type: 'Polygon', coordinates: [[...s.lonlat, s.lonlat[0]]] } })),
+    });
+  }, [savedOutlines, ready]);
 
   useEffect(() => {
     if (!ready) return;

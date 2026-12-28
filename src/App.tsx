@@ -5,6 +5,7 @@ import { FRONTAGE_SEARCH, ROAD_TOLERANCE, area, bbox, checkZone, computeEnvelope
 import { canalEdgesFor, junctionsNear, nearestStation, streetsNear } from './map/site';
 import { ZONE_INFO, zoneRings } from './map/zone';
 import { CANAL_PLOT_LONLAT, DEMO_PLOT_LONLAT, ROAD, SITE, TRANSIT_PLOT_LONLAT, type PresetKind } from './data/site';
+import { MAX_SAVED, browserStore, defaultName, fromSaved, loadSaved, storeSaved, toSaved, upsertSaved, type SavedPlot } from './data/savedPlots';
 import { Checklist, DesignCards, InputPanel, Metrics, Messages, RulesList, StageTools, type RoadState, type Options } from './ui/Panels';
 import type { CanalSide, Conflict, Design, Envelope, Frame, KeptBuilding, MultiPoly, Pt, Ring, ScenarioInput, ScenarioResult, Street } from './engine/types';
 
@@ -75,6 +76,10 @@ export default function App() {
   const [intro, setIntro] = useState(true);
   const [orbitSpin, setOrbitSpin] = useState(true);
   const [panels, setPanels] = useState({ left: true, right: true });
+  // Saved plots live in this browser only; the map data release tells whether their kept buildings still apply.
+  const store = useMemo(() => browserStore(), []);
+  const [saved, setSaved] = useState<SavedPlot[]>(() => loadSaved(browserStore()));
+  const [activeSavedId, setActiveSavedId] = useState<string | null>(null);
   const [keptIds, setKeptIds] = useState<Set<number>>(() => new Set());
   const [secondOverride, setSecondOverride] = useState<boolean | null>(null);
   const [secondWidth, setSecondWidth] = useState<number | null>(null);
@@ -84,7 +89,7 @@ export default function App() {
   const [view, setView] = useState<ViewState>({
     mode: '3d',
     satellite: false,
-    show: { base: true, context: true, neighbors: true, setbacks: true, envelope: true, designs: true, works: true, clearMarks: true, zone: true },
+    show: { base: true, context: true, saved: true, neighbors: true, setbacks: true, envelope: true, designs: true, works: true, clearMarks: true, zone: true },
     selected: 'A',
     compare: false,
     solid: false,
@@ -289,6 +294,7 @@ export default function App() {
   const startDraw = () => {
     previousPlot.current = plot;
     leaveOrbit();
+    setActiveSavedId(null);
     setPlot(null);
     setKeptIds(new Set());
     resetOverrides();
@@ -334,6 +340,7 @@ export default function App() {
     resetOverrides();
     setPending(null);
     setDrawing(false);
+    setActiveSavedId(null);
     setNotice(null);
     setFitToken((t) => t + 1);
   };
@@ -414,6 +421,7 @@ export default function App() {
     } else if (kind === 'corner') road = { width: 5, widthSource: 'user' };
     if (kind === 'office') options = { ...defaultOptions, use: 'office', floorHeight: 3.6 };
     leaveOrbit();
+    setActiveSavedId(null);
     setPlot(plot);
     setKeptIds(new Set());
     resetOverrides();
@@ -461,6 +469,7 @@ export default function App() {
 
   const resetDemo = () => {
     leaveOrbit();
+    setActiveSavedId(null);
     setPlot(demoPlot());
     setKeptIds(new Set());
     resetOverrides();
@@ -471,6 +480,54 @@ export default function App() {
     setNotice(null);
     setFitToken((t) => t + 1);
   };
+
+  // Saving the plot that came from a saved entry updates that entry; otherwise it adds one.
+  const persistSaved = (next: SavedPlot[]) => {
+    setSaved(next);
+    if (!storeSaved(store, next)) setNotice('This browser could not save the plot: its storage is full or blocked.');
+  };
+  const savePlot = (name: string | null) => {
+    if (!plot || drawing || !validity.ok) return;
+    const existing = saved.find((s) => s.id === activeSavedId) ?? null;
+    if (!existing && saved.length >= MAX_SAVED) {
+      setNotice(`${MAX_SAVED} saved plots is the most this browser keeps. Delete one first.`);
+      return;
+    }
+    const entry = toSaved(
+      { plot, road, options, kept: [...keptIds], release: context.release, second: { on: secondEnabled, width: secondWidth }, canal: { on: canalEnabled, width: canalWidth } },
+      name ?? existing?.name ?? defaultName(saved),
+      existing?.id,
+    );
+    persistSaved(upsertSaved(saved, entry));
+    setActiveSavedId(entry.id);
+    setNotice(null);
+  };
+  const openSaved = (id: string) => {
+    const entry = saved.find((s) => s.id === id);
+    if (!entry) return;
+    const r = fromSaved(entry, context.release, defaultOptions);
+    leaveOrbit();
+    setPlot(r.plot);
+    setRoad(r.road);
+    setOptions(r.options);
+    setKeptIds(new Set(r.kept));
+    setSecondOverride(r.second.on);
+    setSecondWidth(r.second.width);
+    setCanalOverride(r.canal.on);
+    setCanalWidth(r.canal.width);
+    setSelectedVertex(null);
+    setPending(null);
+    setDrawing(false);
+    setActiveSavedId(id);
+    setNotice(r.keptDropped ? 'The map data has changed since this plot was saved, so its kept buildings were not restored.' : null);
+    setFitToken((t) => t + 1);
+  };
+  const deleteSaved = (id: string) => {
+    persistSaved(saved.filter((s) => s.id !== id));
+    if (activeSavedId === id) setActiveSavedId(null);
+  };
+  // The other saved plots are outlined on the map; the active one is drawn in full.
+  const savedOutlines = useMemo(() => saved.filter((s) => s.id !== activeSavedId).map((s) => ({ id: s.id, name: s.name, lonlat: s.lonlat })), [saved, activeSavedId]);
 
   const selected: Design | null = result?.designs.find((d) => d.id === view.selected) ?? null;
 
@@ -520,6 +577,13 @@ export default function App() {
             }
             onCanalToggle={(on) => setCanalOverride(on)}
             onCanalWidth={(w) => setCanalWidth(w)}
+            saved={saved}
+            activeSavedId={activeSavedId}
+            canSave={!!plot && !drawing && validity.ok}
+            defaultName={defaultName(saved)}
+            onSave={savePlot}
+            onOpenSaved={openSaved}
+            onDeleteSaved={deleteSaved}
             transit={transit}
             buildings={{ total: plotBuildings.length, kept: keptBuildings.length, clearedArea: plotBuildings.filter((b) => !keptIds.has(b.id)).reduce((t, b) => t + b.areaInside, 0) }}
           />
@@ -551,6 +615,7 @@ export default function App() {
             conflicts={mapConflicts}
             pendingConflict={pendingConflict}
             snapStreets={snapStreets}
+            savedOutlines={savedOutlines}
             onAddPoint={addPoint}
             onFinishDraw={finishDraw}
             onCancelDraw={cancelDraw}
@@ -604,6 +669,7 @@ export default function App() {
             <span><i className="sw chamfer" />Corner cut</span>
             <span><i className="sw zone" />Y.6-7 area (covered)</span>
             <span><i className="sw station" />Rapid-transit station</span>
+            <span><i className="sw saved" />Saved plot</span>
             <span><i className="sw scheme" />Scheme</span>
             <span><i className="sw planting" />Planting</span>
             <span><i className="sw parking" />Parking</span>

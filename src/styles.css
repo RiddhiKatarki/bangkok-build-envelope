@@ -1379,3 +1379,109 @@ input[type="range"] {
 .panel .schedule tr.sum td {
   background: var(--surface);
 }
+
+/* Saved plots, in the input panel. */
+.saved {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.saved-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.saved-head h4 {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.saved .row input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+.saved .row input[type="text"]::placeholder {
+  color: var(--ink-3);
+}
+.saved .row .btn {
+  flex: none;
+  padding: 7px 14px;
+}
+.saved-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.saved-list li {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.saved-list li.active {
+  border-color: #4a5260;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.saved-list li.active .saved-load {
+  padding-left: 15px;
+}
+.saved-load {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  padding: 7px 4px 7px 12px;
+  cursor: pointer;
+}
+.saved-load:hover {
+  background: var(--surface-2);
+}
+.saved-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.saved-meta {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.saved-delete {
+  flex: none;
+  width: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.saved-delete:hover {
+  color: var(--red);
+  background: var(--surface-2);
+}
+.sw.saved {
+  border: 1px dashed #3b4250;
+  background: rgba(17, 20, 24, 0.08);
+}

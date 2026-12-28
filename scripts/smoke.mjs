@@ -434,6 +434,60 @@ try {
   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
   await wait(1000);
 
+  // Saved plots: kept in this browser with their inputs, and outlined on the map when they are not the current one.
+  const savedList = async () => (await page.locator('.saved-list li').allTextContents()).join(' | ').replace(/\s+/g, ' ').trim();
+  const savedNames = () =>
+    page.evaluate(async () => {
+      const d = await window.__map.getSource('saved-plots').getData();
+      return d.features.map((f) => f.properties.name);
+    });
+  const outlinesShown = () => page.evaluate(() => window.__map.getLayoutProperty('saved-plots-line', 'visibility'));
+  await setRange(0, 12);
+  await page.getByRole('button', { name: 'Office', exact: true }).click();
+  await seeText('.check-row', /Office permitted in Y\.6/);
+  const savedOfficeMetrics = await text('.metric');
+  const savedOfficeCards = await text('.card');
+  await page.getByLabel('Name for the saved plot').fill('Site B');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  const listedB = await seeText('.saved-list', /Site B/);
+  check('saving a plot lists it with its area and marks it as current', /^Site B/.test(listedB) && /1,31\d m² · \d+ [A-Z][a-z]{2}/.test(listedB) && /current/.test(listedB) && (await page.locator('.saved-list li.active').count()) === 1, listedB.slice(0, 80));
+  await page.getByRole('button', { name: 'Draw new plot', exact: true }).click();
+  await wait(300);
+  check('saving is not offered while a new outline is being drawn', (await page.getByRole('button', { name: 'Save', exact: true }).count()) === 0);
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await wait(900);
+  await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
+  await wait(900);
+  check('the demo plot is no longer a saved one, and the saved plot is outlined on the map', (await page.locator('.saved-list li.active').count()) === 0 && (await savedNames()).join() === 'Site B' && (await outlinesShown()) === 'visible', JSON.stringify(await savedNames()));
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  const listedA = await seeText('.saved-list', /Plot 1/);
+  check('saving without a name uses the next free name', /Site B/.test(listedA) && /Plot 1/.test(listedA), listedA.slice(0, 100));
+  await page.getByRole('button', { name: 'Saved plots', exact: true }).click();
+  const outlinesHidden = await outlinesShown();
+  await page.getByRole('button', { name: 'Saved plots', exact: true }).click();
+  check('the Saved plots chip hides and shows the outlines', outlinesHidden === 'none' && (await outlinesShown()) === 'visible', `${outlinesHidden}`);
+  await page.locator('.saved-load', { hasText: 'Site B' }).click();
+  const savedReopened = await seeText('.check-row', /Office permitted in Y\.6/);
+  check('opening a saved plot brings back its inputs and results', /Office permitted in Y\.6/.test(savedReopened) && (await text('.metric')) === savedOfficeMetrics && (await text('.card')) === savedOfficeCards && /12 m/.test(await text('.panel.left .field')), (await text('.metric')).slice(0, 70));
+  check('the opened plot is the current one and the other is outlined', (await page.locator('.saved-list li.active').count()) === 1 && (await savedNames()).join() === 'Plot 1', JSON.stringify(await savedNames()));
+  const reopenPage = async () => {
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.card', { timeout: 60000 });
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    await wait(900);
+  };
+  await reopenPage();
+  const afterReload = await savedList();
+  check('saved plots are still there after reloading the page', /Site B/.test(afterReload) && /Plot 1/.test(afterReload) && (await page.locator('.saved-list li').count()) === 2, afterReload.slice(0, 100));
+  await page.getByRole('button', { name: 'Delete Plot 1', exact: true }).click();
+  check('a saved plot can be deleted', (await page.locator('.saved-list li').count()) === 1 && /Site B/.test(await savedList()));
+  await reopenPage();
+  check('the deletion holds after a reload', (await page.locator('.saved-list li').count()) === 1);
+  await page.evaluate(() => localStorage.setItem('plotform.plots', '{not json'));
+  await reopenPage();
+  check('corrupt storage does not stop the page', (await page.locator('.saved-list li').count()) === 0 && (await page.locator('.card').count()) === 2 && errors.length === 0, errors.slice(0, 2).join(' ~ '));
+  await page.evaluate(() => localStorage.removeItem('plotform.plots'));
+
   await page.getByRole('button', { name: 'Satellite', exact: true }).click();
   await wait(3500);
   await shot('satellite');
