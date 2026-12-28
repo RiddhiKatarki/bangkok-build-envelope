@@ -1278,7 +1278,9 @@ input[type="range"] {
   background: var(--surface-2);
   border-color: #4a5260;
 }
+/* The primary button inverts to a light fill; the fill is spelled out because .panel .btn above would otherwise win. */
 .panel .btn.primary {
+  background: var(--ink);
   border-color: var(--ink);
   color: #15181d;
 }
