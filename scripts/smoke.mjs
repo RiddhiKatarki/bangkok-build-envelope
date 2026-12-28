@@ -526,6 +526,147 @@ try {
   await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
   await wait(1500);
   await shot('lshape');
+
+  // 360° view: the stage takes the full width and the camera turns around the plot, by itself and by hand.
+  const cam = () =>
+    page.evaluate(() => {
+      const m = window.__map;
+      const c = m.getCenter();
+      return { lng: c.lng, lat: c.lat, zoom: m.getZoom(), pitch: m.getPitch(), bearing: m.getBearing(), padding: m.getPadding().top };
+    });
+  const layout = () =>
+    page.evaluate(() => {
+      const m = window.__map;
+      const stage = document.querySelector('.stage').getBoundingClientRect();
+      return {
+        orbiting: document.querySelector('.app').classList.contains('orbiting'),
+        panels: [...document.querySelectorAll('.panel')].map((e) => getComputedStyle(e).display),
+        handlesShown: document.querySelectorAll('.plot-handle.corner:not([hidden])').length,
+        stageWidth: Math.round(stage.width),
+        bar: document.querySelector('.orbit-bar')?.textContent ?? '',
+        hintShown: !!document.querySelector('.stage-hint')?.getClientRects().length,
+        handlers: [m.dragPan.isEnabled(), m.dragRotate.isEnabled(), m.scrollZoom.isEnabled(), m.keyboard.isEnabled()],
+        compass: document.querySelectorAll('.maplibregl-ctrl-compass').length,
+      };
+    });
+  const bearingDelta = (a, b) => Math.abs((((b - a) % 360) + 540) % 360 - 180);
+  // Scheme (teal) and envelope (orange) pixels inside the stage, clear of its overlays, and the box they occupy.
+  // The red outlines of buildings marked for clearance can run far outside the plot, so they are told apart by their colour.
+  const stageScan = async () => {
+    if (!PNG) return null;
+    const box = await page.locator('.map-canvas').boundingBox();
+    const png = PNG.sync.read(await page.screenshot({ clip: box }));
+    const blockers = await page.evaluate(() => {
+      const m = document.querySelector('.map-canvas').getBoundingClientRect();
+      return [...document.querySelectorAll('.stage-tools, .map-notes, .stage-hint, .orbit-bar, .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right')].map((e) => {
+        const r = e.getBoundingClientRect();
+        return [r.x - m.x, r.y - m.y, r.right - m.x, r.bottom - m.y];
+      });
+    });
+    let teal = 0;
+    let orange = 0;
+    let total = 0;
+    const bounds = [png.width, png.height, -1, -1];
+    for (let y = 0; y < png.height; y += 2)
+      for (let x = 0; x < png.width; x += 2) {
+        total++;
+        if (blockers.some(([x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1)) continue;
+        const i = (y * png.width + x) * 4;
+        const r = png.data[i];
+        const g = png.data[i + 1];
+        const b = png.data[i + 2];
+        const isOrange = r > 200 && r - b > 40 && r - g > 15 && g - b > 30;
+        const isTeal = !isOrange && g > r + 35 && g > 95;
+        if (!isOrange && !isTeal) continue;
+        if (isOrange) orange++;
+        else teal++;
+        bounds[0] = Math.min(bounds[0], x);
+        bounds[1] = Math.min(bounds[1], y);
+        bounds[2] = Math.max(bounds[2], x);
+        bounds[3] = Math.max(bounds[3], y);
+      }
+    const pct = (n) => +((100 * n) / total).toFixed(2);
+    return { tealPct: pct(teal), orangePct: pct(orange), box: bounds, w: png.width, h: png.height };
+  };
+  const camBefore = await cam();
+  await page.getByRole('button', { name: '360°', exact: true }).click();
+  await wait(1500);
+  const opened = await layout();
+  console.log('ORBIT OPEN:', JSON.stringify(opened));
+  check('the 360° view fills the width with the panels and plot handles hidden', opened.orbiting && opened.panels.every((d) => d === 'none') && opened.handlesShown === 0 && opened.stageWidth > 1500 && /Pause/.test(opened.bar) && /Esc to leave/.test(opened.bar) && !opened.hintShown, JSON.stringify(opened));
+  check("inside it the map's own gestures are off and the compass is gone", opened.handlers.every((on) => !on) && opened.compass === 0, JSON.stringify(opened.handlers));
+  const plotCenter = await page.evaluate(async () => {
+    const d = await window.__map.getSource('plot').getData();
+    const ring = d.features[0].geometry.coordinates[0];
+    const xs = ring.map((c) => c[0]);
+    const ys = ring.map((c) => c[1]);
+    return { lng: (Math.min(...xs) + Math.max(...xs)) / 2, lat: (Math.min(...ys) + Math.max(...ys)) / 2 };
+  });
+  const pivot = await cam();
+  const offM = Math.hypot((pivot.lng - plotCenter.lng) * 108090, (pivot.lat - plotCenter.lat) * 110574);
+  check('the view keeps the plot as its pivot, tilted and framed', offM < 3 && Math.abs(pivot.pitch - 58) < 0.5 && pivot.padding > 20, JSON.stringify({ offM: +offM.toFixed(2), ...pivot }));
+  const b1 = (await cam()).bearing;
+  await wait(1500);
+  const b2 = (await cam()).bearing;
+  check('the view turns by itself', bearingDelta(b1, b2) > 0.5, `${bearingDelta(b1, b2).toFixed(2)}° in 1.5 s`);
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  await wait(500);
+  const p1 = (await cam()).bearing;
+  await wait(1200);
+  const p2 = (await cam()).bearing;
+  check('Pause holds the view still', bearingDelta(p1, p2) < 0.05, `${bearingDelta(p1, p2).toFixed(3)}° in 1.2 s`);
+  const views = [];
+  for (const bearing of [0, 90, 180, 270]) {
+    await page.evaluate((bearing) => window.__map.jumpTo({ bearing }), bearing);
+    await wait(1300);
+    views.push({ bearing, ...((await stageScan()) ?? {}) });
+  }
+  console.log('ORBIT VIEWS:', JSON.stringify(views));
+  check('the scheme and envelope stay on screen from four sides', views.every((s) => s.tealPct > 0.5 && s.box[0] > 40 && s.box[1] > 40 && s.box[2] < s.w - 40 && s.box[3] < s.h - 40), JSON.stringify(views.map((s) => [s.bearing, s.tealPct, s.orangePct, s.box])));
+  const orbFrom = await cam();
+  const stageRect = await page.locator('.map-canvas').boundingBox();
+  const cx = stageRect.x + stageRect.width / 2;
+  const cy = stageRect.y + stageRect.height * 0.55;
+  await page.mouse.move(cx, cy);
+  await page.mouse.down();
+  await page.mouse.move(cx + 200, cy, { steps: 8 });
+  await page.mouse.up();
+  await wait(300);
+  const orbDrag = await cam();
+  check('dragging turns the view by hand', bearingDelta(orbFrom.bearing, orbDrag.bearing) > 20 && bearingDelta(orbFrom.bearing, orbDrag.bearing) < 90, `${bearingDelta(orbFrom.bearing, orbDrag.bearing).toFixed(1)}° for 200 px`);
+  await page.mouse.move(cx, cy);
+  await page.mouse.down();
+  await page.mouse.move(cx, cy + 150, { steps: 8 });
+  await page.mouse.up();
+  await wait(300);
+  const orbTilt = await cam();
+  check('a vertical drag tilts the view within its limits', orbTilt.pitch > orbDrag.pitch + 10 && orbTilt.pitch <= 72.01, `${orbDrag.pitch.toFixed(1)}° to ${orbTilt.pitch.toFixed(1)}°`);
+  await page.mouse.move(cx, cy);
+  await page.mouse.wheel(0, -400);
+  // The wheel eases the zoom in over a few frames; a slow renderer takes longer to draw them.
+  await page.waitForFunction((z) => window.__map.getZoom() > z + 0.5, orbTilt.zoom, { timeout: 15000 }).catch(() => {});
+  const orbWheel = await cam();
+  check('the wheel moves closer', orbWheel.zoom > orbTilt.zoom + 0.5, `${orbTilt.zoom.toFixed(2)} to ${orbWheel.zoom.toFixed(2)}`);
+  await page.getByRole('button', { name: 'Resume', exact: true }).click();
+  // The turn waits for a few seconds of stillness after the last wheel or drag before it resumes.
+  await wait(3400);
+  const r1 = (await cam()).bearing;
+  await wait(1300);
+  const r2 = (await cam()).bearing;
+  check('Resume turns the view again', bearingDelta(r1, r2) > 0.5, `${bearingDelta(r1, r2).toFixed(2)}° in 1.3 s`);
+  await page.keyboard.press('Escape');
+  await wait(1600);
+  const closed = { ...(await cam()), ...(await layout()) };
+  check('Esc leaves the 360° view and restores the camera', !closed.orbiting && closed.panels.every((d) => d !== 'none') && closed.handlesShown === 5 && closed.handlers.every(Boolean) && closed.compass === 1 && bearingDelta(closed.bearing, camBefore.bearing) < 1 && Math.abs(closed.zoom - camBefore.zoom) < 0.05 && Math.abs(closed.pitch - camBefore.pitch) < 1 && closed.padding === 0, JSON.stringify({ before: camBefore, after: closed }));
+  await page.getByRole('button', { name: '360°', exact: true }).click();
+  await wait(1300);
+  await page.getByRole('button', { name: 'Top', exact: true }).click();
+  await wait(1300);
+  const topped = { ...(await cam()), ...(await layout()) };
+  check('Top leaves the 360° view for the top view', !topped.orbiting && topped.pitch === 0 && topped.bearing === 0 && topped.padding === 0, JSON.stringify(topped));
+  await page.getByRole('button', { name: '3D', exact: true }).click();
+  await wait(800);
+  check('the 360° view causes no errors', errors.length === 0, errors.slice(0, 2).join(' ~ '));
   check('satellite toggle causes no errors', errors.length === 0, errors.slice(0, 2).join(' ~ '));
 } catch (e) {
   console.log('FAIL smoke crashed:', e.message);

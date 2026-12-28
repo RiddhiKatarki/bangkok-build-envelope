@@ -399,6 +399,52 @@ input[type="range"] {
   background: var(--ink);
   color: #fff;
 }
+/* The 360° view gives the map the whole width; the panels come back when it closes. */
+.app.orbiting .workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+.app.orbiting .panel {
+  display: none;
+}
+.orbit-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.orbit-bar .btn {
+  flex: none;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.segmented button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.app.orbiting .map-canvas {
+  cursor: grab;
+}
+/* The legend and the editing hint describe editing; in the 360° view the bar at the bottom says what to do instead. */
+.app.orbiting .legend,
+.app.orbiting .stage-hint {
+  display: none;
+}
+.orbit-bar .orbit-help {
+  color: var(--ink-3);
+  margin-right: 6px;
+}
 
 .panel.right {
   padding: 14px 16px 32px;
@@ -755,6 +801,13 @@ input[type="range"] {
   }
   .stage {
     min-height: 62vh;
+  }
+  .app.orbiting .workspace {
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .app.orbiting .stage {
+    min-height: 0;
   }
 }
 

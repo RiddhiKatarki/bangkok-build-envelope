@@ -66,6 +66,7 @@ export default function App() {
   const [notice, setNotice] = useState<string | null>(null);
   const [focus, setFocus] = useState<{ id: string; n: number } | null>(null);
   const [intro, setIntro] = useState(true);
+  const [orbitSpin, setOrbitSpin] = useState(true);
   const [keptIds, setKeptIds] = useState<Set<number>>(() => new Set());
   const [secondOverride, setSecondOverride] = useState<boolean | null>(null);
   const [secondWidth, setSecondWidth] = useState<number | null>(null);
@@ -79,6 +80,7 @@ export default function App() {
     selected: 'A',
     compare: false,
     solid: false,
+    orbit: false,
   });
   const previousPlot = useRef<PlotState | null>(null);
 
@@ -244,6 +246,7 @@ export default function App() {
       if (e.key === 'Enter' && drawing) finishDraw();
       if (e.key === 'Escape' && drawing) cancelDraw();
       if (e.key === 'Escape' && !drawing) setSelectedVertex(null);
+      if (e.key === 'Escape' && view.orbit) setView((v) => ({ ...v, orbit: false }));
       // Backspace or Delete takes back the last corner while drawing, and the selected one afterwards.
       if (e.key === 'Delete' || e.key === 'Backspace') {
         if (drawing) {
@@ -268,8 +271,16 @@ export default function App() {
     setSelectedVertex(null);
   };
 
+  // The 360° view starts turning on its own; it is for looking, so changing the plot leaves it first.
+  const setOrbit = (on: boolean) => {
+    if (on) setOrbitSpin(true);
+    setView((v) => ({ ...v, orbit: on }));
+  };
+  const leaveOrbit = () => setView((v) => (v.orbit ? { ...v, orbit: false } : v));
+
   const startDraw = () => {
     previousPlot.current = plot;
+    leaveOrbit();
     setPlot(null);
     setKeptIds(new Set());
     resetOverrides();
@@ -394,6 +405,7 @@ export default function App() {
       if (kind === 'transit') options = { ...defaultOptions, use: 'office', floorHeight: 3.6, parking: 'capacity' };
     } else if (kind === 'corner') road = { width: 5, widthSource: 'user' };
     if (kind === 'office') options = { ...defaultOptions, use: 'office', floorHeight: 3.6 };
+    leaveOrbit();
     setPlot(plot);
     setKeptIds(new Set());
     resetOverrides();
@@ -440,6 +452,7 @@ export default function App() {
   };
 
   const resetDemo = () => {
+    leaveOrbit();
     setPlot(demoPlot());
     setKeptIds(new Set());
     resetOverrides();
@@ -454,7 +467,7 @@ export default function App() {
   const selected: Design | null = result?.designs.find((d) => d.id === view.selected) ?? null;
 
   return (
-    <div className="app">
+    <div className={`app${view.orbit ? ' orbiting' : ''}`}>
       <header className="topbar">
         <div className="brand">
           <span className="brand-mark" />
@@ -524,6 +537,7 @@ export default function App() {
               })
             }
             view={view}
+            orbitSpin={orbitSpin}
             fitToken={fitToken}
             focus={focus}
             conflicts={mapConflicts}
@@ -541,7 +555,19 @@ export default function App() {
             onSetFrontEdge={(i) => setPlot((p) => (p ? { ...p, frontEdge: i } : p))}
             onInsertVertex={insertVertex}
           />
-          <StageTools view={view} onView={setView} />
+          <StageTools view={view} onView={setView} onOrbit={setOrbit} canOrbit={!!plot && !drawing} />
+          {view.orbit && (
+            <div className="orbit-bar" role="group" aria-label="360° view">
+              <span>360° view · {orbitSpin ? 'turning' : 'paused'}</span>
+              <span className="orbit-help">Drag to turn · scroll to zoom · Esc to leave</span>
+              <button className="btn small" onClick={() => setOrbitSpin(!orbitSpin)}>
+                {orbitSpin ? 'Pause' : 'Resume'}
+              </button>
+              <button className="btn small" onClick={leaveOrbit}>
+                Exit 360°
+              </button>
+            </div>
+          )}
           <div className="map-notes">
           <div className="legend">
             <span><i className="sw envelope" />Allowed envelope</span>
@@ -588,9 +614,11 @@ export default function App() {
             </div>
           )}
           <div className={`stage-hint ${drawing ? 'active' : ''}`}>
-            {drawing
-              ? `${pending?.ring.length ?? 0} corner${(pending?.ring.length ?? 0) === 1 ? '' : 's'}. Click to add, right-click to undo, double-click or press Enter to finish, Esc to cancel.`
-              : 'Drag corners to reshape · drag a + on an edge to add a corner · click an edge to set the frontage · right-click a corner to remove it, or click it and press Delete'}
+            {view.orbit
+              ? 'Drag to turn · scroll to zoom · Esc to leave the 360° view'
+              : drawing
+                ? `${pending?.ring.length ?? 0} corner${(pending?.ring.length ?? 0) === 1 ? '' : 's'}. Click to add, right-click to undo, double-click or press Enter to finish, Esc to cancel.`
+                : 'Drag corners to reshape · drag a + on an edge to add a corner · click an edge to set the frontage · right-click a corner to remove it, or click it and press Delete'}
           </div>
         </main>
         <aside className="panel right">

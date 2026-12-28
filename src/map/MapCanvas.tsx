@@ -5,6 +5,7 @@ import { EnvelopeLayer } from './EnvelopeLayer';
 import { Handles } from './Handles';
 import type { SchemePart } from './EnvelopeLayer';
 import { buildStyle, LAYER_GROUPS } from './style';
+import { OrbitController, ORBIT, orbitFit } from './orbit';
 import { DEMO_CENTER } from '../data/site';
 import { multiOutline, multiToFC, multiToFeature, platesToFC, ringToFeature, llOf } from './geojson';
 import { leftNormal, toLocal, toLonLat, unit } from '../engine/geometry';
@@ -23,6 +24,8 @@ export interface ViewState {
   compare: boolean;
   /** Draw the selected scheme opaque, with a band at every floor, instead of see-through. */
   solid: boolean;
+  /** The 360° view: the stage takes the full width and the camera turns around the plot. */
+  orbit: boolean;
 }
 export interface PlotState {
   ring: Ring;
@@ -42,6 +45,8 @@ interface Props {
   keptExclusion: MultiPoly;
   onToggleBuilding: (id: number) => void;
   view: ViewState;
+  /** Whether the 360° view should turn on its own when nothing is touching it. */
+  orbitSpin: boolean;
   fitToken: number;
   conflicts: Conflict[];
   pendingConflict: boolean;
@@ -69,10 +74,12 @@ export function MapCanvas(props: Props) {
   const propsRef = useRef(props);
   propsRef.current = props;
   const handles = useRef<Handles | null>(null);
+  const nav = useRef<maplibregl.NavigationControl | null>(null);
+  const orbit = useRef<OrbitController | null>(null);
   const layerOnTop = useRef(false);
   const snapPoint = useRef<{ lng: number; lat: number } | null>(null);
   const [ready, setReady] = useState(false);
-  const { plot, pending, drawing, envelope, result, dragging, plotBuildings, keptIds, keptExclusion, view, fitToken, focus, conflicts, pendingConflict } = props;
+  const { plot, pending, drawing, envelope, result, dragging, plotBuildings, keptIds, keptExclusion, view, orbitSpin, fitToken, focus, conflicts, pendingConflict } = props;
 
   useEffect(() => {
     const map = new maplibregl.Map({
@@ -89,7 +96,8 @@ export function MapCanvas(props: Props) {
         customAttribution: `Buildings: Overture Maps ${context.release.slice(0, 7)} (Google Open Buildings, Microsoft, OpenStreetMap contributors), heights estimated · Streets, canals and stations: © OpenStreetMap contributors`,
       },
     });
-    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
+    nav.current = new maplibregl.NavigationControl({ visualizePitch: true });
+    map.addControl(nav.current, 'bottom-right');
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
     map.doubleClickZoom.disable();
     map.on('load', () => {
@@ -121,6 +129,8 @@ export function MapCanvas(props: Props) {
     // One click can hit several building layers at once, so toggling is handled in a single place.
     const buildingLayers = new Set(['cleared-buildings', 'kept-buildings', 'cleared-footprints']);
     map.on('click', (e) => {
+      // The 360° view is for looking: no building is kept or cleared, no frontage chosen.
+      if (propsRef.current.view.orbit) return;
       if (!propsRef.current.drawing) {
         propsRef.current.onSelectVertex(null);
         if (!map.getLayer('cleared-buildings')) return;
@@ -168,14 +178,14 @@ export function MapCanvas(props: Props) {
     // One click can hit several building layers at once, so toggling is handled in a single place.
     for (const layer of buildingLayers) {
       map.on('mousemove', layer, () => {
-        map.getCanvas().style.cursor = 'pointer';
+        if (!propsRef.current.view.orbit) map.getCanvas().style.cursor = 'pointer';
       });
       map.on('mouseleave', layer, () => {
         map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';
       });
     }
     map.on('click', 'edge-hit', (e) => {
-      if (propsRef.current.drawing) return;
+      if (propsRef.current.drawing || propsRef.current.view.orbit) return;
       // A click on a building keeps or clears it; it must not also change the frontage.
       if (map.getLayer('cleared-buildings') && map.queryRenderedFeatures(e.point, { layers: [...buildingLayers] }).length) return;
       const i = e.features?.[0]?.properties?.i;
@@ -184,6 +194,7 @@ export function MapCanvas(props: Props) {
     });
     let hoveredEdge: number | null = null;
     map.on('mousemove', 'edge-hit', (e) => {
+      if (propsRef.current.view.orbit) return;
       map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : 'pointer';
       const i = e.features?.[0]?.properties?.i;
       if (typeof i === 'number' && i !== hoveredEdge) {
@@ -198,7 +209,7 @@ export function MapCanvas(props: Props) {
       hoveredEdge = null;
     });
     map.on('mousemove', () => {
-      if (map.getCanvas().style.cursor !== 'pointer') map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : '';
+      if (map.getCanvas().style.cursor !== 'pointer') map.getCanvas().style.cursor = propsRef.current.drawing ? 'crosshair' : propsRef.current.view.orbit ? 'grab' : '';
     });
     mapRef.current = map;
     (window as unknown as { __map?: MLMap }).__map = map;
@@ -238,8 +249,8 @@ export function MapCanvas(props: Props) {
   }, [plot]);
   useEffect(() => {
     if (!ready || !handles.current || !lastPlot.current) return;
-    handles.current.setPlot(lastPlot.current.frame, lastPlot.current.ring, !!plot && !drawing, propsRef.current.selectedVertex);
-  }, [plot, drawing, ready, props.selectedVertex]);
+    handles.current.setPlot(lastPlot.current.frame, lastPlot.current.ring, !!plot && !drawing && !view.orbit, propsRef.current.selectedVertex);
+  }, [plot, drawing, view.orbit, ready, props.selectedVertex]);
 
   useEffect(() => {
     if (!ready) return;
@@ -509,12 +520,14 @@ export function MapCanvas(props: Props) {
   useEffect(() => {
     if (!ready) return;
     const map = mapRef.current!;
-    map.easeTo(view.mode === 'top' ? { pitch: 0, bearing: 0, duration: 500 } : { pitch: 52, bearing: -12, duration: 500 });
+    map.easeTo(view.mode === 'top' ? { pitch: 0, bearing: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: 500 } : { pitch: 52, bearing: -12, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: 500 });
   }, [view.mode, ready]);
 
   useEffect(() => {
     if (!ready) return;
     const map = mapRef.current!;
+    // A new plot is framed for editing; while the 360° view is on, its own framing stands.
+    if (orbit.current) return;
     if (plot) {
       const xs = plot.ring.map((p) => p[0]);
       const ys = plot.ring.map((p) => p[1]);
@@ -532,6 +545,46 @@ export function MapCanvas(props: Props) {
       map.easeTo({ center: DEMO_CENTER, zoom: 16.6, duration: 600 });
     }
   }, [fitToken, ready]);
+
+  // The 360° view: the camera keeps the plot as its pivot. It saves the camera on the way in and eases back to it on the way out.
+  useEffect(() => {
+    if (!ready || !view.orbit) return;
+    const map = mapRef.current!;
+    const p = plot;
+    if (!p) return;
+    const saved = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
+    map.resize();
+    const box = map.getContainer().getBoundingClientRect();
+    const cap = propsRef.current.envelope?.heightPlane.cap ?? 12;
+    const fit = orbitFit(p.ring, p.frame, box.width, box.height, ORBIT.pitch, Math.max(3, cap));
+    // While the orbit runs, the map's own gestures are off: the orbit takes the pointer and the wheel, and the
+    // compass would flatten the tilt.
+    const handlers = [map.dragPan, map.dragRotate, map.scrollZoom, map.keyboard, map.boxZoom];
+    for (const h of handlers) h.disable();
+    if (nav.current) map.removeControl(nav.current);
+    const controller = new OrbitController(map, [fit.zoom - ORBIT.zoomOut, Math.min(fit.zoom + ORBIT.zoomIn, map.getMaxZoom())]);
+    orbit.current = controller;
+    controller.setSpin(orbitSpin);
+    map.easeTo({ center: fit.center, zoom: fit.zoom, pitch: ORBIT.pitch, padding: { top: fit.paddingTop, bottom: fit.paddingBottom, left: 0, right: 0 }, duration: 700 });
+    map.getCanvas().style.cursor = 'grab';
+    // The turn starts once the camera has arrived: a jump would cut the ease short.
+    map.once('moveend', () => {
+      if (orbit.current === controller) controller.start();
+    });
+    return () => {
+      controller.destroy();
+      orbit.current = null;
+      for (const h of handlers) h.enable();
+      if (nav.current) map.addControl(nav.current, 'bottom-right');
+      map.getCanvas().style.cursor = '';
+      map.resize();
+      map.easeTo({ ...saved, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: 600 });
+    };
+  }, [view.orbit, ready]);
+
+  useEffect(() => {
+    orbit.current?.setSpin(orbitSpin);
+  }, [orbitSpin]);
 
   return <div ref={container} className="map-canvas" />;
 }

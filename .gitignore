@@ -6,3 +6,6 @@ dist/
 .DS_Store
 # local overrides
 .vercel.json
+
+# smoke-test output
+screenshots/

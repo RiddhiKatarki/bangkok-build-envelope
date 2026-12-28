@@ -579,7 +579,7 @@ export function RulesList() {
   );
 }
 
-export function StageTools(p: { view: ViewState; onView: (v: ViewState) => void }) {
+export function StageTools(p: { view: ViewState; onView: (v: ViewState) => void; onOrbit: (on: boolean) => void; canOrbit: boolean }) {
   const v = p.view;
   const toggle = (k: LayerGroup) => p.onView({ ...v, show: { ...v.show, [k]: !v.show[k] } });
   const chips: [LayerGroup, string][] = [
@@ -593,14 +593,17 @@ export function StageTools(p: { view: ViewState; onView: (v: ViewState) => void 
   return (
     <div className="stage-tools">
       <div className="segmented small">
-        <button className={v.mode === '3d' ? 'on' : ''} onClick={() => p.onView({ ...v, mode: '3d' })}>
+        <button className={v.mode === '3d' && !v.orbit ? 'on' : ''} onClick={() => p.onView({ ...v, mode: '3d', orbit: false })}>
           3D
         </button>
-        <button className={v.mode === 'top' ? 'on' : ''} onClick={() => p.onView({ ...v, mode: 'top' })}>
+        <button className={v.mode === 'top' ? 'on' : ''} onClick={() => p.onView({ ...v, mode: 'top', orbit: false })}>
           Top
         </button>
         <button className={v.satellite ? 'on' : ''} onClick={() => p.onView({ ...v, satellite: !v.satellite })}>
           Satellite
+        </button>
+        <button className={v.orbit ? 'on' : ''} onClick={() => p.onOrbit(!v.orbit)} disabled={!v.orbit && !p.canOrbit} title="Turn around the plot" aria-pressed={v.orbit}>
+          360°
         </button>
       </div>
       <div className="chips">
