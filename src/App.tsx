@@ -482,9 +482,12 @@ export default function App() {
   };
 
   // Saving the plot that came from a saved entry updates that entry; otherwise it adds one.
-  const persistSaved = (next: SavedPlot[]) => {
+  const persistSaved = (next: SavedPlot[]): boolean => {
     setSaved(next);
-    if (!storeSaved(store, next)) setNotice('This browser could not save the plot: its storage is full or blocked.');
+    // The entry stays in the list for this session; the warning says it will not survive a reload.
+    const ok = storeSaved(store, next);
+    if (!ok) setNotice('This browser could not save the plot: its storage is full or blocked. It stays in the list for now, but not after a reload.');
+    return ok;
   };
   const savePlot = (name: string | null) => {
     if (!plot || drawing || !validity.ok) return;
@@ -498,9 +501,9 @@ export default function App() {
       name ?? existing?.name ?? defaultName(saved),
       existing?.id,
     );
-    persistSaved(upsertSaved(saved, entry));
+    const stored = persistSaved(upsertSaved(saved, entry));
     setActiveSavedId(entry.id);
-    setNotice(null);
+    if (stored) setNotice(null);
   };
   const openSaved = (id: string) => {
     const entry = saved.find((s) => s.id === id);

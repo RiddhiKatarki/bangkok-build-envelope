@@ -265,7 +265,7 @@ export function InputPanel(p: {
           <>
             <label className="field">
               <span>Average unit size</span>
-              <input type="number" min={30} max={300} step={5} value={o.unitSize} onChange={(e) => set({ unitSize: Math.max(30, Number(e.target.value) || 30) })} />
+              <input type="number" min={30} max={300} step={5} value={o.unitSize} onChange={(e) => set({ unitSize: Math.min(300, Math.max(30, Number(e.target.value) || 30)) })} />
             </label>
             <label className="field">
               <span>Usable share of floor area</span>

@@ -488,6 +488,111 @@ try {
   check('corrupt storage does not stop the page', (await page.locator('.saved-list li').count()) === 0 && (await page.locator('.card').count()) === 2 && errors.length === 0, errors.slice(0, 2).join(' ~ '));
   await page.evaluate(() => localStorage.removeItem('plotform.plots'));
 
+  // Break-it: odd outlines, interrupted drawing, rapid changes, a browser that refuses to save, and a plot with many corners.
+  const backToDemo = async () => {
+    if (await page.getByRole('button', { name: 'Cancel', exact: true }).count()) await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await wait(600);
+    await page.getByRole('button', { name: 'Demo plot', exact: true }).click();
+    await wait(900);
+  };
+  await drawPlot([
+    [2, 2],
+    [26, 2],
+    [2, 44],
+    [20, 44],
+  ]);
+  let oddRefused = await text('.message');
+  check('an outline that crosses itself is refused with a reason', /Plot edges cross each other/.test(oddRefused) && (await page.locator('.card').count()) === 0 && /corners\. Click to add/.test(await text('.stage-hint')), oddRefused.slice(0, 80));
+  await backToDemo();
+  await drawPlot([
+    [5, 5],
+    [6, 5],
+    [5.5, 6],
+  ]);
+  oddRefused = await text('.message');
+  check('a plot of half a square metre is refused', /Plot area is too small/.test(oddRefused) && (await page.locator('.card').count()) === 0, oddRefused.slice(0, 80));
+  await backToDemo();
+  await page.getByRole('button', { name: 'Draw new plot', exact: true }).click();
+  await wait(250);
+  for (const [dx, dy] of [
+    [4, -3.5],
+    [18, -3.5],
+  ])
+    await clickAt(dx, dy);
+  await page.keyboard.press('Enter');
+  await wait(300);
+  check('finishing with two corners asks for a third', /Add at least three corners/.test(await text('.message')) && /^\d corners\./.test(await text('.stage-hint')), (await text('.message')).slice(0, 60));
+  for (const name of ['Top', '3D', 'Satellite', 'Satellite', 'Top', '3D']) {
+    await page.getByRole('button', { name, exact: true }).click();
+    await wait(120);
+  }
+  await clickAt(18, 20);
+  await clickAt(4, 20, true);
+  const drawnOut = await seeText('.panel.left', /Plot4 corners/);
+  const drawnCards = await page.locator('.card').count();
+  check('switching view modes while drawing keeps the outline, and it still finishes', /Plot4 corners/.test(drawnOut) && drawnCards >= 1, `${drawnOut.slice(0, 60)} :: ${drawnCards} cards`);
+  await backToDemo();
+  for (let i = 0; i < 6; i++) await page.getByRole('button', { name: i % 2 ? 'Condominium' : 'Office', exact: true }).click();
+  for (const v of [4, 30, 6, 22, 9]) await setRange(0, v);
+  await wait(2200);
+  const settled = await page.evaluate(() => ({
+    type: document.querySelector('.panel.left .segmented button.on')?.textContent,
+    road: document.querySelector('.panel.left .field em')?.textContent,
+    officeRule: [...document.querySelectorAll('.check-row')].some((r) => /Office permitted/.test(r.textContent)),
+    stale: document.querySelectorAll('.card.stale').length,
+  }));
+  check('rapid changes settle on the last choice', settled.type === 'Condominium' && settled.road?.startsWith('9 m') && !settled.officeRule && settled.stale === 0, JSON.stringify(settled));
+  await page.locator('.panel.left input[type=number]').nth(0).evaluate((el) => {
+    for (const v of ['0.4', '1e9', '5000']) {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, v);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+  await wait(300);
+  check("an absurd unit size is held to the field's limits", (await page.locator('.panel.left input[type=number]').nth(0).inputValue()) === '300');
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    window.__restoreSetItem = () => {
+      Storage.prototype.setItem = original;
+    };
+    Storage.prototype.setItem = () => {
+      throw new DOMException('QuotaExceededError');
+    };
+  });
+  await page.getByLabel('Name for the saved plot').fill('Quota test');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await wait(400);
+  check('a browser that refuses to save says so', /could not save the plot/.test(await text('.message')) && /Quota test/.test(await savedList()), (await text('.message')).slice(0, 90));
+  await page.evaluate(() => window.__restoreSetItem());
+  await page.getByRole('button', { name: 'Delete Quota test', exact: true }).click();
+  await page.getByLabel('Name for the saved plot').fill('ab');
+  await page.keyboard.press('Backspace');
+  await wait(300);
+  check('Backspace in the name field edits the name, not the plot', (await page.getByLabel('Name for the saved plot').inputValue()) === 'a' && /Plot5 corners/.test(await text('.panel.left')));
+  await page.getByLabel('Name for the saved plot').fill('');
+  for (let i = 0; i < 3; i++) {
+    await page.getByRole('button', { name: '360°', exact: true }).click();
+    await wait(180);
+    await page.keyboard.press('Escape');
+    await wait(180);
+  }
+  await page.waitForFunction(() => !window.__map.isMoving() && !document.querySelector('.app').classList.contains('orbiting'), null, { timeout: 20000 }).catch(() => {});
+  const afterOrbits = await page.evaluate(() => ({
+    padding: window.__map.getPadding().top,
+    handlers: [window.__map.dragPan.isEnabled(), window.__map.keyboard.isEnabled()],
+    canvas: window.__map.getCanvas().width,
+    stage: document.querySelector('.stage').clientWidth,
+    tabs: [...document.querySelectorAll('.panel-toggle')].filter((t) => t.getClientRects().length).length,
+  }));
+  check('rapidly entering and leaving the 360° view ends in a clean state', afterOrbits.padding === 0 && afterOrbits.handlers.every(Boolean) && afterOrbits.canvas === afterOrbits.stage && afterOrbits.tabs === 2, JSON.stringify(afterOrbits));
+  // Sixty corners: slower to evaluate, but it finishes.
+  const oval = Array.from({ length: 60 }, (_, i) => [+(14 + 10 * Math.cos((i * 6 * Math.PI) / 180)).toFixed(2), +(24 + 18 * Math.sin((i * 6 * Math.PI) / 180)).toFixed(2)]);
+  await drawPlot(oval);
+  const many = await seeText('.card', /fl/, 25000);
+  check('a sixty-corner plot evaluates', (await page.locator('.card').count()) >= 1 && /Plot60 corners/.test(await text('.panel.left')), `${(await text('.panel.left')).match(/Plot\d+ corners/)?.[0]} :: ${many.slice(0, 50)}`);
+  await backToDemo();
+  check('the break-it pass causes no errors', errors.length === 0, errors.slice(0, 2).join(' ~ '));
+
   await page.getByRole('button', { name: 'Satellite', exact: true }).click();
   await wait(3500);
   await shot('satellite');
